@@ -11,6 +11,7 @@
  */
 
 import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { WebLayoutComponent } from './web-layout.component';
 import { SeoService } from '../../../../shared/services/seo.service';
@@ -27,6 +28,7 @@ describe('WebLayoutComponent', () => {
     delete (window as any).dataLayer;
     const seo = jasmine.createSpyObj('SeoService', ['init']);
     const ctx = createPublicPageContext();
+    ctx.publicData.get.and.callFake((endpoint: string) => of(endpoint === 'public/web/faq' ? [] : {}));
     TestBed.configureTestingModule({ imports: [WebLayoutComponent], providers: [...ctx.providers, { provide: SeoService, useValue: seo }] });
     const fixture = TestBed.createComponent(WebLayoutComponent);
     fixture.detectChanges();

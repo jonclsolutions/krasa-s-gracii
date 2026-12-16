@@ -4,120 +4,85 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Unit tests of PublicFooterComponent: link groups (translated titles, no Czech
- *   fallback any more - finding #44), legal and login links, the tagline per language (the text of
- *   the language only), the copyright of the website texts (switch of the texts page) and rendering without a
- *   contact phone (bugfix 2026-10-23 - the footer is on every web page) and the language switcher
- *   in the bottom bar.
+ * @description Unit tests of PublicFooterComponent: identification of the operator (a missing detail is
+ *   left out), the tagline of the company profile, the copyright with its switch, the privacy policy
+ *   and the sign-in.
  * @dependencies
- * - createPublicPageContext (getText resolves the navigation keys).
+ * - createPublicPageContext (translations + site settings, web/public/status of the stub).
  */
 
-import { MISSING_TEXT } from '../../../../../shared/utils/missing-text';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
+import { MISSING_TEXT } from '../../../../../shared/utils/missing-text';
 import { PublicFooterComponent } from './public-footer.component';
 import { PublicPageContext, createPublicPageContext } from '../../../../../../testing/public-test-helpers';
 
 describe('PublicFooterComponent', () => {
   let ctx: PublicPageContext;
   let fixture: ComponentFixture<PublicFooterComponent>;
-  let footer: PublicFooterComponent;
-  const translations = {
-    footer: { group_offer: 'Offer', contact_header: 'Contact', ico_label: 'ID', dic_label: 'VAT' },
-    navigation: { services: 'Services', login_btn: 'Login' },
-    legal: { privacy_policy: 'Privacy' }
-  };
+  const footer = { brand_name: 'Krása', ico_label: 'IČO', dic_label: 'DIČ', register_text: 'Zapsána', copyright_text: '© {year} Krása', privacy_policy: 'Ochrana', login: 'Přihlásit' };
+  const el = () => fixture.nativeElement as HTMLElement;
+  const text = (selector: string) => el().querySelector(selector)?.textContent?.trim() ?? null;
 
-  beforeEach(() => {
-    ctx = createPublicPageContext({ translations, settings: { settings: { company_name: 'RPSW', contact_email: 'a@b.cz', ico: '123' }, social_links: [] } });
+  /** Creates the footer with the given company profile. */
+  function create(settings: object, status: unknown = of({})): void {
+    ctx = createPublicPageContext({ translations: { footer }, settings: { settings, social_links: [] } });
+    ctx.publicData.get.and.returnValue(status as any);
     TestBed.configureTestingModule({ imports: [PublicFooterComponent], providers: ctx.providers });
     fixture = TestBed.createComponent(PublicFooterComponent);
-    footer = fixture.componentInstance;
     fixture.detectChanges();
+  }
+
+  /**
+   * @description A complete company profile: the brand with its tagline, every detail of the operator.
+   * @input name, address, IČO, DIČ, logo, tagline.
+   * @output logo; brand + tagline; the operator lines in their order; the links of the bottom bar.
+   */
+  it('identifies the operator of the website', () => {
+    create({ company_name: 'Jana Nováková', address: 'Praha 1', ico: '123', dic: 'CZ123', logo_path: 'logo.svg', brand_tagline_i18n: { cz: 'Slogan' } });
+    expect(el().querySelector('.footer-logo')!.getAttribute('src')).toContain('logo.svg');
+    expect([text('.footer-brand-name'), text('.footer-tagline')]).toEqual(['Krása', 'Slogan']);
+    expect(Array.from(el().querySelectorAll('.footer-operator span')).map(s => s.textContent)).toEqual(['Jana Nováková', 'Praha 1', 'IČO 123', 'DIČ CZ123', 'Zapsána']);
+    expect(Array.from(el().querySelectorAll('.footer-link')).map(a => [a.getAttribute('href'), a.textContent])).toEqual([['/privacy-policy', 'Ochrana'], ['/auth/login', 'Přihlásit']]);
   });
 
   /**
-   * @description Groups with translated titles (an untranslated group title stays empty instead of
-   *   a Czech fallback, finding #44), link texts from getText (key when missing), legal and login
-   *   links; renders without a phone, address, DIČ, tagline and copyright in the settings
-   *   (missing or switched off in the admin) - no empty rows.
-   * @input Translations with group_offer only; settings name, e-mail, IČO.
-   * @output ['Offer', '', '']; 'Services', key for missing; only the privacy policy among the legal links; login '/auth/login' 'Login'; 'RPSW' + 'a@b.cz' rendered; one meta item (IČO);
-   *   no tel: link, address, tagline or copyright element.
+   * @description A detail the profile does not have is left out with its label; a tagline without a
+   *   text of the language is the missing-text mark.
+   * @input only the name and a tagline in another language.
+   * @output name + register line; no logo; MISSING_TEXT.
    */
-  it('builds the link groups and renders without a phone', () => {
-    expect(ctx.localization.setModule).toHaveBeenCalledWith('web');
-    expect(footer.footerLinkGroups.map(g => g.title)).toEqual(['Offer', '', '']);
-    expect(footer.footerLinkGroups.map(g => g.links.map(l => [l.route, l.text]))).toEqual([
-      [['/services', 'Services']], [['/about-us', 'navigation.about-us'], ['/contact', 'navigation.contact']], [['/faq', 'navigation.faq_full']],
-    ]);
-    expect(footer.footerLegalLinks.map(l => [l.route, l.text])).toEqual([['/privacy-policy', 'Privacy']]);
-    expect(footer.footerLoginLink).toEqual({ route: '/auth/login', text: 'Login' });
-    const text = fixture.nativeElement.textContent;
-    expect(text).toContain('RPSW');
-    expect(text).toContain('a@b.cz');
+  it('leaves out the details the profile does not have', () => {
+    create({ company_name: 'Jana', brand_tagline_i18n: { en: 'Tag' } });
+    expect(Array.from(el().querySelectorAll('.footer-operator span')).map(s => s.textContent)).toEqual(['Jana', 'Zapsána']);
+    expect(el().querySelector('.footer-logo')).toBeNull();
+    expect(text('.footer-tagline')).toBe(MISSING_TEXT);
+
+    fixture.componentInstance.settings = { company_name: 'Jana' };
+    expect(fixture.componentInstance.brandTagline).toBe('');
   });
 
   /**
-   * @description Tagline: the company profile text of the current language only - a language
-   *   without it → 'Cannot load text' (never the Czech text), switched off (null map) or no
-   *   settings → '' (left out). Copyright: the website text `footer.copyright_text` with {year}
-   *   replaced, left out when switched off on the texts page (web/public/status).
-   * @input tagline map for en; language en / cz; no map; copyright text; status show false;
-   *   no settings and the copyright switched off.
-   * @output 'EN tag'; MISSING_TEXT; ''; '© <year> Web'; status read once, '' when switched off;
-   *   no tagline / copyright elements.
+   * @description The copyright has the current year; the switch of the texts page hides it; a failed
+   *   status keeps it.
+   * @input status without the switch; switched off; an error; no translations.
+   * @output '© <year> Krása'; no line; the line; ''.
    */
-  it('resolves the tagline per language and the copyright of the website texts', () => {
-    const year = new Date().getFullYear();
-    footer.settings = { brand_tagline_i18n: { en: 'EN tag' }, brand_tagline: 'Plain tag' };
-    ctx.localization.currentLanguage$.next('en');
-    expect(footer.brandTagline).toBe('EN tag');
-    ctx.localization.currentLanguage$.next('cz');
-    expect(footer.brandTagline).toBe(MISSING_TEXT);
-    footer.settings = {};
-    expect(footer.brandTagline).toBe('');
-
-    ctx.setTranslations({ ...translations, footer: { ...translations.footer, copyright_text: '© {year} Web' } });
-    expect(footer.copyrightText).toBe(`© ${year} Web`);
+  it('shows the copyright unless switched off', () => {
+    const line = `© ${new Date().getFullYear()} Krása`;
+    create({});
     expect(ctx.publicData.get).toHaveBeenCalledWith('web/public/status');
-    ctx.publicData.get.and.returnValue(of({ is_web_active: true, show_footer_copyright: false }));
-    (footer as any).onInit();
-    expect(footer.showCopyright).toBeFalse();
-    expect(footer.copyrightText).toBe('');
-    footer.settings = { company_name: 'RPSW', contact_email: 'a@b.cz', ico: '123' };
-    (footer as any).cdr.markForCheck();
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.footer-copy')).toBeNull();
+    expect(text('.footer-copy')).toBe(line);
 
-    footer.settings = null;
-    footer.t = null;
-    const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelectorAll('.footer-meta-item').length).toBe(1);
-    expect(el.querySelector('.footer-meta-item')?.textContent).toContain('123');
-    expect(el.querySelector('a[href^="tel:"]')).toBeNull();
-    expect(el.querySelector('.footer-contact-address')).toBeNull();
-    expect(el.querySelector('.footer-brand-tagline')).toBeNull();
-  });
+    TestBed.resetTestingModule();
+    create({}, of({ show_footer_copyright: false }));
+    expect(el().querySelector('.footer-copy')).toBeNull();
 
-  /**
-   * @description With every company detail filled in, all rows render.
-   * @input Settings with tagline, IČO, DIČ, phone, address (Czech texts); the copyright of the website texts.
-   * @output two meta items; tel: link '+420111'; address, tagline and copyright elements.
-   */
-  it('renders every filled-in company detail', () => {
-    footer.settings = { company_name: 'RPSW', contact_email: 'a@b.cz', ico: '123', dic: 'CZ123', contact_phone: '+420 111',
-      address: 'Praha', brand_tagline_i18n: { cz: 'Tag' } };
-    ctx.setTranslations({ ...translations, footer: { ...translations.footer, copyright_text: '© RPSW' } });
-    (footer as any).cdr.markForCheck();
-    fixture.detectChanges();
-    const el: HTMLElement = fixture.nativeElement;
-    expect(el.querySelectorAll('.footer-meta-item').length).toBe(2);
-    expect(el.querySelector('a[href^="tel:"]')?.getAttribute('href')).toBe('tel:+420111');
-    expect(el.querySelector('.footer-contact-address')?.textContent).toContain('Praha');
-    expect(el.querySelector('.footer-brand-tagline')?.textContent).toContain('Tag');
-    expect(el.querySelector('.footer-copy')?.textContent).toContain('© RPSW');
+    TestBed.resetTestingModule();
+    create({}, throwError(() => new Error('down')));
+    expect(text('.footer-copy')).toBe(line);
+    fixture.componentInstance.t = null;
+    expect(fixture.componentInstance.copyrightText).toBe('');
   });
 });

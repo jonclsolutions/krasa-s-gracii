@@ -1,478 +1,103 @@
 {
     "web_maintenance": {
-        "heading": "Vylepšujeme systém",
-        "text": "Právě probíhá plánovaná údržba, abychom vám mohli nabídnout ještě lepší zážitek.",
-        "sub_text": "Zkuste to prosím za chvíli znovu.",
+        "heading": "Web právě upravujeme",
+        "text": "Za chvíli bude zase dostupný.",
+        "sub_text": "Zkuste to prosím později, nebo se ozvěte přímo.",
         "admin_login": "Přihlášení administrátora"
     },
-    "faq": {
-        "header_1": "Často kladené otázky",
-        "hero_sub": "Odpovědi na nejčastější dotazy k vývoji, cenám a spolupráci.",
-        "sidebar_title": "Nenašli jste odpověď?",
-        "sidebar_cta": "Napsat zprávu",
-        "empty_state_text": "Pro tuto kategorii zatím nemáme žádné otázky. Zkuste jinou kategorii, nebo se nám ozvěte přímo."
-    },
     "navigation": {
-        "home": "Domů",
+        "brand_name": "Krása s grácií",
+        "menu_label": "Hlavní menu",
+        "menu_open": "Otevřít menu",
+        "menu_close": "Zavřít menu",
+        "brand": "O značce",
         "services": "Služby",
-        "contact": "Kontakt",
-        "faq": "FAQ",
-        "faq_full": "Často kladené otázky",
-        "about-us": "O nás",
-        "login": "Přihlásit se",
-        "login_btn": "Přihlásit"
-    },
-    "footer": {
-        "group_offer": "Nabídka",
-        "group_company": "Společnost",
-        "group_support": "Podpora",
-        "ico_label": "IČO",
-        "dic_label": "DIČ",
-        "contact_header": "Kontakt",
-        "copyright_text": "© {year} Všechna práva vyhrazena."
-    },
-    "legal": {
-        "privacy_policy": "Zásady ochrany osobních údajů"
-    },
-    "services": {
-        "header_1_text": "Vývoj softwaru na míru",
-        "hero_sub": "Tvoříme webové, desktopové a mobilní aplikace přesně podle vašich potřeb.",
-        "info_header": "Software, který odpovídá vašemu byznysu",
-        "info_header_2": "jaké jsou kroky ve vývoji softwaru",
-        "service_main_text": "Vyvíjíme software na míru pro firmy, které potřebují víc než hotové řešení z police. Webové aplikace a systémy, desktopové nástroje pro Windows, macOS nebo Linux, mobilní aplikace pro iOS a Android — vždy postavené na vlastním kódu, přizpůsobené vašim procesům a navržené tak, aby rostly s vaším podnikáním.\n\nNezáleží na tom, zda jde o interní firemní systém, zákaznický portál, e-shop nebo komplexní CRM. Každý projekt začíná analýzou vašich skutečných potřeb, ne šablonou. Výsledek je řešení, které funguje přesně tam, kde ho potřebujete — ať už v prohlížeči, na desktopu nebo v kapse.",
-        "cards": {
-            "custom_title": "Vývoj na míru",
-            "custom_text": "Nepracujeme se šablonami. Každé řešení stavíme od základů přesně podle vašich procesů — ať jde o webovou aplikaci, desktopový nástroj nebo mobilní app.",
-            "auth_title": "Přihlašování a správa uživatelů",
-            "auth_text": "Každý systém s více uživateli dostane zabezpečené přihlašování, správu rolí a oprávnění. Kdo smí co vidět a upravovat si nastavíte sami.",
-            "seo_title": "SEO optimalizace",
-            "seo_text": "Webová řešení dodáváme technicky optimalizovaná pro vyhledávače — správná struktura, rychlost načítání, meta tagy a sitemap. Základ pro organický provoz.",
-            "hosting_title": "Nasazení a hosting",
-            "hosting_text": "Postaráme se o nasazení na server, nastavení SSL certifikátu, CI/CD pipeline a základní monitoring. Spuštění není práce navíc — je součástí projektu.",
-            "integrations_title": "Napojení na externí systémy",
-            "integrations_text": "Propojíme váš nový software s tím, co už máte — ERP, účetnictví, platební brány, e-mailing nebo libovolné API. Žádné ruční přenášení dat.",
-            "security_title": "Bezpečnost a GDPR",
-            "security_text": "Šifrování dat, ochrana před běžnými útoky, správné zacházení s osobními údaji. Bezpečnost řešíme od začátku, ne jako záplatu na konci.",
-            "admin_title": "Administrace a správa obsahu",
-            "admin_text": "Webová a systémová řešení mají vlastní administrační rozhraní. Texty, produkty, objednávky nebo uživatele si spravujete sami, bez programátora.",
-            "support_title": "Podpora a údržba",
-            "support_text": "Po spuštění nezmizneme. Nabízíme průběžnou technickou podporu, bezpečnostní aktualizace a monitoring. Pokud se cokoliv pokazí, víte na koho se obrátit.",
-            "custom_tags": [
-                "Web",
-                "Desktop",
-                "Mobil"
-            ],
-            "auth_tags": [
-                "Přihlášení",
-                "Role",
-                "Oprávnění"
-            ],
-            "seo_tags": [
-                "Meta tagy",
-                "Sitemap",
-                "Core Web Vitals"
-            ],
-            "hosting_tags": [
-                "Server",
-                "CI/CD",
-                "SSL"
-            ],
-            "integrations_tags": [
-                "API",
-                "Platební brána",
-                "ERP"
-            ],
-            "security_tags": [
-                "HTTPS",
-                "Šifrování",
-                "GDPR"
-            ],
-            "admin_tags": [
-                "CMS",
-                "Dashboard",
-                "Správa obsahu"
-            ],
-            "support_tags": [
-                "Údržba",
-                "Aktualizace",
-                "Monitoring"
-            ]
-        },
-        "pricing": {
-            "eyebrow": "Co projekt zahrnuje",
-            "header": "Rozsah spolupráce",
-            "subheader": "Každý projekt je individuální — tabulka níže ukazuje, co různé typy projektů typicky zahrnují a v čem se liší. Konkrétní rozsah a cenu vždy řešíme individuálně po konzultaci.",
-            "note": "Tabulka je orientační. Skutečný rozsah každého projektu se stanovuje individuálně na základě vašich požadavků.",
-            "packages": [
-                {
-                    "id": "web-presentation",
-                    "name": "Webová prezentace",
-                    "description": "Firemní web, landing page, portfolio"
-                },
-                {
-                    "id": "web-app",
-                    "name": "Webová aplikace",
-                    "description": "E-shop, portál, CRM, interní systém",
-                    "highlight": true
-                },
-                {
-                    "id": "desktop",
-                    "name": "Desktop aplikace",
-                    "description": "Nástroj pro Windows, macOS nebo Linux"
-                },
-                {
-                    "id": "mobile",
-                    "name": "Mobilní aplikace",
-                    "description": "iOS, Android nebo cross-platform"
-                }
-            ],
-            "features": [
-                {
-                    "key": "custom_code",
-                    "label": "Vlastní kód (bez šablon)",
-                    "values": {
-                        "web-presentation": true,
-                        "web-app": true,
-                        "desktop": true,
-                        "mobile": true
-                    }
-                },
-                {
-                    "key": "responsive",
-                    "label": "Responzivní design",
-                    "values": {
-                        "web-presentation": true,
-                        "web-app": true,
-                        "desktop": "dle platformy",
-                        "mobile": true
-                    }
-                },
-                {
-                    "key": "cms",
-                    "label": "Administrace obsahu",
-                    "tooltip": "Vlastní rozhraní pro správu textů, obrázků a dalšího obsahu bez nutnosti programování.",
-                    "values": {
-                        "web-presentation": true,
-                        "web-app": true,
-                        "desktop": "dle projektu",
-                        "mobile": "dle projektu"
-                    }
-                },
-                {
-                    "key": "roles",
-                    "label": "Uživatelské role a oprávnění",
-                    "tooltip": "Různí uživatelé mají různá práva — kdo může co vidět nebo upravovat.",
-                    "values": {
-                        "web-presentation": false,
-                        "web-app": true,
-                        "desktop": true,
-                        "mobile": "dle projektu"
-                    }
-                },
-                {
-                    "key": "api",
-                    "label": "Napojení na externí systémy",
-                    "tooltip": "Propojení s ERP, účetnictvím, platební bránou nebo libovolným API.",
-                    "values": {
-                        "web-presentation": false,
-                        "web-app": true,
-                        "desktop": "dle projektu",
-                        "mobile": true
-                    }
-                },
-                {
-                    "key": "offline",
-                    "label": "Offline režim",
-                    "tooltip": "Aplikace funguje i bez připojení k internetu, data se synchronizují po obnovení připojení.",
-                    "values": {
-                        "web-presentation": false,
-                        "web-app": false,
-                        "desktop": "dle projektu",
-                        "mobile": "dle projektu"
-                    }
-                },
-                {
-                    "key": "store_publish",
-                    "label": "Publikace do App Store / Google Play",
-                    "values": {
-                        "web-presentation": false,
-                        "web-app": false,
-                        "desktop": false,
-                        "mobile": true
-                    }
-                },
-                {
-                    "key": "reporting",
-                    "label": "Reporting a statistiky",
-                    "tooltip": "Přehledy a grafy nad daty systému pro vyhodnocování výkonu.",
-                    "values": {
-                        "web-presentation": false,
-                        "web-app": true,
-                        "desktop": "dle projektu",
-                        "mobile": false
-                    }
-                },
-                {
-                    "key": "seo",
-                    "label": "SEO optimalizace",
-                    "tooltip": "Technická optimalizace pro vyhledávače jako Google.",
-                    "values": {
-                        "web-presentation": true,
-                        "web-app": "dle projektu",
-                        "desktop": false,
-                        "mobile": false
-                    }
-                },
-                {
-                    "key": "documentation",
-                    "label": "Technická dokumentace + manuál",
-                    "values": {
-                        "web-presentation": true,
-                        "web-app": true,
-                        "desktop": true,
-                        "mobile": true
-                    }
-                },
-                {
-                    "key": "support",
-                    "label": "Podpora a údržba po spuštění",
-                    "values": {
-                        "web-presentation": true,
-                        "web-app": true,
-                        "desktop": true,
-                        "mobile": true
-                    }
-                }
-            ]
-        },
-        "consultation": {
-            "eyebrow": "Nezávazně",
-            "header": "Poraďte se s námi",
-            "free_header": "Konzultace zdarma",
-            "free_text": "Řešíte, jakým směrem posunout své podnikání online? Probereme spolu vaši situaci a společně najdeme řešení, které dává smysl — bez závazků a bez tlaku na objednávku.",
-            "free_button": "Navrhněte termín",
-            "audit_header": "Audit systému",
-            "audit_text": "Máte web, e-shop nebo aplikaci, která už neodpovídá vašim potřebám, ale nejste si jistí proč? Projdeme systém do hloubky a připravíme přehlednou zprávu s riziky, slabými místy a konkrétními kroky ke zlepšení.",
-            "audit_button": "Poptávka od 4999 Kč"
-        },
-        "colab": {
-            "colab_procces_header": "Průběh spolupráce",
-            "item_1": {
-                "header": "První kontakt",
-                "text": "Napíšete nám nebo zavoláte. Zjistíme základní představu o projektu a domluvíme další postup."
-            },
-            "item_2": {
-                "header": "Vyplnění poptávky",
-                "text": "Zašleme vám strukturovaný dotazník. Pomůže nám pochopit rozsah, cíle a specifika projektu ještě před schůzkou."
-            },
-            "item_3": {
-                "header": "Schůzka a strategie",
-                "text": "Sejdeme se osobně nebo online. Probereme projekt do hloubky — technologie, rozsah, časový rámec a cenu."
-            },
-            "item_4": {
-                "header": "Podpis smlouvy",
-                "text": "Odsouhlasíme podmínky spolupráce a podepíšeme smlouvu. Tím projekt oficiálně začíná."
-            },
-            "item_5": {
-                "header": "Přístup do projektového portálu",
-                "text": "Získáte přístup do vaší projektové sekce, kde průběžně sledujete stav vývoje, milníky a komunikaci s týmem."
-            },
-            "item_6": {
-                "header": "Vývoj a dokončení",
-                "text": "Realizujeme projekt krok po kroku. O průběhu vás pravidelně informujeme a vy máte vždy přehled, co se děje."
-            },
-            "item_7": {
-                "header": "Předání a školení",
-                "text": "Předáme hotové řešení včetně technické dokumentace a uživatelského manuálu. Provedeme vás ovládáním, abyste byli od prvního dne samostatní."
-            },
-            "item_8": {
-                "header": "Podpora a údržba",
-                "text": "Po spuštění jsme stále k dispozici. Řešíme opravy, bezpečnostní aktualizace a další rozvoj — takže váš systém funguje spolehlivě i za rok."
-            }
-        }
+        "about_me": "O mně",
+        "faq": "Časté otázky",
+        "contact": "Kontakt"
     },
     "home": {
-        "sys_features": {
-            "header": "Co obsahují naše systémy",
-            "lead": "Každý systém stavíme s důrazem na bezpečnost, výkon a dlouhodobou udržitelnost. Tady je co dostanete jako standard.",
-            "demo_video_label": "Ukázka administračního rozhraní",
-            "demo_video_placeholder": "Video bude brzy k dispozici",
-            "demo_video_expand": "Zvětšit video",
-            "demo_video_close": "Zavřít",
-            "seo": {
-                "label": "Logování",
-                "desc": "Každá akce ve všech částech systému je zaznamenána pro případný audit nebo analýzu."
-            },
-            "auth": {
-                "label": "Autentizace a role",
-                "desc": "Při každém přihlášení proběhne řada bezpečnostních kontrol. Správa uživatelů a přístupových oprávnění je součástí každého systému."
-            },
-            "middleware": {
-                "label": "Administrační rozhraní",
-                "desc": "Vlastní admin panel pro správu obsahu, uživatelů a nastavení bez nutnosti znalosti programování."
-            },
-            "attack_protection": {
-                "label": "Ochrana proti útokům",
-                "desc": "Prevence SQL injection, XSS, CSRF a dalších běžných bezpečnostních hrozeb je součástí každého projektu."
-            },
-            "documentation": {
-                "label": "Technická dokumentace",
-                "desc": "Každý projekt předáváme s technickou dokumentací a uživatelským manuálem jako standard."
-            },
-            "integrations": {
-                "label": "Integrace API",
-                "desc": "Napojení na ERP, účetnictví, platební brány nebo libovolné externí systémy a služby."
-            },
-            "responsive": {
-                "label": "Responzivní design",
-                "desc": "Plná funkčnost na počítači, tabletu i mobilu. Žádné kompromisy na menších obrazovkách."
-            },
-            "support": {
-                "label": "Podpora po spuštění",
-                "desc": "Technická podpora a údržba i po předání projektu. Nejsme firma, která zmizí po odevzdání."
-            }
+        "intro": {
+            "brand": "Krása s grácií",
+            "heading": "Krása nemá věk, má jen svůj příběh.",
+            "lead": "Pomáhám ženám pečovat o pleť a vzhled přirozeně. Tak, jak jim to sedí právě teď.",
+            "cta_contact": "Ozvěte se mi",
+            "cta_services": "Co nabízím",
+            "photo_alt": "Portrét kosmetické poradkyně"
         },
-        "hero": {
-            "heading": "Jsme IT společnost,\nkterá staví digitální produkty",
-            "lead": "Navrhujeme, vyvíjíme a nasazujeme webové, desktopové i mobilní aplikace – od prvního nápadu až po ostrý provoz.",
-            "cta_primary": "Kontakt",
-            "cta_secondary": "Naše služby",
-            "stat_1_num": "4 roky",
-            "stat_1_label": "na trhu",
-            "stat_2_num": "10+",
-            "stat_2_label": "dokončených projektů"
-        },
-        "faq": {
-            "heading": "Než napíšete, možná už tu je odpověď",
-            "q1": "Jak dlouho trvá vývoj typického projektu?",
-            "a1": "Záleží na rozsahu — jednodušší weby zvládneme za pár týdnů, komplexnější aplikace obvykle trvají 2–4 měsíce. Přesný odhad dostanete po nezávazné konzultaci.",
-            "q2": "Kolik stojí vývoj webové nebo mobilní aplikace?",
-            "a2": "Cena se odvíjí od rozsahu a použitých technologií. Orientační ceník najdete na stránce Služby, konkrétní nabídku připravíme na míru po konzultaci zdarma.",
-            "q3": "Poskytujete podporu i po dokončení projektu?",
-            "a3": "Ano, po nasazení nabízíme servisní podporu a další rozvoj podle domluvy — od drobných úprav až po dlouhodobou spolupráci.",
-            "q4": "Umíte pracovat i s naším stávajícím systémem?",
-            "a4": "Ano, běžně navazujeme na existující řešení, propojujeme systémy přes API a postupně je modernizujeme, aniž by musel provoz stát.",
-            "more_link": "Zobrazit všechny otázky"
-        },
-        "about": {
-            "story_heading": "Stavíme software, který vaší firmě opravdu pomáhá růst",
-            "story_text": "Nejsme agentura, která vám jen postaví web a pak zmizí. Věnujeme se vývoji na míru napříč weby, desktopovými i mobilními aplikacemi a řešeními postavenými na umělé inteligenci - vždy s důrazem na to, aby výsledek reálně řešil váš konkrétní problém, ne aby jen dobře vypadal v prezentaci. Od prvního rozhovoru přes návrh architektury až po nasazení a dlouhodobou podporu jsme s vámi po celou dobu jako jeden tým.",
-            "story_heading_2": "Řešení, která s vámi porostou i za pár let",
-            "story_text_2": "Stavíme na ověřených technologiích a čistém kódu, takže se aplikace dá snadno rozšiřovat a udržovat. Každý projekt dostane dokumentaci, automatické testy a bezpečnostní kontroly. Po spuštění sledujeme výkon, chystáme aktualizace a pomáháme s dalším rozvojem - vaše řešení tak zůstane rychlé, bezpečné a připravené na nové potřeby firmy.",
-            "heading": "Vývoj na míru,\nod nápadu po nasazení",
-            "lead": "Nejsme agentura šablon. Každý projekt stavíme od základu — přesně tak, jak to váš byznys potřebuje."
-        },
-        "tech_stack": {
-            "heading": "Technologie, na kterých stavíme",
-            "lead": "Moderní a ověřené nástroje s dlouhodobou podporou – váš projekt nebude záviset na technologii, která za dva roky zmizí.",
-            "sr_list_label": "Používané technologie"
-        },
-        "cta": {
-            "contact": {
-                "text": "Kontaktujte nás a probereme váš projekt zdarma.",
-                "btn": "Kontaktovat nás"
-            }
-        }
-    },
-    "about_us": {
-        "header": "O nás",
-        "hero_sub": "Jsme JonclSolutions – softwarová firma, která vznikla z chuti dělat software poctivě. Tady je náš příběh, co nás baví a pro koho pracujeme.",
-        "story": {
-            "heading": "Proč jsme vznikli",
-            "p1": "JonclSolutions jsme založili v roce 2022 s jednoduchou myšlenkou: software má lidem práci ulehčovat, ne přidávat. Příliš často jsme viděli systémy, kterým nikdo nerozuměl, a dodavatele, kteří po předání zmizeli.",
-            "p2": "Proto to děláme jinak. Vyvíjíme i vlastní systémy a produkty a každý postup si na nich ověříme dřív, než ho nabídneme klientům. Ke každé spolupráci přistupujeme, jako by šlo o náš vlastní projekt."
-        },
-        "stats": {
-            "heading": "JonclSolutions v číslech",
-            "s1": {
-                "num": "4",
-                "label": "roky na trhu"
-            },
-            "s2": {
-                "num": "3",
-                "label": "dokončené projekty"
-            },
-            "s3": {
-                "num": "6",
-                "label": "vlastních aplikací"
+        "brand": {
+            "heading": "Pro ženy, které se mají rády takové, jaké jsou",
+            "text": "Krása s grácií je místo pro péči, inspiraci a radu. Věk tu není hranice ani nálepka. Můžete chtít vypadat dobře a zároveň ho brát jako přirozenou součást svého příběhu.",
+            "values": {
+                "care": {
+                    "title": "Péče",
+                    "text": "Péče o sebe není marnivost ani povinnost. Patří k dobrému vztahu k sobě."
+                },
+                "experience": {
+                    "title": "Zkušenost",
+                    "text": "Mluvím s vámi jako žena se ženou. Poradím, ale nepoučuji."
+                },
+                "femininity": {
+                    "title": "Ženskost",
+                    "text": "Neurčuje ji věk, postava ani jeden styl. Jde o to cítit se dobře sama se sebou."
+                },
+                "grace": {
+                    "title": "Grácie",
+                    "text": "Přirozená elegance, sebejistota a laskavost k sobě i k druhým."
+                }
             }
         },
         "services": {
-            "heading": "Co nás baví",
-            "sub": "Tři oblasti, kterým se věnujeme naplno. Podrobnosti a ceny najdete na stránce Služby.",
-            "c1": {
-                "title": "Webové systémy a aplikace",
-                "text": "Nejvíc nás baví chvíle, kdy se z nápadu stane nástroj, který lidé používají každý den a ke starému řešení se už vrátit nechtějí."
-            },
-            "c2": {
-                "title": "Audit systémů",
-                "text": "Rádi se díváme pod povrch. Nezávislý pohled na existující systém často odhalí rizika i úspory, které zevnitř nejsou vidět."
-            },
-            "c3": {
-                "title": "Optimalizace",
-                "text": "Pomalá aplikace nebo zbytečně složitý proces nás nenechají v klidu. Hledáme místa, kde jde ušetřit čas, peníze i nervy."
+            "heading": "S čím vám pomohu",
+            "lead": "Nejdřív si povíme, co potřebujete a co už používáte. Teprve potom vybíráme.",
+            "items": {
+                "skin_care": {
+                    "title": "Péče o pleť",
+                    "text": "Sestavíme každodenní péči podle vaší pleti a času, který jí chcete dát."
+                },
+                "make_up": {
+                    "title": "Líčení",
+                    "text": "Ukážu vám přirozené líčení, které zvládnete sama doma."
+                },
+                "products": {
+                    "title": "Výběr kosmetiky",
+                    "text": "Pracuji s produkty Mary Kay. Vybereme jen to, co opravdu využijete."
+                }
             }
         },
-        "approach": {
-            "heading": "Pro koho pracujeme",
-            "sub": "Nejlépe si rozumíme s lidmi a firmami, které hledají partnera, ne jen dodavatele.",
-            "a1": {
-                "title": "Jednotlivci",
-                "text": "Máte nápad nebo potřebujete vlastní web či aplikaci? Provedeme vás celým procesem srozumitelně a bez technického žargonu."
-            },
-            "a2": {
-                "title": "Malé firmy",
-                "text": "Pomůžeme zautomatizovat rutinu a dostat firmu online tak, aby se systém dal snadno spravovat i bez IT oddělení."
-            },
-            "a3": {
-                "title": "Střední firmy",
-                "text": "Navrhneme systémy, které propojí oddělení, data i nástroje, a doplníme váš tým tam, kde nestačí kapacita."
-            },
-            "a4": {
-                "title": "Firmy s hotovým systémem",
-                "text": "Převezmeme existující řešení, zjistíme, jak na tom je, a postupně ho zlepšíme – bez nutnosti začínat od nuly."
-            }
-        },
-        "milestones": {
-            "heading": "Naše cesta",
-            "m1": {
-                "year": "2022",
-                "title": "Vznik JonclSolutions",
-                "text": "Začali jsme s jasným cílem: vyvíjet software, který firmám šetří čas a práci."
-            },
-            "m2": {
-                "year": "2023",
-                "title": "První dodaný software",
-                "text": "Předali jsme klientovi první systém a ověřili si, že náš přístup funguje v praxi."
-            },
-            "m3": {
-                "year": "2025",
-                "title": "Spuštění webu",
-                "text": "Představili jsme se online – na vlastní platformě, na které běží i tento web."
-            },
-            "m4": {
-                "year": "Dnes",
-                "title": "Vlastní systémy a projekty",
-                "text": "Rozvíjíme vlastní produkty a pomáháme klientům s jejich systémy."
-            }
-        },
-        "cta": {
-            "contact_text": "Kontaktujte nás a probereme váš projekt zdarma.",
-            "contact_btn": "Kontaktovat nás"
+        "about_me": {
+            "heading": "O mně",
+            "text": "Jsem kosmetická poradkyně a Krása s grácií je moje osobní značka. Věnuji se ženám, které chtějí o sebe pečovat a přitom zůstat samy sebou.\n\nNehledáme spolu návrat k mládí. Hledáme péči, ve které se budete cítit dobře dnes.",
+            "photo_alt": "Kosmetická poradkyně při práci"
         }
     },
+    "faq": {
+        "heading": "Časté otázky"
+    },
     "contact": {
-        "side_label": "KONTAKT",
-        "brand_headline": "Pojďme\nspolupracovat.",
-        "brand_sub": "Rádi si vyslechneme váš nápad — od prvního hovoru po spuštění produktu."
+        "heading": "Ozvěte se mi",
+        "text": "Zavolejte nebo napište. Domluvíme se na termínu, který vám bude vyhovovat.",
+        "phone_label": "Telefon",
+        "email_label": "E-mail",
+        "social_label": "Sociální sítě"
+    },
+    "footer": {
+        "brand_name": "Krása s grácií",
+        "ico_label": "IČO",
+        "dic_label": "DIČ",
+        "register_text": "Fyzická osoba zapsaná v živnostenském rejstříku",
+        "copyright_text": "© {year} Krása s grácií",
+        "links_label": "Další odkazy",
+        "privacy_policy": "Ochrana osobních údajů",
+        "login": "Přihlásit"
     },
     "not_found": {
-        "header": "Stránka nenalezena",
-        "text": "Tady nic není, ale naše domovská stránka toho nabízí hodně.",
-        "button": "Zpět na hlavní stránku"
+        "header": "Tuhle stránku jsme nenašli",
+        "text": "Možná je v adrese překlep. Všechno důležité najdete na úvodní stránce.",
+        "button": "Zpět na úvod"
     },
     "privacy_policy": {
-        "header_main": "Zásady ochrany osobních údajů",
+        "header_main": "Ochrana osobních údajů",
         "last_update_text": "Poslední aktualizace:",
         "effective_from_text": "Tyto zásady jsou účinné od {date}.",
         "fallback_text": "Tento dokument zatím není k dispozici ve vašem jazyce. Zobrazujeme jeho znění v jazyce {lang}.",

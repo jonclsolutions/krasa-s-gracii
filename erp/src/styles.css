@@ -30,30 +30,24 @@ html {
         height: 4px;
     }
     &::-webkit-scrollbar-track {
-        background: rgba(17, 17, 31, 0.2);
+        background: rgba(59, 43, 39, 0.08);
     }
     &::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(0, 191, 255, 0.4));
+        background: rgba(59, 43, 39, 0.35);
         border-radius: 10px;
-        border: 1px solid rgba(17, 17, 31, 0.2);
     }
     &::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(135deg, rgba(153, 50, 204, 0.6), rgba(30, 144, 255, 0.6));
+        background: rgba(59, 43, 39, 0.55);
     }
     &::-webkit-scrollbar-button {
         display: none;
     }
 }
-.services-info-text-2 p {
-    margin-bottom: 25px;
-    line-height: 1.7;
-    font-size: 1.2em;
-    color: #c0c0c0;
-    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-}
-@media (max-width: 480px) {
-     .services-info-text-2 p{
-        font-size: 1rem;
+/* The sections of the one-page website are reached smoothly from a link of the page (focus-within);
+   an address opened with an anchor starts at its section at once. */
+@media (prefers-reduced-motion: no-preference) {
+    html:focus-within:has(app-home) {
+        scroll-behavior: smooth;
     }
 }
 
@@ -65,23 +59,21 @@ body {
        (above) takes room: the body was wider than the page and a phone zoomed the page out (the
        administration stayed ~5px wider than the display). A block is as wide as the page anyway. */
     overflow-x: hidden;
-    background-color: #0d0d1b;
-    cursor: crosshair;
+    background-color: #fffdfa;
 
     &::-webkit-scrollbar {
         width: 4px;
         height: 4px;
     }
     &::-webkit-scrollbar-track {
-        background: rgba(17, 17, 31, 0.2);
+        background: rgba(59, 43, 39, 0.08);
     }
     &::-webkit-scrollbar-thumb {
-        background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(0, 191, 255, 0.4));
+        background: rgba(59, 43, 39, 0.35);
         border-radius: 10px;
-        border: 1px solid rgba(17, 17, 31, 0.2);
     }
     &::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(135deg, rgba(153, 50, 204, 0.6), rgba(30, 144, 255, 0.6));
+        background: rgba(59, 43, 39, 0.55);
     }
     &::-webkit-scrollbar-button {
         display: none;

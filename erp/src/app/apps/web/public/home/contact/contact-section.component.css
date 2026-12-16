@@ -1,0 +1,57 @@
+/*
+    @file: contact-section.component.css
+    @path: /src/app/apps/web/public/home/contact/contact-section.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the contact section - big links to call and write.
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css
+*/
+
+:host { display: block; }
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 72px;
+  margin-top: 48px;
+}
+
+.contact { min-width: 0; }
+
+.contact-label {
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+.contact-link {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.contact-link:focus-visible,
+.contact-social:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .contact-link:hover,
+  .contact-social:hover { text-decoration: underline; text-underline-offset: 4px; }
+}

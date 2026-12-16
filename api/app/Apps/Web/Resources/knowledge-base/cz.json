@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ) a média stránek. Každá část je samostatná záložka nahoře."
+              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ) a fotky. Web je jedna stránka se sekcemi Úvod, O značce, Služby, O mně, Časté otázky a Kontakt. Každá část je samostatná záložka nahoře."
             },
             {
               "type": "alert",
@@ -282,7 +282,7 @@
                 },
                 {
                   "title": "Média",
-                  "text": "Vybrané obrázky a videa veřejných stránek (úvodní stránka, Služby)."
+                  "text": "Dvě fotky hlavní stránky: v úvodu a u části O mně."
                 }
               ]
             },
@@ -300,7 +300,7 @@
               "steps": [
                 {
                   "label": "Najděte text",
-                  "text": "Na počítači má tabulka sloupce Klíč (JSON cesta) - kde se text na webu používá, například navigation.home - a Hodnota; dlouhý klíč se zalomí u tečky. Na telefonu je každý text jeden řádek: malý klíč nad polem s textem přes celou šířku. Dlouhý klíč je zleva zkrácený (…), celý se ukáže, když text upravujete. Pole Vyhledat klíč nebo text… hledá v klíčích i textech.",
+                  "text": "Na počítači má tabulka sloupce Klíč (JSON cesta) - kde se text na webu používá, například navigation.services - a Hodnota; dlouhý klíč se zalomí u tečky. Na telefonu je každý text jeden řádek: malý klíč nad polem s textem přes celou šířku. Dlouhý klíč je zleva zkrácený (…), celý se ukáže, když text upravujete. Pole Vyhledat klíč nebo text… hledá v klíčích i textech.",
                   "active": true
                 },
                 {
@@ -426,7 +426,7 @@
             },
             {
               "type": "text",
-              "content": "Obrázky a videa, která jde vyměnit (záložka Média), jsou v editoru orámované zeleně a popsané svým názvem (např. Ukázkové video). Kliknutím je vyberete a v panelu vpravo nahrajete nový soubor nebo vrátíte výchozí; stránka v editoru změnu ukáže hned. Soubor se ukládá samostatně ihned po nahrání - tlačítko Uložit se ho netýká. Kdo smí texty jen prohlížet, vidí v panelu jen náhled."
+              "content": "Fotky, které jde vyměnit (záložka Média), jsou v editoru orámované zeleně a popsané svým názvem (např. Fotka v úvodu). Kliknutím je vyberete a v panelu vpravo nahrajete nový soubor nebo vrátíte výchozí; stránka v editoru změnu ukáže hned. Soubor se ukládá samostatně ihned po nahrání - tlačítko Uložit se ho netýká. Kdo smí texty jen prohlížet, vidí v panelu jen náhled."
             }
           ]
         },
@@ -436,7 +436,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Záložka Názvy stránek nastavuje text v záložce prohlížeče a nadpis ve výsledcích vyhledávání Google pro každou stránku webu: Hlavní stránka, Služby, O nás, Kontakt, Často kladené otázky, Ochrana osobních údajů, Údržba webu a Stránka nenalezena (404)."
+              "content": "Záložka Názvy stránek nastavuje text v záložce prohlížeče a nadpis ve výsledcích vyhledávání Google: Hlavní stránka, Ochrana osobních údajů, Údržba webu a Stránka nenalezena (404)."
             },
             {
               "type": "list",
@@ -448,7 +448,7 @@
             },
             {
               "type": "text",
-              "content": "Prázdné pole = návštěvník uvidí v záložce prohlížeče „Cannot load text“. Proto jsou prázdná pole oranžová a jejich počet je na záložce Názvy stránek a jako oranžová tečka v menu. Dobrý název stránky obsahuje, o čem stránka je, a název webu, například „Služby | Krása s grácií“."
+              "content": "Prázdné pole = návštěvník uvidí v záložce prohlížeče „Cannot load text“. Proto jsou prázdná pole oranžová a jejich počet je na záložce Názvy stránek a jako oranžová tečka v menu. Dobrý název stránky obsahuje, o čem stránka je, a název webu, například „Krása s grácií | kosmetická poradkyně“."
             }
           ]
         },
@@ -458,7 +458,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Kategorie se na stránce FAQ zobrazí jako záložky, otázky v daném pořadí. Odpověď je obyčejný text - řádky se zachovají."
+              "content": "Otázky se na webu zobrazí v sekci Časté otázky v daném pořadí. Názvy kategorií se ukážou, jen když je kategorií s otázkami víc. Dokud žádnou otázku nepřidáte, sekce ani odkaz v menu na webu nejsou. Odpověď je obyčejný text - řádky se zachovají."
             },
             {
               "type": "list",
@@ -479,11 +479,11 @@
         },
         {
           "key": "tab-media",
-          "heading": "06. Média (obrázky a videa stránek)",
+          "heading": "06. Média (fotky webu)",
           "blocks": [
             {
               "type": "text",
-              "content": "Záložka Média vymění vybrané obrázky a videa veřejných stránek (úvodní stránka a Služby) bez zásahu do vzhledu: rozložení, ořez, stíny a animace stránky zůstávají, mění se jen soubor. Karty jsou seřazené podle stránek; každá ukazuje náhled, stav Výchozí (soubor dodaný s webem), Vlastní (nahraný) nebo Bez videa a doporučený rozměr. Náhled má tvar místa na stránce a obrázek ořízne stejně jako web - obrázek jiného tvaru se na stránce ořízne (u úvodního snímku zůstává horní část), nikdy se neroztáhne ani nezmění rozložení."
+              "content": "Záložka Média vymění dvě fotky hlavní stránky (v úvodu a u části O mně) bez zásahu do vzhledu: mění se jen soubor. Každá karta ukazuje náhled, stav Výchozí (zástupný obrázek dodaný s webem) nebo Vlastní (nahraný) a doporučený rozměr. Obě místa jsou na výšku v poměru 4 : 5 - fotka jiného tvaru se ořízne na střed, nikdy se neroztáhne."
             },
             {
               "type": "flow",
@@ -492,11 +492,6 @@
                   "label": "Nahrát obrázek",
                   "text": "JPG, PNG nebo WebP do 64 MB a 64 Mpx - projde i fotka z fotoaparátu nebo 4K / 8K tapeta; SVG ani animované obrázky nejdou. Větší obrázek administrace před nahráním sama zmenší na velikost, kterou stránka potřebuje (nejširší varianta místa), takže se nahraje rychle a ve vysoké kvalitě. Když je obrázek menší než zhruba tři čtvrtiny doporučeného rozměru nebo má jiný tvar, administrace se před nahráním zeptá. Server fotku z mobilu otočí správně, převede ji do WebP v několika šířkách pro různé obrazovky a odstraní z ní metadata (například polohu).",
                   "active": true
-                },
-                {
-                  "label": "Nahrát video",
-                  "text": "MP4 nebo WebM do 20 MB (video z iPhonu uložte jako MP4). Z videa se před uložením odstraní metadata - poloha, zařízení, název a datum natáčení. K nahranému videu můžete přidat náhledový obrázek (JPG, PNG nebo WebP do 5 MB) - na webu se ukáže s tlačítkem přehrát; po kliknutí video jednou přehraje se zvukem a ovládáním. Nové video bez náhledu smaže náhled předchozího videa.",
-                  "active": false
                 },
                 {
                   "label": "Projeví se hned",
@@ -513,7 +508,7 @@
             {
               "type": "alert",
               "variant": "info",
-              "content": "Úvodní video zatím nemá výchozí soubor - dokud ho nenahrajete, stránka ukazuje zástupný rámeček jako dosud. Nahrané soubory jsou veřejné (vidí je každý návštěvník webu): nenahrávejte snímky s osobními údaji bez souhlasu dotčených osob."
+              "content": "Dokud fotku nenahrajete, web ukazuje zástupný obrázek. Nahrané soubory jsou veřejné (vidí je každý návštěvník webu): nahrávejte jen fotky, ke kterým máte práva, a fotky s lidmi jen s jejich souhlasem."
             },
             {
               "type": "text",
@@ -533,7 +528,7 @@
                 },
                 {
                   "title": "Úpravy",
-                  "text": "web-edit-website-update - texty, názvy stránek, FAQ a média stránek."
+                  "text": "web-edit-website-update - texty, názvy stránek, FAQ a fotky."
                 }
               ]
             },

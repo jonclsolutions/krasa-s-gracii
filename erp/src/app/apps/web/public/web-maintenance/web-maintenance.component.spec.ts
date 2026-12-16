@@ -38,11 +38,11 @@ describe('WebMaintenanceComponent', () => {
   /**
    * @description Active web → redirect home; inactive → stays and shows contacts; error → logged.
    * @input is_web_active true; false; error.
-   * @output navigate(['/home']); no navigation + 'help@x.cz' rendered; console.error.
+   * @output navigate(['/']); no navigation + 'help@x.cz' rendered; console.error.
    */
   it('redirects home once the web is active again', () => {
     TestBed.createComponent(WebMaintenanceComponent).detectChanges();
-    expect(router.navigate).toHaveBeenCalledWith(['/home']);
+    expect(router.navigate).toHaveBeenCalledWith(['/']);
 
     (router.navigate as jasmine.Spy).calls.reset();
     ctx.publicData.getFresh.and.returnValue(of({ is_web_active: false }));

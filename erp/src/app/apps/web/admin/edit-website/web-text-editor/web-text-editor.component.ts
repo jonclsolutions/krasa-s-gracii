@@ -21,12 +21,7 @@ import { LeaveConfirmable } from '../../../../../admin/components/translation-ed
 
 /** Pages of the website in the page list of the editor (names = the page titles editor). */
 export const WEB_EDITOR_PAGES: VisualEditorPage[] = [
-  // the links of the website (the logo, the menu) lead to /home - the same page
   { path: '/', labelKey: 'pt_page_web_home', aliases: ['/home'] },
-  { path: '/services', labelKey: 'pt_page_web_services' },
-  { path: '/about-us', labelKey: 'pt_page_web_about_us' },
-  { path: '/faq', labelKey: 'pt_page_web_faq' },
-  { path: '/contact', labelKey: 'pt_page_web_contact' },
   { path: '/privacy-policy', labelKey: 'pt_page_web_privacy_policy' },
   { path: '/404', labelKey: 'pt_page_web_not_found' },
   { path: '/maintenance', labelKey: 'pt_page_web_web_maintenance' },

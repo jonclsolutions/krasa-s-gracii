@@ -92,7 +92,7 @@ Platforma je **core** se zapojenými **aplikacemi**:
   - `apps` – Core → Aplikace; stav a přepínač údržby zůstávají na nástěnkách aplikací,
   - `languages` – Core → Jazyky; `false` = vše jen česky: veřejné stránky nabízí jen češtinu
     (`LanguageCatalog`), v Textech webu není okno „Jazyky“ ani řada jazyků a administrace nemá
-    přepínač jazyka. Veřejné adresy nemají jazyk (`/services`, ne `/cs/services`): `language-url.ts`
+    přepínač jazyka. Veřejné adresy nemají jazyk (`/privacy-policy`, ne `/cs/privacy-policy`): `language-url.ts`
     a `PublicLanguage::path()` nic nepřidávají ani neodebírají, sitemap nemá `hreflang`. Nová
     instalace dostane české znění ochrany osobních údajů (`data/document_sections_cz.php`).
     Soubor `languages.json` se nemění – po zapnutí se jazyky vrátí,

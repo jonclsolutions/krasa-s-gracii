@@ -69,11 +69,8 @@ erp/src/
     │
     └── apps/                               každá aplikace má své sdílené soubory
         ├── web/public/shared-styles/
-        │   ├── theme.css                   tokeny vzhledu veřejného webu (tmavý, fialový)
-        │   ├── content-page.css            rám .content-page / .content-page-hero
-        │   ├── cta.css                     řada výzvy k akci
-        │   ├── faq-list.css                akordeon FAQ (FAQ + služby)
-        │   └── animations.css              keyframes fadeUp
+        │   ├── theme.css                   tokeny vzhledu veřejného webu (světlý, teplé tóny, vínový akcent)
+        │   └── section.css                 sloupec obsahu, nadpis sekce a tlačítka
 ```
 
 Aplikace nikdy nepoužívá soubor jiné aplikace (runnery erp to kontrolují) – co sdílí dvě aplikace,

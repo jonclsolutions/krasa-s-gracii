@@ -4,235 +4,126 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Unit tests of PublicHeaderComponent: texts and settings, no language switcher
- *   (it is in the footer since 2026-11), the links (About us, no e-shop), the active link highlight + sliding indicator after
- *   navigation (desktop only; also for URLs with a language), the scrolled state, mobile menu / scroll lock and that a destroyed
- *   header no longer reacts to navigation (bugfix 2026-10-23).
+ * @description Unit tests of PublicHeaderComponent: links to the sections of the home page (the FAQ
+ *   only with a question), the marked section, the logo of the company profile and the menu of a
+ *   narrow screen (button, choosing a link, Escape).
  * @dependencies
- * - createPublicPageContext with real routes (dummy page); window.innerWidth / scrollY spied;
- *   fakeAsync for the requestAnimationFrame / indicator timers.
+ * - createPublicPageContext (translations + site settings, public/web/faq answered by the
+ *   PublicDataService stub).
  */
 
-import { Component } from '@angular/core';
-import { ComponentFixture, TestBed, discardPeriodicTasks, fakeAsync, flush, tick } from '@angular/core/testing';
-import { Event as RouterEvent, NavigationEnd, Router } from '@angular/router';
-import { Subject } from 'rxjs';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { PublicHeaderComponent } from './public-header.component';
+import { HomeSectionsService } from '../../home/home-sections.service';
 import { PublicPageContext, createPublicPageContext } from '../../../../../../testing/public-test-helpers';
-
-/** Routed dummy page. */
-@Component({ standalone: true, template: '' })
-class PageComponent {}
 
 describe('PublicHeaderComponent', () => {
   let ctx: PublicPageContext;
   let fixture: ComponentFixture<PublicHeaderComponent>;
-  let header: PublicHeaderComponent;
-  let width: jasmine.Spy;
-  let router: Router;
-  const link = (name: string) => (fixture.nativeElement.querySelector(`a[routerLink="${name}"]`) as HTMLAnchorElement);
+  const navigation = { brand_name: 'Krása', menu_open: 'Open', menu_close: 'Close', brand: 'Brand', services: 'Services', about_me: 'Me', faq: 'FAQ', contact: 'Contact' };
+  const FAQ = [{ id: 1, name: { cz: 'A' }, items: [{ id: 2, question: { cz: 'Q' }, answer: { cz: 'A' } }] }];
+  const el = () => fixture.nativeElement as HTMLElement;
+  const links = () => Array.from(el().querySelectorAll<HTMLAnchorElement>('.menu-link'));
+  const button = () => el().querySelector<HTMLButtonElement>('.menu-button')!;
 
-  /** Creates the header at the given viewport width. */
-  function create(innerWidth = 1200): void {
-    width.and.returnValue(innerWidth);
+  /** Creates the header with the given FAQ and company profile. */
+  function create(faq: unknown[], settings: object = {}): void {
+    ctx = createPublicPageContext({ translations: { navigation }, settings: { settings } });
+    ctx.publicData.get.and.callFake((endpoint: string) => of(endpoint === 'public/web/faq' ? faq : {}));
+    TestBed.configureTestingModule({ imports: [PublicHeaderComponent], providers: ctx.providers });
     fixture = TestBed.createComponent(PublicHeaderComponent);
-    header = fixture.componentInstance;
     fixture.detectChanges();
   }
 
-  beforeEach(() => {
-    ctx = createPublicPageContext({
-      translations: { navigation: { home: 'Home', services: 'Services', 'about-us': 'About us', contact: 'Contact' } },
-      settings: { settings: { contact_phone: '+420 777 123', contact_email: 'a@b.cz' } },
-      routes: ['home', 'services', 'about-us', 'contact', 'other'].map(path => ({ path, component: PageComponent }))
-    });
-    TestBed.configureTestingModule({ imports: [PublicHeaderComponent], providers: ctx.providers });
-    router = TestBed.inject(Router);
-    width = spyOnProperty(window, 'innerWidth', 'get');
-    spyOn(window, 'scrollTo');
-  });
-  afterEach(() => document.documentElement.classList.remove('no-scroll'));
-
   /**
-   * @description Start: web module, texts and settings; the header has no language switcher
-   *   (desktop nor drawer) and does not load the languages.
-   * @input Default context.
-   * @output setModule('web'); 'Services' rendered; siteSettings; no select / .lang-dropdown /
-   *   .m-drawer-lang-dropdown; fetchLanguages not called.
+   * @description The menu leads to the sections of the home page in their order; the brand to its top.
+   * @input FAQ with a question; a company profile with a logo.
+   * @output 5 links with their anchors and texts; brand → '/', its logo from the storage.
    */
-  it('loads texts and settings without a language switcher', fakeAsync(() => {
-    create();
-    expect(ctx.localization.setModule).toHaveBeenCalledWith('web');
-    expect(fixture.nativeElement.textContent).toContain('Services');
-    expect(header.siteSettings.contact_email).toBe('a@b.cz');
-    const root = fixture.nativeElement as HTMLElement;
-    expect(root.querySelector('select, .lang-dropdown, .m-drawer-lang-dropdown')).toBeNull();
-    expect(ctx.localization.fetchLanguages).not.toHaveBeenCalled();
-    ctx.publicData.siteSettingsValue$.next(null);
-    expect(header.siteSettings).toBeNull();
-    fixture.destroy();
-    flush();
-  }));
-
-  /**
-   * @description The pill is Home / Services / About us / Contact and the drawer has About us too;
-   *   the website links no other application (no e-shop link, nothing opening a new tab).
-   * @input Default context (desktop).
-   * @output pill links /home, /services, /about-us, /contact with their texts; drawer contains
-   *   /about-us; no /shop link and no target _blank in the header.
-   */
-  it('shows About us in the navigation and no link to the e-shop', fakeAsync(() => {
-    create();
-    const root = fixture.nativeElement as HTMLElement;
-    const pill = Array.from(root.querySelectorAll('nav ul li a')) as HTMLAnchorElement[];
-    expect(pill.map(a => [a.getAttribute('routerLink'), a.textContent!.trim()])).toEqual([
-      ['/home', 'Home'], ['/services', 'Services'], ['/about-us', 'About us'], ['/contact', 'Contact'],
+  it('links the sections of the home page', () => {
+    create(FAQ, { logo_path: 'logo.svg' });
+    expect(links().map(a => [a.getAttribute('href'), a.textContent])).toEqual([
+      ['/#o-znacce', 'Brand'], ['/#sluzby', 'Services'], ['/#o-mne', 'Me'], ['/#faq', 'FAQ'], ['/#kontakt', 'Contact'],
     ]);
-    expect(root.querySelector('.m-drawer a[routerLink="/about-us"]')!.textContent!.trim()).toBe('About us');
-    expect(root.querySelector('a[routerLink="/shop"], a[target="_blank"]')).toBeNull();
-    fixture.destroy();
-    flush();
-  }));
+    expect(el().querySelector('.brand')!.getAttribute('href')).toBe('/');
+    expect(el().querySelector('.brand')!.textContent).toContain('Krása');
+    expect(el().querySelector('.brand-logo')!.getAttribute('src')).toContain('logo.svg');
+  });
 
   /**
-   * @description Navigation on desktop: scroll to top, link highlighted while the indicator
-   *   slides, 'active' after 400 ms; the indicator sits under the 2nd link (100 px + 12 px gap).
-   * @input navigate('/services'); tick.
-   * @output scrollTo(0, 0); highlight-text then active on /services; transform translateX(112px).
+   * @description Without a question the FAQ is not in the menu; without a logo only the name is shown.
+   * @input Empty FAQ; a company profile without a logo.
+   * @output 4 links, none to #faq; no image.
    */
-  it('highlights the active link after navigation', fakeAsync(() => {
-    create();
-    tick(50);
-    router.navigateByUrl('/services');
-    tick();
-    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
-    expect(link('/services').classList.contains('highlight-text')).toBeTrue();
-    expect(header.showIndicator).toBeTrue();
-    tick(40);
-    expect(header.indicatorStyle.transform).toBe('translateX(112px) translateY(-50%)');
-    expect(header.indicatorStyle.opacity).toBe(1);
-
-    tick(400);
-    expect(header.showIndicator).toBeFalse();
-    expect(link('/services').classList.contains('active')).toBeTrue();
-    expect(link('/home').classList.contains('active')).toBeFalse();
-    fixture.destroy();
-    flush();
-  }));
+  it('leaves out the empty FAQ and a missing logo', () => {
+    create([]);
+    expect(links().map(a => a.getAttribute('href'))).toEqual(['/#o-znacce', '/#sluzby', '/#o-mne', '/#kontakt']);
+    expect(el().querySelector('.brand-logo')).toBeNull();
+  });
 
   /**
-   * @description The link of the opened page is the active one.
-   * @input NavigationEnd with urlAfterRedirects '/services' (router.url the same); tick 400.
-   * @output /services highlighted, then active; /home not active.
+   * @description The section being read is marked for the eye and for a screen reader.
+   * @input active = 'sluzby', then null.
+   * @output aria-current + the class on Services only; then on none.
    */
-  it('highlights the active link of the page', fakeAsync(() => {
-    create();
-    tick(50);
-    spyOnProperty(router, 'url', 'get').and.returnValue('/services');
-    (router.events as Subject<RouterEvent>).next(new NavigationEnd(1, '/services', '/services'));
-    tick();
-    expect(link('/services').classList.contains('highlight-text')).toBeTrue();
-    tick(440);
-    expect(link('/services').classList.contains('active')).toBeTrue();
-    expect(link('/home').classList.contains('active')).toBeFalse();
-    fixture.destroy();
-    flush();
-  }));
+  it('marks the section being read', () => {
+    create([]);
+    const sections = TestBed.inject(HomeSectionsService);
+    const current = () => links().filter(a => a.getAttribute('aria-current') === 'true' && a.classList.contains('menu-link--active')).map(a => a.textContent);
+    sections.active.set('sluzby');
+    fixture.detectChanges();
+    expect(current()).toEqual(['Services']);
+
+    sections.active.set(null);
+    fixture.detectChanges();
+    expect(current()).toEqual([]);
+  });
 
   /**
-   * @description The root of the website (also with a query) is the home page: the link
-   *   "Home" is the active one on the first visit, not none.
-   * @input Initial URL '/' (no navigation event); then NavigationEnd '/?ref=x'; tick 440 each.
-   * @output /home active both times; /services not active.
+   * @description The button opens and closes the menu and tells its state; a chosen link closes it.
+   * @input click on the button twice; open + click on a link; open + click on the brand.
+   * @output aria-expanded and the name of the button follow; closed after each choice.
    */
-  it('selects Home on the root of the website', fakeAsync(() => {
-    spyOnProperty(router, 'url', 'get').and.returnValue('/');
-    create();
-    tick(500);
-    expect(link('/home').classList.contains('active')).toBeTrue();
-    expect(link('/services').classList.contains('active')).toBeFalse();
+  it('opens and closes the menu of a narrow screen', () => {
+    create([]);
+    const state = () => [button().getAttribute('aria-expanded'), button().getAttribute('aria-label'), !!el().querySelector('.menu--open')];
+    expect(button().getAttribute('aria-controls')).toBe(el().querySelector('nav')!.id);
+    expect(state()).toEqual(['false', 'Open', false]);
+    button().click();
+    fixture.detectChanges();
+    expect(state()).toEqual(['true', 'Close', true]);
+    button().click();
+    fixture.detectChanges();
+    expect(state()).toEqual(['false', 'Open', false]);
 
-    (router.events as Subject<RouterEvent>).next(new NavigationEnd(2, '/?ref=x', '/?ref=x'));
-    tick(440);
-    expect(link('/home').classList.contains('active')).toBeTrue();
-    fixture.destroy();
-    flush();
-  }));
+    for (const link of [links()[1], el().querySelector<HTMLAnchorElement>('.brand')!]) {
+      button().click();
+      link.click();
+      fixture.detectChanges();
+      expect(state()).toEqual(['false', 'Open', false]);
+    }
+  });
 
   /**
-   * @description Scrolled header: smaller indicator and gap; a route without nav link hides it.
-   * @input Active /contact, scrollY 150 + scroll event; then route '/other' + updateIndicatorPosition().
-   * @output scrolled true, height 26px, translateX(318px) (3 × 100 + 3 × 6); hidden style for /other.
+   * @description Escape closes the open menu and returns the focus to the button; with the menu
+   *   closed it does nothing.
+   * @input Escape with the menu closed; open + Escape.
+   * @output focus unchanged; closed, the button focused.
    */
-  it('positions the indicator for the scrolled header', fakeAsync(() => {
-    create();
-    router.navigateByUrl('/contact');
-    tick(500);
-    const scrollY = spyOnProperty(window, 'scrollY', 'get').and.returnValue(150);
-    window.dispatchEvent(new Event('scroll'));
-    tick(40);
-    expect(header.scrolled).toBeTrue();
-    expect(header.indicatorStyle.height).toBe('26px');
-    expect(header.indicatorStyle.transform).toBe('translateX(318px) translateY(-50%)');
-    window.dispatchEvent(new Event('scroll'));
-    scrollY.and.returnValue(0);
-    window.dispatchEvent(new Event('scroll'));
-    expect(header.scrolled).toBeFalse();
+  it('closes the menu with Escape', () => {
+    create([]);
+    document.body.appendChild(fixture.nativeElement);
+    const focus = spyOn(button(), 'focus');
+    const escape = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    escape();
+    expect(focus).not.toHaveBeenCalled();
 
-    router.navigateByUrl('/other');
-    tick(500);
-    header.updateIndicatorPosition();
-    expect(header.indicatorStyle).toEqual({ opacity: 0, width: '0px', height: '0px', transform: 'translateX(0px) translateY(-50%)', transition: 'none' });
-    fixture.destroy();
-    flush();
-  }));
-
-  /**
-   * @description Mobile: no indicator work; menu toggles the page scroll lock; growing to
-   *   desktop closes an open menu.
-   * @input width 500; toggleMenu(); width 1200 + resize.
-   * @output isMobileView; no-scroll on / off; menu closed after resize.
-   */
-  it('handles the mobile menu', fakeAsync(() => {
-    create(500);
-    expect(header.isMobileView).toBeTrue();
-    header.updateIndicatorPosition();
-    expect(header.indicatorStyle).toEqual({});
-    window.dispatchEvent(new Event('scroll'));
-    expect(header.scrolled).toBeFalse();
-
-    header.toggleMenu();
-    expect(header.isMenuOpen).toBeTrue();
-    expect(document.documentElement.classList.contains('no-scroll')).toBeTrue();
-    width.and.returnValue(1200);
-    window.dispatchEvent(new Event('resize'));
-    expect(header.isMobileView).toBeFalse();
-    expect(header.isMenuOpen).toBeFalse();
-    expect(document.documentElement.classList.contains('no-scroll')).toBeFalse();
-
-    header.toggleMenu();
-    header.closeMenu();
-    expect(header.isMenuOpen).toBeFalse();
-    fixture.destroy();
-    flush();
-  }));
-
-  /**
-   * @description After destroy the header ignores navigation (no scrollTo, no detectChanges on
-   *   the destroyed view - bugfix 2026-10-23).
-   * @input destroy(); navigate('/home').
-   * @output scrollTo not called after destroy; no error.
-   */
-  it('stops reacting to navigation once destroyed', fakeAsync(() => {
-    create();
-    tick(50);
-    fixture.destroy();
-    (window.scrollTo as jasmine.Spy).calls.reset();
-    router.navigateByUrl('/home');
-    tick(500);
-    expect(window.scrollTo).not.toHaveBeenCalled();
-    flush();
-    discardPeriodicTasks();
-  }));
+    button().click();
+    escape();
+    fixture.detectChanges();
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(el().querySelector('.menu--open')).toBeNull();
+  });
 });

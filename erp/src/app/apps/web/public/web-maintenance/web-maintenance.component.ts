@@ -27,7 +27,7 @@ export class WebMaintenanceComponent extends BaseMaintenanceComponent {
   protected readonly translationKey = 'web_maintenance';
   /** Outside the web layout - the texts of the web. */
   protected override readonly translationModule = 'web';
-  protected readonly activeUrl = '/home';
+  protected readonly activeUrl = '/';
 
   /** @description Web status of the API: active, and the text of the admin while it is off. */
   protected sectionStatus(): Observable<MaintenanceStatus> {

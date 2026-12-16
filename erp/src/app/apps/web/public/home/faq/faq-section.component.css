@@ -1,0 +1,74 @@
+/*
+    @file: faq-section.component.css
+    @path: /src/app/apps/web/public/home/faq/faq-section.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the FAQ section - one reading column, questions divided by thin lines.
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css
+*/
+
+:host { display: block; }
+
+.faq { max-width: calc(780px + var(--gutter) * 2); }
+
+.faq-group { margin-top: 40px; }
+
+.faq-category {
+  margin-bottom: 8px;
+  font-family: var(--ff);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/*
+    @module: Question
+    @description: Native disclosure: the whole row opens the answer, the arrow turns.
+    @usage: details.faq-item > summary.faq-question + p.faq-answer
+*/
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item:first-of-type { border-top: 1px solid var(--line); }
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 0;
+  font-family: var(--ff);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-question::-webkit-details-marker { display: none; }
+
+.faq-question:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform var(--ease);
+}
+
+.faq-item[open] .faq-icon { transform: rotate(180deg); }
+
+.faq-answer {
+  padding: 0 32px 20px 0;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+  white-space: pre-line;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon { transition: none; }
+}

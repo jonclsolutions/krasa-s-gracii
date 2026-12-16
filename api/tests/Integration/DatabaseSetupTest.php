@@ -396,7 +396,7 @@ class DatabaseSetupTest extends TestCase
         $this->assertNull($company->google_analytics_id);
         $this->assertSame(['google_analytics_id'], $company->hidden_fields);
         $homeTitle = json_decode((string) DB::table('legal_page_titles')->where('area', 'web')->where('page_key', 'home')->value('title_i18n'), true);
-        $this->assertSame(['cz' => 'Úvod | Krása s grácií'], $homeTitle);
+        $this->assertSame(['cz' => 'Krása s grácií | kosmetická poradkyně'], $homeTitle);
         $this->assertSame(0, DB::table('legal_page_titles')->where('title_i18n', 'like', '%JonclSolutions%')->count());
         $this->assertSame(BaseDataSeeder::DEFAULT_LOGO_PATH, $company->logo_path);
         $this->assertSame(['cz' => 'Your company tagline'], $company->brand_tagline_i18n);

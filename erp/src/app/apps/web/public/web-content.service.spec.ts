@@ -5,8 +5,8 @@
  * @author JS
  * @created 2026
  * @description Unit tests of WebContentService: one shared request of the FAQ, a failed
- *   request gives [] and is tried again next time; localizedText / optionalText pick the current
- *   language ('Cannot load text' when missing, null for an optional field empty everywhere).
+ *   request gives [] and is tried again next time; localizedText picks the current
+ *   language ('Cannot load text' when missing).
  * @dependencies
  * - PublicDataService stub (get).
  */
@@ -14,7 +14,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 
-import { MISSING_TEXT, WebContentService, localizedText, optionalText } from './web-content.service';
+import { MISSING_TEXT, WebContentService, localizedText } from './web-content.service';
 import { PublicDataService } from '../../../shared/services/public-data.service';
 import { PublicTextEditorService } from '../../../public/text-editor/public-text-editor.service';
 import { scanMarks } from '../../../public/text-editor/text-editor-markers';
@@ -63,20 +63,15 @@ describe('WebContentService', () => {
   });
 
   /**
-   * @description Text of the current language; missing / blank = placeholder; an optional field
-   *   empty in every language = null.
-   * @input { cz, en: ' ' } in cz / en / de; optional {} and { en } in cz.
-   * @output text; MISSING_TEXT twice; null; MISSING_TEXT.
+   * @description Text of the current language; missing / blank = placeholder.
+   * @input { cz, en: ' ' } in cz / en; null in de.
+   * @output text; MISSING_TEXT twice.
    */
   it('picks the text of the current language', () => {
     const text = { cz: 'Ahoj', en: ' ' };
     expect(localizedText(text, 'cz')).toBe('Ahoj');
     expect(localizedText(text, 'en')).toBe(MISSING_TEXT);
     expect(localizedText(null, 'de')).toBe(MISSING_TEXT);
-    expect(optionalText({}, 'cz')).toBeNull();
-    expect(optionalText({ cz: '' }, 'cz')).toBeNull();
-    expect(optionalText({ en: 'Remote' }, 'cz')).toBe(MISSING_TEXT);
-    expect(optionalText({ cz: 'Praha' }, 'cz')).toBe('Praha');
   });
 
   /**

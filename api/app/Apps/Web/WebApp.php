@@ -110,23 +110,9 @@ final class WebApp extends AppManifest
      *   the part of an image of another shape the page keeps (the hero: its top).
      */
     public const MEDIA_SLOTS = [
-        // a screenshot of the administration: lossless (sharp text), 2720 = the 1360 px frame on a 2x screen
-        'home.hero' => ['type' => 'image', 'page' => 'home', 'width' => 1600, 'height' => 971, 'widths' => [800, 1600, 2720], 'crop' => 'top', 'lossless' => true, 'default' => 'assets/images/home/dashboard_sc_desktop-1600.webp'],
-        // the frame of the story images is 3:4, at most 260 px wide (780 px = 3× for sharp phones)
-        'home.story_1' => ['type' => 'image', 'page' => 'home', 'width' => 780, 'height' => 1040, 'widths' => [400, 780], 'default' => 'assets/images/home/graphs_1.png'],
-        'home.story_2' => ['type' => 'image', 'page' => 'home', 'width' => 780, 'height' => 1040, 'widths' => [400, 780], 'default' => 'assets/images/home/stats_1.png'],
-        'home.demo_video' => ['type' => 'video', 'page' => 'home', 'width' => 1280, 'height' => 720, 'default' => null],
-        'services.main' => ['type' => 'image', 'page' => 'services', 'width' => 1600, 'height' => 700, 'widths' => [800, 1600], 'default' => 'assets/images/services/services-main.svg'],
-        'services.card_1' => ['type' => 'image', 'page' => 'services', 'width' => 600, 'height' => 540, 'widths' => [600, 1200], 'default' => 'assets/images/services/services-card1.svg'],
-        'services.card_2' => ['type' => 'image', 'page' => 'services', 'width' => 600, 'height' => 540, 'widths' => [600, 1200], 'default' => 'assets/images/services/services-card2.svg'],
-        'services.card_3' => ['type' => 'image', 'page' => 'services', 'width' => 600, 'height' => 540, 'widths' => [600, 1200], 'default' => 'assets/images/services/services-card3.svg'],
-        'services.card_4' => ['type' => 'image', 'page' => 'services', 'width' => 600, 'height' => 540, 'widths' => [600, 1200], 'default' => 'assets/images/services/services-card4.svg'],
-        // About us: the picture beside "Kdo jsme" (4:3) - a plain yellow placeholder until a photo is uploaded
-        'about.story' => ['type' => 'image', 'page' => 'about', 'width' => 1200, 'height' => 900, 'widths' => [600, 1200], 'default' => 'assets/images/about/about-story.svg'],
-        // About us: one picture beside each of the 3 services of "Co děláme" (4:3, yellow placeholder)
-        'about.service_1' => ['type' => 'image', 'page' => 'about', 'width' => 1200, 'height' => 900, 'widths' => [600, 1200], 'default' => 'assets/images/about/about-service.svg'],
-        'about.service_2' => ['type' => 'image', 'page' => 'about', 'width' => 1200, 'height' => 900, 'widths' => [600, 1200], 'default' => 'assets/images/about/about-service.svg'],
-        'about.service_3' => ['type' => 'image', 'page' => 'about', 'width' => 1200, 'height' => 900, 'widths' => [600, 1200], 'default' => 'assets/images/about/about-service.svg'],
+        // two portrait photos (4:5), at most 460 px wide on the page; 1200 px = sharp on a 2x screen
+        'home.intro'    => ['type' => 'image', 'page' => 'home', 'width' => 1200, 'height' => 1500, 'widths' => [480, 800, 1200], 'default' => 'assets/images/home/photo-placeholder.svg'],
+        'home.about_me' => ['type' => 'image', 'page' => 'home', 'width' => 1200, 'height' => 1500, 'widths' => [480, 800, 1200], 'default' => 'assets/images/home/photo-placeholder.svg'],
     ];
 
     /** @description See AppManifest::mediaSlots(). */
@@ -181,7 +167,7 @@ final class WebApp extends AppManifest
      */
     public function sitemapPaths(): array
     {
-        return ['/', '/services', '/about-us', '/faq', '/contact', '/privacy-policy'];
+        return ['/', '/privacy-policy'];
     }
 
     /** @description See AppManifest::availability() - the switch of the public web (web/settings). */

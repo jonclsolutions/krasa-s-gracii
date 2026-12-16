@@ -4,233 +4,175 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Unit tests of HomeComponent and the tech-stack marquee helper: the marquee rows are
- *   repeated to a minimum length and doubled for a seamless loop; the page renders its texts and
- *   every tech card (logo or placeholder); the hero headline split into
- *   words and the static hero for reduced motion; the pinned hero scene on any screen width; the
- *   decorative layers of the pinned hero let clicks through to the hero CTAs; the images / the
- *   demo video of the media slots (the default without an upload, the uploaded video played on a click).
+ * @description Unit tests of HomeComponent (the one page of the website), HomeSectionsService,
+ *   FaqSectionComponent and ContactSectionComponent: sections and anchors in the order of the menu,
+ *   the FAQ only with a question, the section being read, texts with their lines, contacts of the
+ *   company profile without a form.
  * @dependencies
- * - createPublicPageContext, FakeWebMotion (motion test double), PublicMediaService (override).
+ * - createPublicPageContext (translations + site settings, public/web/faq answered by the
+ *   PublicDataService stub).
  */
 
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { HomeComponent } from './home.component';
-import { TECH_STACK_ROW_BOTTOM, TECH_STACK_ROW_TOP, buildMarqueeLoop } from './tech-stack.config';
-import { createPublicPageContext } from '../../../../../testing/public-test-helpers';
-import { WebMotionService } from '../motion/web-motion.service';
-import { FakeWebMotion } from '../motion/motion.testing';
-import { PublicMediaService } from '../../../../public/media/public-media.service';
-import { environment } from '../../../../../environments/environment';
+import { HomeSectionsService } from './home-sections.service';
+import { HOME_SECTIONS, INTRO_SECTION } from './home-sections';
+import { MISSING_TEXT } from '../web-content.service';
+import { PublicPageContext, createPublicPageContext } from '../../../../../testing/public-test-helpers';
 
 describe('HomeComponent', () => {
-  /**
-   * @description Marquee loop: empty → []; short rows repeated until ≥ minPerCopy, then doubled.
-   * @input [] ; 3 items with min 10; 12 items with min 10.
-   * @output []; 24 items (12 per copy); 24 items (one copy of 12, doubled).
-   */
-  it('builds seamless marquee loops', () => {
-    const items = [{ name: 'A', logo: null }, { name: 'B', logo: 'b.svg' }, { name: 'C', logo: null }];
-    expect(buildMarqueeLoop([])).toEqual([]);
-    const loop = buildMarqueeLoop(items);
-    expect(loop.length).toBe(24);
-    expect(loop.slice(0, 12)).toEqual(loop.slice(12));
-    expect(buildMarqueeLoop(Array(12).fill(items[0])).length).toBe(24);
-  });
+  let ctx: PublicPageContext;
+  let fixture: ComponentFixture<HomeComponent>;
+  const item = (title: string) => ({ title, text: `${title} text` });
+  const translations = {
+    home: {
+      intro: { brand: 'Krása', heading: 'Slogan', lead: 'Lead', cta_contact: 'Write', cta_services: 'Offer', photo_alt: 'Portrait' },
+      brand: { heading: 'Brand', text: 'About', values: { care: item('Care'), experience: item('Experience'), femininity: item('Femininity'), grace: item('Grace') } },
+      services: { heading: 'Services', lead: 'Lead', items: { skin_care: item('Skin'), make_up: item('Make-up'), products: item('Products') } },
+      about_me: { heading: 'Me', text: 'First\n\n<b>Second</b>', photo_alt: 'Me' },
+    },
+    faq: { heading: 'FAQ' },
+    contact: { heading: 'Contact', text: 'Call', phone_label: 'Phone', email_label: 'E-mail', social_label: 'Social' },
+  };
+  const question = (id: number, q: string) => ({ id, question: { cz: q }, answer: { cz: `${q}\n<b>x</b>` } });
+  const el = () => fixture.nativeElement as HTMLElement;
+  const texts = (selector: string) => Array.from(el().querySelectorAll(selector)).map(node => node.textContent!.trim());
 
-  /**
-   * @description Page: all tech items listed once in the static list, rows looped; texts rendered.
-   * @input home translations with hero / faq.
-   * @output techStackAll = top + bottom rows; loops are buildMarqueeLoop of each row; 'Question 1' rendered.
-   */
-  it('renders the home page with the tech stack', () => {
-    const ctx = createPublicPageContext({ translations: { home: { hero: { cta_primary: 'Start' }, faq: { heading: 'FAQ', q1: 'Question 1' }, cta: { contact: { btn: 'Write' } } } } });
+  /** Creates the page with the given FAQ and answer of the site settings. */
+  function create(faq: unknown[] = [], settings: object = { settings: {} }): void {
+    ctx = createPublicPageContext({ translations, settings });
+    ctx.publicData.get.and.callFake((endpoint: string) => of(endpoint === 'public/web/faq' ? faq : {}));
     TestBed.configureTestingModule({ imports: [HomeComponent], providers: ctx.providers });
-    const fixture = TestBed.createComponent(HomeComponent);
+    fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
-    const page = fixture.componentInstance;
-    expect(page.techStackAll).toEqual([...TECH_STACK_ROW_TOP, ...TECH_STACK_ROW_BOTTOM]);
-    expect(page.techStackTopLoop).toEqual(buildMarqueeLoop(TECH_STACK_ROW_TOP));
-    expect(page.techStackBottomLoop).toEqual(buildMarqueeLoop(TECH_STACK_ROW_BOTTOM));
-    expect(fixture.nativeElement.textContent).toContain('Question 1');
-    expect(fixture.nativeElement.textContent).toContain(TECH_STACK_ROW_TOP[0].name);
+  }
+
+  /**
+   * @description Every section of the menu is on the page in the same order, after the introduction,
+   *   and is named by its heading; one h1.
+   * @input FAQ with a question.
+   * @output ids = INTRO_SECTION + HOME_SECTIONS; aria-labelledby leads to an existing heading.
+   */
+  it('has the sections of the menu in their order', () => {
+    create([{ id: 1, name: { cz: 'A' }, items: [question(2, 'Q?')] }]);
+    const sections = Array.from(el().querySelectorAll('section'));
+    expect(sections.map(s => s.id)).toEqual([INTRO_SECTION, ...HOME_SECTIONS.map(s => s.id)]);
+    expect(sections.map(s => el().querySelector(`#${s.getAttribute('aria-labelledby')}`)?.textContent)).toEqual(['Slogan', 'Brand', 'Services', 'Me', 'FAQ', 'Contact']);
+    expect(el().querySelectorAll('h1').length).toBe(1);
   });
 
   /**
-   * @description The hero headline is written word by word (line break kept); with reduced motion
-   *   the hero is not pinned.
-   * @input hero.heading 'We build\nproducts'; reduced = true.
-   * @output 3 words, one <br>; the hero without the pinned class.
+   * @description Introduction, values, services and about me from the translations; texts are plain
+   *   text; both photos are media slots with a description.
+   * @input default translations.
+   * @output two actions to #kontakt / #sluzby; 4 values, 3 services; the HTML of a text shown as text.
    */
-  it('renders the hero headline by words and a static hero for reduced motion', () => {
-    const motion = new FakeWebMotion();
-    motion.reduced = true;
-    const ctx = createPublicPageContext({ translations: { home: { hero: { heading: 'We build\nproducts' } } } });
-    TestBed.configureTestingModule({ imports: [HomeComponent], providers: [...ctx.providers, { provide: WebMotionService, useValue: motion }] });
-    const fixture = TestBed.createComponent(HomeComponent);
-    fixture.detectChanges();
-    const heading = fixture.nativeElement.querySelector('.hero-heading') as HTMLElement;
-    expect(heading.querySelectorAll('.rv-word').length).toBe(3);
-    expect(heading.querySelectorAll('br').length).toBe(1);
-    expect(fixture.componentInstance.heroPinned).toBeFalse();
-    expect((fixture.nativeElement.querySelector('.hero') as HTMLElement).classList).not.toContain('hero--pinned');
+  it('renders the texts and the two photos', () => {
+    create();
+    expect(Array.from(el().querySelectorAll('.intro .btn')).map(a => [a.getAttribute('href'), a.textContent])).toEqual([['/#kontakt', 'Write'], ['/#sluzby', 'Offer']]);
+    expect(texts('.value dt')).toEqual(['Care', 'Experience', 'Femininity', 'Grace']);
+    expect(texts('.service h3')).toEqual(['Skin', 'Make-up', 'Products']);
+    expect(texts('.service p')[0]).toBe('Skin text');
+    expect(el().querySelector('.about-text')!.textContent).toBe('First\n\n<b>Second</b>');
+    expect(Array.from(el().querySelectorAll('img')).map(i => [i.dataset['jswMedia'], i.alt])).toEqual([['web:home.intro', 'Portrait'], ['web:home.about_me', 'Me']]);
   });
 
   /**
-   * @description With motion allowed the hero is pinned on every screen width (phones included):
-   *   at the start the screen is tilted and the text visible, at the end the screen is flat and the
-   *   text gone. Phones use their measured geometry, wide screens the desktop pose – both end flat.
-   * @input motion allowed; translations with the hero heading; scene progress 0, then 1.
-   * @output heroPinned true; tilt > 20° and text opacity 1 at 0; tilt 0° and text opacity 0 at 1.
+   * @description Without a question there is no FAQ section, on the page nor in the menu.
+   * @input FAQ empty; then a category without questions.
+   * @output no #faq; the visible sections without it.
    */
-  it('runs the pinned hero scene whenever motion is allowed', async () => {
-    const motion = new FakeWebMotion();
-    const ctx = createPublicPageContext({ translations: { home: { hero: { heading: 'We build products' } } } });
-    TestBed.configureTestingModule({ imports: [HomeComponent], providers: [...ctx.providers, { provide: WebMotionService, useValue: motion }] });
-    const fixture = TestBed.createComponent(HomeComponent);
-    fixture.detectChanges();
-    await Promise.resolve(); // the scene starts in a microtask after the view query
-    const root = fixture.nativeElement as HTMLElement;
-    const device = root.querySelector('.hero-device') as HTMLElement;
-    const content = root.querySelector('.hero-content') as HTMLElement;
-    expect(fixture.componentInstance.heroPinned).toBeTrue();
-    motion.scrollTo(0);
-    const tilt = () => parseFloat(/rotateX\(([-\d.]+)deg\)/.exec(device.style.transform)?.[1] ?? 'NaN');
-    expect(tilt()).toBeGreaterThan(20);
-    expect(Number(content.style.opacity)).toBe(1);
-    motion.scrollTo(1);
-    expect(tilt()).toBe(0);
-    expect(Number(content.style.opacity)).toBe(0);
+  it('leaves out the empty FAQ', () => {
+    create([{ id: 1, name: { cz: 'Empty' }, items: [] }]);
+    expect(el().querySelector('#faq')).toBeNull();
+    expect(TestBed.inject(HomeSectionsService).visible().map(s => s.id)).not.toContain('faq');
   });
 
   /**
-   * @description Pinned hero: the device frame wrapper is absolutely positioned over the hero text
-   *   (from the top of the stage), so it and the scroll hint must not take pointer events – the
-   *   CTAs below them have to stay clickable.
-   * @input heroPinned = true (desktop pose), component styles attached to the document.
-   * @output .hero--pinned on the section; pointer-events 'none' on .hero-device-in and .hero-hint;
-   *   'auto' on both CTA links.
+   * @description Questions by category in native disclosures (closed first); an answer is plain text;
+   *   the names of the categories are shown only when there are more of them.
+   * @input one category; two categories, one name missing in the language.
+   * @output no h3; summary + answer text; then the names, the missing one as the missing-text mark.
    */
-  it('keeps the hero CTAs clickable under the pinned device frame', () => {
-    const ctx = createPublicPageContext({ translations: { home: { hero: { cta_primary: 'Contact', cta_secondary: 'Services' } } } });
-    TestBed.configureTestingModule({ imports: [HomeComponent], providers: [...ctx.providers, { provide: WebMotionService, useValue: new FakeWebMotion() }] });
-    const fixture = TestBed.createComponent(HomeComponent);
-    // heroPinned is readonly (decided once from the viewport); the headless test window is narrow.
-    (fixture.componentInstance as unknown as { heroPinned: boolean }).heroPinned = true;
-    fixture.detectChanges();
-    const root = fixture.nativeElement as HTMLElement;
-    expect((root.querySelector('.hero') as HTMLElement).classList).toContain('hero--pinned');
-    expect(getComputedStyle(root.querySelector('.hero-device-in') as HTMLElement).pointerEvents).toBe('none');
-    expect(getComputedStyle(root.querySelector('.hero-hint') as HTMLElement).pointerEvents).toBe('none');
-    const links = Array.from(root.querySelectorAll<HTMLElement>('.hero-cta-row a'));
-    expect(links.length).toBe(2);
-    links.forEach(link => expect(getComputedStyle(link).pointerEvents).toBe('auto'));
+  it('shows the questions by category', () => {
+    create([{ id: 1, name: { cz: 'A' }, items: [question(2, 'Q1?'), question(3, 'Q2?')] }]);
+    expect(texts('.faq-category')).toEqual([]);
+    expect(texts('.faq-question')).toEqual(['Q1?', 'Q2?']);
+    expect(Array.from(el().querySelectorAll('details')).some(d => d.open)).toBeFalse();
+    expect(el().querySelector('.faq-answer')!.textContent).toBe('Q1?\n<b>x</b>');
+
+    TestBed.resetTestingModule();
+    create([{ id: 1, name: { cz: 'A' }, items: [question(2, 'Q1?')] }, { id: 4, name: { en: 'B' }, items: [question(5, 'Q3?')] }]);
+    expect(texts('.faq-category')).toEqual(['A', MISSING_TEXT]);
   });
 
   /**
-   * @description The images and the demo video are media slots of the 'web' module: without an
-   *   upload the page is as before (the placeholder of the video with its label); an uploaded
-   *   video shows its poster with the play button only, a click plays it with the controls.
-   * @input render; override home.demo_video (video + poster); click the placeholder (play spied).
-   * @output 4 slots marked (hero, 2 stories, video); the label of the placeholder; then src +
-   *   poster from the storage, no label, a button; after the click no placeholder, controls, play().
+   * @description Contacts of the company profile: links to call, write and the social networks (in a
+   *   new tab, without access to the page); no form.
+   * @input phone, e-mail, two networks (one without an icon).
+   * @output tel:, mailto:, the networks; one icon; no form.
    */
-  it('marks the media slots and plays an uploaded demo video', () => {
-    const ctx = createPublicPageContext({ translations: { home: { sys_features: { demo_video_placeholder: 'Video soon', demo_video_label: 'Demo' } } } });
-    TestBed.configureTestingModule({ imports: [HomeComponent], providers: ctx.providers });
-    const fixture = TestBed.createComponent(HomeComponent);
-    fixture.detectChanges();
-    TestBed.tick(); // the slots are applied after the render (afterRenderEffect)
-    const el: HTMLElement = fixture.nativeElement;
-    expect(Array.from(el.querySelectorAll('[data-jsw-media]')).map(e => e.getAttribute('data-jsw-media')))
-      .toEqual(['web:home.hero', 'web:home.story_1', 'web:home.story_2', 'web:home.demo_video']);
-    expect(el.querySelector('.sys-demo-video-label_temp_new')?.textContent).toContain('Video soon');
-
-    TestBed.inject(PublicMediaService).override('web', 'home.demo_video',
-      { type: 'video', path: 'media/web/demo.mp4', variants: [], poster_path: 'media/web/demo.webp', width: 1280, height: 720 });
-    fixture.detectChanges();
-    TestBed.tick(); // the slots are applied after the render (afterRenderEffect)
-    const video = el.querySelector('video.sys-demo-video-el_temp_new') as HTMLVideoElement;
-    expect(video.getAttribute('src')).toBe(`${environment.public_storage_url}/media/web/demo.mp4`);
-    expect(video.getAttribute('poster')).toBe(`${environment.public_storage_url}/media/web/demo.webp`);
-    expect(el.querySelector('.sys-demo-video-label_temp_new')).toBeNull();
-    expect(el.querySelector('button.sys-demo-play-btn_temp_new')).not.toBeNull();
-
-    const play = spyOn(video, 'play').and.returnValue(Promise.resolve());
-    (el.querySelector('.sys-demo-video-placeholder_temp_new') as HTMLElement).click();
-    fixture.detectChanges();
-    expect(play).toHaveBeenCalled();
-    expect(video.hasAttribute('controls')).toBeTrue();
-    expect(el.querySelector('.sys-demo-video-placeholder_temp_new')).toBeNull();
+  it('offers the contacts of the company profile', () => {
+    create([], { settings: { contact_phone: '+420 111 222', contact_email: 'a@b.cz' }, social_links: [{ id: 1, name: 'Instagram', url: 'https://i.example', icon_path: 'i.svg' }, { id: 2, name: 'Facebook', url: 'https://f.example' }] });
+    expect(texts('.contact-label')).toEqual(['Phone', 'E-mail', 'Social']);
+    expect(Array.from(el().querySelectorAll('.contact-link')).map(a => a.getAttribute('href'))).toEqual(['tel:+420111222', 'mailto:a@b.cz']);
+    const social = Array.from(el().querySelectorAll<HTMLAnchorElement>('.contact-social'));
+    expect(social.map(a => [a.getAttribute('href'), a.textContent!.trim(), a.target, a.rel, !!a.querySelector('img')])).toEqual([
+      ['https://i.example', 'Instagram', '_blank', 'noopener', true], ['https://f.example', 'Facebook', '_blank', 'noopener', false],
+    ]);
+    expect(el().querySelector('form, input')).toBeNull();
   });
 
   /**
-   * @description The playing demo video can be enlarged: the same <video> moves into the lightbox
-   *   (page scroll locked, focus on the close button) and back on Esc / the cross / a click beside it.
-   * @input uploaded video, play; enlarge; Esc; enlarge again; the cross; enlarge; a click on the
-   *   backdrop; enlarge and destroy the page.
-   * @output no enlarge button before play; open: the video in .demo-lightbox-box, the lightbox open
-   *   and not inert, <html> overflow hidden, the close button focused; closed: the video back in the
-   *   section, overflow restored, the focus on the enlarge button; destroy while open restores too.
+   * @description A contact the profile does not have is left out with its label.
+   * @input empty company profile.
+   * @output no label.
    */
-  it('enlarges the playing demo video into a lightbox and back', () => {
-    const ctx = createPublicPageContext({ translations: { home: { sys_features: { demo_video_label: 'Demo', demo_video_expand: 'Enlarge', demo_video_close: 'Close' } } } });
-    TestBed.configureTestingModule({ imports: [HomeComponent], providers: ctx.providers });
-    const fixture = TestBed.createComponent(HomeComponent);
-    fixture.detectChanges();
-    TestBed.inject(PublicMediaService).override('web', 'home.demo_video',
-      { type: 'video', path: 'media/web/demo.mp4', variants: [], poster_path: null, width: 1920, height: 1080 });
-    fixture.detectChanges();
-    TestBed.tick();
-    const el: HTMLElement = fixture.nativeElement;
-    const html = document.documentElement;
-    const section = el.querySelector('.sys-demo-video_temp_new') as HTMLElement;
-    const video = el.querySelector('video.sys-demo-video-el_temp_new') as HTMLVideoElement;
-    spyOn(video, 'play').and.returnValue(Promise.resolve());
-    expect(el.querySelector('.sys-demo-expand')).toBeNull();
-    (el.querySelector('.sys-demo-video-placeholder_temp_new') as HTMLElement).click();
-    fixture.detectChanges();
+  it('leaves out the missing contacts', () => {
+    create();
+    expect(texts('.contact-label')).toEqual([]);
+  });
 
-    const lightbox = el.querySelector('.demo-lightbox') as HTMLElement;
-    const box = el.querySelector('.demo-lightbox-box') as HTMLElement;
-    const open = () => { (el.querySelector('.sys-demo-expand') as HTMLButtonElement).click(); fixture.detectChanges(); };
-    const expectClosed = () => {
-      expect(lightbox.classList).not.toContain('demo-lightbox--open');
-      expect(lightbox.hasAttribute('inert')).toBeTrue();
-      expect(video.parentElement).toBe(section);
-      expect(html.style.overflow).toBe('');
-    };
-    expectClosed();
-    expect(el.querySelector('.sys-demo-expand')?.getAttribute('aria-label')).toBe('Enlarge');
+  /**
+   * @description The section entering the middle of the screen is the one being read; leaving changes
+   *   nothing; outside the page none is marked.
+   * @input follow() with an entering, then a leaving section; destroy.
+   * @output 'sluzby'; 'sluzby'; null.
+   */
+  it('follows the section being read', () => {
+    create();
+    const sections = TestBed.inject(HomeSectionsService);
+    const target = el().querySelector('#sluzby')!;
+    const follow = (isIntersecting: boolean, element: Element) => fixture.componentInstance['follow']([{ isIntersecting, target: element }]);
+    follow(true, target);
+    expect(sections.active()).toBe('sluzby');
+    follow(false, el().querySelector('#o-mne')!);
+    expect(sections.active()).toBe('sluzby');
 
-    open();
-    expect(lightbox.classList).toContain('demo-lightbox--open');
-    expect(lightbox.hasAttribute('inert')).toBeFalse();
-    expect(video.parentElement).toBe(box);
-    expect(html.style.overflow).toBe('hidden');
-    expect(document.activeElement).toBe(el.querySelector('.demo-lightbox-close'));
-
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-    fixture.detectChanges();
-    expectClosed();
-    expect(document.activeElement).toBe(el.querySelector('.sys-demo-expand'));
-
-    open();
-    (el.querySelector('.demo-lightbox-close') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expectClosed();
-
-    open();
-    video.click();                  // a click on the video itself keeps it open
-    fixture.detectChanges();
-    expect(video.parentElement).toBe(box);
-    lightbox.click();               // beside the video
-    fixture.detectChanges();
-    expectClosed();
-
-    open();
     fixture.destroy();
-    expect(html.style.overflow).toBe('');
+    expect(sections.active()).toBeNull();
+  });
+
+  /**
+   * @description Every rendered section is observed and the observer ends with the page.
+   * @input IntersectionObserver spy; its callback with an entering section; destroy.
+   * @output 5 observed sections (no FAQ); active set; disconnect called.
+   */
+  it('observes the sections while the page is shown', () => {
+    const observe = jasmine.createSpy('observe');
+    const disconnect = jasmine.createSpy('disconnect');
+    let report!: (entries: object[]) => void;
+    spyOn(window, 'IntersectionObserver').and.callFake(function (callback: typeof report) {
+      report = callback;
+      return { observe, disconnect };
+    } as any);
+    create();
+    expect(observe.calls.allArgs().map(([element]) => element.id)).toEqual(['uvod', 'o-znacce', 'sluzby', 'o-mne', 'kontakt']);
+    report([{ isIntersecting: true, target: el().querySelector('#o-mne') }]);
+    expect(TestBed.inject(HomeSectionsService).active()).toBe('o-mne');
+    fixture.destroy();
+    expect(disconnect).toHaveBeenCalled();
   });
 });

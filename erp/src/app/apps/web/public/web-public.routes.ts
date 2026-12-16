@@ -4,19 +4,19 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Public routes of the web application: the website in its layout (home, services,
- *   contact, FAQ, about us, the privacy policy and the known 404 address), its maintenance page
- *   (/maintenance - outside the web layout and its maintenance guard) and the catch-all 404 of the public web.
+ * @description Public routes of the web application: the one page of the website with its sections
+ *   (anchors `/#sluzby`, see home/home-sections.ts), the privacy policy, the known 404 address, the
+ *   maintenance page (/maintenance - outside the web layout and its maintenance guard) and the
+ *   catch-all 404 of the public web.
  * @usage `publicRoutes` / `publicFallbackRoutes` of WEB_APP (web.app.ts), composed by app.routes.ts.
- * @note The root path ('') and '/home' both resolve directly to HomeComponent (no redirectTo) so the
- *   browser address bar keeps showing the clean domain root. `title` values are page keys for
- *   PageTitleStrategy, not display texts.
+ * @note `title` values are page keys for PageTitleStrategy, not display texts.
  * @note The maintenance page and the 404 carry SEO_NOINDEX_DATA (search engines do not list them).
  * @note publicMediaGuard('web') waits (at most 800 ms, beside the maintenance check) for the media
  *   uploaded in the admin, so the pages start with the right images.
  */
 
 import { Routes } from '@angular/router';
+import { homeReadyResolver } from './home/home-ready.resolver';
 import { webMaintenanceGuard } from './components/guards/web-maintenance.guard';
 import { publicMediaGuard } from '../../../public/media/public-media.guard';
 import { publicNotFoundRoute } from '../../../public/not-found/public-not-found.config';
@@ -24,8 +24,8 @@ import { PUBLIC_AREA_DATA, PublicArea } from '../../../public/public-area';
 import { legalPageRoute } from '../../../public/legal/legal-page/legal-page.config';
 import { SEO_NOINDEX_DATA } from '../../../shared/utils/seo-route-data';
 
-/** Public area of the web: its translations, home page and the dark look of the shared pages. */
-export const WEB_PUBLIC_AREA: PublicArea = { translationModule: 'web', path: '', theme: 'dark' };
+/** Public area of the web: its translations, home page and the light look of the shared pages. */
+export const WEB_PUBLIC_AREA: PublicArea = { translationModule: 'web', path: '', theme: 'light' };
 
 export const WEB_PUBLIC_ROUTES: Routes = [
   {
@@ -45,18 +45,12 @@ export const WEB_PUBLIC_ROUTES: Routes = [
         path: '',
         pathMatch: 'full',
         title: 'web.home',
+        resolve: { ready: homeReadyResolver },
         loadComponent: () => import('./home/home.component').then(m => m.HomeComponent)
       },
-      {
-        path: 'home',
-        title: 'web.home',
-        loadComponent: () => import('./home/home.component').then(m => m.HomeComponent)
-      },
-      { path: 'services', title: 'web.services', loadComponent: () => import('./services/services.component').then(m => m.ServicesComponent) },
-      { path: 'contact', title: 'web.contact', loadComponent: () => import('./contact/contact.component').then(m => m.ContactComponent) },
+      // former address of the home page (links of the shared pages)
+      { path: 'home', pathMatch: 'full', redirectTo: '' },
       legalPageRoute('web', 'gdpr'),
-      { path: 'faq', title: 'web.faq', loadComponent: () => import('./faq/faq.component').then(m => m.FaqComponent) },
-      { path: 'about-us', title: 'web.about-us', loadComponent: () => import('./about-us/about-us.component').then(m => m.AboutUsComponent) },
       // Known address of the web 404 page (e.g. for links); unknown URLs use the catch-all at the end.
       { ...publicNotFoundRoute('web'), path: '404' },
     ]

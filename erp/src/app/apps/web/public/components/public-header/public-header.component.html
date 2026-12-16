@@ -4,104 +4,38 @@
     @project: JS web-platform
     @author: JS
     @created: 2025
-    @description: Template of the public header component (navigation pill Home / Services /
-      About us / Contact, logo, FAQ link, mobile header and drawer). The language
-      switcher is in the footer; the website links no other application.
+    @description: Template of the public header: logo with the name of the brand, the button of the menu
+      (narrow screen) and the links to the sections of the home page.
 -->
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      @if (settings?.logo_path) {
+        <img class="brand-logo" [src]="getIconUrl(settings.logo_path)" alt="" width="44" height="44">
+      }
+      <span class="brand-name">{{ t?.brand_name }}</span>
+    </a>
 
-<header [class.scrolled]="scrolled">
-  <nav>
-    <ul>
-      <li><a routerLink="/home" #homeLink>{{ t?.navigation?.home }}</a></li>
-      <li><a routerLink="/services" #servicesLink>{{ t?.navigation?.services }}</a></li>
-      <li><a routerLink="/about-us" #aboutLink>{{ t?.navigation?.['about-us'] }}</a></li>
-      <li><a routerLink="/contact" #contactLink>{{ t?.navigation?.contact }}</a></li>
-      <div class="active-indicator" [ngStyle]="indicatorStyle"></div>
-    </ul>
-  </nav>
-</header>
+    <button #menuButton type="button" class="menu-button" aria-controls="web-menu"
+            [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? t?.menu_close : t?.menu_open" (click)="toggleMenu()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        @if (menuOpen()) {
+          <path d="M6 6l12 12M18 6L6 18"/>
+        } @else {
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        }
+      </svg>
+    </button>
 
-<a routerLink="/home" class="logo-wrp">
-  @if (siteSettings?.logo_path) {
-    <img [src]="'/storage/' + siteSettings.logo_path" alt="Logo">
-  } @else {
-    <div class="logo-placeholder" aria-hidden="true"></div>
-  }
-</a>
-
-<div class="header-side-links">
-  <a routerLink="/faq" class="nav-link">{{ t?.navigation?.faq }}</a>
-</div>
-
-<!-- ── Mobile header ────────────────────────────────────────── -->
-<div class="mobile-header">
-  <a routerLink="/home" class="m-logo">
-    @if (siteSettings?.logo_path) {
-      <img [src]="'/storage/' + siteSettings.logo_path" alt="Logo">
-    } @else {
-      <div class="logo-placeholder logo-placeholder--mobile" aria-hidden="true"></div>
-    }
-  </a>
-
-  <div class="hamburger" (click)="toggleMenu()">
-    <div class="hamburger-line" [class.open]="isMenuOpen"></div>
-    <div class="hamburger-line" [class.open]="isMenuOpen"></div>
-    <div class="hamburger-line" [class.open]="isMenuOpen"></div>
+    <nav class="menu" id="web-menu" [class.menu--open]="menuOpen()" [attr.aria-label]="t?.menu_label">
+      <ul class="menu-list">
+        @for (section of sections.visible(); track section.id) {
+          <li>
+            <a class="menu-link" routerLink="/" [fragment]="section.id" [class.menu-link--active]="sections.active() === section.id"
+               [attr.aria-current]="sections.active() === section.id ? 'true' : null" (click)="closeMenu()">{{ t?.[section.labelKey] }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
   </div>
-</div>
-
-<!-- ── Backdrop overlay ───────────────────────────────────────── -->
-<div
-  class="m-backdrop"
-  [class.m-backdrop--visible]="isMenuOpen"
-  (click)="closeMenu()"
-  aria-hidden="true">
-</div>
-
-<!-- ── Slide-in drawer ────────────────────────────────────────── -->
-<div class="m-drawer" [class.m-drawer--open]="isMenuOpen" role="dialog" aria-modal="true">
-  <!-- Navigace -->
-  <nav class="m-drawer-nav">
-    <a routerLink="/home"           class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.navigation?.home }}</span>
-    </a>
-    <a routerLink="/services"       class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.navigation?.services }}</span>
-    </a>
-    <a routerLink="/about-us"       class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.navigation?.['about-us'] }}</span>
-    </a>
-    <a routerLink="/contact"        class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.navigation?.contact }}</span>
-    </a>
-    <a routerLink="/faq"            class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.navigation?.faq }}</span>
-    </a>
-  </nav>
-
-  <!-- Contact - pill buttons -->
-  @if (siteSettings) {
-    <div class="m-drawer-contact">
-      @if (siteSettings.contact_phone) {
-        <a [href]="'tel:' + siteSettings.contact_phone.replace(/\s/g, '')" class="m-drawer-contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          {{ siteSettings.contact_phone }}
-        </a>
-      }
-      @if (siteSettings.contact_email) {
-        <a [href]="'mailto:' + siteSettings.contact_email" class="m-drawer-contact-item">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-            <polyline points="22 6 12 13 2 6"/>
-          </svg>
-          {{ siteSettings.contact_email }}
-        </a>
-      }
-    </div>
-  }
-
-
-
-</div>
+</header>

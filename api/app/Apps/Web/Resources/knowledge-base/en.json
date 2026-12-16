@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The page Website texts manages all the content of the public website: the texts of the pages, the page titles in the browser, the frequently asked questions (FAQ) and the media of the pages. Every part is a tab of its own at the top."
+              "content": "The page Website texts manages all the content of the public website: the texts of the pages, the page titles in the browser, the frequently asked questions (FAQ) and the photos. The website is one page with the sections Introduction, The brand, Services, About me, FAQ and Contact. Every part is a tab of its own at the top."
             },
             {
               "type": "alert",
@@ -282,7 +282,7 @@
                 },
                 {
                   "title": "Media",
-                  "text": "Selected images and videos of the public pages (home page, Services)."
+                  "text": "Two photos of the home page: in the introduction and in the part About me."
                 }
               ]
             },
@@ -300,7 +300,7 @@
               "steps": [
                 {
                   "label": "Find the text",
-                  "text": "On a computer the table has the columns Key (JSON path) - where the text is used on the website, for example navigation.home - and Value in the language; a long key wraps at a dot. On a phone every text is one row: a small key above the text field over the whole width. A long key is shortened from the left (…); the whole key shows while you edit the text. The field Search key or text… searches keys and texts.",
+                  "text": "On a computer the table has the columns Key (JSON path) - where the text is used on the website, for example navigation.services - and Value in the language; a long key wraps at a dot. On a phone every text is one row: a small key above the text field over the whole width. A long key is shortened from the left (…); the whole key shows while you edit the text. The field Search key or text… searches keys and texts.",
                   "active": true
                 },
                 {
@@ -421,7 +421,7 @@
             },
             {
               "type": "text",
-              "content": "Images and videos that can be replaced (tab Media) are outlined green in the editor and labelled with their name (e.g. Demo video). Click one to select it and upload a new file or restore the default in the panel on the right; the page in the editor shows the change at once. The file is saved on its own right after the upload - the Save button does not concern it. Users who may only view the texts see just the preview in the panel."
+              "content": "Photos that can be replaced (tab Media) are outlined green in the editor and labelled with their name (e.g. Photo of the introduction). Click one to select it and upload a new file or restore the default in the panel on the right; the page in the editor shows the change at once. The file is saved on its own right after the upload - the Save button does not concern it. Users who may only view the texts see just the preview in the panel."
             }
           ]
         },
@@ -431,7 +431,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "The Page titles tab sets the text in the browser tab and the headline in Google search results for every page of the website: Home page, Services, About us, Contact, FAQ, the legal pages, Website maintenance and Page not found (404)."
+              "content": "The Page titles tab sets the text in the browser tab and the headline in Google search results: Home page, Privacy policy, Website maintenance and Page not found (404)."
             },
             {
               "type": "list",
@@ -453,7 +453,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Categories are shown on the FAQ page as tabs, the questions in their order. An answer is plain text - line breaks are kept."
+              "content": "The questions are shown in the FAQ section of the website in their order. The names of the categories appear only when more than one category has a question. Until you add a question, neither the section nor its link in the menu is on the website. An answer is plain text - line breaks are kept."
             },
             {
               "type": "list",
@@ -470,11 +470,11 @@
         },
         {
           "key": "tab-media",
-          "heading": "06. Media (images and videos of the pages)",
+          "heading": "06. Media (photos of the website)",
           "blocks": [
             {
               "type": "text",
-              "content": "The Media tab replaces selected images and videos of the public pages (home page and Services) without touching the design: the layout, crop, shadows and animations of the page stay, only the file changes. The cards are grouped by page; each shows a preview, the state Default (the file shipped with the website), Custom (uploaded) or No video and the recommended size. The preview has the shape of the place on the page and crops the image like the website - an image of another shape is cropped on the page (the hero keeps its top), never stretched and never changing the layout."
+              "content": "The Media tab replaces the two photos of the home page (in the introduction and in the part About me) without touching the design: only the file changes. Each card shows a preview, the state Default (the placeholder shipped with the website) or Custom (uploaded) and the recommended size. Both places are portrait, 4 : 5 - a photo of another shape is cropped to its centre, never stretched."
             },
             {
               "type": "flow",
@@ -483,11 +483,6 @@
                   "label": "Upload an image",
                   "text": "JPG, PNG or WebP up to 64 MB and 64 Mpx - also a camera photo or a 4K / 8K wallpaper; no SVG, no animated images. The administration scales a larger image down before the upload to the size the page needs (the widest width of the place), so it uploads fast and in high quality. When the image is smaller than about three quarters of the recommended size or has another shape, the administration asks before the upload. The server turns a phone photo upright, converts it to WebP in several widths for different screens and removes its metadata (e.g. the location).",
                   "active": true
-                },
-                {
-                  "label": "Upload a video",
-                  "text": "MP4 or WebM up to 20 MB (save an iPhone video as MP4). The metadata of the video is removed before it is stored - location, device, title and recording date. An uploaded video can get a preview image (JPG, PNG or WebP up to 5 MB) - the website shows it with a play button; after the click the video plays once with sound and controls. A new video without a preview deletes the preview of the previous video.",
-                  "active": false
                 },
                 {
                   "label": "Shown at once",
@@ -504,7 +499,7 @@
             {
               "type": "alert",
               "variant": "info",
-              "content": "The home page video has no default file yet - until you upload one, the page shows the placeholder as before. Uploaded files are public (every visitor of the website sees them): do not upload pictures with personal data without the consent of the people concerned."
+              "content": "Until you upload a photo, the website shows the placeholder. Uploaded files are public (every visitor of the website sees them): upload only photos you have the rights to, and photos of people only with their consent."
             },
             {
               "type": "text",
@@ -524,7 +519,7 @@
                 },
                 {
                   "title": "Editing",
-                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ and the media of the pages."
+                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ and the photos."
                 }
               ]
             },

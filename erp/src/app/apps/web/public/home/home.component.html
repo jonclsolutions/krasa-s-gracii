@@ -3,449 +3,76 @@
     @path: /src/app/apps/web/public/home/home.component.html
     @project: JS web-platform
     @author: JS
-    @created: 2025
-    @description: Template of the home component – pinned hero with the admin screen landing flat,
-        then the content sheet (about, system features, tech stack, FAQ, CTA) that slides over it.
-        Motion follows the design rules (docs/apps/web/design.md).
+    @created: 2026
+    @description: Template of the one-page website: introduction, the brand and its values, services,
+      about me, FAQ (only with questions) and contact. The ids are the anchors of the menu
+      (home-sections.ts).
 -->
-
 @if (t) {
-
-  <div class="main-content">
-
-      <!--
-        @component: hero
-        @description: Pinned hero (desktop): centred headline revealed word by word, lead, CTAs and
-          stats over a planet horizon; while the page scrolls, the admin screenshot rises in a
-          browser frame from tilted to flat and the text leaves upwards (HomeComponent.renderHero).
-          Phones and reduced motion: a static hero, the screen below the text.
-        @usage: Texts: t.hero.*. Screenshot: assets/images/home/dashboard_sc_desktop-1600|2400.webp.
-        @note: The browser frame is decorative (aria-hidden, empty alt) – the text carries the same
-          information. The screenshot is the LCP candidate (fetchpriority high, intrinsic size set).
-      -->
-      <section class="hero" [class.hero--pinned]="heroPinned" #heroSection>
-        <div class="hero-stage">
-          <div class="hero-beam" aria-hidden="true" #heroBeam></div>
-          <div class="hero-planet" aria-hidden="true" #heroPlanet></div>
-
-          <div class="hero-content" #heroContent>
-            <!-- gradient text: the words slide without GPU layers (Chromium on Windows lost them, see RevealTextDirective) -->
-            <h1 class="hero-heading" [appRevealText]="t?.hero?.heading" revealTextMode="load" [revealTextBreaks]="true" [revealTextLayer]="false"></h1>
-            <p class="hero-lead hero-in">{{ t?.hero?.lead }}</p>
-
-            <div class="hero-cta-row hero-in">
-              <a routerLink="/contact" class="home-cta-btn home-cta-btn--accent">
-                {{ t?.hero?.cta_primary }}
-              </a>
-              <a routerLink="/services" class="home-cta-btn">
-                {{ t?.hero?.cta_secondary }}
-              </a>
-            </div>
-
-            <div class="hero-stats hero-in">
-              <div class="hero-stat">
-                <span class="hero-stat-num">{{ t?.hero?.stat_1_num }}</span>
-                <span class="hero-stat-label">{{ t?.hero?.stat_1_label }}</span>
-              </div>
-              <span class="hero-stat-divider" aria-hidden="true"></span>
-              <div class="hero-stat">
-                <span class="hero-stat-num">{{ t?.hero?.stat_2_num }}</span>
-                <span class="hero-stat-label">{{ t?.hero?.stat_2_label }}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-device-in" aria-hidden="true">
-            <div class="hero-device" #heroDevice>
-              <div class="hero-device-frame">
-                <div class="hero-device-bar"><i></i><i></i><i></i><span class="hero-device-url">{{ heroDeviceUrl }}</span></div>
-                <div class="hero-device-screen">
-                  <img
-                    appMediaSlot="home.hero" mediaModule="web"
-                    [src]="dashboardImg"
-                    [srcset]="dashboardSrcset"
-                    sizes="(max-width: 905px) 100vw, 1360px"
-                    alt=""
-                    width="1600"
-                    height="971"
-                    fetchpriority="high"
-                    decoding="async"
-                    draggable="false">
-                  <div class="hero-device-glare" #heroGlare></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-hint" aria-hidden="true" #heroHint></div>
+  <section #section class="intro" [id]="introId" aria-labelledby="intro-title">
+    <div class="section-inner intro-grid">
+      <div class="intro-text">
+        <p class="intro-brand">{{ t.intro?.brand }}</p>
+        <h1 class="intro-title" id="intro-title">{{ t.intro?.heading }}</h1>
+        <p class="section-lead">{{ t.intro?.lead }}</p>
+        <div class="intro-actions">
+          <a class="btn" routerLink="/" fragment="kontakt">{{ t.intro?.cta_contact }}</a>
+          <a class="btn btn--secondary" routerLink="/" fragment="sluzby">{{ t.intro?.cta_services }}</a>
         </div>
-      </section>
+      </div>
+      <img class="photo" appMediaSlot="home.intro" mediaModule="web" [src]="photoPlaceholder" [alt]="t.intro?.photo_alt ?? ''"
+           sizes="(max-width: 820px) 100vw, 460px" width="1200" height="1500" fetchpriority="high" decoding="async">
+    </div>
+  </section>
 
-      <!--
-        @component: content sheet
-        @description: Rounded panel with every section of the page; it overlaps the end of the pinned
-          hero, so the content slides over it.
-      -->
-      <div class="sheet" #sheet>
-
-        <!-- About Section -->
-        <section class="about-section">
-          <div class="about-glow" aria-hidden="true"></div>
-
-          <div class="about-story-row">
-            <div class="about-story-text">
-              <h3 class="about-heading about-story-heading" [appRevealText]="t?.about?.story_heading"></h3>
-              <p class="about-lead about-story-paragraph" [appRevealText]="t?.about?.story_text" revealTextMode="words"></p>
-            </div>
-
-            <div class="about-story-media">
-              <div class="about-story-turn" appScrollEffect="tilt" [scrollEffectDir]="1">
-                <div class="about-story-photo-placeholder" aria-hidden="true">
-                  <img appMediaSlot="home.story_1" mediaModule="web" [src]="graphs_1" sizes="260px" alt="" loading="lazy" decoding="async">
-                </div>
-              </div>
-            </div>
+  <section #section class="section section--soft" id="o-znacce" aria-labelledby="brand-title">
+    <div class="section-inner">
+      <h2 class="section-title" id="brand-title">{{ t.brand?.heading }}</h2>
+      <p class="section-lead">{{ t.brand?.text }}</p>
+      <dl class="values">
+        @for (key of valueKeys; track key) {
+          <div class="value">
+            <dt class="item-title">{{ t.brand?.values?.[key]?.title }}</dt>
+            <dd class="item-text">{{ t.brand?.values?.[key]?.text }}</dd>
           </div>
-
-          <div class="about-story-row">
-            <div class="about-story-media">
-              <div class="about-story-turn" appScrollEffect="tilt" [scrollEffectDir]="-1">
-                <div class="about-story-photo-placeholder" aria-hidden="true">
-                  <img appMediaSlot="home.story_2" mediaModule="web" [src]="stats_1" sizes="260px" alt="" loading="lazy" decoding="async">
-                </div>
-              </div>
-            </div>
-            <!-- second story: its own texts (story_heading_2 / story_text_2), the same look -->
-            <div class="about-story-text">
-              <h3 class="about-heading about-story-heading" [appRevealText]="t?.about?.story_heading_2"></h3>
-              <p class="about-lead about-story-paragraph" [appRevealText]="t?.about?.story_text_2" revealTextMode="words"></p>
-            </div>
-          </div>
-        </section>
-
-        <div class="gradient-seep-wrp">
-          <div class="gradient-line-separator" appScrollEffect="draw-x"></div>
-        </div>
-
-        <!-- ═══════════════════════════════════════════════════
-             WHAT OUR SYSTEMS CONTAIN – tiles arrive row by row from both sides (cascade).
-             ═══════════════════════════════════════════════════ -->
-        <section class="sys-features-section_temp_new">
-          <div class="select-us-header-wrp_temp_new">
-            <h2 class="select-us-title_temp_new" [appRevealText]="t?.sys_features?.header"></h2>
-            <p class="select-us-lead_temp_new" appReveal>{{ t?.sys_features?.lead }}</p>
-          </div>
-
-          <div class="sys-features-list_temp_new" appScrollEffect="cascade" [scrollEffectColumns]="featureColumns">
-            <div class="sys-features-frame" data-cascade-frame aria-hidden="true"></div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.seo?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.seo?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.auth?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.auth?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.middleware?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.middleware?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.attack_protection?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.attack_protection?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.documentation?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.documentation?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.integrations?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.integrations?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.responsive?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.responsive?.desc }}</span>
-              </div>
-            </div>
-
-            <div class="sys-feature-item_temp_new">
-              <div class="sys-feature-body_temp_new">
-                <span class="sys-feature-label_temp_new">{{ t?.sys_features?.support?.label }}</span>
-                <span class="sys-feature-desc_temp_new">{{ t?.sys_features?.support?.desc }}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="sys-demo-video_temp_new" appScrollEffect="zoom">
-            <!-- The video uploaded in the admin (media slot home.demo_video): its poster with the play
-                 button, a click plays it once with sound and the controls of the browser (like any
-                 video player - the visitor asked for it); without an upload the placeholder as before. -->
-            <video
-              #demoVideo
-              appMediaSlot="home.demo_video" mediaModule="web"
-              class="sys-demo-video-el_temp_new"
-              playsinline
-              preload="none"
-              [attr.controls]="demoPlaying ? '' : null"
-              aria-label="{{ t?.sys_features?.demo_video_label }}">
-            </video>
-            <!-- Enlarge: while the video plays (shown on hover, always on touch screens) - opens it in
-                 the lightbox below (openDemoLightbox moves this same element, the playback goes on). -->
-            @if (demoPlaying) {
-              <button type="button" class="sys-demo-expand" #demoExpandBtn
-                      (click)="openDemoLightbox(demoVideo)"
-                      [attr.aria-label]="t?.sys_features?.demo_video_expand" [attr.title]="t?.sys_features?.demo_video_expand">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                </svg>
-              </button>
-            }
-            @if (!demoPlaying) {
-              <div class="sys-demo-video-placeholder_temp_new" [class.sys-demo-video-placeholder--ready]="!!demoVideoMedia()"
-                   (click)="playDemo(demoVideo)">
-                @if (demoVideoMedia()) {
-                  <button type="button" class="sys-demo-play-btn_temp_new" [attr.aria-label]="t?.sys_features?.demo_video_label">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </button>
-                } @else {
-                  <div class="sys-demo-play-btn_temp_new">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </div>
-                  <span class="sys-demo-video-label_temp_new">{{ t?.sys_features?.demo_video_placeholder }}</span>
-                }
-              </div>
-            }
-          </div>
-          <img [src]="smoke" class="smoke-bg" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        </section>
-
-        <div class="gradient-seep-wrp">
-          <div class="gradient-line-separator" appScrollEffect="draw-x"></div>
-        </div>
-
-        <!--
-          @component: tech-stack
-          @description: Full-width "technologies we build with" section – two infinite marquee rows
-            of logo cards; the top row moves to the right, the bottom row to the left (CSS
-            translateX of a track holding two identical copies, see buildMarqueeLoop()). While the
-            section scrolls in, the rows slide in from opposite sides.
-          @usage: Data: `techStackTopLoop` / `techStackBottomLoop` / `techStackAll`. Texts: `t.tech_stack.*`.
-            A card with `logo === null` renders an image placeholder + technology name.
-          @note: Accessibility – the moving marquee is aria-hidden; screen readers get the visually
-            hidden list `.tech-stack-sr-list`. The cards never react to the pointer; the marquee is
-            static under reduced motion.
-        -->
-        <section class="tech-stack-section" [attr.aria-labelledby]="'tech-stack-heading'">
-
-          <div class="tech-stack-header">
-            <h2 id="tech-stack-heading" class="tech-stack-heading" [appRevealText]="t?.tech_stack?.heading"></h2>
-            <p class="tech-stack-lead" appReveal>{{ t?.tech_stack?.lead }}</p>
-          </div>
-
-          <ul class="tech-stack-sr-list" [attr.aria-label]="t?.tech_stack?.sr_list_label">
-            @for (item of techStackAll; track item.name) {
-              <li>{{ item.name }}</li>
-            }
-          </ul>
-
-          <div class="tech-stack-rows" aria-hidden="true">
-            <div class="tech-stack-row" appScrollEffect="slide" [scrollEffectDir]="-1">
-              <div class="tech-stack-track tech-stack-track--right">
-                @for (item of techStackTopLoop; track $index) {
-                  <div class="tech-stack-card">
-                    @if (item.logo) {
-                      <img [src]="item.logo" [alt]="item.name" class="tech-stack-logo" loading="lazy" decoding="async" draggable="false">
-                    } @else {
-                      <div class="tech-stack-placeholder">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="3" width="18" height="18" rx="2"/>
-                          <circle cx="8.5" cy="8.5" r="1.5"/>
-                          <polyline points="21 15 16 10 5 21"/>
-                        </svg>
-                        <span class="tech-stack-placeholder-name">{{ item.name }}</span>
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
-            </div>
-
-            <div class="tech-stack-row" appScrollEffect="slide" [scrollEffectDir]="1">
-              <div class="tech-stack-track tech-stack-track--left">
-                @for (item of techStackBottomLoop; track $index) {
-                  <div class="tech-stack-card">
-                    @if (item.logo) {
-                      <img [src]="item.logo" [alt]="item.name" class="tech-stack-logo" loading="lazy" decoding="async" draggable="false">
-                    } @else {
-                      <div class="tech-stack-placeholder">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                          <rect x="3" y="3" width="18" height="18" rx="2"/>
-                          <circle cx="8.5" cy="8.5" r="1.5"/>
-                          <polyline points="21 15 16 10 5 21"/>
-                        </svg>
-                        <span class="tech-stack-placeholder-name">{{ item.name }}</span>
-                      </div>
-                    }
-                  </div>
-                }
-              </div>
-            </div>
-          </div>
-
-
-        </section>
-
-        <div class="gradient-seep-wrp">
-          <div class="gradient-line-separator" appScrollEffect="draw-x"></div>
-        </div>
-
-        <!-- FAQ Section -->
-        <section class="home-faq-section">
-          <div class="home-faq-header">
-            <h2 class="home-faq-heading" [appRevealText]="t?.faq?.heading"></h2>
-          </div>
-
-          <div class="home-faq-list" role="list" appReveal="group">
-
-            <div class="home-faq-item" role="listitem">
-              <input type="checkbox" id="home-faq-1" class="home-faq-checkbox">
-              <label for="home-faq-1" class="home-faq-trigger">
-                <span class="home-faq-num" aria-hidden="true">01</span>
-                <span class="home-faq-trigger-text">{{ t?.faq?.q1 }}</span>
-                <span class="home-faq-chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </label>
-              <div class="home-faq-body">
-                <p class="home-faq-answer-text">{{ t?.faq?.a1 }}</p>
-              </div>
-            </div>
-
-            <div class="home-faq-item" role="listitem">
-              <input type="checkbox" id="home-faq-2" class="home-faq-checkbox">
-              <label for="home-faq-2" class="home-faq-trigger">
-                <span class="home-faq-num" aria-hidden="true">02</span>
-                <span class="home-faq-trigger-text">{{ t?.faq?.q2 }}</span>
-                <span class="home-faq-chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </label>
-              <div class="home-faq-body">
-                <p class="home-faq-answer-text">{{ t?.faq?.a2 }}</p>
-              </div>
-            </div>
-
-            <div class="home-faq-item" role="listitem">
-              <input type="checkbox" id="home-faq-3" class="home-faq-checkbox">
-              <label for="home-faq-3" class="home-faq-trigger">
-                <span class="home-faq-num" aria-hidden="true">03</span>
-                <span class="home-faq-trigger-text">{{ t?.faq?.q3 }}</span>
-                <span class="home-faq-chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </label>
-              <div class="home-faq-body">
-                <p class="home-faq-answer-text">{{ t?.faq?.a3 }}</p>
-              </div>
-            </div>
-
-            <div class="home-faq-item" role="listitem">
-              <input type="checkbox" id="home-faq-4" class="home-faq-checkbox">
-              <label for="home-faq-4" class="home-faq-trigger">
-                <span class="home-faq-num" aria-hidden="true">04</span>
-                <span class="home-faq-trigger-text">{{ t?.faq?.q4 }}</span>
-                <span class="home-faq-chevron" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-              </label>
-              <div class="home-faq-body">
-                <p class="home-faq-answer-text">{{ t?.faq?.a4 }}</p>
-              </div>
-            </div>
-
-          </div>
-
-          <a routerLink="/faq" class="home-faq-more" appReveal>
-            {{ t?.faq?.more_link }}
-          </a>
-        </section>
-
-        <div class="gradient-seep-wrp">
-          <div class="gradient-line-separator" appScrollEffect="draw-x"></div>
-        </div>
-
-        <!-- CTA Section -->
-        @if (t?.cta) {
-          <section class="home-cta-section">
-            <div class="home-cta-row">
-              <div class="home-cta-block" appReveal>
-                <p class="home-cta-text">{{ t?.cta.contact?.text }}</p>
-                <a routerLink="/contact" class="home-cta-btn home-cta-btn--accent">
-                  {{ t?.cta.contact?.btn }}
-                </a>
-              </div>
-            </div>
-          </section>
         }
-      </div>
+      </dl>
+    </div>
+  </section>
 
-      <!--
-        @component: demo video lightbox
-        @description: The demo video enlarged - 80 % of the screen width (96 % on phones, never taller
-          than the screen), the close cross at the top right, a dark blurred backdrop. The <video> of
-          the section is moved in here and back (HomeComponent.openDemoLightbox / closeDemoLightbox),
-          so it keeps playing. Closes with the cross, Esc or a click beside the video.
-        @note: Fixed to the viewport - no ancestor of .main-content has a transform; inert while closed
-          (nothing in it can be focused).
-      -->
-      <div class="demo-lightbox" [class.demo-lightbox--open]="demoExpanded"
-           role="dialog" aria-modal="true" [attr.aria-label]="t?.sys_features?.demo_video_label"
-           [attr.aria-hidden]="demoExpanded ? null : 'true'" [attr.inert]="demoExpanded ? null : ''"
-           (click)="onDemoLightboxClick($event)" #demoLightbox>
-        <div class="demo-lightbox-box" #demoLightboxBox>
-          <button type="button" class="demo-lightbox-close" #demoLightboxClose (click)="closeDemoLightbox()"
-                  [attr.aria-label]="t?.sys_features?.demo_video_close" [attr.title]="t?.sys_features?.demo_video_close">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                 stroke-linecap="round" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18"/>
-            </svg>
-          </button>
-        </div>
+  <section #section class="section" id="sluzby" aria-labelledby="services-title">
+    <div class="section-inner">
+      <h2 class="section-title" id="services-title">{{ t.services?.heading }}</h2>
+      <p class="section-lead">{{ t.services?.lead }}</p>
+      <ul class="services">
+        @for (key of serviceKeys; track key) {
+          <li class="service">
+            <h3 class="item-title">{{ t.services?.items?.[key]?.title }}</h3>
+            <p class="item-text">{{ t.services?.items?.[key]?.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section #section class="section section--soft" id="o-mne" aria-labelledby="about-title">
+    <div class="section-inner about-grid">
+      <img class="photo" appMediaSlot="home.about_me" mediaModule="web" [src]="photoPlaceholder" [alt]="t.about_me?.photo_alt ?? ''"
+           sizes="(max-width: 820px) 100vw, 400px" width="1200" height="1500" loading="lazy" decoding="async">
+      <div>
+        <h2 class="section-title" id="about-title">{{ t.about_me?.heading }}</h2>
+        <p class="about-text">{{ t.about_me?.text }}</p>
       </div>
-  </div>
-} @else {
-  <div class="loading-state">Loading...</div>
+    </div>
+  </section>
+
+  @if (sections.faqCategories().length > 0) {
+    <section #section class="section" id="faq" aria-labelledby="faq-title">
+      <app-faq-section [categories]="sections.faqCategories()" />
+    </section>
+  }
+
+  <section #section class="section section--contact" id="kontakt" aria-labelledby="contact-title">
+    <app-contact-section />
+  </section>
 }

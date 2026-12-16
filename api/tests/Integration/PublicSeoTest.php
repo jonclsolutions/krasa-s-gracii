@@ -106,8 +106,8 @@ class PublicSeoTest extends TestCase
      *   alternates and x-default (en); the root without a slash; the pages of the
      *   second application.
      * @input both apps on.
-     * @output loc /cs, /en, /cs/services, /en/faq, /cs/second/page; hreflang cs / en /
-     *   x-default → /en/faq; no /de/.
+     * @output loc /cs, /en, /cs/privacy-policy, /en/privacy-policy, /cs/second/page; hreflang cs / en /
+     *   x-default → /en/privacy-policy; no /de/.
      */
     public function test_sitemap_lists_the_public_pages_in_every_language(): void
     {
@@ -121,7 +121,7 @@ class PublicSeoTest extends TestCase
         $xml->registerXPathNamespace('x', 'http://www.w3.org/1999/xhtml');
         $locs = array_map('strval', $xml->xpath('//s:url/s:loc'));
 
-        foreach (['https://example.com/cs', 'https://example.com/en', 'https://example.com/cs/services', 'https://example.com/en/faq',
+        foreach (['https://example.com/cs', 'https://example.com/en', 'https://example.com/cs/privacy-policy', 'https://example.com/en/privacy-policy',
             'https://example.com/cs/second/page'] as $expected) {
             $this->assertContains($expected, $locs);
         }
@@ -129,13 +129,13 @@ class PublicSeoTest extends TestCase
             $this->assertStringNotContainsString('/de/', $loc);
         }
 
-        $faq = $xml->xpath("//s:url[s:loc='https://example.com/cs/faq']/x:link");
+        $links = $xml->xpath("//s:url[s:loc='https://example.com/cs/privacy-policy']/x:link");
         $alternates = [];
-        foreach ($faq as $link) {
+        foreach ($links as $link) {
             $alternates[(string) $link['hreflang']] = (string) $link['href'];
         }
-        $this->assertSame(['cs' => 'https://example.com/cs/faq', 'en' => 'https://example.com/en/faq',
-            'x-default' => 'https://example.com/en/faq'], $alternates);
+        $this->assertSame(['cs' => 'https://example.com/cs/privacy-policy', 'en' => 'https://example.com/en/privacy-policy',
+            'x-default' => 'https://example.com/en/privacy-policy'], $alternates);
     }
 
     /**
@@ -152,7 +152,7 @@ class PublicSeoTest extends TestCase
         });
 
         $content = $this->get('/sitemap.xml')->assertOk()->getContent();
-        $this->assertStringContainsString('<loc>https://example.com/cs/faq</loc>', $content);
+        $this->assertStringContainsString('<loc>https://example.com/cs/privacy-policy</loc>', $content);
         $this->assertStringNotContainsString('/second/', $content);
     }
 
@@ -160,9 +160,9 @@ class PublicSeoTest extends TestCase
      * @description A repository only in Czech has no language in its addresses: the proxy serves the
      *   home page itself, the sitemap lists every page once without hreflang, the maintenance page
      *   is disallowed under its own address; links of e-mails have no prefix either.
-     * @input core_pages.languages off; GET /, /sitemap.xml, /robots.txt; PublicUrl::to('/faq', 'cz').
-     * @output 404 without a redirect; loc /, /services, /faq, /second/page each once, no /cs and no
-     *   xhtml:link; 'Disallow: /maintenance'; https://example.com/faq.
+     * @input core_pages.languages off; GET /, /sitemap.xml, /robots.txt; PublicUrl::to('/privacy-policy', 'cz').
+     * @output 404 without a redirect; loc /, /privacy-policy, /second/page each once, no /cs and no
+     *   xhtml:link; 'Disallow: /maintenance'; https://example.com/privacy-policy.
      */
     public function test_addresses_of_a_repository_only_in_czech(): void
     {
@@ -172,7 +172,7 @@ class PublicSeoTest extends TestCase
         $this->assertFalse($this->get('/')->assertNotFound()->headers->has('Location'));
 
         $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
-        foreach (['/', '/services', '/faq', '/second/page'] as $path) {
+        foreach (['/', '/privacy-policy', '/second/page'] as $path) {
             $this->assertSame(1, substr_count($sitemap, "<loc>https://example.com{$path}</loc>"), $path);
         }
         $this->assertStringNotContainsString('/cs', $sitemap);
@@ -182,6 +182,6 @@ class PublicSeoTest extends TestCase
         $this->assertStringContainsString("Disallow: /maintenance\n", $robots);
         $this->assertStringNotContainsString('/*/', $robots);
 
-        $this->assertSame('https://example.com/faq', PublicUrl::to('/faq', 'cz'));
+        $this->assertSame('https://example.com/privacy-policy', PublicUrl::to('/privacy-policy', 'cz'));
     }
 }

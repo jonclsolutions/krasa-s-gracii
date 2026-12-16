@@ -1,0 +1,28 @@
+/**
+ * @file contact-section.component.ts
+ * @path src/app/apps/web/public/home/contact/contact-section.component.ts
+ * @project JS web-platform
+ * @author JS
+ * @created 2026
+ * @description Contact section: an invitation and the phone, e-mail and social networks of the company
+ *   profile. The website has no form - a visitor calls or writes, nothing about them is stored.
+ * @usage `<app-contact-section />` inside the section `#kontakt` of the home page.
+ * @dependencies BasePublicComponent (translations `contact`, company details, social links).
+ * @note The address is only in the footer (identification of the operator by law) - it is not a place
+ *   to visit. A detail the profile does not have is left out with its label.
+ */
+
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { BasePublicComponent } from '../../../../../public/base-public.component';
+
+@Component({
+  selector: 'app-contact-section',
+  standalone: true,
+  templateUrl: './contact-section.component.html',
+  styleUrls: ['../../shared-styles/theme.css', '../../../../../shared/styles/base.css', '../../shared-styles/section.css', './contact-section.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ContactSectionComponent extends BasePublicComponent {
+  protected readonly translationKey = 'contact';
+  protected override readonly loadSiteSettings = true;
+}

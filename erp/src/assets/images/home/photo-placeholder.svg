@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <!-- Placeholder of a portrait photo (4:5) until one is uploaded: admin → Texty webu → Média. -->
+  <rect width="1200" height="1500" fill="#f1e5e4"/>
+  <g fill="none" stroke="#7b2435" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round">
+    <circle cx="600" cy="620" r="170"/>
+    <path d="M280 1130c20-190 150-290 320-290s300 100 320 290"/>
+  </g>
+</svg>

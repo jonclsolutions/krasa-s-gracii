@@ -11,9 +11,10 @@
 
 # Web
 
-Veřejný web a jeho správa: úvod, služby, o nás, kontakt a FAQ; texty webu, FAQ a média. Web nemá
-žádný formulář a od návštěvníků nic neukládá – kontakt je telefon, e-mail a sociální sítě z
-firemního profilu. Je jen česky a nepoužívá cookies ani měření návštěvnosti. Obsluhuje kořen domény (`servesSiteRoot()`).
+Veřejný web Krása s grácií a jeho správa. Web je **jedna stránka** se sekcemi (úvod, o značce, služby,
+o mně, časté otázky, kontakt) a s menu, které vede na jejich kotvy. Nemá žádný formulář a od
+návštěvníků nic neukládá – kontakt je telefon, e-mail a sociální sítě z firemního profilu. Je jen
+česky a nepoužívá cookies ani měření návštěvnosti. Obsluhuje kořen domény (`servesSiteRoot()`).
 
 ## Kde je kód
 
@@ -28,9 +29,14 @@ firemního profilu. Je jen česky a nepoužívá cookies ani měření návště
 
 | Administrace (`/admin/web/…`) | Veřejně |
 |---|---|
-| `dashboard`, `welcome-page`, `edit-website` (texty, názvy stránek, FAQ, média) + `edit-website/editor` (vizuální editor), `logs` | `/home`, `/services`, `/about-us`, `/contact`, `/faq`, `/privacy-policy`, `/maintenance`, `/404` |
+| `dashboard`, `welcome-page`, `edit-website` (texty, názvy stránek, FAQ, média) + `edit-website/editor` (vizuální editor), `logs` | `/` (sekce `#o-znacce`, `#sluzby`, `#o-mne`, `#faq`, `#kontakt`), `/privacy-policy`, `/maintenance`, `/404` |
 
-Navigace veřejného webu: hlavička Domů · Služby · O nás · Kontakt, vedle ní FAQ.
+- **Sekce a kotvy** jsou na jednom místě: `public/home/home-sections.ts`. Čte je menu i stránka. Kotvy
+  jsou veřejné adresy (lidé je sdílejí) – neměň je bez důvodu.
+- **FAQ** se na stránce i v menu objeví, až když má aspoň jednu otázku. Stránka před vykreslením
+  čeká na FAQ a písmo, nejdéle 1,5 s (`home-ready.resolver.ts`), aby odkaz na kotvu dojel na správné místo.
+- **Menu** označuje sekci, kterou návštěvník čte (`HomeSectionsService.active`, `aria-current`).
+- `/home` přesměruje na `/` (vedou tam odkazy sdílených stránek, např. přihlášení).
 
 ## API, data, oprávnění
 
@@ -41,28 +47,14 @@ Navigace veřejného webu: hlavička Domů · Služby · O nás · Kontakt, vedl
   `web-set-maintenance-mode`, `web-edit-website-view` / `-update`, `web-welcome-page-view`.
 - Napojení na core (`WebApp`): údržba (`availability()`), retence logu, upozornění na chybějící
   texty, nástěnka, texty (`translationPermission()`, `contentMissing()`), média (`mediaSlots()`), sitemap.
-- **Snímek administrace na homepage** (`home.hero`) se ukládá **bezztrátově** (`'lossless' => true`:
-  WebP lossless na serveru, PNG při zmenšení v prohlížeči) v šířkách 800 / 1600 / 2720 px (2720 =
-  rámeček 1360 px na 2× displeji). Ztrátové WebP rozmazávalo drobný text snímků; fotky zůstávají
-  ztrátové (mnohem menší soubory). Nahrávej snímek aspoň 2720 px široký.
-- **O nás – čísla** (`/about-us`, varianta B 2026-12): viditelný nadpis `about_us.stats.heading`,
-  velká obrysová čísla (Poppins, `-webkit-text-stroke`, bez gradientu) na středu pod krátkou akcentovou linkou,
-  popisek pod nimi, tři sloupce i na telefonu; u spodního okraje tenké SVG vlny přes celou šířku
-  (dekorace `aria-hidden`, cesty počítá `AboutUsComponent.waves()`). Bez pásu s pozadím.
-- **FAQ** (`/faq`, 2026-12): jeden sloupec 720 px uprostřed (bez levého panelu s kontakty – ty jsou
-  ve footeru), pod hrdinou štítky kategorií, pod otázkami jen blok „Nenašli jste odpověď?“
-  (`faq.sidebar_title`) s hlavním tlačítkem na Kontakt (`faq.sidebar_cta`). Podtitulek `faq.hero_sub`
-  kontakt neopakuje; texty `sidebar_text` a `section_label` zrušené.
-- **Kontakt** (`/contact`): jeden sloupec s textem a údaji z firemního profilu (e-mail, telefon, adresa,
-  sociální sítě); nevyplněný údaj se nezobrazí.
-- **Ukázkové video na homepage** (`home.demo_video`): při přehrávání má vpravo nahoře tlačítko
-  „Zvětšit“ (na hover, na dotykových zařízeních stále) – video se otevře v lightboxu na 80 % šířky
-  obrazovky (telefony 96 %, nikdy vyšší než obrazovka), vpravo nahoře křížek, zavírá i Esc a klik
-  vedle videa. Stejný `<video>` se přesune do lightboxu a zpět, takže hraje dál; stránka se mezitím
-  neposouvá. Texty `sys_features.demo_video_expand` / `demo_video_close`.
+- **Fotky** (`home.intro`, `home.about_me`): dvě fotky na výšku 4 : 5, v šířkách 480 / 800 / 1200 px.
+  Dokud je klientka nenahraje, ukazuje se `assets/images/home/photo-placeholder.svg`.
+- **Kontakt**: telefon, e-mail a sociální sítě; nevyplněný údaj se nezobrazí. Adresa je jen v patičce.
+- **Patička** nese údaje podle § 435 občanského zákoníku: jméno, sídlo, IČO (z firemního profilu) a údaj
+  o zápisu v rejstříku (text `footer.register_text` v Textech webu).
 
 ## Další dokumenty
 
 - [content.md](content.md) – obsah webu (FAQ) v administraci
-- [design.md](design.md) – design veřejného webu (rozměry, barvy, typografie, pohyb)
+- [design.md](design.md) – vzhled veřejného webu (barvy, rozložení, přístupnost)
 - [docs/api/public-translations.md](../../api/public-translations.md) – texty veřejných stránek

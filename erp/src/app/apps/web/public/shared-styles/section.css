@@ -1,0 +1,75 @@
+/*
+    @file: section.css
+    @path: /src/app/apps/web/public/shared-styles/section.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Content column, headings and buttons shared by the sections of the home page.
+    @dependencies: apps/web/public/shared-styles/theme.css (tokens)
+*/
+
+/*
+    @module: Section content
+    @description: Centred content column, section heading and its lead paragraph.
+    @usage: .section-inner > h2.section-title + p.section-lead
+*/
+.section-inner {
+  width: 100%;
+  max-width: calc(var(--max-w) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section-title {
+  font-family: var(--ff);
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.section-lead {
+  max-width: var(--read-w);
+  margin-top: 16px;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+/*
+    @module: Buttons
+    @description: The main action (wine) and the secondary one (outline); at least 48 px high.
+    @usage: a.btn, a.btn.btn--secondary
+*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 28px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--ff);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .btn:hover { background: var(--accent-hover); }
+  .btn--secondary:hover { background: var(--surface-2); }
+}
