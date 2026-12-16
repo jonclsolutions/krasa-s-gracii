@@ -95,7 +95,7 @@ describe('WebTextEditorComponent', () => {
    *   the pages of the website and every language (a switched off one marked).
    * @input render
    * @output frame name, sandbox without forms / pop-ups, '/cs' loaded without `src` (replacing the
-   *   entry of the history); 13 pages; languages CZ, EN,
+   *   entry of the history); every page of the website; languages CZ, EN,
    *   DE (off, dashed); no notice of a switched off language for Czech
    */
   it('shows the website in the frame of the editor', fakeAsync(() => {
@@ -370,27 +370,6 @@ describe('WebTextEditorComponent', () => {
   }));
 
   /**
-   * @description The page "Lišta cookies a nabídka jazyka" is the last of the list: it opens the
-   *   home page with the query of the banners (in the language) and stays chosen after its scan.
-   * @input choose the last page; scan with its path
-   * @output frame /cs?jsw-editor=banners; the select keeps it (no "other page")
-   */
-  it('offers the cookie bar and the language offer as a page', fakeAsync(() => {
-    setup();
-    const el = fixture.nativeElement as HTMLElement;
-    const last = WEB_EDITOR_PAGES[WEB_EDITOR_PAGES.length - 1];
-    expect(last.labelKey).toBe('editor_page_banners');
-    view.goToPage(last.path);
-    expect(view.frameUrl).toBe('/cs?jsw-editor=banners');
-    fromPage({ type: 'scan', path: last.path, title: '', visible: ['cookie_consent.title'], missing: [], hidden: [] });
-    flush();
-    fixture.detectChanges();
-    expect(view.knownPage).toBeTrue();
-    expect(el.querySelectorAll('.te-page-select option').length).toBe(WEB_EDITOR_PAGES.length);
-    discardPeriodicTasks();
-  }));
-
-  /**
    * @description The preview switches between the desktop and a phone: the same frame (no reload,
    *   the edits stay) in a phone-wide box; the choice is remembered for the next opening.
    * @input desktop at first; click Mobil; edit; click Počítač; a new editor with 'mobile' stored
@@ -564,8 +543,7 @@ describe('WebTextEditorComponent', () => {
   }));
 
   /**
-   * @description A text of a shared part of the website (menu, footer, cookie bar, language
-   *   offer) carries a note that an edit changes every page; a text of one page does not.
+   * @description A text of a shared part of the website (menu, footer) carries a note that an edit changes every page; a text of one page does not.
    * @input select navigation.home; select faq.title
    * @output .te-shared with editor_shared_note; then none
    */
@@ -588,19 +566,17 @@ describe('WebTextEditorComponent', () => {
     flush();
     fixture.detectChanges();
     expect(el.querySelector('.te-shared')).toBeNull();
-    expect(view.isShared('cookie_consent.title')).toBeTrue();
+    expect(view.isShared('footer.copyright_text')).toBeTrue();
     expect(view.isShared('footer_extra.x')).toBeFalse();
     discardPeriodicTasks();
   }));
 
   /**
    * @description Another page of the list is shown inside the running website (no new load) once
-   *   it said `ready`; before that, for a new language and for the page of the banners the frame
-   *   is loaded again.
-   * @input goToPage('/faq') before ready; ready; goToPage('/contact'); the banners page;
-   *   goToPage('/services'); switchLang('en')
-   * @output loaded /cs/faq; then select null + navigate '/cs/contact' without a load; the
-   *   banners loaded; /cs/services loaded (leaving the banners); /en/services loaded
+   *   it said `ready`; before that and for a new language the frame is loaded again.
+   * @input goToPage('/faq') before ready; ready; goToPage('/contact'); switchLang('en')
+   * @output loaded /cs/faq; then select null + navigate '/cs/contact' without a load;
+   *   /en/contact loaded
    */
   it('changes pages inside the website without a new load', fakeAsync(() => {
     setup();
@@ -615,18 +591,9 @@ describe('WebTextEditorComponent', () => {
       { channel: TEXT_EDITOR_CHANNEL, type: 'select', key: null, reveal: false },
       { channel: TEXT_EDITOR_CHANNEL, type: 'navigate', url: '/cs/contact' },
     ]);
-    const banners = WEB_EDITOR_PAGES[WEB_EDITOR_PAGES.length - 1].path;
-    view.goToPage(banners);
-    expect(view.frameUrl).toBe('/cs?jsw-editor=banners');
-    expect(view.frameLoading).toBeTrue();
-    fromPage({ type: 'ready' });
-    view.goToPage('/services');
-    expect(view.frameUrl).toBe('/cs/services');
-    expect(view.frameLoading).toBeTrue();
-    fromPage({ type: 'ready' });
     view.switchLang('en');
     flush();
-    expect(view.frameUrl).toBe('/en/services');
+    expect(view.frameUrl).toBe('/en/contact');
     expect(view.frameLoading).toBeTrue();
     discardPeriodicTasks();
   }));

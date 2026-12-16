@@ -8,7 +8,9 @@
  * @created 2026
  * @description Feature tests of the optional core pages (config/core_pages.php, CorePages): a
  *   switched-off page has no API, no permissions and no page of the manual, without the languages
- *   only Czech exists, the dashboard does not link the missing page of the applications; and the
+ *   only Czech exists, the dashboard does not link the missing page of the applications; without the
+ *   cookies there are no consents, no cookie policy and no Google Analytics, without the terms no
+ *   terms and conditions; and the
  *   switches of the API and of the frontend are the same.
  * @dependencies
  * - Tests\TestCase (switches every page on); CorePagesWebApp (test application with its own
@@ -20,14 +22,23 @@ namespace Tests\Feature\Core;
 use App\Models\Core\CoreCalendarEvent;
 use App\Models\Core\CoreLog;
 use App\Models\Core\CorePermission;
+use App\Models\Core\CoreRetentionSetting;
+use App\Models\Legal\CookieConsent;
+use App\Models\Legal\DocumentSection;
+use App\Models\Legal\DocumentType;
+use App\Models\Legal\SiteSetting;
 use App\Support\Apps\AppAvailability;
 use App\Support\Apps\AppManifest;
 use App\Support\I18n\LanguageCatalog;
+use App\Support\Legal\LegalDocuments;
+use App\Support\Time\AppTime;
+use Database\Seeders\BaseDataSeeder;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
- * @description Switches calendar, apps and languages.
+ * @description Switches calendar, apps, languages, cookies and terms.
  */
 class CorePagesTest extends TestCase
 {
@@ -173,6 +184,109 @@ class CorePagesTest extends TestCase
         config(['core_pages.apps' => false]);
         $this->assertSame('/admin/pages-web', $link());
         $this->getJson('/api/core/apps/status')->assertOk();
+    }
+
+    /**
+     * @description Cookies off: the bar can store no consent, the dashboard and the retention do not
+     *   know them, the Google Analytics ID is neither sent to the website nor changed; consents stored
+     *   before still expire.
+     * @input Sysadmin; a company profile with a GA ID switched on; cookies on, then off; a save with
+     *   another GA ID; one stored consent.
+     * @output On: consent 204, metric and retention present, ID public. Off: 404, metric and retention
+     *   gone, ID null and the stored one untouched; with a stored consent the retention is back.
+     */
+    public function test_cookies_off(): void
+    {
+        $profile = ['company_name' => 'Firma', 'contact_email' => 'a@example.com', 'contact_phone' => '+420 111 222 333', 'address' => 'Praha', 'ico' => '1', 'dic' => 'CZ1', 'brand_tagline' => 'Slogan', 'brand_tagline_i18n' => ['cz' => 'Slogan']];
+        SiteSetting::create($profile + ['google_analytics_id' => 'G-ABC12345', 'hidden_fields' => []]);
+        $this->signIn($this->sysadmin());
+        $consent = ['consent_id' => '11111111-1111-4111-8111-111111111111', 'version' => 1, 'functional' => true, 'analytics' => false, 'marketing' => false];
+        $metrics = fn () => array_column($this->getJson('/api/core/dashboard/trends?module=core&range=1m')->assertOk()->json('data.metrics'), 'key');
+        $public = fn () => $this->getJson('/api/public/legal/config')->assertOk()->json('data.settings.google_analytics_id');
+        $this->postJson('/api/cookie-consents', $consent)->assertSuccessful();
+        CookieConsent::query()->delete();
+        $this->assertContains('cookie_consents', $metrics());
+        $this->assertArrayHasKey('cookie_consents', CoreRetentionSetting::defaults());
+        $this->assertSame('G-ABC12345', $public());
+
+        config(['core_pages.cookies' => false]);
+        $this->postJson('/api/cookie-consents', $consent)->assertNotFound();
+        $this->assertSame(0, CookieConsent::count());
+        $this->assertNotContains('cookie_consents', $metrics());
+        $this->assertArrayNotHasKey('cookie_consents', CoreRetentionSetting::defaults());
+        $this->assertNull($public());
+        $this->putJson('/api/legal/config/settings', $profile + ['google_analytics_id' => 'G-NEW00000', 'hidden_fields' => []])->assertOk();
+        $this->assertSame('G-ABC12345', SiteSetting::firstOrFail()->google_analytics_id);
+
+        CookieConsent::create($consent);
+        $this->assertArrayHasKey('cookie_consents', CoreRetentionSetting::defaults());
+    }
+
+    /**
+     * @description The legal documents of the switched-off parts do not exist - neither in the
+     *   administration nor for the visitors, also when a version was published before.
+     * @input Types gdpr, tos, cookies, each with a published version; terms and cookies on, then off.
+     * @output All three, then only gdpr; public/legal/tos and /cookies 404, /gdpr 200.
+     */
+    public function test_documents_of_the_parts_that_are_off(): void
+    {
+        foreach (['gdpr', 'tos', 'cookies'] as $slug) {
+            $type = DocumentType::create(['slug' => $slug, 'title' => strtoupper($slug)]);
+            DocumentSection::create(['document_type_id' => $type->id, 'position' => 1, 'lang' => 'cz', 'heading' => 'Úvod', 'content' => 'Text']);
+            LegalDocuments::publish($type->id, 'cz', AppTime::today(AppTime::displayZone()), null);
+        }
+        $this->signIn($this->sysadmin());
+        $slugs = fn () => array_column($this->getJson('/api/legal/document-types')->assertOk()->json('data'), 'slug');
+        $this->assertSame(['gdpr', 'tos', 'cookies'], $slugs());
+        $this->getJson('/api/public/legal/tos')->assertOk();
+
+        config(['core_pages.terms' => false, 'core_pages.cookies' => false]);
+        $this->assertSame(['gdpr'], $slugs());
+        $this->getJson('/api/public/legal/tos')->assertNotFound();
+        $this->getJson('/api/public/legal/cookies')->assertNotFound();
+        $this->getJson('/api/public/legal/gdpr')->assertOk();
+    }
+
+    /**
+     * @description The base data of a repository only in Czech without cookies and terms: the Czech
+     *   privacy policy is the only legal document; it can be published only after the operator fills in
+     *   what the company profile does not know.
+     * @input The three switches off; BaseDataSeeder twice; then the two placeholders written.
+     * @output Type gdpr with 8 Czech sections (once); publishing refused for the register entry and
+     *   the hosting; then published without any known placeholder left.
+     */
+    public function test_base_data_of_a_czech_website(): void
+    {
+        Storage::fake('public');
+        config(['core_pages.languages' => false, 'core_pages.terms' => false, 'core_pages.cookies' => false]);
+        $this->seed(BaseDataSeeder::class);
+        $this->seed(BaseDataSeeder::class);
+
+        $this->assertSame(['gdpr'], DocumentType::pluck('slug')->all());
+        $type = DocumentType::firstOrFail();
+        $this->assertSame(array_fill(0, 8, 'cz'), DocumentSection::pluck('lang')->all());
+        $today = AppTime::today(AppTime::displayZone());
+        $this->assertEqualsCanonicalizing(['Commercial register entry', 'Hosting provider'], LegalDocuments::unresolved(LegalDocuments::preview($type->id, 'cz', $today)));
+
+        DocumentSection::all()->each(fn (DocumentSection $section) => $section->update([
+            'content' => str_replace(['[Commercial register entry]', '[Hosting provider]'], ['zapsaná v živnostenském rejstříku', 'Hosting s.r.o.'], $section->content),
+        ]));
+        $version = LegalDocuments::publish($type->id, 'cz', $today, null);
+        $this->assertStringContainsString('Hosting s.r.o.', $version->sections[4]['content']);
+        $this->assertSame([], LegalDocuments::unresolved($version->sections));
+    }
+
+    /**
+     * @description The demo data leave out what the repository does not have.
+     * @input Calendar and cookies off; demo:core --days=7 in a local environment.
+     * @output '0 cookie consents, 0 calendar events'.
+     */
+    public function test_demo_data_without_the_parts_that_are_off(): void
+    {
+        $this->app['env'] = 'local';
+        config(['core_pages.calendar' => false, 'core_pages.cookies' => false]);
+        $this->artisan('demo:core', ['--days' => 7])->expectsOutputToContain('0 cookie consents, 0 calendar events')->assertSuccessful();
+        $this->assertSame(0, CookieConsent::count());
     }
 
     /**

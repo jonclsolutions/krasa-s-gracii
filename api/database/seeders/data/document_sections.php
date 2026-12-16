@@ -18,6 +18,7 @@
  *   only to a document type that has no sections at all - edited or translated documents are
  *   never touched. The public page shows them for every language without its own sections
  *   (DocumentSectionController fallback).
+ *   A repository only in Czech uses document_sections_cz.php instead.
  *   Structure: document type slug => list of [heading, content].
  */
 

@@ -28,6 +28,7 @@ import { LegalDocsService } from './legal-docs.service';
 import { APPS } from '../../apps/apps.registry';
 import { PublicArea, publicAreaOfUrl } from '../../public/public-area';
 import { isLocalizedPath, splitLanguagePrefix } from '../utils/language-url';
+import { hasCorePage } from '../../core/config/core-pages';
 
 /**
  * @description Viewport width (in px) at or below which ':hover' rules are
@@ -140,14 +141,17 @@ export class AppBootstrapService {
   }
 
   /**
-   * @description Warms the LegalDocsService cache for GDPR + TOS in the currently
+   * @description Warms the LegalDocsService cache for GDPR + TOS (where the repository has the
+   *   terms, see core-pages.ts) in the currently
    *   selected language only (not every language — that would be wasted bandwidth
    *   for languages the visitor may never pick). Intentionally not awaited by init().
    */
   private prefetchLegalDocs(): void {
     const lang = this.localizationService.getCurrentLanguage();
     this.legalDocsService.preload('gdpr', lang).catch(() => {});
-    this.legalDocsService.preload('tos', lang).catch(() => {});
+    if (hasCorePage('terms')) {
+      this.legalDocsService.preload('tos', lang).catch(() => {});
+    }
   }
 
   /**

@@ -11,12 +11,16 @@
  * Czech is `cz` in the translations and `cs` in a URL / hreflang; the language of a visitor is the
  * first language of the browser (Accept-Language, by weight) the area offers, otherwise English,
  * otherwise the first offered language.
+ * @note A repository only in Czech (config/core_pages.php `languages` off) has no language in its
+ *   addresses: path() returns them without a prefix.
  * @usage `PublicLanguage::urlCode('cz')` → 'cs'; `PublicLanguage::pick(['cz', 'en'], 'cs-CZ,cs;q=0.9')`
  *   → 'cz'; `PublicLanguage::path('/services', 'cz')` → '/cs/services'.
- * @dependencies none
+ * @dependencies CorePages
  */
 
 namespace App\Support\Seo;
+
+use App\Support\CorePages;
 
 final class PublicLanguage
 {
@@ -120,7 +124,7 @@ final class PublicLanguage
     }
 
     /**
-     * @description A public path with its language prefix.
+     * @description A public path with its language prefix (without one in a repository only in Czech).
      * @param string $path Path without a language (`/`, `/services`, `/shop/products/x`).
      * @param string $code Translation code.
      * @return string `/cs`, `/cs/services` (the root without a trailing slash, like the frontend).
@@ -128,6 +132,9 @@ final class PublicLanguage
     public static function path(string $path, string $code): string
     {
         $path = '/' . ltrim($path, '/');
+        if (!CorePages::enabled(CorePages::LANGUAGES)) {
+            return $path;
+        }
 
         return '/' . self::urlCode($code) . ($path === '/' ? '' : $path);
     }

@@ -10,6 +10,7 @@
 
 namespace App\Models\Legal;
 
+use App\Support\CorePages;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -83,13 +84,15 @@ class SiteSetting extends Model
     ];
 
     /**
-     * @description Whether a field of HIDEABLE_FIELDS is switched off.
+     * @description Whether a field of HIDEABLE_FIELDS is switched off - by the admin, or the Google
+     *   Analytics ID in a repository without cookies (config/core_pages.php).
      * @param string $field Field key (e.g. 'dic').
-     * @return bool True when the admin switched the field off.
+     * @return bool True when the field is switched off.
      */
     public function isFieldHidden(string $field): bool
     {
-        return in_array($field, $this->hidden_fields ?? [], true);
+        return in_array($field, $this->hidden_fields ?? [], true)
+            || ($field === 'google_analytics_id' && !CorePages::enabled(CorePages::COOKIES));
     }
 
     /**

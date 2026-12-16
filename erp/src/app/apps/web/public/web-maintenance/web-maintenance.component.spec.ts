@@ -20,8 +20,11 @@ import { Observable, of, throwError } from 'rxjs';
 import { WebMaintenanceComponent } from './web-maintenance.component';
 import { webMaintenanceGuard } from '../components/guards/web-maintenance.guard';
 import { PublicPageContext, createPublicPageContext, STUB_LANGUAGES } from '../../../../../testing/public-test-helpers';
+import { switchCorePage, useAllCorePages } from '../../../../../testing/core-pages';
 
 describe('WebMaintenanceComponent', () => {
+  useAllCorePages();
+
   let ctx: PublicPageContext;
   let router: Router;
 
@@ -113,6 +116,21 @@ describe('WebMaintenanceComponent', () => {
     const none = TestBed.createComponent(WebMaintenanceComponent);
     none.detectChanges();
     expect(none.nativeElement.querySelector('.mnt-lang')).toBeNull();
+  });
+
+  /**
+   * @description A repository only in Czech has no language switcher, whatever languages the API
+   *   answers.
+   * @input switch languages off; is_web_active false; two languages.
+   * @output heading, no .mnt-lang.
+   */
+  it('has no language switcher in a repository only in Czech', () => {
+    switchCorePage('languages', false);
+    ctx.publicData.getFresh.and.returnValue(of({ is_web_active: false }));
+    const fixture = TestBed.createComponent(WebMaintenanceComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('h1.mnt-heading')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.mnt-lang')).toBeNull();
   });
 
   /**

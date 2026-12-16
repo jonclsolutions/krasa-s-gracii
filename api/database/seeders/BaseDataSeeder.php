@@ -8,11 +8,13 @@
  * @description The data EVERY installation needs before the first login (local and production).
  *   Core part (data/):
  *   - the core permission keys (data/permissions.php),
- *   - the legal document types gdpr / tos / cookies (data/document_types.php),
+ *   - the legal document types gdpr / tos / cookies (data/document_types.php) - only those the
+ *     repository has (config/core_pages.php),
  *   - neutral placeholder company details (data/legal_site_settings.php) with a default logo -
  *     the public footer, contact page and FAQ render only when they exist,
  *   - English templates of the legal documents (data/document_sections.php) - privacy policy,
- *     terms of service, cookie policy - with placeholders to be replaced by the operator,
+ *     terms of service, cookie policy - with placeholders to be replaced by the operator; in a
+ *     repository only in Czech the Czech privacy policy instead (data/document_sections_cz.php),
  *   - the default logo and the flag of Czech (the built-in central language) on the public disk
  *     (storage/app/public is not in git).
  *   Then the base data of every registered application (AppManifest::baseDataSeeders() -
@@ -40,6 +42,7 @@ use App\Models\Legal\DocumentSection;
 use App\Models\Legal\DocumentType;
 use App\Models\Legal\SiteSetting;
 use App\Support\Apps\AppRegistry;
+use App\Support\CorePages;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -51,8 +54,8 @@ class BaseDataSeeder extends Seeder
     /** Stored path of the flag of Czech, the built-in central language (public disk, languages.json). */
     public const DEFAULT_FLAG_PATH = 'translation_images/core/czech-republic-default.png';
 
-    /** Language of the legal document templates. */
-    private const LEGAL_TEMPLATE_LANG = 'en';
+    /** Data file of the legal document templates => their language. */
+    private const LEGAL_TEMPLATES = ['document_sections' => 'en', 'document_sections_cz' => 'cz'];
 
     /**
      * @description Adds the missing base data.
@@ -118,12 +121,12 @@ class BaseDataSeeder extends Seeder
     }
 
     /**
-     * @description Adds the missing legal document types.
+     * @description Adds the missing legal document types the repository has (CorePages).
      * @return void
      */
     private function seedDocumentTypes(): void
     {
-        foreach ($this->data('document_types') as $type) {
+        foreach (array_filter($this->data('document_types'), fn (array $type) => CorePages::allowsDocument($type['slug'])) as $type) {
             DocumentType::firstOrCreate(['slug' => $type['slug']], ['title' => $type['title']]);
         }
     }
@@ -140,14 +143,20 @@ class BaseDataSeeder extends Seeder
     }
 
     /**
-     * @description Adds the English legal document templates to every document type without sections.
+     * @description Adds the legal document templates to every document type without sections: the
+     *   English ones, or the Czech ones in a repository only in Czech (config/core_pages.php) -
+     *   there only the Czech sections count, the others are not shown anywhere.
      * @return void
      */
     private function seedLegalDocuments(): void
     {
-        foreach ($this->data('document_sections') as $slug => $sections) {
+        $onlyCzech = !CorePages::enabled(CorePages::LANGUAGES);
+        $file = $onlyCzech ? 'document_sections_cz' : 'document_sections';
+        $lang = self::LEGAL_TEMPLATES[$file];
+
+        foreach ($this->data($file) as $slug => $sections) {
             $type = DocumentType::where('slug', $slug)->first();
-            if (!$type || DocumentSection::where('document_type_id', $type->id)->exists()) {
+            if (!$type || DocumentSection::where('document_type_id', $type->id)->when($onlyCzech, fn ($query) => $query->where('lang', $lang))->exists()) {
                 continue;
             }
             foreach (array_values($sections) as $index => [$heading, $content]) {
@@ -156,7 +165,7 @@ class BaseDataSeeder extends Seeder
                     'position'         => $index + 1,
                     'heading'          => $heading,
                     'content'          => $content,
-                    'lang'             => self::LEGAL_TEMPLATE_LANG,
+                    'lang'             => $lang,
                 ]);
             }
         }

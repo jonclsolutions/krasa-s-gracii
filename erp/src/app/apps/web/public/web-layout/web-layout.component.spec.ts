@@ -4,32 +4,36 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Unit tests of WebLayoutComponent: analytics initialised once with the layout and the parts of
- *   the layout rendered around the page.
+ * @description Unit tests of WebLayoutComponent: the parts of the layout around the page, no cookie
+ *   bar and no measuring.
  * @dependencies
- * - createPublicPageContext; AnalyticsService spy; header / footer / cookie banner rendered for real.
+ * - createPublicPageContext; SeoService spy; header / footer rendered for real.
  */
 
 import { TestBed } from '@angular/core/testing';
 
 import { WebLayoutComponent } from './web-layout.component';
-import { AnalyticsService } from '../../../../shared/services/analytics.service';
+import { SeoService } from '../../../../shared/services/seo.service';
 import { createPublicPageContext } from '../../../../../testing/public-test-helpers';
 
 describe('WebLayoutComponent', () => {
   /**
-   * @description Layout start initialises analytics (consent mode) and renders the header and the footer around the page.
+   * @description The layout starts the data for search engines and renders the header and the footer
+   *   around the page; the website asks for no consent and loads no Google script.
    * @input detectChanges().
-   * @output AnalyticsService.init once; app-public-header rendered.
+   * @output SeoService.init once; header, main and footer; no cookie bar; nothing in the dataLayer.
    */
-  it('initialises analytics and renders the header', () => {
-    const analytics = jasmine.createSpyObj('AnalyticsService', ['init']);
+  it('renders the header and the footer without a cookie bar', () => {
+    delete (window as any).dataLayer;
+    const seo = jasmine.createSpyObj('SeoService', ['init']);
     const ctx = createPublicPageContext();
-    TestBed.configureTestingModule({ imports: [WebLayoutComponent], providers: [...ctx.providers, { provide: AnalyticsService, useValue: analytics }] });
+    TestBed.configureTestingModule({ imports: [WebLayoutComponent], providers: [...ctx.providers, { provide: SeoService, useValue: seo }] });
     const fixture = TestBed.createComponent(WebLayoutComponent);
     fixture.detectChanges();
-    expect(analytics.init).toHaveBeenCalledTimes(1);
-    expect(fixture.nativeElement.querySelector('app-public-header')).not.toBeNull();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(seo.init).toHaveBeenCalledTimes(1);
+    expect(Array.from(el.children).map(child => child.tagName)).toEqual(['APP-PUBLIC-HEADER', 'MAIN', 'APP-PUBLIC-FOOTER']);
+    expect((window as any).dataLayer).toBeUndefined();
     fixture.destroy();
   });
 });

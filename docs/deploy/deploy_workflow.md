@@ -609,8 +609,6 @@ docker run --rm -e SITE_DOMAIN=example.com -e ACME_EMAIL=a@example.com \
   caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
 
-Po vydání: `curl -sI https://<domena>/cs/projects/login/x | grep -i x-robots` → `noindex, nofollow`.
-
 ---
 
 ## 17. Kontrola serveru – verify.sh

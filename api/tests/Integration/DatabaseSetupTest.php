@@ -382,7 +382,7 @@ class DatabaseSetupTest extends TestCase
      *   the default titles of the applications incl. web.not-found, none of the administration (its
      *   tab title is a text of the admin UI); types gdpr / tos / cookies; web active; placeholder
      *   company details (English, example.com, no analytics ID - the GA field switched off) with the
-     *   default logo; neutral page titles ("Company name", no brand); English legal templates
+     *   default logo; Czech page titles with the name of the website; English legal templates
      *   8 / 10 / 7 sections with placeholders; logo + flag on the public disk; no account.
      */
     public function test_base_data_seeder(): void
@@ -396,10 +396,10 @@ class DatabaseSetupTest extends TestCase
         $this->assertNull($company->google_analytics_id);
         $this->assertSame(['google_analytics_id'], $company->hidden_fields);
         $homeTitle = json_decode((string) DB::table('legal_page_titles')->where('area', 'web')->where('page_key', 'home')->value('title_i18n'), true);
-        $this->assertSame('Home | Company name', $homeTitle['en']);
+        $this->assertSame(['cz' => 'Úvod | Krása s grácií'], $homeTitle);
         $this->assertSame(0, DB::table('legal_page_titles')->where('title_i18n', 'like', '%JonclSolutions%')->count());
         $this->assertSame(BaseDataSeeder::DEFAULT_LOGO_PATH, $company->logo_path);
-        $this->assertSame('Your company tagline', $company->brand_tagline_i18n['en']);
+        $this->assertSame(['cz' => 'Your company tagline'], $company->brand_tagline_i18n);
         $counts = [];
         foreach (['gdpr', 'tos', 'cookies'] as $slug) {
             $sections = DocumentSection::where('document_type_id', DocumentType::where('slug', $slug)->value('id'))->orderBy('position')->get();

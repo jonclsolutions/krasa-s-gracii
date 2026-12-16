@@ -255,9 +255,9 @@ check_external() {
     section "External (https://$DOMAIN, as a visitor)"
     local base="https://$DOMAIN" code h location value
 
-    code="$(status_of "$base/cs")"
-    if [[ "$code" == "200" ]]; then report PASS external "$base/cs answers 200"
-    else report FAIL external "$base/cs answers $code"; return; fi
+    code="$(status_of "$base/")"
+    if [[ "$code" == "200" ]]; then report PASS external "$base/ answers 200"
+    else report FAIL external "$base/ answers $code"; return; fi
 
     if command -v openssl >/dev/null 2>&1; then
         local cert
@@ -285,7 +285,7 @@ check_external() {
     elif [[ "$code" =~ ^30[178]$ && "$location" == "https://$DOMAIN/"* ]]; then report PASS external "www.$DOMAIN redirects to $DOMAIN"
     else report FAIL external "www.$DOMAIN does not redirect to https://$DOMAIN ($code ${location:-})"; fi
 
-    h="$(headers "$base/cs")"
+    h="$(headers "$base/")"
     local name
     for name in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy; do
         if [[ -n "$(header_value "$h" "$name")" ]]; then report PASS external "header $name present"

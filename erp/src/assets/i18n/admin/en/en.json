@@ -401,7 +401,7 @@
 
     "account_panel_title": "Account",
     "language_switcher_title": "Administration language",
-    "account_panel_aria": "Open account, calendar and administration language",
+    "account_panel_aria": "Open the account and the settings of the administration",
 
     "loading_data": "Loading data…",
 
@@ -747,10 +747,12 @@
 "settings": {
   "page_title": "Company profile",
   "page_subtitle": "Company details, logo and tagline, social media and measuring",
+  "page_subtitle_only": "Company details, logo and tagline, social media",
   "tabs_label": "Parts of the company profile",
   "tab_company": "Company details",
   "tab_brand": "Brand",
   "tab_social": "Social media and measuring",
+  "tab_social_only": "Social media",
   "tab_unsaved_title": "Unsaved changes",
   "tab_missing_title": "Missing texts: {count}",
   "tabs_others_unsaved": "Another tab has unsaved changes",
@@ -770,7 +772,6 @@
   "company_card_title": "Company details",
   "brand_card_title": "Brand",
   "texts_group_title": "Tagline",
-  "social_tab_card_title": "Social media and measuring",
   "measuring_group_title": "Visitor measuring",
   "i18n_bar_label": "Language of the tagline:",
   "lang_missing_title": "Texts missing in this language: {count}",
@@ -849,7 +850,7 @@
   "core-external-links-create": "Create an external link",
   "core-external-links-update": "Edit an external link",
   "core-external-links-delete": "Delete / restore an external link from the trash",
-  "core-legal-documents-view": "View the legal documents of the web (GDPR, terms, cookies)",
+  "core-legal-documents-view": "View the legal documents of the web (e.g. the privacy policy)",
   "core-legal-documents-create": "Create a legal document section",
   "core-legal-documents-update": "Edit a legal document section",
   "core-legal-documents-delete": "Delete a legal document section",
@@ -1650,7 +1651,7 @@
   "security-events": {
     "explanation_title": "What it means",
     "retention_other_data_link": "Data retention",
-    "retention_other_data": "Other personal data (cookies, logs of the applications…) have their own retention in Legal documents →",
+    "retention_other_data": "Other personal data (e.g. logs of the applications) have their own retention in Legal documents →",
     "retention_impact_confirm": "Save and confirm with the password",
     "retention_impact_message": "After saving, the nightly clean-up deletes {count} records older than {days} days. Confirmed attacks ({attacks}) stay. Continue?",
     "retention_impact_title": "A shorter retention deletes records",
@@ -2606,8 +2607,8 @@
     "open_button": "Search…",
     "open_label": "Search the administration",
     "dialog_label": "Search of the administration",
-    "placeholder": "A page or a topic – e.g. languages, orders, password…",
-    "hint": "Finds the pages of the administration by name and keywords, and chapters of the manual. Look for records (orders, customers…) with the filter of their table.",
+    "placeholder": "A page or a topic – e.g. administrators, logs, password…",
+    "hint": "Finds the pages of the administration by name and keywords, and chapters of the manual. Look for records with the filter of their table.",
     "group_pages": "Pages",
     "group_help": "Manual",
     "searching": "Searching the manual…",

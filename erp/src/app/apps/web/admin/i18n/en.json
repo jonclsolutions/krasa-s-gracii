@@ -52,11 +52,8 @@
     "pt_page_web_contact": "Contact",
     "pt_page_web_faq": "FAQ",
     "pt_page_web_privacy_policy": "Privacy policy",
-    "pt_page_web_tos": "Terms of service",
-    "pt_page_web_cookies_policy": "Cookie policy",
     "pt_page_web_web_maintenance": "Website maintenance",
     "pt_page_web_not_found": "Page not found (404)",
-    "editor_page_banners": "Cookie bar and language offer",
     "page_title": "Website texts",
     "editor_key_labels": {
       "web_maintenance": "Website maintenance",
@@ -70,10 +67,6 @@
       "contact": "Contact",
       "not_found": "Page not found",
       "privacy_policy": "Privacy policy",
-      "tos": "Terms of service",
-      "cookie_consent": "Cookie bar",
-      "cookies_policy": "Cookie policy",
-      "language_suggestion": "Language offer",
       "sys_features": "System features",
       "tech_stack": "Technologies",
       "about": "About us",
@@ -83,10 +76,6 @@
       "packages": "Packages",
       "colab": "Collaboration",
       "consultation": "Consultation",
-      "cat_analytics": "Analytics cookies",
-      "cat_functional": "Functional cookies",
-      "cat_marketing": "Marketing cookies",
-      "cat_necessary": "Necessary cookies",
       "story_heading": "Story heading",
       "story_text": "Story text",
       "story_heading_2": "Story heading 2",
@@ -151,12 +140,52 @@
     "view-web": "[recommended: always on] Show the Web tab in the admin menu - without it the section cannot be opened",
     "web-set-maintenance-mode": "Switch the web to maintenance mode (closed to the public)",
     "web-edit-website-view": "View the management page of the public web texts",
-    "web-edit-website-update": "Edit the public web texts (translations, languages)",
+    "web-edit-website-update": "Edit the public web texts, page titles, FAQ and media",
     "web-welcome-page-view": "View the welcome page of the web section"
   },
   "notifications": {
     "kind_web_texts_missing": "Missing website texts",
     "kind_web_page_titles_missing": "Missing website page titles",
     "kind_web_faq_missing": "Missing FAQ translations"
+  },
+  "translation-editor": {
+    "tab_translations": "Texts",
+    "tab_missing_texts_title": "Missing texts: {count}",
+    "tab_missing_titles_title": "Missing page titles: {count}",
+    "footer_copyright_note": "The copyright text is among the texts under the key footer.copyright_text ({year} is replaced by the current year). Switched off, the line disappears from the footer.",
+    "footer_copyright_note_off": "The copyright is hidden in the footer. Its text stays among the texts but does not count as missing.",
+    "editor_leave_message": "Unsaved changes ({count}) will be lost. Save them first, or leave without saving.",
+    "editor_missing": "The text is missing.",
+    "editor_load_failed_note": "The texts could not be loaded – editing is not possible now. Try opening the editor again in a while.",
+    "discard_confirm_message": "Unsaved changes ({count}) will be discarded and the texts return to the last saved version. This cannot be undone.",
+    "no_missing_results": "Nothing is missing",
+    "missing_banner_text": "{count} texts are missing. Show the missing ones:",
+    "missing_banner_button_title": "Show only the missing texts",
+    "missing_translation_title": "Missing text",
+    "translations_not_found_message": "The texts do not exist yet. Empty keys are used.",
+    "translations_saved_message": "The texts were saved.",
+    "translations_load_failed_message": "The texts could not be loaded (server or connection). Nothing is edited or saved – try again in a while."
+  },
+  "page-titles": {
+    "pt_intro": "The text shown in the browser tab and as the heading in Google search results. Every page can have its own title.",
+    "pt_empty_hint": "Visitors see an empty title as “Cannot load text”. The recommended length is up to 60 characters.",
+    "pt_missing_lang_title": "Pages without a title: {count}",
+    "pt_missing_banner": "Missing page titles: {count}. Visitors see “Cannot load text” instead."
+  },
+  "edit-legal": {
+    "not_published": "Not published yet – visitors see “The document is being prepared” instead.",
+    "empty_no_sections": "The document has no section yet.",
+    "delete_confirm_message": "Delete the section “{heading}”? The following sections move up. The published versions stay unchanged.",
+    "placeholders_missing": "Brackets without a value – fill the value in the company profile, or replace the bracket in the text:",
+    "placeholders_link": "Open the company profile"
+  },
+  "settings": {
+    "missing_field_active": "Missing – visitors see “Cannot load text”."
+  },
+  "app-status": {
+    "modal_message_hint": "Empty field = the default text of the maintenance page. Visitors see your own text instead of it."
+  },
+  "dashboard": {
+    "attention_texts_missing": "Texts of the website are missing"
   }
 }

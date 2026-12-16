@@ -3,7 +3,7 @@
     "header": "Web",
     "section_title": "Co v této sekci najdete",
     "card_edit_website_title": "Texty webu",
-    "card_edit_website_desc": "Úprava textů, FAQ a médií veřejných stránek webu.",
+    "card_edit_website_desc": "Úprava textů, FAQ a fotek veřejných stránek webu.",
     "card_logs_title": "Logy webu",
     "card_logs_desc": "Auditní log akcí provedených ve webovém modulu."
   },
@@ -25,7 +25,7 @@
     "event_maintenance_status_changed": "Změna režimu údržby",
     "event_unauthorized_maintenance_toggle_attempt": "Neautorizovaný pokus o změnu údržby",
     "module_web": "Web (obecné)",
-    "module_translation_web": "Překlady webu"
+    "module_translation_web": "Texty webu"
   },
   "edit-website": {
     "tab_media": "Média",
@@ -52,11 +52,8 @@
     "pt_page_web_contact": "Kontakt",
     "pt_page_web_faq": "Často kladené otázky",
     "pt_page_web_privacy_policy": "Ochrana osobních údajů",
-    "pt_page_web_tos": "Obchodní podmínky",
-    "pt_page_web_cookies_policy": "Zásady cookies",
     "pt_page_web_web_maintenance": "Údržba webu",
     "pt_page_web_not_found": "Stránka nenalezena (404)",
-    "editor_page_banners": "Lišta cookies a nabídka jazyka",
     "page_title": "Texty webu",
     "editor_key_labels": {
       "web_maintenance": "Údržba webu",
@@ -70,10 +67,6 @@
       "contact": "Kontakt",
       "not_found": "Stránka nenalezena",
       "privacy_policy": "Ochrana osobních údajů",
-      "tos": "Obchodní podmínky",
-      "cookie_consent": "Lišta cookies",
-      "cookies_policy": "Zásady cookies",
-      "language_suggestion": "Nabídka jazyka",
       "sys_features": "Funkce systému",
       "tech_stack": "Technologie",
       "about": "O nás",
@@ -83,10 +76,6 @@
       "packages": "Balíčky",
       "colab": "Spolupráce",
       "consultation": "Konzultace",
-      "cat_analytics": "Analytické cookies",
-      "cat_functional": "Funkční cookies",
-      "cat_marketing": "Marketingové cookies",
-      "cat_necessary": "Nezbytné cookies",
       "story_heading": "Nadpis příběhu",
       "story_text": "Text příběhu",
       "story_heading_2": "Nadpis příběhu 2",
@@ -112,9 +101,9 @@
     "faq_question_count": "Otázky: {count}",
     "faq_move_to": "Přesunout do…",
     "language_label": "Jazyk",
-    "missing_badge_title": "Počet chybějících překladů",
-    "missing_field": "Chybí překlad – na webu se zobrazí „Cannot load text“.",
-    "missing_warning": "Chybějící překlady ({lang}): {count}. Na webu se místo nich zobrazí „Cannot load text“.",
+    "missing_badge_title": "Počet chybějících textů",
+    "missing_field": "Chybí text – na webu se zobrazí „Cannot load text“.",
+    "missing_warning": "Chybějící texty: {count}. Na webu se místo nich zobrazí „Cannot load text“.",
     "missing_warning_inactive": "Jazyk {lang} je vypnutý – návštěvníci ho nevidí. Chybějící překlady: {count}; doplňte je, než jazyk zapnete.",
     "missing_field_inactive": "Chybí překlad – doplňte ho, než jazyk zapnete.",
     "move_up": "Posunout výš",
@@ -151,12 +140,52 @@
     "view-web": "[doporučení: vždy zapnuto] Zobrazit záložku Web v menu administrace - bez tohoto práva se do sekce nelze dostat",
     "web-set-maintenance-mode": "Přepnout web do režimu údržby (nepřístupný pro veřejnost)",
     "web-edit-website-view": "Zobrazit stránku správy veřejných textů webu",
-    "web-edit-website-update": "Upravit veřejné texty webu (překlady, jazyky)",
+    "web-edit-website-update": "Upravit veřejné texty webu, názvy stránek, FAQ a média",
     "web-welcome-page-view": "Zobrazit uvítací stránku webové sekce"
   },
   "notifications": {
     "kind_web_texts_missing": "Chybějící texty webu",
     "kind_web_page_titles_missing": "Chybějící názvy stránek webu",
-    "kind_web_faq_missing": "Chybějící překlady FAQ"
+    "kind_web_faq_missing": "Chybějící texty FAQ"
+  },
+  "translation-editor": {
+    "tab_translations": "Texty",
+    "tab_missing_texts_title": "Chybějící texty: {count}",
+    "tab_missing_titles_title": "Chybějící názvy stránek: {count}",
+    "footer_copyright_note": "Text copyrightu je mezi texty pod klíčem footer.copyright_text ({year} se nahradí aktuálním rokem). Vypnutím řádek z patičky zmizí.",
+    "footer_copyright_note_off": "Copyright je v patičce skrytý. Jeho text zůstává mezi texty, ale nepočítá se jako chybějící.",
+    "editor_leave_message": "Neuložené změny ({count}) se ztratí. Nejdřív je uložte, nebo odejděte bez uložení.",
+    "editor_missing": "Text chybí.",
+    "editor_load_failed_note": "Texty se nepodařilo načíst – úpravy teď nejdou. Zkuste editor otevřít znovu za chvíli.",
+    "discard_confirm_message": "Neuložené změny ({count}) se zahodí a texty se vrátí na poslední uloženou verzi. Tento krok nejde vrátit.",
+    "no_missing_results": "Nic nechybí",
+    "missing_banner_text": "Chybí {count} textů. Zobrazit chybějící:",
+    "missing_banner_button_title": "Zobrazit jen chybějící texty",
+    "missing_translation_title": "Chybějící text",
+    "translations_not_found_message": "Texty ještě neexistují. Použity prázdné klíče.",
+    "translations_saved_message": "Texty byly uloženy.",
+    "translations_load_failed_message": "Texty se nepodařilo načíst (server nebo připojení). Nic se neupravuje ani neukládá – zkuste to znovu za chvíli."
+  },
+  "page-titles": {
+    "pt_intro": "Text, který se zobrazí v záložce prohlížeče a jako nadpis ve výsledcích vyhledávání Google. Každou stránku můžete pojmenovat zvlášť.",
+    "pt_empty_hint": "Prázdný název se návštěvníkům ukáže jako „Cannot load text“. Doporučená délka je do 60 znaků.",
+    "pt_missing_lang_title": "Stránky bez názvu: {count}",
+    "pt_missing_banner": "Chybějící názvy stránek: {count}. Návštěvníci místo nich uvidí „Cannot load text“."
+  },
+  "edit-legal": {
+    "not_published": "Zatím nevydáno – návštěvníci místo dokumentu uvidí „Dokument se připravuje“.",
+    "empty_no_sections": "Dokument zatím nemá žádnou sekci.",
+    "delete_confirm_message": "Smazat sekci „{heading}“? Další sekce se posunou. Vydané verze zůstanou beze změny.",
+    "placeholders_missing": "Závorky bez hodnoty – doplňte údaj ve firemním profilu, nebo závorku přepište přímo v textu:",
+    "placeholders_link": "Otevřít firemní profil"
+  },
+  "settings": {
+    "missing_field_active": "Chybí – návštěvníci uvidí „Cannot load text“."
+  },
+  "app-status": {
+    "modal_message_hint": "Prázdné pole = výchozí text stránky údržby. Vlastní text uvidí návštěvníci místo něj."
+  },
+  "dashboard": {
+    "attention_texts_missing": "Chybí texty webu"
   }
 }

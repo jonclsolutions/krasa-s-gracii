@@ -19,6 +19,7 @@ import { PageEmbed, PublicEmbedsService } from './public-embeds.service';
 import { of } from 'rxjs';
 import { createPublicPageContext } from '../../../testing/public-test-helpers';
 import { environment } from '../../../environments/environment';
+import { useAllCorePages } from '../../../testing/core-pages';
 
 const API = environment.base_api_url;
 
@@ -64,6 +65,8 @@ describe('PublicEmbedsService', () => {
 });
 
 describe('PageEmbedsComponent', () => {
+  useAllCorePages();
+
   /**
    * @description The parts of the page in order with the language of the page; a title in that
    *   language, else Czech, else the key; another page none; no page none; a change of the

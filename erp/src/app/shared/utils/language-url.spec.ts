@@ -14,8 +14,11 @@
 import {
   isLocalizedPath, languageOfUrlCode, splitLanguagePrefix, stripLanguagePrefix, urlCodeOfLanguage, withLanguagePrefix
 } from './language-url';
+import { switchCorePage, useAllCorePages } from '../../../testing/core-pages';
 
 describe('language-url', () => {
+  useAllCorePages();
+
   /**
    * @description Czech is `cs` in the URL and `cz` in the translations; `cz` in a URL is accepted;
    *   other codes are the same, lower case.
@@ -69,5 +72,20 @@ describe('language-url', () => {
     expect(withLanguagePrefix('shop/cart', 'en')).toBe('/en/shop/cart');
     expect(withLanguagePrefix('/admin/web', 'cz')).toBe('/admin/web');
     expect(withLanguagePrefix('/faq', '')).toBe('/faq');
+  });
+
+  /**
+   * @description A repository only in Czech has no language in its addresses: none is added and a
+   *   segment that looks like one is an ordinary (unknown) address.
+   * @input Switch languages off; (/services, cz), (faq, cz), (/, cz); /cs/services?x=1, cs.
+   * @output /services, /faq, /; language null with the whole URL.
+   */
+  it('leaves the addresses without a language in a repository only in Czech', () => {
+    switchCorePage('languages', false);
+    expect(withLanguagePrefix('/services', 'cz')).toBe('/services');
+    expect(withLanguagePrefix('faq', 'cz')).toBe('/faq');
+    expect(withLanguagePrefix('/', 'cz')).toBe('/');
+    expect(splitLanguagePrefix('/cs/services?x=1')).toEqual({ language: null, path: '/cs/services?x=1' });
+    expect(splitLanguagePrefix('cs')).toEqual({ language: null, path: '/cs' });
   });
 });

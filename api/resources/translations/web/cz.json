@@ -3,8 +3,7 @@
         "heading": "Vylepšujeme systém",
         "text": "Právě probíhá plánovaná údržba, abychom vám mohli nabídnout ještě lepší zážitek.",
         "sub_text": "Zkuste to prosím za chvíli znovu.",
-        "admin_login": "Přihlášení administrátora",
-        "language": "Jazyk"
+        "admin_login": "Přihlášení administrátora"
     },
     "faq": {
         "header_1": "Často kladené otázky",
@@ -30,13 +29,10 @@
         "ico_label": "IČO",
         "dic_label": "DIČ",
         "contact_header": "Kontakt",
-        "copyright_text": "© {year} Všechna práva vyhrazena.",
-        "language_label": "Jazyk"
+        "copyright_text": "© {year} Všechna práva vyhrazena."
     },
     "legal": {
-        "privacy_policy": "Zásady ochrany osobních údajů",
-        "terms_of_service": "Obchodní podmínky",
-        "cookies_policy": "Zásady cookies"
+        "privacy_policy": "Zásady ochrany osobních údajů"
     },
     "services": {
         "header_1_text": "Vývoj softwaru na míru",
@@ -481,59 +477,5 @@
         "effective_from_text": "Tyto zásady jsou účinné od {date}.",
         "fallback_text": "Tento dokument zatím není k dispozici ve vašem jazyce. Zobrazujeme jeho znění v jazyce {lang}.",
         "unpublished_text": "Dokument se připravuje. Zkuste to prosím později."
-    },
-    "tos": {
-        "header_main": "Obchodní podmínky",
-        "last_update_text": "Poslední aktualizace:",
-        "more_info_text": "Více informací naleznete v",
-        "more_info_link_text": "Zásadách ochrany osobních údajů",
-        "effective_from_text": "Tyto podmínky jsou účinné od {date}.",
-        "fallback_text": "Tento dokument zatím není k dispozici ve vašem jazyce. Zobrazujeme jeho znění v jazyce {lang}.",
-        "unpublished_text": "Dokument se připravuje. Zkuste to prosím později."
-    },
-    "cookie_consent": {
-        "aria_label": "Nastavení souhlasu s cookies",
-        "title": "Používáme cookies",
-        "description": "Používáme cookies pro zajištění funkčnosti webu a s vaším souhlasem i pro analytické a marketingové účely. Podrobnosti najdete v našich zásadách používání cookies.",
-        "policy_link": "Zásady cookies",
-        "btn_settings": "Nastavení",
-        "btn_necessary_only": "Jen nezbytné",
-        "btn_accept_all": "Přijmout vše",
-        "btn_back": "Zpět",
-        "btn_save_settings": "Uložit nastavení",
-        "settings_title": "Nastavení souhlasu s cookies",
-        "settings_desc": "Vyberte, které kategorie cookies chcete povolit. Nezbytné cookies nelze vypnout, protože bez nich by web nefungoval správně.",
-        "cat_necessary": {
-            "label": "Nezbytné",
-            "desc": "Nutné pro základní fungování webu (např. zvolený jazyk a vaše volba cookies). Bez těchto cookies web nemůže správně fungovat."
-        },
-        "cat_functional": {
-            "label": "Funkční",
-            "desc": "Umožňují doplňkové funkce webu a pohodlnější prohlížení. Zvolený jazyk webu se ukládá vždy – patří k nezbytným."
-        },
-        "cat_analytics": {
-            "label": "Analytické",
-            "desc": "Pomáhají nám pochopit, jak návštěvníci web používají, abychom ho mohli postupně vylepšovat (např. Google Analytics)."
-        },
-        "cat_marketing": {
-            "label": "Marketingové",
-            "desc": "Používají se k zobrazování relevantnější reklamy na základě vašeho zájmu, a to i na jiných webech."
-        }
-    },
-    "cookies_policy": {
-        "header_main": "Zásady používání cookies",
-        "last_update_text": "Poslední aktualizace:",
-        "change_settings_text": "Svůj souhlas s jednotlivými kategoriemi cookies můžete kdykoli změnit přes",
-        "change_settings_link_text": "nastavení cookies",
-        "more_info_text": "Podrobnosti o zpracování osobních údajů najdete v našich",
-        "more_info_link_text": "zásadách ochrany osobních údajů",
-        "effective_from_text": "Tyto zásady jsou účinné od {date}.",
-        "fallback_text": "Tento dokument zatím není k dispozici ve vašem jazyce. Zobrazujeme jeho znění v jazyce {lang}.",
-        "unpublished_text": "Dokument se připravuje. Zkuste to prosím později."
-    },
-    "language_suggestion": {
-        "text": "Tato stránka je dostupná i v češtině.",
-        "action": "Přepnout do češtiny",
-        "dismiss": "Zavřít"
     }
 }

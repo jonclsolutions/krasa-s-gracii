@@ -22,8 +22,11 @@ import { SeoService } from './seo.service';
 import { SEO_NOINDEX_DATA } from '../utils/seo-route-data';
 import { PublicDataService } from './public-data.service';
 import { LocalizationService } from './localization.service';
+import { useAllCorePages } from '../../../testing/core-pages';
 
 describe('SeoService', () => {
+  useAllCorePages();
+
   let settings$: BehaviorSubject<any>;
   let lang$: BehaviorSubject<string>;
   let languages$: BehaviorSubject<any[]>;

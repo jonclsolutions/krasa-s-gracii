@@ -165,9 +165,9 @@ Route::get('public/embeds/{module}', [CoreEmbedController::class, 'publicIndex']
 
 // Cookie consent record (GDPR Art. 7(1), VT-12) - anonymous (random consent id, no IP / user
 // agent stored); sent by the cookie bar on every decision. Not behind web.active: the bar is
-// also shown by the e-shop.
+// also shown by the e-shop. 404 in a repository without cookies (config/core_pages.php).
 Route::post('cookie-consents', [CookieConsentController::class, 'store'])
-    ->middleware('throttle:20,1,cookie-consent');
+    ->middleware(['core.page:cookies', 'throttle:20,1,cookie-consent']);
 
 /*
 |--------------------------------------------------------------------------

@@ -12,7 +12,11 @@
  *   - calendar:  Core → Kalendář (agenda and the personal events),
  *   - apps:      Core → Aplikace (the status and the maintenance switch stay on the dashboards),
  *   - languages: Core → Jazyky; false = everything is only in Czech - no other language of the
- *     public pages, no window "Jazyky" of the texts and no language switch of the administration.
+ *     public pages (their addresses have no language prefix: /sluzby, not /cs/sluzby), no window
+ *     "Jazyky" of the texts and no language switch of the administration,
+ *   - cookies:   the cookie bar with the records of the consents, the cookie policy and Google
+ *     Analytics of the company profile; false = the website must set no cookie that needs a consent,
+ *   - terms:     the terms and conditions among the legal documents.
  * @note A choice of the REPOSITORY, not of one server (no .env): the frontend is built with the same
  *   values - change both files together, erp/src/app/core/config/core-pages.ts (CorePagesTest
  *   compares them).
@@ -20,7 +24,9 @@
  */
 
 return [
-    'calendar'  => true,
-    'apps'      => true,
-    'languages' => true,
+    'calendar'  => false,
+    'apps'      => false,
+    'languages' => false,
+    'cookies'   => false,
+    'terms'     => false,
 ];

@@ -9,6 +9,8 @@
  *   media and measuring (social
  *   links with their order, Google Analytics ID). The tab is in the address (`?tab=brand`,
  *   `?tab=social`; the company details without it).
+ * @note Without cookies in the repository (CORE_PAGES.cookies off) there is no Google Analytics: its
+ *   field is not shown and the last tab is only Social media.
  * @note Every tab has one Save button in the sticky header of its card; it saves only that tab.
  *   The unsaved edits of the other tabs stay in the form (the body of the company details is
  *   "stored values + this tab", settings-form.ts). A tab with unsaved edits has an amber dot.
@@ -48,6 +50,7 @@ import { catchError, map } from 'rxjs/operators';
 import { StickyBarDirective } from '../../../shared/directives/sticky-bar.directive';
 import * as Core from '../../../shared/imports/core-providers';
 import { BaseDataComponent } from '../../components/base-data/base-data.component';
+import { hasCorePage } from '../../../core/config/core-pages';
 import { ConfirmDialogService } from '../../../core/services/confirm-dialog.service';
 import { ResourceCacheService } from '../../../core/services/resource-cache.service';
 import { environment } from '../../../../environments/environment';
@@ -138,6 +141,9 @@ export class SettingsComponent extends BaseDataComponent<any> implements OnInit,
   public override t(key: string): string {
     return this.i18n.getValue(`settings.${key}`);
   }
+
+  /** The repository has cookies - the Google Analytics ID is offered. */
+  readonly hasMeasuring = hasCorePage('cookies');
 
   /** Open tab - from the address. */
   activeTab: SettingsTab = 'company';
@@ -230,7 +236,7 @@ export class SettingsComponent extends BaseDataComponent<any> implements OnInit,
       const titles = [dirty ? this.t('tab_unsaved_title') : '', count ? this.t('tab_missing_title').replace('{count}', String(count)) : ''];
       return {
         value: tab,
-        label: this.t(`tab_${tab}`),
+        label: this.tabLabel(tab),
         icon: TAB_ICONS[tab],
         dot: dirty,
         count: count || null,
@@ -297,7 +303,7 @@ export class SettingsComponent extends BaseDataComponent<any> implements OnInit,
     if (!tabs.length) return true;
     return this.confirmDialog.open(
       this.t('leave_confirm_title'),
-      this.t('leave_confirm_message').replace('{tabs}', tabs.map(tab => this.t(`tab_${tab}`)).join(', ')),
+      this.t('leave_confirm_message').replace('{tabs}', tabs.map(tab => this.tabLabel(tab)).join(', ')),
       { confirm: this.t('leave_confirm_button'), cancel: this.t('leave_stay_button') },
     );
   }
@@ -538,6 +544,14 @@ export class SettingsComponent extends BaseDataComponent<any> implements OnInit,
     return this.languages.find(l => l.code === code)?.name ?? code.toUpperCase();
   }
 
+  /**
+   * @description Name of a tab (the social tab without measuring has its own).
+   * @param tab Tab.
+   */
+  tabLabel(tab: SettingsTab): string {
+    return this.t(tab === 'social' && !this.hasMeasuring ? 'tab_social_only' : `tab_${tab}`);
+  }
+
   // ── Optional fields ────────────────────────────────────────────
 
   /**
@@ -617,7 +631,7 @@ export class SettingsComponent extends BaseDataComponent<any> implements OnInit,
       if (missing.length) {
         this.alertDialogService.open(
           this.t('validation_required_title'),
-          this.t('validation_other_tab_message').replace('{tab}', this.t(`tab_${other}`)).replace('{fields}', missing.join(', ')),
+          this.t('validation_other_tab_message').replace('{tab}', this.tabLabel(other)).replace('{fields}', missing.join(', ')),
           'warning',
         );
         return false;

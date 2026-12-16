@@ -23,6 +23,7 @@ import { BehaviorSubject } from 'rxjs';
 import { LanguageUrlSerializer } from './language-url-serializer';
 import { LanguageRoutingService } from './language-routing.service';
 import { LocalizationService } from './localization.service';
+import { switchCorePage, useAllCorePages } from '../../../testing/core-pages';
 
 /** Routed dummy page with one link (its href shows the serialized URL). */
 @Component({ standalone: true, imports: [RouterLink], template: '<a routerLink="/faq">FAQ</a>' })
@@ -45,6 +46,8 @@ function localizationStub(initial = 'cz') {
 }
 
 describe('LanguageUrlSerializer', () => {
+  useAllCorePages();
+
   let localization: ReturnType<typeof localizationStub>;
   let router: Router;
   let location: Location;
@@ -93,6 +96,28 @@ describe('LanguageUrlSerializer', () => {
     expect(serializer.serialize(serializer.parse('/'))).toBe('/en');
     expect(serializer.serialize(serializer.parse('/admin/web'))).toBe('/admin/web');
   });
+
+  /**
+   * @description A repository only in Czech: the addresses have no language - the address bar and the
+   *   links show the path alone and `<html lang>` is Czech.
+   * @input switch languages off; navigate '/faq', '/'.
+   * @output '/faq' + link href '/faq'; '/' ; lang cs.
+   */
+  it('writes no language in a repository only in Czech', fakeAsync(() => {
+    switchCorePage('languages', false);
+    setup();
+    TestBed.inject(LanguageRoutingService).init();
+    const fixture = TestBed.createComponent(PageComponent);
+    router.navigateByUrl('/faq');
+    tick();
+    fixture.detectChanges();
+    expect(location.path()).toBe('/faq');
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe('/faq');
+    router.navigateByUrl('/');
+    tick();
+    expect(router.url).toBe('/');
+    expect(document.documentElement.lang).toBe('cs');
+  }));
 
   /**
    * @description Address bar: a prefixed URL stays and its language becomes current; an old URL

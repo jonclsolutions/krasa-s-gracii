@@ -136,14 +136,12 @@ Data žijí ve volume Dockeru `<app>_db-data` – `./dev.sh stop` / `down` je za
 - **Základní data** (`BaseDataSeeder`, každá instalace): oprávnění, chráněná role `sysadmin`
   se všemi oprávněními, názvy stránek, typy právních dokumentů, výchozí nastavení webu,
   **zástupné firemní údaje** („Company name Ltd.“, info@example.com – potřebuje je patička,
-  kontaktní stránka a FAQ) s neutrálním výchozím logem, **anglické šablony právních dokumentů**
-  (zásady ochrany osobních údajů, obchodní podmínky, zásady cookies – zástupné texty jako
-  `[Company name]`, `[Contact e-mail]`) a výchozí
-  soubory, na které odkazují (logo, vlajka vestavěného jazyka – `storage/` není v gitu). Běží při každém `./dev.sh up` a každém vydání
-  (`db:seed --force`) a jen přidává, co chybí (podle kódu – způsob dopravy smazaný v administraci
-  zůstane smazaný). **Před spuštěním naostro:** vyplň v administraci firemní údaje a nahraď
-  zástupné texty právních dokumentů (a nech texty zkontrolovat); vyplň bankovní údaje / klíče brány
-  platebních metod, které chceš nabízet, a zapni je.
+  kontaktní stránka a FAQ) s neutrálním výchozím logem, **české znění ochrany
+  osobních údajů** jako nevydaný koncept (`data/document_sections_cz.php`; zástupné texty jako
+  `[Company name]`, `[Contact e-mail]` se doplní z firemního profilu) a výchozí soubory, na které odkazují (logo, vlajka vestavěného jazyka – `storage/` není v gitu). Běží při každém `./dev.sh up` a každém vydání
+  (`db:seed --force`) a jen přidává, co chybí. **Před spuštěním naostro:** vyplň v administraci firemní
+  údaje, v dokumentu ochrany osobních údajů přepiš `[Commercial register entry]` a
+  `[Hosting provider]`, nech text zkontrolovat a vydej ho (Core → Právní dokumenty).
 - **Vývojová data** (`DevelopmentSeeder`, jen `APP_ENV=local`): viz níže.
 - Všechny seedery jen **přidávají, co chybí** – upravené texty, změněná hesla a upravené role zůstanou.
 - Nespouštěj `php artisan migrate:fresh` / `db:wipe` na databázi s daty, která potřebuješ.
@@ -167,7 +165,7 @@ S `APP_ENV=local` seedery vytvoří:
 
 ### Ukázková data
 
-Pro vizuální kontrolu administrace (nástěnka, logy, bezpečnostní monitoring, kalendář) naplní
+Pro vizuální kontrolu administrace (nástěnka, logy, bezpečnostní monitoring) naplní
 core realistickými daty za posledních 180 dní:
 
 ```bash
@@ -180,8 +178,6 @@ core realistickými daty za posledních 180 dní:
 |---|---|
 | řádky systémového logu: přihlášení existujících účtů, neúspěšná přihlášení (s vlnou před dvěma týdny), změny, odmítnuté akce, exporty, chyby | popis začíná `[demo] ` |
 | bezpečnostní události s jejich požadavky (nejnovější čekají na posouzení) | `"demo": true` v kontextu |
-| souhlasy s cookies (anonymní, ~60 % s analytikou) | id začíná `de300000-` |
-| 6 osobních událostí kalendáře testovacího účtu | název začíná `[demo] ` |
 
 Nezakládá žádné účty, role, oprávnění, nastavení ani právní dokumenty. Adresy jsou z rozsahů
 vyhrazených pro dokumentaci (198.51.100.0/24, 203.0.113.0/24). Mimo `APP_ENV=local` se příkaz

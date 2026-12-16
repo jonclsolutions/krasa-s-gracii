@@ -22,12 +22,14 @@
   - `security:update-ip-database` (04:20, dokud chybí, jinak 6. den v měsíci) – lokální databáze
     DB-IP Lite sítě IP adresy; žádná IP adresa neopustí server
     ([docs/deploy/security_monitoring.md](deploy/security_monitoring.md));
-  - `retention:purge` (03:45) – záznamy souhlasu s cookies (3 roky) a auditní logy (2 roky):
+  - `retention:purge` (03:45) – auditní logy (2 roky):
     záznamy nezměněné déle než jejich lhůta se definitivně smažou i s přílohami a soubory, i z koše.
     Lhůty (nebo „vypnuto“) a okamžitý běh: administrace → Core →
     Nastavení → Retence dat.
-- Rozhodnutí o souhlasu s cookies se ukládají na serveru jako doklad souhlasu
-  (`legal_cookie_consents`: náhodné id souhlasu, verze, kategorie, čas – žádná IP adresa).
+- **Veřejný web neukládá do prohlížeče nic** (žádné cookies, localStorage) a nenačítá nic z cizích
+  serverů; proto nemá lištu cookies ani záznamy souhlasů (přepínač `cookies` v
+  `api/config/core_pages.php`). Cookies používá jen přihlášení do administrace, Cloudflare Turnstile
+  jen přihlašovací stránka. CSP nepovoluje žádnou adresu Googlu.
 - Produkce vždy běží s vypnutým `APP_DEBUG` a session cookie jen přes HTTPS, ať `.env` říká cokoli
   (`AppServiceProvider::enforceProductionSafety`); `deploy.sh check` takový `.env` odmítne před
   každým vydáním.

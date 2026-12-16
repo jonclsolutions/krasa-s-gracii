@@ -109,7 +109,7 @@ záznamu zůstane jen aktuální měsíc.
 | `security` | `denied` | odmítnuté akce (`…_denied`) | `core-logs-view` | up_bad |
 | `security` | `errors` | `AuditLog::ERROR_EVENTS` v logu core | `core-logs-view` | up_bad |
 | `people` | `accounts` | nové účty (`users.created_at`), `total` = všechny účty | `core-administrators-view` | neutral |
-| `people` | `cookie_consents` | nové souhlasy s cookies (anonymní záznamy), `ratio` = podíl s povolenou analytikou | `core-legal-config-view` | neutral |
+| `people` | `cookie_consents` | (jen se zapnutým přepínačem `cookies`) nové souhlasy s cookies (anonymní záznamy), `ratio` = podíl s povolenou analytikou | `core-legal-config-view` | neutral |
 
 Filtr `log_module` (oblast logu) mají jen `changes`, `log_entries`, `denied` a `errors`, tedy
 metriky, jejichž řádky jsou z více oblastí. Přihlášení jsou vždy oblast `Auth` a exporty vždy
@@ -180,7 +180,7 @@ Pro vizuální kontrolu na **lokální** instalaci (`APP_ENV=local`, jinde pří
 
 | Příkaz | Co zapíše | Značka (pro `--remove`) |
 |---|---|---|
-| `php artisan demo:core` | log core, bezpečnostní události, souhlasy s cookies, kalendář | `[demo] `, `"demo": true`, `de300000-` |
+| `php artisan demo:core` | log core, bezpečnostní události | `[demo] `, `"demo": true`, `de300000-` |
 | `php artisan demo:web` | log webu | popis `[demo] ` |
 
 Všechny mají `--days=180` (7–365) a `--remove`; nový běh nejdřív smaže data předchozího.

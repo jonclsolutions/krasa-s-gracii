@@ -6,13 +6,13 @@
     @created: 2026
     @description: Template of the company profile (route core/settings) in three tabs: Company
         details, Brand (logo, tagline per language), Social media and
-        measuring (social links, Google Analytics). Every tab is one card whose sticky header holds
+        measuring (social links, Google Analytics - only where the repository has cookies). Every tab is one card whose sticky header holds
         its Save button; a tab with unsaved edits has an amber dot. The administration has no
         editable page titles (its tab title is a text of the admin UI).
 -->
 
 <div class="ws-container">
-  <app-page-header [title]="strings.page_title" [subtitle]="strings.page_subtitle" [helpChapter]="'tab-' + activeTab"></app-page-header>
+  <app-page-header [title]="strings.page_title" [subtitle]="hasMeasuring ? strings.page_subtitle : strings.page_subtitle_only" [helpChapter]="'tab-' + activeTab"></app-page-header>
 
   <!-- Page tabs (the tab is in the address, ?tab=brand / ?tab=social); on a phone a drop-down whose
        trigger says when another tab has unsaved edits (as the parts of the text editors). -->
@@ -262,7 +262,7 @@
 
         <!-- ── Social media and measuring ─────────────────────────── -->
         @case ('social') {
-          <ng-container *ngTemplateOutlet="cardHeader; context: { tab: 'social', title: strings.social_tab_card_title }"></ng-container>
+          <ng-container *ngTemplateOutlet="cardHeader; context: { tab: 'social', title: tabLabel('social') }"></ng-container>
 
           @if (loading) {
             <div class="ws-skeleton-body">
@@ -364,21 +364,23 @@
               </div>
             </section>
 
-            <!-- Measuring: GA runs on the public pages only after the visitor's consent (Consent Mode v2). -->
-            <section class="ws-card-body ws-group ws-group--divided" aria-labelledby="settings-measuring-heading">
-              <h3 class="ws-group-title" id="settings-measuring-heading">{{ strings.measuring_group_title }}</h3>
-              <fieldset class="ws-fieldset" [disabled]="!canUpdate">
-                <legend class="ws-sr-only">{{ strings.measuring_group_title }}</legend>
-                <div class="ws-field" [class.ws-field--off]="!isFieldOn('google_analytics_id')">
-                  <ng-container *ngTemplateOutlet="toggleLabel; context: { field: 'google_analytics_id', label: strings.field_ga_label }"></ng-container>
-                  <input class="ws-input ws-input--short" type="text" [(ngModel)]="settings.google_analytics_id"
-                         name="google_analytics_id" placeholder="G-XXXXXXXXXX" autocomplete="off" spellcheck="false"
-                         aria-labelledby="settings-label-google_analytics_id" aria-describedby="settings-ga-note"
-                         [disabled]="!isFieldOn('google_analytics_id')">
-                  <p class="ws-field-note" id="settings-ga-note">{{ strings.ga_consent_note }}</p>
-                </div>
-              </fieldset>
-            </section>
+            @if (hasMeasuring) {
+              <!-- Measuring: GA runs on the public pages only after the visitor's consent (Consent Mode v2). -->
+              <section class="ws-card-body ws-group ws-group--divided" aria-labelledby="settings-measuring-heading">
+                <h3 class="ws-group-title" id="settings-measuring-heading">{{ strings.measuring_group_title }}</h3>
+                <fieldset class="ws-fieldset" [disabled]="!canUpdate">
+                  <legend class="ws-sr-only">{{ strings.measuring_group_title }}</legend>
+                  <div class="ws-field" [class.ws-field--off]="!isFieldOn('google_analytics_id')">
+                    <ng-container *ngTemplateOutlet="toggleLabel; context: { field: 'google_analytics_id', label: strings.field_ga_label }"></ng-container>
+                    <input class="ws-input ws-input--short" type="text" [(ngModel)]="settings.google_analytics_id"
+                           name="google_analytics_id" placeholder="G-XXXXXXXXXX" autocomplete="off" spellcheck="false"
+                           aria-labelledby="settings-label-google_analytics_id" aria-describedby="settings-ga-note"
+                           [disabled]="!isFieldOn('google_analytics_id')">
+                    <p class="ws-field-note" id="settings-ga-note">{{ strings.ga_consent_note }}</p>
+                  </div>
+                </fieldset>
+              </section>
+            }
           }
         }
       }

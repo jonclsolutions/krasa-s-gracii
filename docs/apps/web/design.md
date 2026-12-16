@@ -74,32 +74,17 @@ s okrajem 24 px nahoře a dole. Při scrollu se vykreslí od středu.
     hlavička sekce: nadpis (H2) + lead, centrované
     obsah sekce
 [ CTA řádek (dva bloky + svislý dělič) ]
-[ footer – dole lišta: přepínač jazyka · copyright | právní odkazy · přihlášení ]
+[ footer – dole lišta: copyright | ochrana osobních údajů · přihlášení ]
 ```
-- Header a footer se **nemění** (1:1 komponenty `public-header`, `public-footer`), s jednou
-  výjimkou (2026-11): **přepínač jazyka je ve footeru**, ne v headeru – používá se zřídka (jako na
-  GitHubu). Sdílená komponenta `app-footer-language-switcher` (web): pill s vlajkou a
-  jménem jazyka, menu se otevírá **nahoru** ve stylu bývalého dropdownu z headeru (tmavý panel,
-  radius 12 px, kulaté vlajky, zaškrtnutí aktivního jazyka); jazyky svým jménem („Čeština“,
-  „English“) s atributem `lang`; chybějící / nenačtená vlajka → glóbus. Ovládání klávesnicí
-  (šipky, Home / End, Enter, Escape), zavření klikem mimo. S jediným jazykem se nezobrazí. Barvy
-  přes `--fls-*` z footeru.
-- Jazyk první návštěvy: první jazyk prohlížeče, který web má, jinak **angličtina**, jinak první
-  aktivní jazyk. Uloží se jen ruční volba ve footeru (funkční nastavení, bez souhlasu).
-- **Jazyk je v adrese** (`/cs/services`, `/en/faq`; admin a `/auth`
-  bez něj). Odkazy, routy a stráže se píšou **bez jazyka** (`routerLink="/faq"`) – prefix doplní
-  `LanguageUrlSerializer`. Kód, který porovnává `Router.url` / `urlAfterRedirects` s cestou,
-  použije `stripLanguagePrefix()`. Přepínač jazyka volá `LanguageRoutingService.switchTo()`
-  (uloží volbu a přejde na stejnou stránku v jiném jazyce). V URL je čeština `cs`, v překladech
-  `cz`. Odkaz v jiném jazyce, než má prohlížeč, ukáže jednorázovou nabídku jazyka pod headerem
-  (`app-language-suggestion`, texty `language_suggestion.*` v nabízeném jazyce).
-- **Vyhledávače (server, 2026-11):** holá doména `/` přesměruje (302, `Vary: Accept-Language`)
-  na jazyk prohlížeče → angličtinu → první jazyk; staré adresy bez jazyka vedou trvale (301) na
-  `/cs/…`. `/sitemap.xml` a `/robots.txt` generuje API (`PublicSeoController`) – **nová veřejná
-  stránka** = cesta v `sitemapPaths()` manifestu aplikace (`WebApp`). Jazykové verze
-  stránky (`hreflang` + `x-default`) a canonical doplňuje `SeoService` sám. Stránka, která do
-  výsledků hledání nepatří (404, údržba), má v routě `data: { [SEO_NOINDEX_DATA]: true }`;
-  soukromé odkazy s tajemstvím v adrese navíc v `robotsDisallowed()` manifestu.
+- Header a footer se **nemění** (1:1 komponenty `public-header`, `public-footer`).
+- **Jen česky, adresy bez jazyka** (`/services`, `/faq`; přepínač `languages` v `core-pages.ts` je
+  vypnutý, viz [docs/architecture.md](../../architecture.md)). Web nemá přepínač ani nabídku jazyka.
+- **Bez cookies a měření:** layout nemá lištu cookies a nic neukládá do prohlížeče návštěvníka. Kdo by
+  přidal nástroj, který ukládá cookies nebo načítá cizí skript, musí nejdřív vrátit lištu a souhlas.
+- **Vyhledávače (server):** `/sitemap.xml` a `/robots.txt` generuje API (`PublicSeoController`) – **nová
+  veřejná stránka** = cesta v `sitemapPaths()` manifestu aplikace (`WebApp`). Canonical doplňuje
+  `SeoService` sám. Stránka, která do výsledků hledání nepatří (404, údržba), má v routě
+  `data: { [SEO_NOINDEX_DATA]: true }`.
   Odkaz na stránku musí být skutečné `<a routerLink>` (ne `div` / `button`), aby ho vyhledávač
   prošel.
 - Fixní header zabírá nahoře ~92 px (top 20 + výška 52 + rezerva). První obsah stránky
@@ -326,7 +311,7 @@ rozložení, routy, formuláře a texty ostatních stránek zůstávají).
 - Obsahové stránky (O nás, služby, FAQ, kontakt): maska slov
   u nadpisu stránky (`load`) a nadpisů sekcí, vynoření, skupiny postupně, kresba oddělovačů.
   Volitelně jeden scrollovaný efekt na stránku (dlaždice po řádcích, natočený obrázek, přiblížení).
-- **Bez pohybu:** právní stránky (GDPR, obchodní podmínky, cookies), 404, přihlášení (login,
+- **Bez pohybu:** ochrana osobních údajů, 404, přihlášení (login,
   aktivace účtu, reset hesla) – jen barvy a písma webu.
 
 ---
@@ -381,7 +366,6 @@ rozložení, routy, formuláře a texty ostatních stránek zůstávají).
 - [ ] Nic se nenačítá z cizích domén.
 - [ ] Texty z překladů (`t.*`), komentáře podle šablon v `docs/code_documentation`.
 - [ ] Nadpis přes `[appRevealText]`, ne `{{ }}` – host direktivy nesmí mít jiný obsah.
-- [ ] Odkazy bez jazyka (`routerLink="/…"`); porovnání adres přes `stripLanguagePrefix()`.
 - [ ] Nová veřejná stránka je v `sitemapPaths()` manifestu; 404 / údržba mají `SEO_NOINDEX_DATA`.
 
 ---

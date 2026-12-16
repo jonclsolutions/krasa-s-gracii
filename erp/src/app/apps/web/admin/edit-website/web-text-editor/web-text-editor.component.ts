@@ -17,7 +17,6 @@ import {
   VisualEditorPage, VisualTextEditorViewComponent,
 } from '../../../../../admin/components/translation-editor/visual-text-editor/visual-text-editor-view.component';
 import { LeaveConfirmable } from '../../../../../admin/components/translation-editor/unsaved-texts.guard';
-import { TEXT_EDITOR_BANNERS_PATH } from '../../../../../public/text-editor/text-editor-protocol';
 
 
 /** Pages of the website in the page list of the editor (names = the page titles editor). */
@@ -29,16 +28,12 @@ export const WEB_EDITOR_PAGES: VisualEditorPage[] = [
   { path: '/faq', labelKey: 'pt_page_web_faq' },
   { path: '/contact', labelKey: 'pt_page_web_contact' },
   { path: '/privacy-policy', labelKey: 'pt_page_web_privacy_policy' },
-  { path: '/tos', labelKey: 'pt_page_web_tos' },
-  { path: '/cookies-policy', labelKey: 'pt_page_web_cookies_policy' },
   { path: '/404', labelKey: 'pt_page_web_not_found' },
   { path: '/maintenance', labelKey: 'pt_page_web_web_maintenance' },
-  // not a page of its own: the home page with the cookie bar and the language offer shown
-  { path: TEXT_EDITOR_BANNERS_PATH, labelKey: 'editor_page_banners' },
 ];
 
-/** Texts shown on every page of the website: the menu, the footer, the cookie bar, the language offer. */
-export const WEB_EDITOR_SHARED_KEYS = ['navigation.', 'footer.', 'cookie_consent.', 'language_suggestion.'];
+/** Texts shown on every page of the website: the menu, the footer. */
+export const WEB_EDITOR_SHARED_KEYS = ['navigation.', 'footer.'];
 
 /**
  * @description Visual text editor of the `web` module.

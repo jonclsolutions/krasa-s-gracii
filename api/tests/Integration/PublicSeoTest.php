@@ -10,7 +10,8 @@
  *   the bare domain redirects to the visitor's language (Accept-Language, English for robots,
  *   no cookie), robots.txt (private pages disallowed, API allowed, sitemap address), and the
  *   sitemap - the pages of every application in every active language with hreflang + x-default,
- *   nothing of an application in maintenance.
+ *   nothing of an application in maintenance; a repository only in Czech (config/core_pages.php) has
+ *   the same routes without a language in the addresses.
  * @dependencies Tests\TestCase; a temporary storage folder with translations/languages.json;
  *   WebSiteSetting, SecondTestApp.
  */
@@ -19,6 +20,7 @@ namespace Tests\Integration;
 
 use App\Apps\Web\Models\WebSiteSetting;
 use App\Apps\Web\WebApp;
+use App\Support\Seo\PublicUrl;
 use Illuminate\Support\Facades\File;
 use Tests\Support\Apps\SecondTestApp;
 use Tests\TestCase;
@@ -152,5 +154,34 @@ class PublicSeoTest extends TestCase
         $content = $this->get('/sitemap.xml')->assertOk()->getContent();
         $this->assertStringContainsString('<loc>https://example.com/cs/faq</loc>', $content);
         $this->assertStringNotContainsString('/second/', $content);
+    }
+
+    /**
+     * @description A repository only in Czech has no language in its addresses: the proxy serves the
+     *   home page itself, the sitemap lists every page once without hreflang, the maintenance page
+     *   is disallowed under its own address; links of e-mails have no prefix either.
+     * @input core_pages.languages off; GET /, /sitemap.xml, /robots.txt; PublicUrl::to('/faq', 'cz').
+     * @output 404 without a redirect; loc /, /services, /faq, /second/page each once, no /cs and no
+     *   xhtml:link; 'Disallow: /maintenance'; https://example.com/faq.
+     */
+    public function test_addresses_of_a_repository_only_in_czech(): void
+    {
+        config(['core_pages.languages' => false]);
+        WebSiteSetting::create(['is_web_active' => true]);
+
+        $this->assertFalse($this->get('/')->assertNotFound()->headers->has('Location'));
+
+        $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
+        foreach (['/', '/services', '/faq', '/second/page'] as $path) {
+            $this->assertSame(1, substr_count($sitemap, "<loc>https://example.com{$path}</loc>"), $path);
+        }
+        $this->assertStringNotContainsString('/cs', $sitemap);
+        $this->assertStringNotContainsString('<xhtml:link', $sitemap);
+
+        $robots = $this->get('/robots.txt')->assertOk()->getContent();
+        $this->assertStringContainsString("Disallow: /maintenance\n", $robots);
+        $this->assertStringNotContainsString('/*/', $robots);
+
+        $this->assertSame('https://example.com/faq', PublicUrl::to('/faq', 'cz'));
     }
 }

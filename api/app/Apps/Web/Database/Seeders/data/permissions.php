@@ -16,6 +16,6 @@ return [
     ['permission_key' => 'view-web', 'description' => '[recommended: always on] Show the Web tab in the admin menu - without it the section cannot be opened', 'module' => 'web'],
     ['permission_key' => 'web-set-maintenance-mode', 'description' => 'Switch the web to maintenance mode (closed to the public)', 'module' => 'web'],
     ['permission_key' => 'web-edit-website-view', 'description' => 'View the management page of the public web texts', 'module' => 'web'],
-    ['permission_key' => 'web-edit-website-update', 'description' => 'Edit the public web texts (translations, languages)', 'module' => 'web'],
+    ['permission_key' => 'web-edit-website-update', 'description' => 'Edit the public web texts, page titles, FAQ and media', 'module' => 'web'],
     ['permission_key' => 'web-welcome-page-view', 'description' => 'View the welcome page of the web section', 'module' => 'web'],
 ];

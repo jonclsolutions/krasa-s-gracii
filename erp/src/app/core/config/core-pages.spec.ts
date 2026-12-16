@@ -30,7 +30,8 @@ class MissingComponent {}
 
 describe('optional core pages', () => {
   useAllCorePages();
-  const PAGES = Object.keys(CORE_PAGES) as CorePage[];
+  /** The switches that are also pages of the administration (the others are parts of the website). */
+  const PAGES = (Object.keys(CORE_PAGES) as CorePage[]).filter(page => page !== 'cookies' && page !== 'terms');
 
   /**
    * @description The sidebar of the core (and with it the search and the links) has a page only when

@@ -13,7 +13,7 @@
 
 Veřejný web a jeho správa: úvod, služby, o nás, kontakt a FAQ; texty webu, FAQ a média. Web nemá
 žádný formulář a od návštěvníků nic neukládá – kontakt je telefon, e-mail a sociální sítě z
-firemního profilu. Obsluhuje kořen domény (`servesSiteRoot()`).
+firemního profilu. Je jen česky a nepoužívá cookies ani měření návštěvnosti. Obsluhuje kořen domény (`servesSiteRoot()`).
 
 ## Kde je kód
 
@@ -28,7 +28,7 @@ firemního profilu. Obsluhuje kořen domény (`servesSiteRoot()`).
 
 | Administrace (`/admin/web/…`) | Veřejně |
 |---|---|
-| `dashboard`, `welcome-page`, `edit-website` (texty, názvy stránek, FAQ, média) + `edit-website/editor` (vizuální editor), `logs` | `/home`, `/services`, `/about-us`, `/contact`, `/faq`, `/privacy-policy`, `/tos`, `/cookies-policy`, `/maintenance`, `/404` (vše s jazykem v adrese, `/cs/…`) |
+| `dashboard`, `welcome-page`, `edit-website` (texty, názvy stránek, FAQ, média) + `edit-website/editor` (vizuální editor), `logs` | `/home`, `/services`, `/about-us`, `/contact`, `/faq`, `/privacy-policy`, `/maintenance`, `/404` |
 
 Navigace veřejného webu: hlavička Domů · Služby · O nás · Kontakt, vedle ní FAQ.
 
@@ -40,8 +40,7 @@ Navigace veřejného webu: hlavička Domů · Služby · O nás · Kontakt, vedl
 - Oprávnění: `view-web` (záložka), `web-view-dashboard`, `web-view-web-logs`,
   `web-set-maintenance-mode`, `web-edit-website-view` / `-update`, `web-welcome-page-view`.
 - Napojení na core (`WebApp`): údržba (`availability()`), retence logu, upozornění na chybějící
-  texty, nástěnka, texty po jazycích (`translationPermission()`, `languageDeleted()`,
-  `contentMissing()`), média (`mediaSlots()`), sitemap.
+  texty, nástěnka, texty (`translationPermission()`, `contentMissing()`), média (`mediaSlots()`), sitemap.
 - **Snímek administrace na homepage** (`home.hero`) se ukládá **bezztrátově** (`'lossless' => true`:
   WebP lossless na serveru, PNG při zmenšení v prohlížeči) v šířkách 800 / 1600 / 2720 px (2720 =
   rámeček 1360 px na 2× displeji). Ztrátové WebP rozmazávalo drobný text snímků; fotky zůstávají
@@ -60,7 +59,7 @@ Navigace veřejného webu: hlavička Domů · Služby · O nás · Kontakt, vedl
   „Zvětšit“ (na hover, na dotykových zařízeních stále) – video se otevře v lightboxu na 80 % šířky
   obrazovky (telefony 96 %, nikdy vyšší než obrazovka), vpravo nahoře křížek, zavírá i Esc a klik
   vedle videa. Stejný `<video>` se přesune do lightboxu a zpět, takže hraje dál; stránka se mezitím
-  neposouvá. Texty `sys_features.demo_video_expand` / `demo_video_close` (5 jazyků).
+  neposouvá. Texty `sys_features.demo_video_expand` / `demo_video_close`.
 
 ## Další dokumenty
 

@@ -65,7 +65,7 @@ erp/src/
     │   └── components/builders/table-style.css  (buildery tabulek)
     │
     ├── public/
-    │   └── legal/legal-page/legal-page.component.css   stránka GDPR / obchodních podmínek / cookies
+    │   └── legal/legal-page/legal-page.component.css   stránka ochrany osobních údajů
     │
     └── apps/                               každá aplikace má své sdílené soubory
         ├── web/public/shared-styles/

@@ -24,8 +24,11 @@ import { PageTitleStrategy } from './page-title.strategy.service';
 import { PublicDataService } from './public-data.service';
 import { LocalizationService } from './localization.service';
 import { AdminLocalizationService } from '../../core/services/admin-localization.service';
+import { useAllCorePages } from '../../../testing/core-pages';
 
 describe('PageTitleStrategy', () => {
+  useAllCorePages();
+
   let strategy: PageTitleStrategy;
   let publicData: jasmine.SpyObj<PublicDataService>;
   let language$: BehaviorSubject<string>;

@@ -11,12 +11,16 @@
  *   setting of the user.
  * @usage `splitLanguagePrefix('/cs/services?x=1')` → `{ language: 'cz', path: '/services?x=1' }`;
  *   `withLanguagePrefix('/services', 'cz')` → `/cs/services`.
- * @dependencies none
+ * @dependencies core-pages (the switch `languages`)
+ * @note A repository only in Czech (CORE_PAGES.languages off) has no language in its addresses:
+ *   nothing is split off and nothing is added, `/cs/services` is an unknown address like any other.
  * @note Any first segment that looks like a language (two letters, optionally a region:
  *   `de`, `pt-br`) is taken as the language - no route of the application has such a segment.
  *   Whether the language exists is decided by LocalizationService (an unknown one is replaced
  *   by the current language when the URL is written back).
  */
+
+import { hasCorePage } from '../../core/config/core-pages';
 
 /** First segments of the URLs without a language prefix (admin and sign-in pages). */
 export const NON_LOCALIZED_SEGMENTS: readonly string[] = ['admin', 'auth'];
@@ -60,10 +64,13 @@ export function languageOfUrlCode(urlCode: string): string {
 /**
  * @description Splits the language prefix off a URL.
  * @param url Path of a URL with query / fragment (`/cs/services?x=1#a`, `cs`, `/`).
- * @returns The language (null without a prefix) and the rest of the URL.
+ * @returns The language (null without a prefix) and the rest of the URL; only in Czech the whole URL.
  */
 export function splitLanguagePrefix(url: string): LanguageSplit {
   const normalized = url.startsWith('/') ? url : `/${url}`;
+  if (!hasCorePage('languages')) {
+    return { language: null, path: normalized };
+  }
   const match = /^\/([^/?#]+)(.*)$/.exec(normalized);
   if (!match || !LANGUAGE_SEGMENT.test(match[1])) {
     return { language: null, path: normalized };
@@ -95,11 +102,11 @@ export function isLocalizedPath(path: string): boolean {
  * @description Adds the language prefix to a public URL (admin / sign-in URLs stay as they are).
  * @param path URL without a prefix (`/services`, `/`, `/?x=1`, `/admin`).
  * @param language Translation code of the language (`cz`, `en`).
- * @returns `/cs/services`, `/cs`, `/cs?x=1`, `/admin`.
+ * @returns `/cs/services`, `/cs`, `/cs?x=1`, `/admin`; only in Czech the path as it is.
  */
 export function withLanguagePrefix(path: string, language: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  if (!language || !isLocalizedPath(normalized)) {
+  if (!language || !hasCorePage('languages') || !isLocalizedPath(normalized)) {
     return normalized;
   }
   const prefix = `/${urlCodeOfLanguage(language)}`;

@@ -5,7 +5,7 @@
     @author: JS
     @created: 2025
     @description: Template of the public footer component (brand, link groups, contact; bottom
-      bar with the language switcher, copyright, legal links and login).
+      bar with the copyright, the privacy policy and login).
 -->
 
 @if (t && settings) {
@@ -131,12 +131,10 @@
     </div>
   </div>
 
-  <!-- Bottom bar: language · copyright | legal links · login -->
+  <!-- Bottom bar: copyright | privacy policy · login -->
   <div class="footer-bottom">
     <div class="footer-inner footer-bottom-inner">
       <div class="footer-bottom-start">
-        <!-- Language switcher lives here, not in the header (used rarely - GitHub-style) -->
-        <app-footer-language-switcher [label]="t.language_label" />
         @if (copyrightText) {
           <p class="footer-copy">{{ copyrightText }}</p>
         }

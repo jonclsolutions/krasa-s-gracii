@@ -6,9 +6,11 @@
  * @author JS
  * @created 2026
  * @description Read access to the switches of the optional core pages (config/core_pages.php) and
- *   what belongs to a switched-off page: its permissions and its page of the manual.
- * @usage CorePages::enabled('calendar'), CorePages::allowsPermission('core-languages-view').
- * @note The keys of the switches are also the ids of the manual pages
+ *   what belongs to a switched-off page: its permissions, its page of the manual and its legal
+ *   document.
+ * @usage CorePages::enabled('calendar'), CorePages::allowsPermission('core-languages-view'),
+ *   CorePages::allowsDocument('tos').
+ * @note The keys of the pages of the administration are also the ids of the manual pages
  *   (resources/knowledge-base/structure.json).
  * @dependencies config/core_pages.php
  */
@@ -25,6 +27,15 @@ final class CorePages
 
     /** @description Central languages; switched off = only the built-in Czech exists. */
     public const LANGUAGES = 'languages';
+
+    /** @description Cookie bar with its consents, cookie policy and Google Analytics. */
+    public const COOKIES = 'cookies';
+
+    /** @description Terms and conditions. */
+    public const TERMS = 'terms';
+
+    /** @description Slug of a legal document => its switch (the other documents always exist). */
+    private const DOCUMENTS = ['cookies' => self::COOKIES, 'tos' => self::TERMS];
 
     /** @description Prefix of the permission keys of a page (the other pages need no permission). */
     private const PERMISSION_PREFIXES = [self::LANGUAGES => 'core-languages-'];
@@ -47,6 +58,16 @@ final class CorePages
     public static function allowsManualPage(string $id): bool
     {
         return !in_array($id, [self::CALENDAR, self::APPS, self::LANGUAGES], true) || self::enabled($id);
+    }
+
+    /**
+     * @description Whether a legal document exists (not one of a switched-off page).
+     * @param string $slug Slug of the document type ('gdpr' | 'tos' | 'cookies').
+     * @return bool
+     */
+    public static function allowsDocument(string $slug): bool
+    {
+        return !isset(self::DOCUMENTS[$slug]) || self::enabled(self::DOCUMENTS[$slug]);
     }
 
     /**

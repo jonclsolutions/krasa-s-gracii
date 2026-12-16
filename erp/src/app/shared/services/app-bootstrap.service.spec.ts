@@ -22,8 +22,11 @@ import { LocalizationService } from './localization.service';
 import { PublicDataService } from './public-data.service';
 import { LegalDocsService } from './legal-docs.service';
 import { requiresApps } from '../../../testing/requires-apps';
+import { switchCorePage, useAllCorePages } from '../../../testing/core-pages';
 
 describe('AppBootstrapService', () => {
+  useAllCorePages();
+
   let service: AppBootstrapService;
   let localization: jasmine.SpyObj<LocalizationService>;
   let publicData: jasmine.SpyObj<PublicDataService>;
@@ -90,6 +93,19 @@ describe('AppBootstrapService', () => {
     path.and.returnValue('/cs/shop/cart');
     await service.init();
     expect(localization.initTranslations).toHaveBeenCalledWith('shop', 'cz');
+  });
+
+  /**
+   * @description A repository without the terms and conditions does not ask for them.
+   * @input Switch terms off; URL '/'.
+   * @output preload only of gdpr. The root URL belongs to the web (requiresApps).
+   */
+  it('does not prefetch the terms a repository does not have', async () => {
+    requiresApps('web');
+    switchCorePage('terms', false);
+    path.and.returnValue('/');
+    await service.init();
+    expect(legal.preload.calls.allArgs().map((args: unknown[]) => args[0])).toEqual(['gdpr']);
   });
 
   /**

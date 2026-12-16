@@ -25,7 +25,7 @@ describe('PublicFooterComponent', () => {
   let fixture: ComponentFixture<PublicFooterComponent>;
   let footer: PublicFooterComponent;
   const translations = {
-    footer: { group_offer: 'Offer', contact_header: 'Contact', ico_label: 'ID', dic_label: 'VAT', language_label: 'Language' },
+    footer: { group_offer: 'Offer', contact_header: 'Contact', ico_label: 'ID', dic_label: 'VAT' },
     navigation: { services: 'Services', login_btn: 'Login' },
     legal: { privacy_policy: 'Privacy' }
   };
@@ -44,7 +44,7 @@ describe('PublicFooterComponent', () => {
    *   links; renders without a phone, address, DIČ, tagline and copyright in the settings
    *   (missing or switched off in the admin) - no empty rows.
    * @input Translations with group_offer only; settings name, e-mail, IČO.
-   * @output ['Offer', '', '']; 'Services', key for missing; legal 3 links; login '/auth/login' 'Login'; 'RPSW' + 'a@b.cz' rendered; one meta item (IČO);
+   * @output ['Offer', '', '']; 'Services', key for missing; only the privacy policy among the legal links; login '/auth/login' 'Login'; 'RPSW' + 'a@b.cz' rendered; one meta item (IČO);
    *   no tel: link, address, tagline or copyright element.
    */
   it('builds the link groups and renders without a phone', () => {
@@ -53,7 +53,7 @@ describe('PublicFooterComponent', () => {
     expect(footer.footerLinkGroups.map(g => g.links.map(l => [l.route, l.text]))).toEqual([
       [['/services', 'Services']], [['/about-us', 'navigation.about-us'], ['/contact', 'navigation.contact']], [['/faq', 'navigation.faq_full']],
     ]);
-    expect(footer.footerLegalLinks.map(l => [l.route, l.text])).toEqual([['/privacy-policy', 'Privacy'], ['/tos', 'legal.terms_of_service'], ['/cookies-policy', 'legal.cookies_policy']]);
+    expect(footer.footerLegalLinks.map(l => [l.route, l.text])).toEqual([['/privacy-policy', 'Privacy']]);
     expect(footer.footerLoginLink).toEqual({ route: '/auth/login', text: 'Login' });
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('RPSW');
@@ -100,22 +100,6 @@ describe('PublicFooterComponent', () => {
     expect(el.querySelector('a[href^="tel:"]')).toBeNull();
     expect(el.querySelector('.footer-contact-address')).toBeNull();
     expect(el.querySelector('.footer-brand-tagline')).toBeNull();
-  });
-
-  /**
-   * @description The language switcher sits in the bottom bar, named by the translation.
-   * @input translations footer.language_label 'Language'; languages cz / en.
-   * @output .footer-bottom contains the switcher button with aria-label 'Language'; opened, two
-   *   languages.
-   */
-  it('shows the language switcher in the bottom bar', () => {
-    const root = fixture.nativeElement as HTMLElement;
-    const trigger = root.querySelector('.footer-bottom app-footer-language-switcher .fls-trigger') as HTMLButtonElement;
-    expect(trigger).not.toBeNull();
-    expect(trigger.getAttribute('aria-label')).toBe('Language');
-    trigger.click();
-    fixture.detectChanges();
-    expect(root.querySelectorAll('.footer-bottom .fls-option').length).toBe(2);
   });
 
   /**

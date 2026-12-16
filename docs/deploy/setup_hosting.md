@@ -397,15 +397,15 @@ nepřidává (žádný skript, žádné cookies) – GDPR beze změny.
    nový **TXT**, Hostname prázdný, hodnota celý řetězec → v Search Console **Ověřit** (DNS se
    projeví za 5–60 min). Záznam pak **nemaž**, ověření by propadlo.
 3. Search Console → **Sitemapy** → `sitemap.xml` → **Odeslat**. Stav má být *Úspěch*
-   a počet adres odpovídá stránkám × jazykům.
+   a počet adres odpovídá počtu stránek.
 4. Volitelně **Bing Webmaster Tools** (bing.com/webmasters) → *Import ze Search Console* –
    pokryje Bing a DuckDuckGo. Seznam.cz sitemap najde sám přes `robots.txt`.
 
 ✔ Ověření:
 ```bash
 curl -s https://<domena>/robots.txt | tail -1    # Sitemap: https://<domena>/sitemap.xml
-curl -s https://<domena>/sitemap.xml | head -6   # <loc>https://<domena>/cs</loc> …
-curl -sI https://<domena>/ | grep -iE '^(location|vary)'   # location: /<jazyk>, vary: Accept-Language
+curl -s https://<domena>/sitemap.xml | head -6   # <loc>https://<domena>/</loc> …
+curl -sI https://<domena>/ | head -1             # HTTP/2 200 (bez přesměrování na jazyk)
 ```
 Adresy v sitemap musí začínat skutečnou doménou – jinak oprav `FRONTEND_URL` v
 `/srv/app/.env` (krok 10) a `docker compose up -d`.

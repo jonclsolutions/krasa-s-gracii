@@ -16,7 +16,9 @@
 
 namespace App\Models\Core;
 
+use App\Models\Legal\CookieConsent;
 use App\Services\Retention\RetentionPurgeService;
+use App\Support\CorePages;
 use Illuminate\Database\Eloquent\Model;
 
 class CoreRetentionSetting extends Model
@@ -61,7 +63,9 @@ class CoreRetentionSetting extends Model
 
     /**
      * @description Every kind of data with its default period (null = off) in the admin order: the
-     *   kinds of the registered applications (AppManifest::retentionSources()), then the core ones (DEFAULTS).
+     *   kinds of the registered applications (AppManifest::retentionSources()), then the core ones
+     *   (DEFAULTS). In a repository without cookies (config/core_pages.php) the records of the cookie
+     *   consents are left out - unless some are stored from before: those still have to expire.
      * @return array<string, int|null>
      */
     public static function defaults(): array
@@ -71,7 +75,12 @@ class CoreRetentionSetting extends Model
             $defaults += $source->defaults();
         }
 
-        return $defaults + self::DEFAULTS;
+        $core = self::DEFAULTS;
+        if (!CorePages::enabled(CorePages::COOKIES) && !CookieConsent::query()->exists()) {
+            unset($core[RetentionPurgeService::COOKIE_CONSENTS]);
+        }
+
+        return $defaults + $core;
     }
 
     /**

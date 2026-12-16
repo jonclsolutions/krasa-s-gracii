@@ -21,8 +21,8 @@ v administraci (**Web → Texty webu**).
 
 ```
 api/resources/translations/
-├── languages.json      centrální jazyky (kód, název, vlajka) + které z nich každý modul nabízí / má zapnuté
-└── web/cz.json         texty veřejného webu – primární jazyk
+├── languages.json      centrální jazyky (kód, název, vlajka) – jen čeština
+└── web/cz.json         texty veřejného webu
 ```
 
 Texty administrace (`erp/src/assets/i18n/admin`, `erp/src/app/apps/*/admin/i18n`) jsou jiná věc:
@@ -47,6 +47,9 @@ Texty, které změníš v **lokální administraci**, jsou runtime data: nejsou 
 se nestřetnou s patchem. Text určený pro všechny instalace patří do `api/resources/translations`.
 
 ## Primární jazyk
+
+Tento web je jen česky (přepínač `languages` v `api/config/core_pages.php` je vypnutý), takže vše
+o dalších jazycích níže platí, až kdyby se jazyky zapnuly.
 
 Každý modul má jeden **primární jazyk: češtinu (`cz`)**. Je vestavěný (v administraci nejde
 smazat), jeho soubor je ten v `api/resources/translations` a je referencí pro každý další jazyk:

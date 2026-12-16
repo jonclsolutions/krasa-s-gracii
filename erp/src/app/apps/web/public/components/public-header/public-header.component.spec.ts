@@ -122,16 +122,15 @@ describe('PublicHeaderComponent', () => {
   }));
 
   /**
-   * @description URLs carry the language (`/cs/services`, 2026-11): the link `/services` is still
-   *   recognized as the active one.
-   * @input NavigationEnd with urlAfterRedirects '/cs/services' (router.url the same); tick 400.
+   * @description The link of the opened page is the active one.
+   * @input NavigationEnd with urlAfterRedirects '/services' (router.url the same); tick 400.
    * @output /services highlighted, then active; /home not active.
    */
-  it('highlights the active link of a URL with a language', fakeAsync(() => {
+  it('highlights the active link of the page', fakeAsync(() => {
     create();
     tick(50);
-    spyOnProperty(router, 'url', 'get').and.returnValue('/cs/services');
-    (router.events as Subject<RouterEvent>).next(new NavigationEnd(1, '/cs/services', '/cs/services'));
+    spyOnProperty(router, 'url', 'get').and.returnValue('/services');
+    (router.events as Subject<RouterEvent>).next(new NavigationEnd(1, '/services', '/services'));
     tick();
     expect(link('/services').classList.contains('highlight-text')).toBeTrue();
     tick(440);
@@ -142,19 +141,19 @@ describe('PublicHeaderComponent', () => {
   }));
 
   /**
-   * @description The root of a language (`/cs`, also with a query) is the home page: the link
+   * @description The root of the website (also with a query) is the home page: the link
    *   "Home" is the active one on the first visit, not none.
-   * @input Initial URL '/cs' (no navigation event); then NavigationEnd '/cs?ref=x'; tick 440 each.
+   * @input Initial URL '/' (no navigation event); then NavigationEnd '/?ref=x'; tick 440 each.
    * @output /home active both times; /services not active.
    */
-  it('selects Home on the root of a language', fakeAsync(() => {
-    spyOnProperty(router, 'url', 'get').and.returnValue('/cs');
+  it('selects Home on the root of the website', fakeAsync(() => {
+    spyOnProperty(router, 'url', 'get').and.returnValue('/');
     create();
     tick(500);
     expect(link('/home').classList.contains('active')).toBeTrue();
     expect(link('/services').classList.contains('active')).toBeFalse();
 
-    (router.events as Subject<RouterEvent>).next(new NavigationEnd(2, '/cs?ref=x', '/cs?ref=x'));
+    (router.events as Subject<RouterEvent>).next(new NavigationEnd(2, '/?ref=x', '/?ref=x'));
     tick(440);
     expect(link('/home').classList.contains('active')).toBeTrue();
     fixture.destroy();

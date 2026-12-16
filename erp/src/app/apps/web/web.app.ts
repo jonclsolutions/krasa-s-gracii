@@ -25,7 +25,7 @@ export const WEB_APP: AppManifest = {
       key: 'web-overview', labelKey: 'nav_group_overview',
       items: [
         { path: 'welcome-page', permission: 'web-welcome-page-view', labelKey: 'nav_welcome', keywords: ['vítejte', 'úvod', 'welcome'], icon: 'home' },
-        { path: 'dashboard', permission: 'web-view-dashboard', labelKey: 'nav_dashboard', keywords: ['nástěnka', 'přehled', 'návštěvnost', 'statistiky', 'dashboard', 'traffic', 'analytics'], icon: 'bar-chart' },
+        { path: 'dashboard', permission: 'web-view-dashboard', labelKey: 'nav_dashboard', keywords: ['nástěnka', 'přehled', 'statistiky', 'dashboard', 'statistics'], icon: 'bar-chart' },
       ],
     },
     {

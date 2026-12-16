@@ -5,20 +5,19 @@
  * @author JS
  * @created 2025
  * @description Public site footer – brand block, grouped quick links
- *   (offer / company / support), contact, bottom bar with the language switcher, copyright,
- *   legal links and login.
+ *   (offer / company / support), contact, bottom bar with the copyright, the privacy policy
+ *   and login.
  * @note The tagline is the company profile text of the current language only (companyText): a
  *   missing one is 'Cannot load text', a switched-off one is left out - never another language.
  * @note The copyright line is a text of the website (`footer.copyright_text`, Texty webu), shown
  *   unless switched off on that page (`show_footer_copyright` of web/public/status).
- * @dependencies BasePublicComponent, FooterLanguageSwitcherComponent, companyText
+ * @dependencies BasePublicComponent, companyText
  */
 
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntil } from 'rxjs';
 import { RouterModule } from '@angular/router';
 import { BasePublicComponent } from '../../../../../public/base-public.component';
-import { FooterLanguageSwitcherComponent } from '../../../../../shared/components/footer-language-switcher/footer-language-switcher.component';
 import { companyText } from '../../../../../shared/utils/company-text';
 
 /** Single footer link after translation. */
@@ -44,7 +43,7 @@ interface FooterLinkDef {
   standalone: true,
   templateUrl: './public-footer.component.html',
   styleUrls: ['../../shared-styles/theme.css', '../../../../../shared/styles/base.css', './public-footer.component.css'],
-  imports: [RouterModule, FooterLanguageSwitcherComponent],
+  imports: [RouterModule],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PublicFooterComponent extends BasePublicComponent {
@@ -156,8 +155,6 @@ export class PublicFooterComponent extends BasePublicComponent {
   private loadFooterLegalLinks(): void {
     const legalLinkDefs: FooterLinkDef[] = [
       { route: '/privacy-policy', key: 'legal.privacy_policy' },
-      { route: '/tos',            key: 'legal.terms_of_service' },
-      { route: '/cookies-policy', key: 'legal.cookies_policy' },
     ];
 
     this.footerLegalLinks = legalLinkDefs.map(def => this.toNavLink(def));

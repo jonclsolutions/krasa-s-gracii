@@ -181,7 +181,7 @@ final class WebApp extends AppManifest
      */
     public function sitemapPaths(): array
     {
-        return ['/', '/services', '/about-us', '/faq', '/contact', '/privacy-policy', '/tos', '/cookies-policy'];
+        return ['/', '/services', '/about-us', '/faq', '/contact', '/privacy-policy'];
     }
 
     /** @description See AppManifest::availability() - the switch of the public web (web/settings). */

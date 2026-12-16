@@ -26,7 +26,7 @@ return [
     ['permission_key' => 'core-external-links-create', 'description' => 'Create an external link', 'module' => 'core'],
     ['permission_key' => 'core-external-links-update', 'description' => 'Edit an external link', 'module' => 'core'],
     ['permission_key' => 'core-external-links-delete', 'description' => 'Delete / restore an external link from the trash', 'module' => 'core'],
-    ['permission_key' => 'core-legal-documents-view', 'description' => 'View the legal documents of the web (GDPR, terms, cookies)', 'module' => 'core'],
+    ['permission_key' => 'core-legal-documents-view', 'description' => 'View the legal documents of the web (e.g. the privacy policy)', 'module' => 'core'],
     ['permission_key' => 'core-legal-documents-create', 'description' => 'Create a legal document section', 'module' => 'core'],
     ['permission_key' => 'core-legal-documents-update', 'description' => 'Edit a legal document section', 'module' => 'core'],
     ['permission_key' => 'core-legal-documents-delete', 'description' => 'Delete a legal document section', 'module' => 'core'],

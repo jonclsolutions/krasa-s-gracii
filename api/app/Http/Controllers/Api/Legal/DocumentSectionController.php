@@ -28,6 +28,7 @@ use App\Models\Core\CoreLog;
 use App\Http\Resources\Legal\DocumentSectionResource;
 use App\Http\Requests\Legal\DocumentSection\StoreDocumentSectionRequest;
 use App\Http\Requests\Legal\DocumentSection\UpdateDocumentSectionRequest;
+use App\Support\CorePages;
 use App\Support\Legal\LegalDocuments;
 use App\Support\Http\RequestText;
 use App\Support\Time\AppTime;
@@ -238,11 +239,12 @@ class DocumentSectionController extends Controller
      * @param string $slug Document type (gdpr, tos, cookies …).
      * @return JsonResponse { header_main, last_update_date (d.m.Y of effective_from), footer_effective,
      *   version, lang, fallback_lang (null or the shown language), auto_numbering, sections [{id,
-     *   position, heading, content}] }; 404 for an unknown type or nothing published.
+     *   position, heading, content}] }; 404 for an unknown type, a document the
+     *   repository has switched off (CorePages) or nothing published.
      */
     public function publicShow(Request $request, string $slug): JsonResponse
     {
-        $documentType = DocumentType::where('slug', $slug)->first();
+        $documentType = CorePages::allowsDocument($slug) ? DocumentType::where('slug', $slug)->first() : null;
         if (!$documentType) {
             return response()->json(['message' => 'Document not found.'], 404);
         }

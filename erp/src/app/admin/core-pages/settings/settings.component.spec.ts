@@ -22,8 +22,11 @@ import { SettingsComponent } from './settings.component';
 import { environment } from '../../../../environments/environment';
 import { AdminTestContext, createAdminTestContext } from '../../../../testing/admin-test-helpers';
 import { AdminNotificationsService } from '../../../core/services/admin-notifications.service';
+import { switchCorePage, useAllCorePages } from '../../../../testing/core-pages';
 
 describe('SettingsComponent', () => {
+  useAllCorePages();
+
   let ctx: AdminTestContext;
   let fixture: ComponentFixture<SettingsComponent>;
   let component: SettingsComponent;
@@ -136,6 +139,28 @@ describe('SettingsComponent', () => {
       fixture.detectChanges();
       expect(el.querySelectorAll('.ws-social-row').length).toBe(2);
       expect(el.querySelector('[name="google_analytics_id"]')?.getAttribute('aria-describedby')).toBe('settings-ga-note');
+      discardPeriodicTasks();
+    }));
+
+    /**
+     * @description A repository without cookies has no measuring: the last tab is only for the
+     *   social media.
+     * @input switch cookies off; a new component on the tab social
+     * @output no field of the Google Analytics ID; the tab and its card named by tab_social_only
+     */
+    it('offers no Google Analytics without cookies', fakeAsync(() => {
+      switchCorePage('cookies', false);
+      const own = TestBed.createComponent(SettingsComponent);
+      params$.next(convertToParamMap({ tab: 'social' }));
+      own.detectChanges();
+      flush();
+      own.detectChanges();
+      const el: HTMLElement = own.nativeElement;
+      expect(el.querySelectorAll('.ws-social-row').length).toBe(2);
+      expect(el.querySelector('[name="google_analytics_id"]')).toBeNull();
+      expect(el.querySelector('#settings-measuring-heading')).toBeNull();
+      expect(own.componentInstance.tabItems.map(item => item.label)[2]).toBe('settings.tab_social_only');
+      own.destroy();
       discardPeriodicTasks();
     }));
 

@@ -38,6 +38,7 @@ use App\Models\Core\CoreLog;
 use App\Models\Core\CoreSecurityEvent;
 use App\Models\Legal\CookieConsent;
 use App\Models\User;
+use App\Support\CorePages;
 use Database\Seeders\DevelopmentSeeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -81,7 +82,8 @@ class DemoCoreDataCommand extends DemoDataCommand
 
     /**
      * @description Writes the demo data of the core: the log, the security events, the cookie
-     *   consents and the calendar of the local test account.
+     *   consents and the calendar of the local test account - the last two only where the repository
+     *   has them (config/core_pages.php).
      * @param int $days How many days back.
      * @return string What was written.
      */
@@ -90,8 +92,8 @@ class DemoCoreDataCommand extends DemoDataCommand
         $users = User::query()->orderBy('id')->get(['id', 'user_email'])->map(fn (User $u) => ['id' => $u->id, 'email' => $u->user_email])->all();
         $logs = $this->insertRows(CoreLog::class, $this->logRows($days, $users));
         $events = $this->securityEvents($days);
-        $consents = $this->cookieConsents($days);
-        $calendar = $this->calendarEvents();
+        $consents = CorePages::enabled(CorePages::COOKIES) ? $this->cookieConsents($days) : 0;
+        $calendar = CorePages::enabled(CorePages::CALENDAR) ? $this->calendarEvents() : 0;
 
         return sprintf('%d log rows, %d security events, %d cookie consents, %d calendar events', $logs, $events, $consents, $calendar);
     }

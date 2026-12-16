@@ -20,6 +20,7 @@ use App\Models\Legal\SiteSetting;
 use App\Models\Legal\SocialLink;
 use App\Models\Core\CoreLog;
 use App\Http\Controllers\Api\TranslationController;
+use App\Support\CorePages;
 use App\Support\I18n\I18nText;
 use App\Support\I18n\MissingTranslations;
 use App\Support\Legal\LegalDocuments;
@@ -70,6 +71,10 @@ class SiteConfigurationController extends Controller
         $hidden = $request->has('hidden_fields')
             ? $this->validatedHiddenFields($request)
             : array_values($settings->hidden_fields ?? []);
+        // Without cookies in the repository there is no Google Analytics: its field is never written.
+        if (!CorePages::enabled(CorePages::COOKIES)) {
+            $hidden = array_values(array_unique([...$hidden, 'google_analytics_id']));
+        }
         $rule = fn (string $field, string $rules): string => in_array($field, $hidden, true) ? 'nullable' : $rules;
 
         $validated = $request->validate([

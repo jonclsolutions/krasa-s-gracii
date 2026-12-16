@@ -104,7 +104,7 @@ final class CoreDashboardSource implements DashboardSource
         if ($dashboard->can('core-administrators-view')) {
             $metrics[] = $dashboard->trend('accounts', User::query(), total: User::query()->count(), group: 'people');
         }
-        if ($dashboard->can('core-legal-config-view')) {
+        if (CorePages::enabled(CorePages::COOKIES) && $dashboard->can('core-legal-config-view')) {
             $metrics[] = $dashboard->trend('cookie_consents', CookieConsent::query(), group: 'people', ratio: $this->analyticsShare($dashboard));
         }
 

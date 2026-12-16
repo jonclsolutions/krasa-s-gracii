@@ -15,7 +15,10 @@
  *   The proxy (deploy/docker/Caddyfile) sends exactly these three paths here; routes/seo.php,
  *   without the `api` prefix and without the session middleware (no cookie).
  * @dependencies AppRegistry (applications: servesSiteRoot, sitemapPaths, robotsDisallowed, availability),
- *   TranslationController::activeLanguageCodes(), PublicLanguage, config('app.frontend_url').
+ *   TranslationController::activeLanguageCodes(), PublicLanguage, CorePages, config('app.frontend_url').
+ * @note A repository only in Czech (config/core_pages.php `languages` off): the addresses have no
+ *   language, so the proxy serves the home page itself (index.html) and `GET /` answers 404 here;
+ *   the sitemap lists every page once, without hreflang.
  * @note The root redirect is temporary (302) and varies by Accept-Language: it depends on the
  *   visitor. A concrete address is never redirected by language - only the frontend shows a
  *   one-time offer of the visitor's language. Location is relative (`/en`), so the redirect also
@@ -27,6 +30,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Support\Apps\AppManifest;
 use App\Support\Apps\AppRegistry;
+use App\Support\CorePages;
 use App\Support\Seo\PublicLanguage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -41,13 +45,17 @@ class PublicSeoController extends Controller
      * @description The bare domain: the home page in the visitor's language. The query string is
      *   kept (campaign parameters such as utm_source reach the page).
      * @param Request $request Request (Accept-Language).
-     * @return Response 302 to `/<language>[?query]` (or `/admin` when no application serves the root).
+     * @return Response 302 to `/<language>[?query]` (or `/admin` when no application serves the
+     *   root); 404 without languages in the addresses (see the class note).
      */
     public function root(Request $request): Response
     {
         $app = $this->rootApp();
         if ($app === null) {
             return $this->redirect('/admin');
+        }
+        if (!CorePages::enabled(CorePages::LANGUAGES)) {
+            return response('Not Found.', 404, ['Content-Type' => 'text/plain; charset=UTF-8']);
         }
         $language = PublicLanguage::pick(TranslationController::activeLanguageCodes($app->id()), $request->header('Accept-Language'));
         $query = $request->getQueryString();
@@ -69,6 +77,10 @@ class PublicSeoController extends Controller
         foreach (AppRegistry::apps() as $app) {
             array_push($paths, ...$app->robotsDisallowed());
         }
+        if (!CorePages::enabled(CorePages::LANGUAGES)) {
+            // `/*/…` = the path in every language - here the addresses have none
+            $paths = preg_replace('#^/\*(?=/)#', '', $paths);
+        }
         foreach (array_values(array_unique($paths)) as $path) {
             $lines[] = 'Disallow: ' . $path;
         }
@@ -83,7 +95,8 @@ class PublicSeoController extends Controller
 
     /**
      * @description Sitemap: one `<url>` per page and language; each lists the page in every
-     *   language of its application (hreflang) and the x-default (English or the first language).
+     *   language of its application (hreflang) and the x-default (English or the first language);
+     *   without languages in the addresses only the page itself.
      * @return Response application/xml.
      */
     public function sitemap(): Response
@@ -98,10 +111,11 @@ class PublicSeoController extends Controller
             }
             $paths = $app->sitemapPaths();
             $languages = $paths === [] ? [] : TranslationController::activeLanguageCodes($app->id());
-            $fallback = PublicLanguage::fallback($languages);
+            $localized = CorePages::enabled(CorePages::LANGUAGES);
+            $fallback = $localized ? PublicLanguage::fallback($languages) : null;
             foreach ($paths as $path) {
                 $alternates = [];
-                foreach ($languages as $language) {
+                foreach ($localized ? $languages : [] as $language) {
                     $alternates[] = $this->alternate(PublicLanguage::urlCode($language), $base . PublicLanguage::path($path, $language));
                 }
                 if ($fallback !== null) {

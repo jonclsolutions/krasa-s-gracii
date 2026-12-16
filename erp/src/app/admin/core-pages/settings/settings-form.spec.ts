@@ -12,10 +12,13 @@
 
 import { SiteSetting, SocialLink } from './';
 import {
-  isWebUrl, mergeSocialLinks, missingTextsIn, settingsForTab, settingsTabDirty, socialLinkDirty, takeSavedTab, textMissing,
+  fieldOn, isWebUrl, mergeSocialLinks, missingTextsIn, settingsForTab, settingsTabDirty, socialLinkDirty, takeSavedTab, textMissing,
 } from './settings-form';
+import { switchCorePage, useAllCorePages } from '../../../../testing/core-pages';
 
 describe('settings-form', () => {
+  useAllCorePages();
+
   const stored = (): SiteSetting => ({
     company_name: 'RPSW', ico: '1', dic: 'CZ1', contact_email: 'a@b.cz', contact_phone: null, address: 'Praha',
     google_analytics_id: null, logo_path: 'logo.png',
@@ -41,6 +44,20 @@ describe('settings-form', () => {
     expect(settingsTabDirty({ ...draft, brand_tagline_i18n: { cz: 'Tag', en: 'Slogan' } }, saved, 'brand')).toBeTrue();
     expect(settingsTabDirty({ ...draft, hidden_fields: ['contact_phone'] }, saved, 'social')).toBeTrue();
     expect(settingsTabDirty({ ...draft, hidden_fields: ['contact_phone'] }, saved, 'company')).toBeFalse();
+  });
+
+  /**
+   * @description Without cookies in the repository the Google Analytics ID is never switched on - its
+   *   checkbox is no change of the tab.
+   * @input Switch cookies off; a draft with the GA checkbox on.
+   * @output fieldOn false; the social tab not dirty.
+   */
+  it('has no Google Analytics without cookies', () => {
+    const draft = { ...stored(), hidden_fields: ['contact_phone'] as any };
+    expect(fieldOn(draft, 'google_analytics_id')).toBeTrue();
+    switchCorePage('cookies', false);
+    expect(fieldOn(draft, 'google_analytics_id')).toBeFalse();
+    expect(settingsTabDirty(draft, stored(), 'social')).toBeFalse();
   });
 
   /**

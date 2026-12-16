@@ -32,9 +32,13 @@ import { Observable } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { BasePublicComponent } from '../../base-public.component';
 import { LangMeta } from '../../../shared/services/localization.service';
+import { hasCorePage } from '../../../core/config/core-pages';
 import { AuthLanguage } from '../../../shared/components/auth-language-switcher/auth-language-switcher.component';
 import { MaintenanceSocialLink } from '../../../shared/components/maintenance-shell/maintenance-shell.component';
 import { LanguageRoutingService } from '../../../shared/services/language-routing.service';
+
+/** No language switcher (a stable value for OnPush). */
+const NO_LANGUAGES: AuthLanguage[] = [];
 
 /** @description State of a section for its maintenance page. */
 export interface MaintenanceStatus {
@@ -111,8 +115,12 @@ export abstract class BaseMaintenanceComponent extends BasePublicComponent {
   private languageCache: { source: LangMeta[]; value: AuthLanguage[] } = { source: [], value: [] };
   private socialCache: { source: any[]; value: MaintenanceSocialLink[] } = { source: [], value: [] };
 
-  /** @description Languages of the module for the switcher of the maintenance page. */
+  /**
+   * @description Languages of the module for the switcher of the maintenance page; none (no
+   *   switcher) in a repository only in Czech (core-pages.ts).
+   */
   get switcherLanguages(): AuthLanguage[] {
+    if (!hasCorePage('languages')) return NO_LANGUAGES;
     if (this.languageCache.source !== this.languages) {
       this.languageCache = { source: this.languages, value: this.languages.map(l => ({ code: l.code, name: l.label, icon: l.flag })) };
     }

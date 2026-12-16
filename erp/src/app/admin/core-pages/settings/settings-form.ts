@@ -14,6 +14,7 @@
  *   field), so the body of one tab is "stored values + the fields of this tab".
  */
 
+import { hasCorePage } from '../../../core/config/core-pages';
 import { CompanyOptionalField, SiteSetting, SocialLink } from './';
 
 /** Tab of the company profile (`?tab=brand`, `?tab=social`; the company details without it). */
@@ -91,12 +92,14 @@ function i18nDiffers(a: Record<string, string> | undefined, b: Record<string, st
 }
 
 /**
- * @description Whether an optional field is switched on (not in `hidden_fields`).
+ * @description Whether an optional field is switched on (not in `hidden_fields`); the Google
+ *   Analytics ID only where the repository has cookies (core-pages.ts).
  * @param settings Company details.
  * @param field Optional field.
  * @returns True = shown on the public pages.
  */
 export function fieldOn(settings: SiteSetting, field: CompanyOptionalField): boolean {
+  if (field === 'google_analytics_id' && !hasCorePage('cookies')) return false;
   return !(settings.hidden_fields ?? []).includes(field);
 }
 

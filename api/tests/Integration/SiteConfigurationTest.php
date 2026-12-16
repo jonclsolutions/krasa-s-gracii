@@ -74,10 +74,28 @@ class SiteConfigurationTest extends TestCase
     }
 
     /**
+     * @description Own storage with the languages of the web: cz, en (active) and de (switched off) -
+     *   the base translations of the repository may offer only Czech.
+     * @return void
+     */
+    private function useWebLanguages(): void
+    {
+        $storage = sys_get_temp_dir() . '/jsw-site-config-' . uniqid();
+        \Illuminate\Support\Facades\File::makeDirectory($storage . '/app/public/translations', 0755, true);
+        \Illuminate\Support\Facades\File::put($storage . '/app/public/translations/languages.json', json_encode([
+            ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
+            ['code' => 'en', 'module' => 'web', 'active' => true],
+            ['code' => 'de', 'module' => 'web', 'active' => false],
+        ]));
+        $this->app->useStoragePath($storage);
+        $this->beforeApplicationDestroyed(fn () => \Illuminate\Support\Facades\File::deleteDirectory($storage));
+    }
+
+    /**
      * @description The first save on an empty table creates the row; translated fields come as
      *   arrays or JSON strings, the base columns follow the cz text; only validated fields are
      *   stored (logo_path cannot be injected); changed keys are logged; the list needs permission.
-     * @input Empty table: PUT with brand_tagline_i18n JSON string {cz, en}, logo_path '../x'; then
+     * @input Languages cz, en, de; empty table: PUT with brand_tagline_i18n JSON string {cz, en}, logo_path '../x'; then
      *        PUT same values (no change); GET config.
      * @output 200 brand_tagline 'Ahoj', logo_path null; log lists the keys;
      *   second log "no field changes"; GET settings + ordered social links; 403 without permission.
@@ -86,6 +104,7 @@ class SiteConfigurationTest extends TestCase
     {
         $this->signIn($this->user());
         $this->getJson('/api/legal/config')->assertStatus(403);
+        $this->useWebLanguages();
 
         $this->signIn($this->userWith(self::ALL));
         $body = $this->company([
@@ -282,16 +301,7 @@ class SiteConfigurationTest extends TestCase
      */
     public function test_page_titles(): void
     {
-        // Languages of the web: cz, en, de (titles are stored only in them).
-        $storage = sys_get_temp_dir() . '/jsw-page-titles-' . uniqid();
-        \Illuminate\Support\Facades\File::makeDirectory($storage . '/app/public/translations', 0755, true);
-        \Illuminate\Support\Facades\File::put($storage . '/app/public/translations/languages.json', json_encode([
-            ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
-            ['code' => 'en', 'module' => 'web', 'active' => true],
-            ['code' => 'de', 'module' => 'web', 'active' => false],
-        ]));
-        $this->app->useStoragePath($storage);
-        $this->beforeApplicationDestroyed(fn () => \Illuminate\Support\Facades\File::deleteDirectory($storage));
+        $this->useWebLanguages(); // titles are stored only in them
 
         $cart = $this->pageTitle('second', 'cart', 1, ['cz' => 'Košík', 'en' => null]);
         $home = $this->pageTitle('web', 'home', 2, ['cz' => 'Domů', 'en' => 'Home', 'sk' => 'Domov']);

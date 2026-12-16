@@ -22,22 +22,22 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Administrace je neveřejná část systému, ve které spravujete obsah a provoz všech veřejných aplikací - webové prezentace, e-shopu a projektového portálu pro klienty. Návštěvníci ji nevidí a nedostanou se do ní bez účtu."
+              "content": "Administrace je neveřejná část systému, ve které spravujete obsah a provoz veřejného webu. Návštěvníci ji nevidí a nedostanou se do ní bez účtu."
             },
             {
               "type": "grid",
               "cards": [
                 {
                   "title": "Core (systém)",
-                  "text": "Společný základ pro všechny aplikace: uživatelské účty, role a oprávnění, právní dokumenty, firemní údaje, kalendář, logy a bezpečnostní monitoring. Do Core se přepnete přepínačem modulů uprostřed hlavičky."
+                  "text": "Společný základ pro všechny aplikace: uživatelské účty, role a oprávnění, právní dokumenty, firemní údaje, logy a bezpečnostní monitoring. Do Core se přepnete přepínačem modulů uprostřed hlavičky."
                 },
                 {
                   "title": "Aplikace",
-                  "text": "Samostatné části systému, například Web, E-shop nebo Projektový portál. Každá má vlastní menu, vlastní nástěnku, vlastní logy a vlastní stránky. Mezi aplikacemi přepínáte přepínačem modulů uprostřed hlavičky - ukazuje název právě otevřeného modulu (např. Core)."
+                  "text": "Samostatná část systému s vlastním menu, nástěnkou, logem a stránkami - zde Web. Mezi Core a Webem přepínáte přepínačem modulů uprostřed hlavičky - ukazuje název právě otevřeného modulu (např. Core)."
                 },
                 {
                   "title": "Veřejná část",
-                  "text": "Co vidí návštěvníci - web, e-shop a klientský portál. Většinu toho, co je tam vidět (texty, produkty, kontakty, právní dokumenty), měníte právě v administraci."
+                  "text": "Web, který vidí návštěvníci. Většinu toho, co na něm je (texty, fotky, kontakty, ochrana osobních údajů), měníte právě v administraci."
                 },
                 {
                   "title": "Tento manuál",
@@ -111,15 +111,15 @@
                 },
                 {
                   "title": "Váš účet",
-                  "text": "Profilová fotka a vaše jméno (bez vyplněného jména e-mail). Kliknutím otevřete panel účtu: jméno, e-mail a role, Můj účet, kalendář, jazyk administrace a Odhlásit se."
+                  "text": "Profilová fotka a vaše jméno (bez vyplněného jména e-mail). Kliknutím otevřete panel účtu: jméno, e-mail a role, Můj účet a Odhlásit se."
                 },
                 {
                   "title": "Hodiny",
-                  "text": "Aktuální datum a čas (hodiny a minuty) v časovém pásmu vašeho prohlížeče - ve stejném pásmu ukazuje časy celá administrace. Po najetí myší uvidíte, o které pásmo jde (a když se liší, i pásmo instalace, ve kterém chodí e-maily a běží noční úlohy). Hodí se při práci s časy v logech a v kalendáři."
+                  "text": "Aktuální datum a čas (hodiny a minuty) v časovém pásmu vašeho prohlížeče - ve stejném pásmu ukazuje časy celá administrace. Po najetí myší uvidíte, o které pásmo jde (a když se liší, i pásmo instalace, ve kterém chodí e-maily a běží noční úlohy). Hodí se při práci s časy v logech."
                 },
                 {
                   "title": "Přepínač modulů",
-                  "text": "Tlačítko s názvem modulu, ve kterém právě jste (Core nebo název aplikace). Rozbalí seznam: nahoře Core (jen s oprávněním k sekci Core), pod čarou aplikace, ke kterým máte přístup, a dole Všechny aplikace - přehled aplikací se stavem každé z nich. Seznam se ovládá i klávesnicí (šipky, Escape)."
+                  "text": "Tlačítko s názvem modulu, ve kterém právě jste (Core nebo název aplikace). Rozbalí seznam: nahoře Core (jen s oprávněním k sekci Core), pod čarou aplikace, ke kterým máte přístup. Seznam se ovládá i klávesnicí (šipky, Escape)."
                 }
               ]
             },
@@ -129,12 +129,12 @@
             },
             {
               "type": "text",
-              "content": "Červené číslo u položky menu říká, kolik je na stránce nových záznamů, které jste ještě neviděli - například nové poptávky, přihlášky uchazečů, objednávky, produkty pod skladovým limitem, leady po termínu kontaktu nebo bezpečnostní události. Číslo je osobní: počítá se od vaší poslední návštěvy stránky a zmizí, jakmile ji otevřete. Nad 99 záznamů se ukazuje „99+“. Součet nepřečtených ze všech modulů má i přepínač modulů (v jeho seznamu má každý modul svůj počet) a sbalená sekce menu svůj součet; na mobilu upozorní tečka na tlačítku menu. Díky okamžitým aktualizacím se čísla objeví do několika sekund od vzniku záznamu a otevřením stránky zmizí ve všech vašich kartách; bez nich se systém na novinky ptá jednou za minutu. Skrytá karta se neptá - po návratu do ní se čísla hned doplní. Když nějaké číslo vzroste a máte zapnutá vyskakovací upozornění ([Můj účet → Předvolby](kb:personal-info)), vpravo nahoře se ukáže upozornění - kliknutím otevřete příslušnou stránku. Čísla vidíte jen u stránek, ke kterým máte oprávnění. Oranžová tečka znamená práci, která čeká na vás - například texty webu nebo e-shopu a obsah webu (FAQ, kariéra, reference, znalostní báze), kterým v některém zapnutém jazyce chybí překlad (typicky po aktualizaci aplikace). Tečka je u stránky, u sekce menu, u modulu v přepínači i na přepínači samotném - i vedle červeného čísla, aby nezapadla. Otevřením stránky nezmizí, zmizí až po doplnění. Po najetí myší na číslo nebo tečku uvidíte, co přesně počítá - například „Chybějící texty webu: 123 (angličtina 120, čeština 3)“."
+              "content": "Červené číslo u položky menu říká, kolik je na stránce nových záznamů, které jste ještě neviděli - například bezpečnostní události. Číslo je osobní: počítá se od vaší poslední návštěvy stránky a zmizí, jakmile ji otevřete. Nad 99 záznamů se ukazuje „99+“. Součet nepřečtených ze všech modulů má i přepínač modulů (v jeho seznamu má každý modul svůj počet) a sbalená sekce menu svůj součet; na mobilu upozorní tečka na tlačítku menu. Díky okamžitým aktualizacím se čísla objeví do několika sekund od vzniku záznamu a otevřením stránky zmizí ve všech vašich kartách; bez nich se systém na novinky ptá jednou za minutu. Skrytá karta se neptá - po návratu do ní se čísla hned doplní. Když nějaké číslo vzroste a máte zapnutá vyskakovací upozornění ([Můj účet → Předvolby](kb:personal-info)), vpravo nahoře se ukáže upozornění - kliknutím otevřete příslušnou stránku. Čísla vidíte jen u stránek, ke kterým máte oprávnění. Oranžová tečka znamená práci, která čeká na vás - například nevydaná verze dokumentu o ochraně osobních údajů nebo chybějící text webu (typicky po aktualizaci). Tečka je u stránky, u sekce menu, u modulu v přepínači i na přepínači samotném - i vedle červeného čísla, aby nezapadla. Otevřením stránky nezmizí, zmizí až po doplnění. Po najetí myší na číslo nebo tečku uvidíte, co přesně počítá - například „Chybějící texty webu: 3“."
             },
             {
               "type": "note",
               "highlight": "Na mobilu a tabletu",
-              "content": "Menu se otevírá tlačítkem vlevo nahoře a zavře se klepnutím mimo něj. Uprostřed hlavičky je přepínač modulů. Vaše profilová fotka vpravo nahoře otevře panel účtu: jméno, e-mail a role, Můj účet, kalendář, jazyk administrace a Odhlásit se. Můj účet a Nápověda jsou i dole v menu."
+              "content": "Menu se otevírá tlačítkem vlevo nahoře a zavře se klepnutím mimo něj. Uprostřed hlavičky je přepínač modulů. Vaše profilová fotka vpravo nahoře otevře panel účtu: jméno, e-mail a role, Můj účet a Odhlásit se. Můj účet a Nápověda jsou i dole v menu."
             }
           ]
         },
@@ -146,13 +146,13 @@
               "ordered": true,
               "items": [
                 "Klikněte uprostřed hlavičky na přepínač modulů - ukazuje název právě otevřeného modulu (např. Core nebo Web).",
-                "V nabídce zvolte Core pro systémové stránky (účty, nastavení, právní dokumenty, logy), nebo aplikaci, pokud chcete pracovat s webem, e-shopem nebo projektovým portálem.",
+                "V nabídce zvolte Core pro systémové stránky (účty, nastavení, právní dokumenty, logy), nebo aplikaci, pokud chcete pracovat s webem.",
                 "Levé menu se přepne na stránky zvoleného modulu a otevře se jeho první stránka, kterou smíte otevřít (obvykle uvítací stránka nebo nástěnka)."
               ]
             },
             {
               "type": "text",
-              "content": "Aplikace, ke které nemáte oprávnění, se v nabídce vůbec nezobrazí. Přehled všech aplikací s jejich stavem (zapnuto, chyby, údržba) je na stránce Aplikace."
+              "content": "Aplikace, ke které nemáte oprávnění, se v nabídce vůbec nezobrazí."
             }
           ]
         },
@@ -163,14 +163,14 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Lupa vpravo nahoře v administraci (Ctrl+K nebo /) najde stránku podle názvu i běžných slov - např. „jazyky“, „faktury“, „heslo“ - a kapitoly nápovědy k tématu; u kapitoly je i tlačítko Otevřít stránku. Záznamy (objednávky, zákazníky…) hledejte filtrem v jejich tabulce.",
+                "Lupa vpravo nahoře v administraci (Ctrl+K nebo /) najde stránku podle názvu i běžných slov - např. „logy“, „faq“, „heslo“ - a kapitoly nápovědy k tématu; u kapitoly je i tlačítko Otevřít stránku. Záznamy hledejte filtrem v jejich tabulce.",
                 "Otazník v záhlaví každé stránky otevře kapitolu manuálu k této stránce.",
                 "Otazník na stránce se záložkami (např. Texty webu, Firemní profil, Retence dat) otevře rovnou kapitolu k otevřené záložce.",
                 "Nápověda dole v levém menu otevře úvod manuálu.",
                 "V manuálu vlevo vyberete kapitolu. Kapitoly jsou seřazené do skupin: obecné kapitoly, Core a jednotlivé aplikace.",
                 "Pole Hledat nad seznamem kapitol prohledá celý manuál (jen kapitoly, které smíte vidět) - nezáleží na velkých písmenech ani diakritice. Klávesou / se do pole dostanete odkudkoli, šipkami vyberete výsledek a Enter ho otevře; Escape hledání vymaže.",
                 "Podtržené odkazy v textu vedou na jinou kapitolu, jinou stránku manuálu nebo přímo na stránku administrace. Pod nadpisem stránky manuálu je tlačítko Otevřít stránku v administraci - obojí jen tam, kam máte přístup.",
-                "Vpravo nahoře v manuálu přepnete jazyk manuálu; vlevo nahoře se tlačítkem Administrace vrátíte zpět do administrace.",
+                "Vlevo nahoře v manuálu se tlačítkem Administrace vrátíte zpět do administrace.",
                 "Na mobilu se seznam kapitol otevírá tlačítkem menu manuálu."
               ]
             },
@@ -185,7 +185,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Většina stránek, kde se spravují záznamy (účty, poptávky, objednávky, produkty, logy …), používá stejnou tabulku. Ovládá se všude stejně:"
+              "content": "Většina stránek, kde se spravují záznamy (účty, role, logy …), používá stejnou tabulku. Ovládá se všude stejně:"
             },
             {
               "type": "grid",
@@ -276,7 +276,7 @@
                 },
                 {
                   "label": "Hledat a rychlé volby",
-                  "text": "Do pole Hledat ve všech sloupcích napište libovolný výraz - tabulka ukáže záznamy, které ho obsahují v kterémkoli sloupci. Některé stránky mají i Rychlé volby (např. Nepřečtené zprávy, Moje projekty, Vyžaduje pozornost nebo Stav skladu), které se zapínají jedním kliknutím.",
+                  "text": "Do pole Hledat ve všech sloupcích napište libovolný výraz - tabulka ukáže záznamy, které ho obsahují v kterémkoli sloupci. Některé stránky mají i Rychlé volby (např. Jen chyby nebo Vyžaduje pozornost), které se zapínají jedním kliknutím.",
                   "active": false
                 },
                 {
@@ -370,7 +370,7 @@
                 },
                 {
                   "label": "Vysypat koš",
-                  "text": "Trvale smaže všechny záznamy v koši. Záznamy, na které navazují jiná data, která je nutné uchovat (například zákazník s objednávkami), se nesmažou a dialog to oznámí.",
+                  "text": "Trvale smaže všechny záznamy v koši. Záznamy, na které navazují jiná data, která je nutné uchovat, se nesmažou a dialog to oznámí.",
                   "active": false
                 }
               ]
@@ -412,7 +412,7 @@
             },
             {
               "type": "text",
-              "content": "V exportu CSV a TXT má hodnota, kterou by tabulkový procesor (Excel, LibreOffice) spustil jako vzorec - začíná znakem =, +, -, @ - před sebou apostrof, takže se zobrazí jako obyčejný text. Chrání to před vzorci podstrčenými přes veřejné formuláře. Import apostrof zase odstraní; čísla (například -5) zůstávají beze změny."
+              "content": "V exportu CSV a TXT má hodnota, kterou by tabulkový procesor (Excel, LibreOffice) spustil jako vzorec - začíná znakem =, +, -, @ - před sebou apostrof, takže se zobrazí jako obyčejný text. Chrání to před vzorci podstrčenými v datech. Import apostrof zase odstraní; čísla (například -5) zůstávají beze změny."
             }
           ]
         },
@@ -421,7 +421,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Na některých stránkách (například poptávky webu, leady projektového portálu nebo dodavatelé e-shopu) je v nabídce Akce položka Importovat data. Import slouží jen k hromadnému přidání nových záznamů - existující data nikdy nepřepíše ani nesmaže."
+              "content": "Na některých stránkách je v nabídce Akce položka Importovat data. Import slouží jen k hromadnému přidání nových záznamů - existující data nikdy nepřepíše ani nesmaže."
             },
             {
               "type": "flow",
@@ -546,7 +546,7 @@
                 "Svůj účet nikomu nepůjčujte a heslo nikomu nesdělujte - každý člověk má mít vlastní účet.",
                 "Na sdíleném nebo cizím počítači se vždy odhlaste tlačítkem Odhlásit se a nepoužívejte volbu Zapamatovat si mě.",
                 "Každá změna v administraci (vytvoření, úprava, smazání, export, přihlášení) se zapisuje do logu s vaším účtem, časem a IP adresou.",
-                "S osobními údaji zákazníků, klientů a uchazečů pracujte jen v rozsahu, který vaše práce vyžaduje (GDPR).",
+                "S osobními údaji lidí pracujte jen v rozsahu, který vaše práce vyžaduje (GDPR).",
                 "Když si nevíte rady, otevřete otazník na dané stránce. Když stále nevíte, obraťte se na kontakty v kapitole Kontakty a pomoc."
               ]
             }
@@ -574,7 +574,7 @@
               "steps": [
                 {
                   "label": "Otevřete přihlašovací stránku",
-                  "text": "Adresa administrace vás přesměruje na přihlášení. Vlevo je logo, vpravo přihlašovací karta, vpravo nahoře volba jazyka.",
+                  "text": "Adresa administrace vás přesměruje na přihlášení. Vlevo je logo, vpravo přihlašovací karta.",
                   "active": true
                 },
                 {
@@ -971,7 +971,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Kontaktní e-mail, telefon, adresa a sociální sítě, které vidí návštěvníci webu, e-shopu a klientského portálu, se nastavují v Core na stránce Firemní profil (záložky Firemní údaje a Sociální sítě a měření)."
+              "content": "Kontaktní e-mail, telefon, adresa a sociální sítě, které vidí návštěvníci webu, se nastavují v Core na stránce Firemní profil (záložky Firemní údaje a Sociální sítě)."
             }
           ]
         }
@@ -985,7 +985,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "U každého záznamu s detailem (účty, role, poptávky, projekty, objednávky, produkty, zákazníci…) vidíte, kdo ho vytvořil a kdo ho naposledy upravil. Tlačítko Historie ukáže všechny jeho změny podobně jako historie úkolu v Azure DevOps: kdy, kdo, co a z jaké hodnoty na jakou."
+              "content": "U každého záznamu s detailem (účty, role…) vidíte, kdo ho vytvořil a kdo ho naposledy upravil. Tlačítko Historie ukáže všechny jeho změny podobně jako historie úkolu v Azure DevOps: kdy, kdo, co a z jaké hodnoty na jakou."
             },
             {
               "type": "alert",
@@ -1015,7 +1015,7 @@
                 },
                 {
                   "title": "Veřejnost",
-                  "text": "Změnu udělal někdo zvenku: návštěvník webu, zákazník e-shopu, klient v portálu projektu nebo připojený JS server."
+                  "text": "Změnu udělal někdo zvenku bez přihlášení do administrace."
                 },
                 {
                   "title": "Neznámé",
@@ -1025,7 +1025,7 @@
             },
             {
               "type": "text",
-              "content": "Import nebo hromadnou akci, kterou spustí administrátor, zapíše systém pod jeho e-mailem - i když doběhne později ve frontě. Pole, která aplikace mění sama (poslední přihlášení, počet použití kupónu, hlášení serveru…), autora nemění."
+              "content": "Import nebo hromadnou akci, kterou spustí administrátor, zapíše systém pod jeho e-mailem - i když doběhne později ve frontě. Pole, která aplikace mění sama (poslední přihlášení…), autora nemění."
             }
           ]
         },
@@ -1046,7 +1046,7 @@
             {
               "type": "note",
               "highlight": "Části záznamu",
-              "content": "Změny variant, cen a obrázků produktu, položek objednávky, checkpointů, účtů klienta, žádostí o schválení, rozhodnutí klienta, aktualit a konverzací projektu i přidané nebo odebrané přílohy jsou v historii záznamu, ke kterému patří - se štítkem části (například Varianta: M)."
+              "content": "Změny částí záznamu a přidané nebo odebrané přílohy jsou v historii záznamu, ke kterému patří - se štítkem části."
             },
             {
               "type": "list",
@@ -1056,7 +1056,7 @@
                 "Dlouhý text se zkrátí, celý ho ukáže Zobrazit celé. Text delší než 10 000 znaků ukládá server zkrácený (zkráceno).",
                 "Hesla, tokeny a jiná tajemství mají jen změněno (hodnota se nezobrazuje). Stejně tak pole, která v detailu nevidíte (například interní poznámka k vlastnímu účtu).",
                 "Hromadná akce: n záznamů - změna byla součástí jedné hromadné akce (například smazání více řádků najednou).",
-                "Změny role, oprávnění a kategorií produktu se ukazují jako seznam před a po. Odkazy na jiné záznamy (kategorie, dodavatel, řešitel…) se ukazují jejich názvem, ID je v bublině po najetí myší. Změny ve stejné akci, která záznam vytvořila (kategorie, přepočet skladu), jsou součástí položky Vytvořeno."
+                "Změny role a oprávnění se ukazují jako seznam před a po. Odkazy na jiné záznamy se ukazují jejich názvem, ID je v bublině po najetí myší. Změny ve stejné akci, která záznam vytvořila, jsou součástí položky Vytvořeno."
               ]
             }
           ]
@@ -1067,7 +1067,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Každá změna nese ID akce - stejné ID má i řádek v logu, který ta akce zapsala. Odkaz Záznam v logu otevře v nové kartě log aplikace (Core, Web, E-shop, Portál projektů, JS Servery) vyfiltrovaný na tuto jednu akci - rozpracovaný formulář tak zůstane otevřený. Odkaz vidíte jen tehdy, když akce do logu něco zapsala (úlohy ve frontě, plánovač a veřejnost často nezapisují nic) a máte přístup k danému logu. Nad tabulkou logu je lišta Řádky jedné akce z historie záznamu, Zobrazit vše podmínku zruší."
+              "content": "Každá změna nese ID akce - stejné ID má i řádek v logu, který ta akce zapsala. Odkaz Záznam v logu otevře v nové kartě log aplikace (Core, Web) vyfiltrovaný na tuto jednu akci - rozpracovaný formulář tak zůstane otevřený. Odkaz vidíte jen tehdy, když akce do logu něco zapsala (úlohy ve frontě, plánovač a veřejnost často nezapisují nic) a máte přístup k danému logu. Nad tabulkou logu je lišta Řádky jedné akce z historie záznamu, Zobrazit vše podmínku zruší."
             }
           ]
         },
@@ -1090,9 +1090,8 @@
               "ordered": false,
               "items": [
                 "Přesun do koše a obnovení jsou v historii. Smazáním natrvalo zmizí celá historie záznamu i jeho částí.",
-                "Anonymizace zákazníka smaže jeho historii se starými osobními údaji, zůstane jen záznam Anonymizováno (kdo a kdy).",
                 "Historii záznamů smazaných hromadně mimo běžné mazání uklidí noční úklid - nejpozději do druhého dne.",
-                "Historie se vede u záznamů s detailem. Obsah webu, právní texty, JS Creator a kalendář mají zatím jen autora."
+                "Historie se vede u záznamů s detailem. Obsah webu a právní texty mají zatím jen autora."
               ]
             }
           ]
@@ -1144,7 +1143,7 @@
                 "Aktivace účtů brzy vyprší - aktivační odkazy neaktivovaných účtů, které vyprší do 3 dnů (stránka Účty).",
                 "Stav systému hlásí problém - kontroly posledního běhu stavu systému s chybou nebo varováním (jen správce systému).",
                 "Stav systému se nekontroluje - kontrola stavu systému neproběhla déle než 30 minut nebo vůbec (zastavený plánovač); bez počtu, jen správce systému.",
-                "Aplikace s chybou za poslední hodinu a Aplikace v údržbě - jen aplikace, které smíte otevřít (stránka Aplikace)."
+                "Aplikace s chybou za poslední hodinu a Aplikace v údržbě - jen aplikace, které smíte otevřít."
               ]
             }
           ]
@@ -1172,8 +1171,8 @@
                   "text": "Nové = v předchozím období nebylo nic. Beze změny = stejný počet. Bez srovnání = předchozí období už není celé uložené (Bezpečnostní události se mažou po nastavené době, výchozí 90 dní), takže srovnání by klamalo - pod grafem je pak vysvětlení a graf ukáže jen toto období."
                 },
                 {
-                  "title": "celkem / analytika",
-                  "text": "U Nových účtů celkový počet účtů; u Souhlasů s cookies podíl návštěvníků, kteří v tomto období povolili analytiku. Malý graf dole ukazuje průběh období."
+                  "title": "celkem",
+                  "text": "U Nových účtů celkový počet účtů. Malý graf dole ukazuje průběh období."
                 }
               ]
             },
@@ -1193,8 +1192,8 @@
                   "text": "Bezpečnostní události - všechny nové události monitoringu kromě informativních (položka pozornosti počítá jen ty, které čekají na posouzení); Odmítnuté akce - pokusy o akci bez oprávnění; Chyby systému - chyby zapsané do systémového logu."
                 },
                 {
-                  "title": "Účty a návštěvníci",
-                  "text": "Nové účty administrace; Souhlasy s cookies - nové souhlasy návštěvníků webu (anonymní záznamy)."
+                  "title": "Účty",
+                  "text": "Nové účty administrace."
                 }
               ]
             },
@@ -1240,7 +1239,6 @@
                 "Metriky ze systémového logu (Přihlášení, Aktivní uživatelé, Neúspěšná přihlášení, Změny dat, Záznamy v logu, Exporty dat, Odmítnuté akce, Chyby systému) a Poslední akce - oprávnění k Logům systému. Záznamy kontrol stavu systému se počítají jen správci systému.",
                 "Bezpečnostní události a položka Bezpečnostní události k posouzení - oprávnění k Bezpečnostnímu monitoringu.",
                 "Nové účty a Aktivace účtů brzy vyprší - oprávnění k Účtům.",
-                "Souhlasy s cookies - oprávnění k Firemnímu profilu.",
                 "Položky o stavu systému - jen správce systému; položky o aplikacích - jen aplikace, které smíte otevřít."
               ]
             },
@@ -1490,8 +1488,7 @@
               "ordered": false,
               "items": [
                 "Levé menu - stránky modulu Core.",
-                "Přepínač modulů v hlavičce - web, e-shop, projektový portál.",
-                "Kalendář v panelu účtu (klikněte na své jméno v hlavičce) - termíny a nevyřízená práce.",
+                "Přepínač modulů v hlavičce - Core a Web.",
                 "Nápověda dole v levém menu - tento manuál."
               ]
             }
@@ -1501,44 +1498,36 @@
     },
     "edit-legal": {
       "navLabel": "Právní dokumenty",
-      "header": "Právní dokumenty - zásady ochrany osobních údajů, obchodní podmínky, cookies, retence dat",
+      "header": "Právní dokumenty - zásady ochrany osobních údajů, retence dat",
       "sections": [
         {
           "blocks": [
             {
               "type": "lead",
-              "content": "Na této stránce připravujete právní dokumenty, které návštěvníci vidí na webu a v e-shopu: zásady ochrany osobních údajů (GDPR), obchodní podmínky (TOS) a zásady používání cookies. Každý dokument má v každém jazyce koncept ze sekcí a vydané verze s datem platnosti."
+              "content": "Na této stránce připravujete zásady ochrany osobních údajů (GDPR), které návštěvníci vidí na webu, a nastavujete, jak dlouho se uchovávají osobní údaje. Dokument má koncept ze sekcí a vydané verze s datem platnosti."
             },
             {
               "type": "alert",
               "variant": "warning",
-              "content": "Právní dokumenty mají právní váhu. Změny konzultujte s právníkem a před vydáním zkontrolujte náhled ve všech jazycích."
+              "content": "Dokument má právní váhu a musí odpovídat tomu, co s údaji opravdu děláte. Změny konzultujte s právníkem a před vydáním zkontrolujte náhled."
             }
           ]
         },
         {
-          "heading": "01. Kde se dokumenty zobrazují",
+          "heading": "01. Kde se dokument zobrazuje",
           "blocks": [
             {
               "type": "grid",
               "cards": [
                 {
                   "title": "Zásady ochrany osobních údajů (GDPR)",
-                  "text": "Web: /privacy-policy, e-shop: /shop/privacy-policy. Odkazují na ně i formuláře, ve kterých návštěvník dává souhlas."
-                },
-                {
-                  "title": "Obchodní podmínky (TOS)",
-                  "text": "Web: /tos, e-shop: /shop/tos."
-                },
-                {
-                  "title": "Cookies",
-                  "text": "Web: /cookies-policy. Na stránce je i tlačítko pro změnu nastavení cookies."
+                  "text": "Web: /privacy-policy, odkaz je v patičce každé stránky."
                 }
               ]
             },
             {
               "type": "text",
-              "content": "Dokumenty jsou společné pro všechny aplikace: vydaná verze se zobrazí na webu i v e-shopu (každý ve svém vzhledu). Pod dokumentem je datum, od kterého verze platí."
+              "content": "Pod dokumentem je datum, od kterého verze platí. Dokud žádná verze není vydaná, stránka ukazuje „Dokument se připravuje“."
             }
           ]
         },
@@ -1549,20 +1538,12 @@
               "type": "grid",
               "cards": [
                 {
-                  "title": "Záložky dokumentů",
-                  "text": "Nahoře volíte dokument: GDPR, TOS, Cookies. Poslední záložka Retence dat nastavuje, jak dlouho se uchovávají osobní údaje ([kapitola 09](#tab-retention)). Na telefonu jsou záložky v rozbalovacím seznamu."
-                },
-                {
-                  "title": "Záložky jazyků",
-                  "text": "Pod nimi volíte jazyk – všechny jazyky aplikací, i vypnuté (připravují se předem). Číslo u jazyka je počet chybějících sekcí: oranžové u zapnutého jazyka, šedé u vypnutého."
+                  "title": "Záložky",
+                  "text": "GDPR je dokument, Retence dat nastavuje, jak dlouho se uchovávají osobní údaje ([kapitola 09](#tab-retention)). Na telefonu jsou záložky v rozbalovacím seznamu."
                 },
                 {
                   "title": "Panel vydání",
                   "text": "Ukazuje verzi, která platí nyní, verzi naplánovanou na později a zda koncept obsahuje nevydané změny. Je tu datum Platné od, tlačítko Vydat novou verzi, Náhled a Historie verzí."
-                },
-                {
-                  "title": "Počet chybějících sekcí",
-                  "text": "Značka u nadpisu stránky sčítá sekce chybějící v zapnutých jazycích."
                 },
                 {
                   "title": "Seznam sekcí",
@@ -1585,7 +1566,7 @@
               "steps": [
                 {
                   "label": "Upravte koncept",
-                  "text": "Upravte, přidejte nebo seřaďte sekce v daném jazyce.",
+                  "text": "Upravte, přidejte nebo seřaďte sekce.",
                   "active": true
                 },
                 {
@@ -1608,34 +1589,21 @@
             {
               "type": "note",
               "highlight": "Údaje firmy v textu",
-              "content": "Zástupné údaje v hranatých závorkách (píší se anglicky, stejně jako ve výchozích vzorech) – [Company name], [Registered office], [Company ID], [VAT ID], [Contact e-mail], [Phone], [Website] a [Effective date] – se při vydání doplní z [profilu společnosti](/admin/core/settings) (název, sídlo, IČO, DIČ, e-mail, telefon, adresa webu, den platnosti). Když v profilu některý údaj chybí, panel to ukáže s odkazem na profil a verzi nejde vydat. Zápis v obchodním rejstříku ([Commercial register entry]) a poskytovatele hostingu ([Hosting provider]) napište přímo do textu."
+              "content": "Zástupné údaje v hranatých závorkách (píší se anglicky, stejně jako ve výchozích vzorech) – [Company name], [Registered office], [Company ID], [VAT ID], [Contact e-mail], [Phone], [Website] a [Effective date] – se při vydání doplní z [profilu společnosti](/admin/core/settings) (název, sídlo, IČO, DIČ, e-mail, telefon, adresa webu, den platnosti). Když v profilu některý údaj chybí, panel to ukáže s odkazem na profil a verzi nejde vydat. Zápis v rejstříku ([Commercial register entry], například „zapsaná v živnostenském rejstříku“) a poskytovatele hostingu ([Hosting provider]) napište přímo do textu místo závorky - dokud v něm zůstávají, panel je vypíše jako chybějící a verzi nejde vydat."
             },
             {
               "type": "alert",
               "variant": "info",
-              "content": "Obchodní podmínky, se kterými zákazník souhlasí při objednávce, jsou vždy ta verze, která v tu chvíli platí. Jazyk bez vydaných dokumentů nejde v okně Jazyky zapnout."
+              "content": "Výchozí znění je vzor pro web bez formuláře a bez cookies. Před prvním vydáním zkontrolujte hlavně, jak dlouho údaje uchováváte a komu je předáváte."
             }
           ]
         },
         {
-          "heading": "04. Jak fungují sekce a jazyky",
+          "heading": "04. Jak fungují sekce",
           "blocks": [
             {
               "type": "text",
-              "content": "Každá sekce má pozici. Sekce se stejnou pozicí v různých jazycích jsou překlady téže sekce, proto se posunutí šipkami i smazání týká všech jazyků najednou. Když v některém jazyce sekce chybí, systém to hlásí:"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "pruh nad sekcemi: „V jazyce … chybí N sekcí, které mají jiné jazyky“, s tlačítky Doplnit sekci N,",
-                "u sekce značka „chybí v N jaz.“ – po najetí myší uvidíte, ve kterých jazycích (šedá, když chybí jen ve vypnutých)."
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "Když v jazyce návštěvníka není vydaná žádná verze, zobrazí se česká verze s poznámkou, že dokument zatím není v jeho jazyce; když není ani česká, zobrazí se jiný vydaný jazyk. Dokud není vydaný v žádném jazyce, stránka ukazuje „Dokument se připravuje“."
+              "content": "Dokument se skládá ze sekcí. Každá má nadpis, obsah a pozici; pořadí změníte šipkami u sekce a čísla sekcí doplňuje systém sám."
             }
           ]
         },
@@ -1647,8 +1615,8 @@
               "type": "flow",
               "steps": [
                 {
-                  "label": "Vyberte dokument a jazyk",
-                  "text": "Klikněte na záložku dokumentu a jazyka.",
+                  "label": "Najděte sekci",
+                  "text": "Na záložce GDPR najděte sekci, kterou chcete změnit.",
                   "active": true
                 },
                 {
@@ -1681,7 +1649,7 @@
             {
               "type": "note",
               "highlight": "Úpravy a souběžná práce",
-              "content": "Když sekci mezitím uložil někdo jiný, systém se zeptá, zda jeho změnu přepsat, nebo své úpravy neukládat. Při přepnutí jazyka, dokumentu nebo odchodu ze stránky s neuloženými úpravami se systém zeptá, zda je zahodit."
+              "content": "Když sekci mezitím uložil někdo jiný, systém se zeptá, zda jeho změnu přepsat, nebo své úpravy neukládat. Při přepnutí záložky nebo odchodu ze stránky s neuloženými úpravami se systém zeptá, zda je zahodit."
             }
           ]
         },
@@ -1693,15 +1661,14 @@
               "type": "list",
               "ordered": true,
               "items": [
-                "Pod seznamem sekcí stiskněte Přidat sekci – nová sekce se přidá na konec dokumentu v aktuálním jazyce.",
-                "Chcete-li doplnit chybějící překlad, použijte tlačítko Doplnit sekci N v pruhu chybějících sekcí – sekce vznikne přímo na této pozici.",
+                "Pod seznamem sekcí stiskněte Přidat sekci – nová sekce se přidá na konec dokumentu.",
                 "Vyplňte nadpis a obsah a stiskněte Přidat sekci."
               ]
             },
             {
               "type": "alert",
               "variant": "info",
-              "content": "Po přidání sekce v jednom jazyce systém hned ukáže, že v ostatních jazycích chybí. Doplňte ji ve všech jazycích, aby dokument zněl všude stejně."
+              "content": "Novou sekci posunete na správné místo šipkami. Návštěvníci ji uvidí až po vydání nové verze."
             }
           ]
         },
@@ -1711,7 +1678,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Ikonou koše u sekce a potvrzením v dialogu sekci smažete – ve všech jazycích najednou (dialog je vyjmenuje) a další sekce se posunou. Smazání se týká konceptu; vydané verze zůstanou beze změny, dokud nevydáte novou."
+              "content": "Ikonou koše u sekce a potvrzením v dialogu sekci smažete a další sekce se posunou. Smazání se týká konceptu; vydané verze zůstanou beze změny, dokud nevydáte novou."
             }
           ]
         },
@@ -1765,38 +1732,14 @@
               "type": "grid",
               "cards": [
                 {
-                  "title": "Záznamy souhlasu s cookies",
-                  "text": "Anonymní doklad souhlasu návštěvníka (bez IP adresy). Obvykle 3 roky."
-                },
-                {
                   "title": "Auditní logy (core a aplikace)",
                   "text": "Historie změn s e-mailem a IP adresou toho, kdo je provedl, a historie importů. Nejméně 1 rok, obvykle 2 roky; vypnout nejde. Kratší dobu nastaví jen sysadmin nebo oprávnění core-logs-delete - s počtem mazaných záznamů a heslem."
-                },
-                {
-                  "title": "Poptávky z webu",
-                  "text": "Předsmluvní komunikace. Obvykle 1-2 roky."
-                },
-                {
-                  "title": "Žádosti o práci (CV)",
-                  "text": "Bez souhlasu uchazeče s delší evidencí obvykle 6 měsíců."
-                },
-                {
-                  "title": "Leady",
-                  "text": "Obchodní příležitosti a jejich kontakty. Obvykle 1-2 roky."
-                },
-                {
-                  "title": "Objednávky (projektový portál)",
-                  "text": "Smluvní vztah - účetní a daňové předpisy mohou vyžadovat až 10 let."
-                },
-                {
-                  "title": "Projekty (klientský portál)",
-                  "text": "Včetně vláken, zpráv a příloh; počítá se i poslední zpráva v portálu."
                 }
               ]
             },
             {
               "type": "text",
-              "content": "Řádky aplikací se zobrazí jen u nainstalovaných aplikací. U každého řádku zvolíte dobu (30 dní až 10 let) nebo Nemazat automaticky. Pod kartou vidíte, kdy proběhl poslední úklid a kolik záznamů smazal."
+              "content": "U každého řádku zvolíte dobu (30 dní až 10 let) nebo Nemazat automaticky. Pod kartou vidíte, kdy proběhl poslední úklid a kolik záznamů smazal."
             },
             {
               "type": "list",
@@ -1814,12 +1757,7 @@
             {
               "type": "note",
               "highlight": "Co se nemaže",
-              "content": "Objednávky a zákazníci e-shopu se automaticky nemažou - podléhají účetním lhůtám. Prošlá přihlášení do klientského portálu se mažou vždy. Bezpečnostní monitoring má vlastní retenci na své stránce."
-            },
-            {
-              "type": "note",
-              "highlight": "Zásady cookies",
-              "content": "Zásady cookies se zobrazují na webu (/cookies-policy) i v e-shopu (/shop/cookies-policy) a odkazuje na ně lišta cookies obou aplikací. Uveďte v nich, že web i e-shop po souhlasu měří návštěvnost přes Google Analytics."
+              "content": "Bezpečnostní monitoring má vlastní retenci na své stránce. Zprávy a hovory od zákaznic systém neukládá - ty mažte sami ve své poště a telefonu podle lhůt v dokumentu."
             }
           ]
         }
@@ -1833,7 +1771,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Stránka vašeho vlastního účtu. Má tři záložky: Profil (profilová fotka a vaše údaje), Zabezpečení (dvoufázové ověření a změna hesla) a Předvolby (jazyk administrace, vyskakovací upozornění, e-maily o bezpečnostních událostech a vzhled - světlý nebo tmavý). Stránku má k dispozici každý přihlášený uživatel."
+              "content": "Stránka vašeho vlastního účtu. Má tři záložky: Profil (profilová fotka a vaše údaje), Zabezpečení (dvoufázové ověření a změna hesla) a Předvolby (vyskakovací upozornění, e-maily o bezpečnostních událostech a vzhled - světlý nebo tmavý). Stránku má k dispozici každý přihlášený uživatel."
             },
             {
               "type": "text",
@@ -1995,35 +1933,18 @@
           ]
         },
         {
-          "heading": "06. Předvolby - jazyk administrace",
+          "heading": "06. Předvolby - notifikace",
           "blocks": [
             {
               "type": "text",
-              "content": "Na záložce Předvolby vyberte jazyk administrace (čeština nebo angličtina). Změna platí hned, bez ukládání. Stejnou volbu najdete i v panelu účtu."
+              "content": "Na záložce Předvolby je zaškrtávací políčko Zobrazovat vyskakovací upozornění na nové záznamy. Když je zapnuté, vpravo nahoře se ukáže upozornění pokaždé, když přibude nový záznam (například bezpečnostní událost); kliknutím na upozornění otevřete příslušnou stránku."
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
                 "Volba platí jen v tomto prohlížeči - v jiném prohlížeči nebo na jiném zařízení ji nastavíte zvlášť.",
-                "Jazyk se použije i na přihlašovací stránce."
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "07. Předvolby - notifikace",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Na záložce Předvolby je zaškrtávací políčko Zobrazovat vyskakovací upozornění na nové záznamy. Když je zapnuté, vpravo nahoře se ukáže upozornění pokaždé, když přibude nový záznam (například poptávka nebo objednávka); kliknutím na upozornění otevřete příslušnou stránku."
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Volba platí jen v tomto prohlížeči - v jiném prohlížeči nebo na jiném zařízení ji nastavíte zvlášť.",
-                "Červená čísla nepřečtených záznamů, oranžové tečky práce, která na vás čeká, a šedé tečky jazyků, které teprve připravujete (vypnutý jazyk, kterému něco chybí), se v menu zobrazují vždy, i když upozornění vypnete.",
+                "Červená čísla nepřečtených záznamů a oranžové tečky práce, která na vás čeká, se v menu zobrazují vždy, i když upozornění vypnete.",
                 "Upozornění obsahuje jen počet a druh záznamů, nikdy jména ani e-maily.",
                 "Čísla v menu a upozornění se objeví do několika sekund od vzniku záznamu (okamžité aktualizace). Když otevřete stránku v jedné kartě, číslo zmizí i v ostatních kartách. Pokud okamžité aktualizace nejsou dostupné, čísla se obnovují každou minutu jako dřív.",
                 "Když vám někdo změní oprávnění, menu se upraví samo; stránku, kterou už otevřít nesmíte, nahradí stránka Přístup odepřen. Když vaše přihlášení skončí jinde (změna hesla, přihlášení na jiném zařízení, zablokování účtu), otevřená administrace se do několika sekund odhlásí a data skryje."
@@ -2033,7 +1954,7 @@
         },
         {
           "key": "security-alerts",
-          "heading": "08. Předvolby - e-maily o bezpečnostních událostech",
+          "heading": "07. Předvolby - e-maily o bezpečnostních událostech",
           "blocks": [
             {
               "type": "text",
@@ -2052,7 +1973,7 @@
         },
         {
           "key": "appearance",
-          "heading": "09. Předvolby - vzhled administrace",
+          "heading": "08. Předvolby - vzhled administrace",
           "blocks": [
             {
               "type": "text",
@@ -2063,7 +1984,7 @@
               "ordered": false,
               "items": [
                 "Tmavý vzhled mění jen barvy - rozložení stránek, tlačítka a jejich umístění zůstávají stejné.",
-                "Platí pro celou administraci včetně všech aplikací (web, e-shop, projektový portál, JS Creator) a nápovědy. Veřejný web a e-shop se nemění.",
+                "Platí pro celou administraci včetně nápovědy. Veřejný web se nemění.",
                 "Každý uživatel si vzhled volí sám; jiným účtům ho nenastavíte.",
                 "Export grafů do PDF je vždy ve světlém vzhledu (pro tisk)."
               ]
@@ -2072,7 +1993,7 @@
         },
         {
           "key": "system-status-alerts",
-          "heading": "10. Předvolby - e-mail o chybě stavu systému (jen sysadmin)",
+          "heading": "09. Předvolby - e-mail o chybě stavu systému (jen sysadmin)",
           "blocks": [
             {
               "type": "text",
@@ -2090,11 +2011,11 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Stránka Firemní profil má tři záložky: Firemní údaje (název, IČO, DIČ, kontakty, adresa), Značka (logo a slogan) a Sociální sítě a měření (odkazy na profily, Google Analytics). Jsou tu jen údaje firmy jako celku - vidí je návštěvníci webu, e-shopu i portálu a jsou v e-mailech. Copyright v patičce je text každé aplikace (Texty webu, Texty e-shopu). Jak dlouho se uchovávají osobní údaje, nastavíte na stránce Právní dokumenty, záložka Retence dat."
+              "content": "Stránka Firemní profil má tři záložky: Firemní údaje (název, IČO, DIČ, kontakty, adresa), Značka (logo a slogan) a Sociální sítě (odkazy na profily). Jsou tu jen údaje firmy jako celku - vidí je návštěvníci webu a jsou v e-mailech. Copyright v patičce je text webu (Texty webu). Jak dlouho se uchovávají osobní údaje, nastavíte na stránce Právní dokumenty, záložka Retence dat."
             },
             {
               "type": "text",
-              "content": "Název administrace v záložce prohlížeče se needituje: je to „Administrace | název firmy“ v jazyce administrace (název firmy je ten z údajů o firmě). Názvy stránek webu a e-shopu se nastavují v jejich aplikacích (Upravit web, Upravit e-shop)."
+              "content": "Název administrace v záložce prohlížeče se needituje: je to „Administrace | název firmy“ (název firmy je ten z údajů o firmě). Názvy stránek webu se nastavují v aplikaci Web (Texty webu → Názvy stránek)."
             },
             {
               "type": "alert",
@@ -2130,11 +2051,11 @@
               "cards": [
                 {
                   "title": "Název firmy *",
-                  "text": "Povinný. Zobrazuje se na webu, v e-shopu a v e-mailech."
+                  "text": "Povinný. Zobrazuje se na webu a v e-mailech."
                 },
                 {
                   "title": "Kontaktní e-mail *",
-                  "text": "Povinný. Kontakt pro návštěvníky - web, e-shop, stránky údržby, e-maily."
+                  "text": "Povinný. Kontakt pro návštěvníky - web, stránka údržby, e-maily."
                 },
                 {
                   "title": "IČO a DIČ",
@@ -2183,36 +2104,36 @@
             },
             {
               "type": "text",
-              "content": "Logo se zobrazuje v hlavičce veřejného webu a e-shopu a jako ikonka v náhledu záložky na záložkách Názvy stránek."
+              "content": "Logo se zobrazuje v hlavičce veřejného webu a jako ikonka v náhledu záložky na záložce Názvy stránek."
             },
             {
               "type": "grid",
               "cards": [
                 {
                   "title": "Slogan (Brand Tagline)",
-                  "text": "Slogan firmy na veřejných stránkách (patička webu, popis stránek pro vyhledávače) - zvlášť pro každý jazyk."
+                  "text": "Slogan firmy na veřejných stránkách (patička webu, popis stránek pro vyhledávače)."
                 }
               ]
             },
             {
               "type": "text",
-              "content": "Jazyk sloganu přepínáte přepínačem jazyků nad polem. Čeština je u zapnutého sloganu povinná. Číslo na jazyku a na záložce Značka ukazuje, že slogan v jazyce chybí, a pole je oranžově označené."
+              "content": "Zapnutý slogan musí být vyplněný, jinak ho nejde uložit."
             },
             {
               "type": "alert",
               "variant": "warning",
-              "content": "Chybějící slogan se návštěvníkům nenahradí češtinou - uvidí místo něj „Cannot load text“. Proto se počítá do kontroly jazyka: jazyk webu ani e-shopu nejde zapnout, dokud ho nemá vyplněný, a menu ukazuje oranžovou tečku (zapnutý jazyk) nebo šedou (vypnutý jazyk). Odkaz Firemní profil v okně Jazyky otevře tuto záložku rovnou v daném jazyce."
+              "content": "Když slogan na webu nechcete, vypněte ho zaškrtávacím polem u názvu - v patičce se pak nezobrazí nic."
             },
             {
               "type": "note",
               "highlight": "Copyright v patičce",
-              "content": "Řádek s copyrightem je text aplikace, ne firmy: upravíte ho v Textech webu a v Textech e-shopu (klíč footer.copyright_text, {year} = aktuální rok). Volbou Zobrazovat copyright v patičce nad seznamem textů ho v dané aplikaci skryjete ve všech jazycích."
+              "content": "Řádek s copyrightem je text aplikace, ne firmy: upravíte ho v Textech webu (klíč footer.copyright_text, {year} = aktuální rok). Volbou Zobrazovat copyright v patičce nad seznamem textů ho skryjete."
             }
           ]
         },
         {
           "key": "tab-social",
-          "heading": "04. Sociální sítě a měření",
+          "heading": "04. Sociální sítě",
           "blocks": [
             {
               "type": "flow",
@@ -2246,16 +2167,7 @@
             },
             {
               "type": "text",
-              "content": "Sociální sítě se zobrazují na veřejném webu, v e-shopu, v klientském portálu a na stránkách údržby. Přidávání vyžaduje oprávnění core-legal-config-create, úprava a řazení core-legal-config-update a mazání core-legal-config-delete."
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "Google Analytics 4 - Measurement ID",
-                  "text": "Identifikátor měření Google Analytics ve tvaru G-XXXXXXXXXX - jeden pro celou doménu, měří web i e-shop. Měření se spustí jen u návštěvníka, který v liště cookies souhlasí s analytickými cookies (souhlas platí pro web i e-shop). Prázdné nebo vypnuté pole = žádné měření."
-                }
-              ]
+              "content": "Sociální sítě se zobrazují na veřejném webu a na stránce údržby. Přidávání vyžaduje oprávnění core-legal-config-create, úprava a řazení core-legal-config-update a mazání core-legal-config-delete."
             }
           ]
         }
@@ -2269,7 +2181,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Externí odkazy jsou vaše osobní záložky na nástroje mimo administraci - například Google Analytics, Search Console, webmail, účetnictví nebo správu domény. Máte je po ruce na jednom místě v administraci."
+              "content": "Externí odkazy jsou vaše osobní záložky na nástroje mimo administraci - například webmail, Search Console, účetnictví nebo správu domény. Máte je po ruce na jednom místě v administraci."
             },
             {
               "type": "alert",
@@ -2301,7 +2213,7 @@
                 },
                 {
                   "label": "Název odkazu",
-                  "text": "Krátký název, například „Google Analytics“. Povinný, nejvýš 150 znaků.",
+                  "text": "Krátký název, například „Webmail“. Povinný, nejvýš 150 znaků.",
                   "active": false
                 },
                 {
@@ -2373,7 +2285,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Role je pojmenovaná sada oprávnění, například „Obchodník“ nebo „Správce obsahu“. Každý účet má jednu roli a podle ní smí v administraci otevírat stránky a provádět akce. Na této stránce role vytváříte, upravujete a mažete a určujete, která oprávnění obsahují."
+              "content": "Role je pojmenovaná sada oprávnění, například „Správce obsahu“. Každý účet má jednu roli a podle ní smí v administraci otevírat stránky a provádět akce. Na této stránce role vytváříte, upravujete a mažete a určujete, která oprávnění obsahují."
             },
             {
               "type": "alert",
@@ -2409,7 +2321,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Oprávnění jsou seskupená podle modulu (Systém (Core), Web, E-shop, Projektový portál …) a uvnitř modulu podle stránky. U každého je srozumitelný popis a technický klíč. Klíč se skládá z modulu, stránky a akce, například:"
+              "content": "Oprávnění jsou seskupená podle modulu (Systém (Core), Web) a uvnitř modulu podle stránky. U každého je srozumitelný popis a technický klíč. Klíč se skládá z modulu, stránky a akce, například:"
             },
             {
               "type": "grid",
@@ -2436,7 +2348,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "view-core a záložky aplikací (například view-web, view-eshop) - bez nich se do modulu vůbec nedostanete.",
+                "view-core a záložky aplikací (například view-web) - bez nich se do modulu vůbec nedostanete.",
                 "core-view-welcome-page - uvítací stránka po přihlášení; doporučeno mít vždy zapnuté.",
                 "view-deleted - přístup do koše napříč moduly.",
                 "Oprávnění k vypnutí a zapnutí aplikace (režim údržby) a k nastavením aplikací mají vlastní klíče u svých aplikací."
@@ -2951,7 +2863,7 @@
             },
             {
               "type": "text",
-              "content": "Seznam oprávnění navíc je rozdělený podle modulů (Core, Web, E-shop…) a ukazuje název oprávnění, pod ním drobně technický klíč. Oprávnění, která už dává vybraná role, se v seznamu neukazují – text pod polem uvádí, kolik jich role dává."
+              "content": "Seznam oprávnění navíc je rozdělený podle modulů (Core, Web) a ukazuje název oprávnění, pod ním drobně technický klíč. Oprávnění, která už dává vybraná role, se v seznamu neukazují – text pod polem uvádí, kolik jich role dává."
             },
             {
               "type": "grid",
@@ -3676,7 +3588,7 @@
                 },
                 {
                   "title": "Modul",
-                  "text": "Které části se událost týká: Autentizace, Uživatelé, Role, Právní dokumenty, Jazyky, Externí odkazy, Kalendář, Export dat, Přílohy, Aplikace (systémový log)…"
+                  "text": "Které části se událost týká: Autentizace, Uživatelé, Role, Právní dokumenty, Externí odkazy, Export dat, Přílohy, Aplikace (systémový log)…"
                 },
                 {
                   "title": "Popis události",
@@ -3709,7 +3621,7 @@
             {
               "type": "note",
               "highlight": "Typické dotazy",
-              "content": "Co se stalo 12. 11.? - Od i Do 12. 11. Kdo smazal účet? - Akce Trvalé smazání, modul Uživatelé. Proč aplikace hlásí chybu? - Akce Chyba aplikace (nebo předvolba Jen chyby ze stránky Aplikace). Co dělal konkrétní uživatel? - v detailu jeho záznamu Vše od tohoto uživatele."
+              "content": "Co se stalo 12. 11.? - Od i Do 12. 11. Kdo smazal účet? - Akce Trvalé smazání, modul Uživatelé. Proč aplikace hlásí chybu? - Akce Chyba aplikace (nebo předvolba Jen chyby). Co dělal konkrétní uživatel? - v detailu jeho záznamu Vše od tohoto uživatele."
             }
           ]
         },
@@ -3741,7 +3653,7 @@
             {
               "type": "alert",
               "variant": "warning",
-              "content": "Log obsahuje e-maily a IP adresy - jsou to osobní údaje. Exportované soubory chraňte a po použití smažte. Osobní údaje zákazníků, uchazečů, poptávek a dalších záznamů se do logu neukládají: u změn i v kopii odeslaného formuláře je místo hodnoty [masked]. V chybách aplikace jsou e-maily a hodnoty z databázových dotazů také [masked]."
+              "content": "Log obsahuje e-maily a IP adresy - jsou to osobní údaje. Exportované soubory chraňte a po použití smažte. Osobní údaje ze záznamů se do logu neukládají: u změn i v kopii odeslaného formuláře je místo hodnoty [masked]. V chybách aplikace jsou e-maily a hodnoty z databázových dotazů také [masked]."
             }
           ]
         },
@@ -3754,7 +3666,7 @@
             },
             {
               "type": "text",
-              "content": "Logy aplikací (web, e-shop, projektový portál, Creator) mají vlastní stránky v těchto aplikacích. Chyby aplikace (pád stránky, neodeslaný e-mail) se zapisují do logu té aplikace, kde k nim vedla - vidí je ten, kdo vidí její log. Chyby Core a příkazů serveru jsou zde."
+              "content": "Log webu má vlastní stránku v aplikaci Web. Chyby aplikace (pád stránky, neodeslaný e-mail) se zapisují do logu té aplikace, kde k nim vedla - vidí je ten, kdo vidí její log. Chyby Core a příkazů serveru jsou zde."
             }
           ]
         },
@@ -3853,7 +3765,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Detail každé události vysvětluje, co se stalo a co doporučujeme - níže je přehled. Typy aplikací (například Projektového portálu) se zobrazují jen u nainstalovaných aplikací."
+              "content": "Detail každé události vysvětluje, co se stalo a co doporučujeme - níže je přehled."
             },
             {
               "type": "grid",
@@ -3947,10 +3859,6 @@
                   "text": "Kritické. Cílený útok na soubory serveru, systém ho odmítl. Označte jako potvrzený útok a nechte IP zablokovat."
                 },
                 {
-                  "title": "Projektový portál",
-                  "text": "Neúspěšné přihlášení do projektu, neplatný odkaz projektu, neplatná relace portálu nebo neplatný odkaz poptávkového formuláře."
-                },
-                {
                   "title": "Nástroj na hledání zranitelností",
                   "text": "Požadavky se znakem známého nástroje (sqlmap, nikto, nuclei …) - někdo server cíleně zkoumá."
                 },
@@ -3994,7 +3902,7 @@
                 },
                 {
                   "label": "Poznámka a uložení",
-                  "text": "Nepovinně zapište, co jste zjistili (nejvýš 1000 znaků) - například „IP patří obchodnímu partnerovi“. Falešný poplach systém nejdřív potvrdí dialogem. U události se uloží, kdo ji vyhodnotil a kdy.",
+                  "text": "Nepovinně zapište, co jste zjistili (nejvýš 1000 znaků) - například „IP patří správci webu“. Falešný poplach systém nejdřív potvrdí dialogem. U události se uloží, kdo ji vyhodnotil a kdy.",
                   "active": false
                 }
               ]
@@ -4002,7 +3910,7 @@
             {
               "type": "alert",
               "variant": "info",
-              "content": "Nové záznamy se zobrazují i v kalendáři v panelu Čeká na vyřízení a číslem v menu. Informativní události (například vypršelé přihlášení) vyhodnocovat nemusíte - mezi čekajícími nejsou. Když se vyhodnocená událost (Vyřešeno, Falešný poplach) znovu opakuje, vrátí se do stavu Nová."
+              "content": "Počet nových záznamů ukazuje i číslo v menu. Informativní události (například vypršelé přihlášení) vyhodnocovat nemusíte - mezi čekajícími nejsou. Když se vyhodnocená událost (Vyřešeno, Falešný poplach) znovu opakuje, vrátí se do stavu Nová."
             }
           ]
         },
@@ -4069,20 +3977,8 @@
           ]
         },
         {
-          "heading": "08. V kalendáři",
-          "blocks": [
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Čeká na vyřízení: Nové bezpečnostní události - nové události kromě informativních. Kliknutím otevřete seznam vyfiltrovaný jen na ně."
-              ]
-            }
-          ]
-        },
-        {
           "key": "alerts",
-          "heading": "09. E-maily o kritických událostech",
+          "heading": "08. E-maily o kritických událostech",
           "blocks": [
             {
               "type": "text",
@@ -4105,7 +4001,7 @@
         },
         {
           "key": "who-tries-what",
-          "heading": "10. Kdo co zkouší",
+          "heading": "09. Kdo co zkouší",
           "blocks": [
             {
               "type": "text",
@@ -4129,7 +4025,7 @@
         },
         {
           "key": "payload",
-          "heading": "11. Ukázka požadavku (jen sysadmin)",
+          "heading": "10. Ukázka požadavku (jen sysadmin)",
           "blocks": [
             {
               "type": "text",
@@ -4140,7 +4036,7 @@
               "ordered": false,
               "items": [
                 "Každé zobrazení ukázky se zapíše do Logu systému.",
-                "Ukázka se nikdy neuloží u přihlášení, hesel, aktivace účtu, veřejných formulářů (kontakt, objednávky, pokladna) ani u požadavku s přihlášením (token nebo cookie) - mohla by obsahovat údaje skutečného člověka. Takové pokusy jsou v monitoringu dál, jen bez ukázky.",
+                "Ukázka se nikdy neuloží u přihlášení, hesel, aktivace účtu, veřejných formulářů ani u požadavku s přihlášením (token nebo cookie) - mohla by obsahovat údaje skutečného člověka. Takové pokusy jsou v monitoringu dál, jen bez ukázky.",
                 "Ukázka se maže po 30 dnech od prvního požadavku; u potvrzeného nebo uzavřeného útoku zůstává jako důkaz.",
                 "Otisk SHA-256 pod ukázkou je stejný pro stejný požadavek z jiných IP adres - tak poznáte jeden exploit od více útočníků."
               ]
@@ -4564,7 +4460,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Po aktualizaci se nad stránkami administrace objeví pruh „Aktualizováno na … – N změn v této části“ – jen v části, ve které pracujete, a jen když ji aktualizace změnila (aktualizace e-shopu vás na webu neruší); na stránce Verze se neukazuje. Tlačítko Co je nového otevře tuto stránku s filtrem na danou část, Zavřít pruh skryje do další aktualizace. Co jste už viděli, si prohlížeč pamatuje pro každého uživatele zvlášť; po návratu na starší verzi (rollback) se pruh neukáže."
+              "content": "Po aktualizaci se nad stránkami administrace objeví pruh „Aktualizováno na … – N změn v této části“ – jen v části, ve které pracujete, a jen když ji aktualizace změnila; na stránce Verze se neukazuje. Tlačítko Co je nového otevře tuto stránku s filtrem na danou část, Zavřít pruh skryje do další aktualizace. Co jste už viděli, si prohlížeč pamatuje pro každého uživatele zvlášť; po návratu na starší verzi (rollback) se pruh neukáže."
             },
             {
               "type": "alert",

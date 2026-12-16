@@ -20,7 +20,7 @@
               "cards": [
                 {
                   "title": "Texty webu",
-                  "text": "Úprava textů a obsahu veřejných stránek webu - překlady, názvy stránek, FAQ a média."
+                  "text": "Úprava textů a obsahu veřejných stránek webu - texty, názvy stránek, FAQ a média."
                 },
                 {
                   "title": "Logy webu",
@@ -67,7 +67,27 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Vedle nadpisu je stav veřejného webu: Zapnuto, Zapnuto · chyby (chyba v logu za poslední hodinu), Údržba nebo Stav nelze zjistit. S oprávněním Přepnout web do režimu údržby (web-set-maintenance-mode) funguje stav jako tlačítko – kliknutím zapnete nebo ukončíte údržbu; změnu potvrdíte svým heslem (postup v kapitole Aplikace)."
+              "content": "Vedle nadpisu je stav veřejného webu: Zapnuto, Zapnuto · chyby (chyba v logu za poslední hodinu), Údržba nebo Stav nelze zjistit. S oprávněním Přepnout web do režimu údržby (web-set-maintenance-mode) funguje stav jako tlačítko – kliknutím zapnete nebo ukončíte údržbu; změnu potvrdíte svým heslem:"
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Zapnout údržbu",
+                  "text": "Klikněte na stav vedle nadpisu. Do pole Text na stránce údržby můžete napsat vlastní text; prázdné pole = výchozí text stránky. Zadejte své aktuální heslo a potvrďte.",
+                  "active": true
+                },
+                {
+                  "label": "Stránka údržby",
+                  "text": "Veřejný web se vypne a návštěvníci uvidí stránku údržby s logem, textem a kontakty. Administrace běží dál.",
+                  "active": false
+                },
+                {
+                  "label": "Ukončit údržbu",
+                  "text": "Klikněte na stav Údržba a potvrďte heslem. Návštěvník na stránce údržby se po jejím obnovení vrátí na web.",
+                  "active": false
+                }
+              ]
             },
             {
               "type": "text",
@@ -91,7 +111,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Texty chybí v některém jazyce - texty webu, titulky stránek a FAQ chybějící v zapnutém jazyce (stránka [Texty webu](/admin/web/edit-website); jen s oprávněním upravovat texty webu).",
+                "Chybí texty webu - prázdné texty webu, názvy stránek a FAQ (stránka [Texty webu](/admin/web/edit-website); jen s oprávněním upravovat texty webu).",
                 "Chyby v logu za posledních 24 hodin - chyby zapsané do logu aplikace; odkaz otevře Logy webu jen s chybami."
               ]
             }
@@ -143,7 +163,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Texty chybí v některém jazyce - oprávnění upravovat Texty webu.",
+                "Chybí texty webu - oprávnění upravovat Texty webu.",
                 "Metriky Provozu, chyby v logu a Poslední akce - oprávnění k Logům webu.",
                 "Bez oprávnění Nástěnka webu (web-view-dashboard) nevrátí nástěnka nic, ani když máte oprávnění ke stránkám."
               ]
@@ -186,7 +206,7 @@
                 },
                 {
                   "title": "Modul",
-                  "text": "Překlady webu, FAQ, Web (obecné) a další části aplikace."
+                  "text": "Texty webu, Web (obecné - FAQ, nastavení webu) a další části aplikace."
                 },
                 {
                   "title": "Ostatní sloupce",
@@ -233,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek ve všech jazycích, jazyky webu, názvy stránek v prohlížeči, časté dotazy (FAQ) a média stránek. Každá část je samostatná záložka nahoře."
+              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ) a média stránek. Každá část je samostatná záložka nahoře."
             },
             {
               "type": "alert",
@@ -249,8 +269,8 @@
               "type": "grid",
               "cards": [
                 {
-                  "title": "Překlady",
-                  "text": "Všechny texty webu (nadpisy, odstavce, tlačítka) a jazyky webu."
+                  "title": "Texty",
+                  "text": "Všechny texty webu (nadpisy, odstavce, tlačítka)."
                 },
                 {
                   "title": "Názvy stránek",
@@ -268,113 +288,20 @@
             },
             {
               "type": "text",
-              "content": "Záložka, ve které máte neuložené změny, má oranžovou tečku; oranžové číslo u záložky je počet chybějících textů. Každá záložka se ukládá samostatně tlačítkem Uložit v hlavičce své části. Na telefonu, a také na užší obrazovce, kde se všechny záložky nevejdou, jsou záložky rozbalovací výběr: nahoře je otevřená část, klepnutím zobrazíte všechny části s jejich čísly a tečkami. Údaj „+1“ vedle šipky znamená, že jiná část má chybějící texty nebo neuložené změny."
+              "content": "Záložka, ve které máte neuložené změny, má oranžovou tečku; oranžové číslo u záložky je počet chybějících textů (ukazuje ho i tečka v menu). Každá záložka se ukládá samostatně tlačítkem Uložit v hlavičce své části. Na telefonu, a také na užší obrazovce, kde se všechny záložky nevejdou, jsou záložky rozbalovací výběr: nahoře je otevřená část, klepnutím zobrazíte všechny části s jejich čísly a tečkami. Údaj „+1“ vedle šipky znamená, že jiná část má chybějící texty nebo neuložené změny."
             }
           ]
         },
         {
-          "key": "tab-translations",
-          "heading": "02. Překlady - jazyky webu",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Pod záložkou Překlady je řada jazyků webu (vlajka, nebo jen kód). Kliknutím na jazyk zobrazíte jeho texty; na telefonu řadu posunete prstem. Čeština je výchozí jazyk - slouží jako vzor všech textů a nejde vypnout ani smazat. Vše ostatní kolem jazyků najdete v okně Jazyky (tlačítko vpravo nahoře, na telefonu ikona glóbu)."
-            },
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Přidat jazyk",
-                  "text": "V okně Jazyky tlačítkem + Přidat jazyk otevřete výběr. Okno Jazyky pod ním zůstane otevřené a jazyk se v něm hned objeví.",
-                  "active": true
-                },
-                {
-                  "label": "Výběr z centrálních jazyků",
-                  "text": "Nabízejí se centrální jazyky instalace, které web ještě nenabízí. Nový jazyk (kód, název, vlajka) se přidává v [Core → Jazyky](/admin/core/languages) - okno na tuto stránku odkazuje.",
-                  "active": false
-                },
-                {
-                  "label": "Přidaný jazyk vypnutý",
-                  "text": "Jazyk se přidá vypnutý - zatím nemá texty. Zapnete ho v okně Jazyky, až bude kompletní.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "V okně Jazyky jazyk tlačítkem Deaktivovat nebo Aktivovat vypnete či zapnete - vypnutý jazyk návštěvníci nevidí, texty zůstanou. Zapnout jde jen kompletní jazyk: dokud mu něco chybí (texty, názvy stránek, FAQ, slogan firemního profilu), je Aktivovat neaktivní a pod jazykem je napsáno, co chybí. Každá položka (např. FAQ 32) je odkaz - otevře přesně to místo v tom jazyce. Když po aktualizaci aplikace chybí něco v zapnutém jazyce, okno to u něj také ukáže. Vypnutý jazyk nabízejí k úpravě i ostatní záložky (Názvy stránek, FAQ) - jeho záložka je čárkovaná a šedší, takže ho celý doplníte dřív, než ho zapnete. Co vypnutému jazyku ještě chybí, ukazuje šedá tečka (v menu, u aplikace ve výběru) a šedé číslo na záložce; oranžová znamená, že něco chybí v zapnutém jazyce a návštěvníci to vidí.",
-                "Tlačítkem Odebrat jazyk z webu odeberete (po potvrzení; když dáte Zrušit, zůstanete v okně Jazyky). Smažou se všechny texty webu v tomto jazyce - překlady, obsah stránek, názvy stránek a texty e-mailů. Jazyk zůstane v centrálních jazycích ([Core → Jazyky](/admin/core/languages)), kde se i přejmenovává, mění se jeho vlajka a maže z celé instalace. Pokud jazyk chcete jen dočasně skrýt, deaktivujte ho.",
-                "Stáhnout JSON a Nahrát JSON jsou u každého jazyka v okně Jazyky (viz [kapitola 06](#chapter-06)).",
-                "Když má otevřený jazyk neuložené úpravy, přidání nového jazyka je nezahodí - otevřený jazyk zůstane otevřený a nový jazyk najdete v řadě jazyků."
-              ]
-            }
-          ]
-        },
-        {
-          "key": "chapter-03",
-          "heading": "03. Jazyk v adrese webu",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Každý jazyk webu má v adrese stránky svou zkratku. Podle ní návštěvník i vyhledávač (Google, Seznam) poznají, v jakém jazyce stránka je. Názvy stránek v adrese jsou pro všechny jazyky stejné, mění se jen zkratka jazyka."
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "jonclsolutions.com/cs/services",
-                  "text": "Stránka Služby česky. Čeština má v adrese zkratku cs (mezinárodní kód češtiny), i když se v administraci jmenuje cz."
-                },
-                {
-                  "title": "jonclsolutions.com/en/services",
-                  "text": "Stejná stránka anglicky."
-                },
-                {
-                  "title": "jonclsolutions.com/fr/services",
-                  "text": "Stejná stránka francouzsky - jakmile přidáte jazyk s kódem fr a aktivujete ho."
-                }
-              ]
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Nový jazyk nic dalšího nepotřebuje: po aktivaci má web jeho adresy sám a vyhledávače se o nich dozvědí automaticky.",
-                "Kdo otevře jen jonclsolutions.com, dostane web v jazyce svého prohlížeče. Když ho web nemá, v angličtině.",
-                "Návštěvník si jazyk změní přepínačem v patičce webu a web si jeho volbu zapamatuje.",
-                "Adresa jazyka, který web nemá nebo je vypnutý, otevře stránku v jazyce, který návštěvník používá.",
-                "Administrace zkratku jazyka v adrese nemá."
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "Chcete někomu poslat stránku v jeho jazyce? Pošlete odkaz se zkratkou jeho jazyka, například jonclsolutions.com/en/contact."
-            },
-            {
-              "type": "alert",
-              "variant": "warning",
-              "content": "Jazyk aktivujte až s přeloženými texty - po aktivaci ho vyhledávače začnou zobrazovat ve výsledcích hledání."
-            }
-          ]
-        },
-        {
-          "heading": "04. Překlady - úprava textů",
+          "heading": "02. Texty - úprava",
           "blocks": [
             {
               "type": "flow",
               "steps": [
-                {
-                  "label": "Vyberte jazyk",
-                  "text": "Kliknutím na jazyk v řadě jazyků.",
-                  "active": true
-                },
                 {
                   "label": "Najděte text",
-                  "text": "Na počítači má tabulka sloupce Klíč (JSON cesta) - kde se text na webu používá, například navigation.home - a Hodnota v daném jazyce; dlouhý klíč se zalomí u tečky. Na telefonu je každý text jeden řádek: malý klíč nad polem s textem přes celou šířku. Dlouhý klíč je zleva zkrácený (…), celý se ukáže, když text upravujete. Pole Vyhledat klíč nebo text… hledá v klíčích i textech.",
-                  "active": false
+                  "text": "Na počítači má tabulka sloupce Klíč (JSON cesta) - kde se text na webu používá, například navigation.home - a Hodnota; dlouhý klíč se zalomí u tečky. Na telefonu je každý text jeden řádek: malý klíč nad polem s textem přes celou šířku. Dlouhý klíč je zleva zkrácený (…), celý se ukáže, když text upravujete. Pole Vyhledat klíč nebo text… hledá v klíčích i textech.",
+                  "active": true
                 },
                 {
                   "label": "Upravte",
@@ -383,12 +310,12 @@
                 },
                 {
                   "label": "Uložit",
-                  "text": "Tlačítko Uložit vpravo v hlavičce Překladů uloží texty aktuálního jazyka; v závorce ukazuje počet upravených textů. Při posouvání zůstává přilepené nahoře, na telefonu se objeví dole, jakmile něco upravíte.",
+                  "text": "Tlačítko Uložit vpravo v hlavičce části Texty uloží všechny upravené texty; v závorce ukazuje počet upravených textů. Při posouvání zůstává přilepené nahoře, na telefonu se objeví dole, jakmile něco upravíte.",
                   "active": false
                 },
                 {
                   "label": "Zahodit změny",
-                  "text": "Vedle tlačítka Uložit je Zahodit změny (jen když máte něco neuloženého). Po potvrzení zahodí všechny neuložené úpravy jazyka a vrátí texty na poslední uloženou verzi. Krok nejde vrátit.",
+                  "text": "Vedle tlačítka Uložit je Zahodit změny (jen když máte něco neuloženého). Po potvrzení zahodí všechny neuložené úpravy a vrátí texty na poslední uloženou verzi. Krok nejde vrátit.",
                   "active": false
                 }
               ]
@@ -398,26 +325,26 @@
               "cards": [
                 {
                   "title": "klíčů · vyplněno · chybí",
-                  "text": "Jeden řádek vedle jazyků (na telefonu pod nimi): kolik textů má celý jazyk, kolik je vyplněných a kolik chybí. Čísla se vyhledáváním nemění."
+                  "text": "Jeden řádek nad seznamem: kolik textů web má, kolik je vyplněných a kolik chybí. Čísla se vyhledáváním nemění."
                 },
                 {
-                  "title": "Chybějící překlady",
-                  "text": "Text, který v jazyce chybí, má vykřičník. Oranžové tlačítko Chybí s počtem vedle vyhledávání zobrazí jen chybějící texty; jde kombinovat s vyhledáváním. Dalším kliknutím se zobrazí zase všechny texty. Doplněný text zůstane v seznamu, dokud filtr nezměníte."
+                  "title": "Chybějící texty",
+                  "text": "Prázdný text má vykřičník. Oranžové tlačítko Chybí s počtem vedle vyhledávání zobrazí jen chybějící texty; jde kombinovat s vyhledáváním. Dalším kliknutím se zobrazí zase všechny texty. Doplněný text zůstane v seznamu, dokud filtr nezměníte."
                 },
                 {
                   "title": "Co uvidí návštěvník",
-                  "text": "Místo chybějícího textu se na webu zobrazí „Cannot load text“ - nikdy text jiného jazyka (návštěvník pozná, že je něco špatně, a nečte češtinu). Proto jde jazyk zapnout až kompletní."
+                  "text": "Místo chybějícího textu se na webu zobrazí „Cannot load text“. Text proto nenechávejte prázdný."
                 }
               ]
             },
             {
               "type": "alert",
               "variant": "warning",
-              "content": "Klíč neměňte - text pod ním web hledá. Měňte jen hodnotu. Neuložené změny se ztratí, když přepnete jazyk nebo odejdete ze stránky bez uložení."
+              "content": "Klíč neměňte - text pod ním web hledá. Měňte jen hodnotu. Neuložené změny se ztratí, když odejdete ze stránky bez uložení."
             },
             {
               "type": "text",
-              "content": "Uložení zapíše jen texty, které jste změnili - texty, které mezitím uložil někdo jiný (nebo vy v jiné záložce prohlížeče), zůstanou. Během ukládání je tlačítko Uložit neaktivní; co mezitím napíšete, zůstane jako neuložená změna. Když se texty jazyka nepodaří načíst (výpadek serveru nebo připojení), nejde je upravovat ani ukládat - zkuste to znovu za chvíli."
+              "content": "Uložení zapíše jen texty, které jste změnili - texty, které mezitím uložil někdo jiný (nebo vy v jiné záložce prohlížeče), zůstanou. Během ukládání je tlačítko Uložit neaktivní; co mezitím napíšete, zůstane jako neuložená změna. Když se texty nepodaří načíst (výpadek serveru nebo připojení), nejde je upravovat ani ukládat - zkuste to znovu za chvíli."
             },
             {
               "type": "text",
@@ -426,28 +353,34 @@
             {
               "type": "note",
               "highlight": "Copyright v patičce",
-              "content": "Řádek s copyrightem v patičce webu je text footer.copyright_text ({year} se nahradí aktuálním rokem) - upravíte ho tu jako ostatní texty, v každém jazyce. Volba Zobrazovat copyright v patičce nad seznamem textů ho skryje ve všech jazycích (uloží se hned). Skrytý text zůstává mezi texty, ale nepočítá se jako chybějící."
+              "content": "Řádek s copyrightem v patičce webu je text footer.copyright_text ({year} se nahradí aktuálním rokem) - upravíte ho tu jako ostatní texty. Volba Zobrazovat copyright v patičce nad seznamem textů ho skryje (uloží se hned). Skrytý text zůstává mezi texty, ale nepočítá se jako chybějící."
+            },
+            {
+              "type": "note",
+              "highlight": "Po aktualizaci systému",
+              "content": "Nové texty se doplní samy a texty, které jste neupravovali, se aktualizují. Texty upravené zde zůstanou beze změny."
             }
-          ]
+          ],
+          "key": "tab-translations"
         },
         {
-          "heading": "05. Editor textů přímo na stránkách",
+          "heading": "03. Editor textů přímo na stránkách",
           "blocks": [
             {
               "type": "text",
-              "content": "Tlačítko Otevřít editor v hlavičce stránky (vedle Jazyky) otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ) modře. Seznam klíčů na záložce Překlady zůstává - editor je druhá cesta ke stejným textům."
+              "content": "Tlačítko Otevřít editor v hlavičce stránky otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ) modře. Seznam klíčů na záložce Texty zůstává - editor je druhá cesta ke stejným textům."
             },
             {
               "type": "flow",
               "steps": [
                 {
-                  "label": "Vyberte stránku a jazyk",
-                  "text": "V horní liště vyberte stránku webu a jazyk. Stránka vypadá přesně tak, jak ji uvidí návštěvník. Přepínač Počítač / Mobil ukáže stránku v šířce telefonu (mobilní menu, uspořádání) - texty upravíte stejně; volba se pamatuje.",
+                  "label": "Vyberte stránku",
+                  "text": "V horní liště vyberte stránku webu. Stránka vypadá přesně tak, jak ji uvidí návštěvník. Přepínač Počítač / Mobil ukáže stránku v šířce telefonu (mobilní menu, uspořádání) - texty upravíte stejně; volba se pamatuje.",
                   "active": true
                 },
                 {
                   "label": "Klikněte na text",
-                  "text": "Po najetí myší se nad textem ukáže jeho klíč. U textů menu, patičky, lišty cookies a nabídky jazyka panel upozorní, že jsou společné pro všechny stránky. Kliknutím text vyberete - odkazy se v editoru neotevírají, ostatní tlačítka (například rozbalení otázky) fungují jako na webu, takže upravíte i skrytou odpověď. Vpravo se ukáže panel s čitelnou cestou textu (například Hlavní stránka › Úvod › Nadpis), přesným klíčem, českou předlohou, uloženou verzí a polem pro úpravu.",
+                  "text": "Po najetí myší se nad textem ukáže jeho klíč. U textů menu a patičky panel upozorní, že jsou společné pro všechny stránky. Kliknutím text vyberete - odkazy se v editoru neotevírají, ostatní tlačítka (například rozbalení otázky) fungují jako na webu, takže upravíte i skrytou odpověď. Vpravo se ukáže panel s čitelnou cestou textu (například Hlavní stránka › Úvod › Nadpis), přesným klíčem, uloženou verzí a polem pro úpravu.",
                   "active": false
                 },
                 {
@@ -457,7 +390,7 @@
                 },
                 {
                   "label": "Uložit",
-                  "text": "Uložit v horní liště uloží upravené texty jazyka (v závorce jejich počet); Zahodit změny je po potvrzení vrátí. Ukládat jde i zkratkou Ctrl+S (na Macu Cmd+S), Esc zruší výběr textu; uložení potvrdí krátké „Uloženo“ u tlačítka. Ukládat jde i zkratkou Ctrl+S (na Macu Cmd+S), Esc zruší výběr textu; uložení potvrdí krátké „Uloženo“ u tlačítka. Jeden text vrátíte bez potvrzení odkazem Vrátit uloženou verzi pod polem nebo ikonou ↺; panel vypisuje Upravené texty (naposledy upravený nahoře, text z jiné stránky je označený) a stejnou ikonu ↺ mají upravené řádky na záložce Překlady. Při přepnutí jazyka a při odchodu z editoru s neuloženými změnami (zavřením, tlačítkem Zpět v prohlížeči nebo odkazem do jiné části) se editor nejdřív zeptá; stejně tak stránka Texty webu, například před otevřením editoru.",
+                  "text": "Uložit v horní liště uloží upravené texty (v závorce jejich počet); Zahodit změny je po potvrzení vrátí. Ukládat jde i zkratkou Ctrl+S (na Macu Cmd+S), Esc zruší výběr textu; uložení potvrdí krátké „Uloženo“ u tlačítka. Jeden text vrátíte bez potvrzení odkazem Vrátit uloženou verzi pod polem nebo ikonou ↺; panel vypisuje Upravené texty (naposledy upravený nahoře, text z jiné stránky je označený) a stejnou ikonu ↺ mají upravené řádky na záložce Texty. Při odchodu z editoru s neuloženými změnami (zavřením, tlačítkem Zpět v prohlížeči nebo odkazem do jiné části) se editor nejdřív zeptá; stejně tak stránka Texty webu, například před otevřením editoru.",
                   "active": false
                 }
               ]
@@ -471,19 +404,11 @@
                 },
                 {
                   "title": "Oranžový rámeček",
-                  "text": "Text, který v jazyce chybí. Na jeho místě je „Cannot load text“ - přesně to, co by viděl návštěvník - a nad ním Chybí a klíč; česká předloha je v panelu jako vzor pro překlad. V panelu je seznam Chybějící texty této stránky. Obsah z administrace, který v jazyce chybí, ukazuje také Cannot load text - oranžově, s odkazem do své části."
-                },
-                {
-                  "title": "Vypnutý jazyk",
-                  "text": "V horní liště jsou všechny jazyky, vypnutý je čárkovaný a šedší; číslo u jazyka je počet chybějících textů - šedé u vypnutého jazyka, oranžové u zapnutého. Po jeho otevření lišta upozorní, že ho návštěvníci nevidí; tlačítko Zapnout jazyk ho zapne, jen když je kompletní - jinak lišta napíše, co chybí. Spravovat jazyky otevře stejné okno jako na záložce Překlady (přidání, nahrání a stažení JSON, smazání)."
+                  "text": "Text, který chybí. Na jeho místě je „Cannot load text“ - přesně to, co by viděl návštěvník - a nad ním Chybí a klíč. V panelu je seznam Chybějící texty této stránky."
                 },
                 {
                   "title": "Další texty stránky",
                   "text": "Texty, na které nejde kliknout: popisek obrázku, popis pro vyhledávače nebo text skrytý na této velikosti obrazovky. V panelu je vyberete ze seznamu."
-                },
-                {
-                  "title": "Lišta cookies a nabídka jazyka",
-                  "text": "Na webu se ukazují jen novým návštěvníkům, proto mají v seznamu stránek editoru vlastní položku (poslední). Ukáže hlavní stránku s lištou cookies i nabídkou jazyka; texty upravíte kliknutím, Nastavení přepne na panel kategorií. Ostatní tlačítka tu nic neuloží."
                 },
                 {
                   "title": "Titulek v prohlížeči",
@@ -491,18 +416,13 @@
                 },
                 {
                   "title": "Telefon",
-                  "text": "Na telefonu se editor neotevře - zobrazí se upozornění. Texty upravíte v seznamu na záložce Překlady."
+                  "text": "Na telefonu se editor neotevře - zobrazí se upozornění. Texty upravíte v seznamu na záložce Texty."
                 }
               ]
             },
             {
-              "type": "alert",
-              "variant": "info",
-              "content": "V editoru se nezobrazuje lišta cookies (kromě její položky v seznamu stránek, kde nic neukládá) a nespouští se analytika - práce v editoru se nepočítá jako návštěva webu."
-            },
-            {
               "type": "text",
-              "content": "Tlačítko Zpět prohlížeče editor vždy zavře (s dotazem na neuložené úpravy) - stránky a jazyky otevřené v náhledu do historie prohlížeče nepřibývají. Přepínač jazyka v patičce náhledu přepne jazyk celého editoru (při neuložených úpravách se nejdřív zeptá); vaše vlastní volba jazyka pro návštěvy webu se tím nemění."
+              "content": "Tlačítko Zpět prohlížeče editor vždy zavře (s dotazem na neuložené úpravy) - stránky otevřené v náhledu do historie prohlížeče nepřibývají."
             },
             {
               "type": "text",
@@ -511,53 +431,30 @@
           ]
         },
         {
-          "key": "chapter-06",
-          "heading": "06. Překlady - stažení a nahrání JSON",
-          "blocks": [
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Stáhnout JSON (v okně Jazyky u daného jazyka) stáhne uložené texty jazyka do souboru - se všemi klíči hlavního jazyka (CZ), chybějící texty jako prázdné. Hodí se jako záloha nebo pro překladatele. Neuložené úpravy v souboru nejsou - okno na ně u otevřeného jazyka upozorní.",
-                "Nahrát JSON (v okně Jazyky u daného jazyka) nahraje soubor, který musí mít přesně stejné klíče jako hlavní jazyk (CZ). Když nějaké klíče chybějí nebo přebývají, soubor se nenahraje, nic se nezmění a okno vypíše, které klíče nesedí. Prázdný text v souboru je v pořádku - označí se jako chybějící.",
-                "Postup s překladatelem: stáhněte český JSON, nechte přeložit jen hodnoty (ne klíče), nahrajte soubor k novému jazyku, zkontrolujte chybějící texty a uložte.",
-                "Po aktualizaci aplikace se nové texty české verze doplní samy a texty, které jste neupravovali, se aktualizují. Texty upravené zde zůstanou beze změny. V ostatních jazycích se nové texty ukážou jako chybějící (filtr chybějících) a texty, které aplikace už nepoužívá, se odeberou. Že v zapnutých jazycích chybí texty, ukazuje oranžová tečka u položky Texty webu v menu a pruh nad jazyky na záložce Překlady (kolik textů chybí v kterém jazyce a tlačítko, které jazyk otevře jen s chybějícími texty); počty ukazují záložky stránky - Překlady a FAQ (u něj počet položek, kterým v některém zapnutém jazyce chybí text). Tečka, pruh i čísla zmizí po doplnění textů.",
-                "Nahrání JSON pro otevřený jazyk s neuloženými úpravami je nezahodí - zůstanou jako neuložené změny nad nahranými texty (uložíte je, nebo zahodíte)."
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "warning",
-              "content": "Nahrání JSON přepíše texty jazyka obsahem souboru. Před nahráním si stáhněte zálohu."
-            }
-          ]
-        },
-        {
           "key": "tab-page_titles",
-          "heading": "07. Názvy stránek",
+          "heading": "04. Názvy stránek",
           "blocks": [
             {
               "type": "text",
-              "content": "Záložka Názvy stránek nastavuje text v záložce prohlížeče a nadpis ve výsledcích vyhledávání Google pro každou stránku webu: Hlavní stránka, Služby, O nás, Kontakt, Často kladené otázky, právní stránky, Údržba webu a Stránka nenalezena (404)."
+              "content": "Záložka Názvy stránek nastavuje text v záložce prohlížeče a nadpis ve výsledcích vyhledávání Google pro každou stránku webu: Hlavní stránka, Služby, O nás, Kontakt, Často kladené otázky, Ochrana osobních údajů, Údržba webu a Stránka nenalezena (404)."
             },
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Přepínačem Jazyk názvů zvolte jazyk.",
                 "Upravte názvy - náhled záložky ukazuje výsledek. Google zobrazí zhruba prvních 60 znaků.",
                 "Uložit v hlavičce uloží změny, Zahodit změny je vrátí."
               ]
             },
             {
               "type": "text",
-              "content": "Prázdné pole = návštěvník uvidí v záložce prohlížeče „Cannot load text“ (nikdy název v jiném jazyce). Proto jsou prázdná pole oranžová, u jazyka svítí oranžové číslo (kolik názvů chybí) a nad seznamem je upozornění. Stejné číslo je na záložce Názvy stránek a oranžová tečka v menu. Dobrý název stránky obsahuje, o čem stránka je, a název firmy, například „Služby | Firma s.r.o.“."
+              "content": "Prázdné pole = návštěvník uvidí v záložce prohlížeče „Cannot load text“. Proto jsou prázdná pole oranžová a jejich počet je na záložce Názvy stránek a jako oranžová tečka v menu. Dobrý název stránky obsahuje, o čem stránka je, a název webu, například „Služby | Krása s grácií“."
             }
           ]
         },
         {
           "key": "tab-faq",
-          "heading": "08. FAQ - časté dotazy",
+          "heading": "05. FAQ - časté dotazy",
           "blocks": [
             {
               "type": "text",
@@ -567,18 +464,22 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Přidat kategorii vytvoří kategorii; vyplňte Název kategorie ve všech jazycích.",
+                "Přidat kategorii vytvoří kategorii; vyplňte Název kategorie.",
                 "Přidat otázku přidá do kategorie otázku a odpověď.",
                 "Šipkami Posunout výš / Posunout níž měníte pořadí kategorií i otázek; nabídkou Přesunout do… přesunete otázku do jiné kategorie.",
                 "Odebrat otázku, případně Odebrat kategorii i s otázkami.",
                 "Vše uložíte najednou tlačítkem Uložit; Zahodit změny vrátí poslední uložený stav."
               ]
+            },
+            {
+              "type": "text",
+              "content": "Prázdné pole je zvýrazněné s upozorněním, že se na webu zobrazí „Cannot load text“. Značka Neuložené změny upozorňuje na neuložené úpravy."
             }
           ]
         },
         {
           "key": "tab-media",
-          "heading": "09. Média (obrázky a videa stránek)",
+          "heading": "06. Média (obrázky a videa stránek)",
           "blocks": [
             {
               "type": "text",
@@ -621,16 +522,7 @@
           ]
         },
         {
-          "heading": "10. Jazyky a chybějící texty v záložce FAQ",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Záložka FAQ má vlastní přepínač jazyka. U jazyka je počet chybějících překladů a chybějící pole je zvýrazněné s upozorněním, že se na webu zobrazí „Cannot load text“. Nepovinné pole, které je prázdné ve všech jazycích, se na webu vůbec nezobrazí. Značka Neuložené změny upozorňuje na neuložené úpravy."
-            }
-          ]
-        },
-        {
-          "heading": "11. Kdo smí co",
+          "heading": "07. Kdo smí co",
           "blocks": [
             {
               "type": "grid",
@@ -641,7 +533,7 @@
                 },
                 {
                   "title": "Úpravy",
-                  "text": "web-edit-website-update - texty, jazyky, JSON, názvy stránek, FAQ a média stránek."
+                  "text": "web-edit-website-update - texty, názvy stránek, FAQ a média stránek."
                 }
               ]
             },

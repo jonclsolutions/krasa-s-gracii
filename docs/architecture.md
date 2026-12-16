@@ -78,9 +78,10 @@ Platforma je **core** se zapojenými **aplikacemi**:
   k vydání (`AppRegistry::apps()`); vytvoří se jen její tabulky (`AppRegistry::installed()`), takže
   zapnutí = proměnná + restart. Administrace se zapnuté aplikace dozví z relace (`apps`) a
   `/admin/<id>` jiné aplikace pošle zpět na začátek (`appAccessGuard`). Pro aplikace bez veřejné části.
-- **Volitelné stránky core:** Kalendář, Aplikace a Jazyky jde v repozitáři vypnout (menší web klienta
-  je nepotřebuje, ale má stejné core jako platforma, takže opravy jdou přenášet beze změny). Přepínače
-  jsou ve dvou souborech, které musí mít stejné hodnoty (hlídá `CorePagesTest`):
+- **Volitelné části core:** Kalendář, Aplikace, Jazyky, cookies a obchodní podmínky jde v repozitáři
+  vypnout (menší web klienta je nepotřebuje, ale má stejné core jako platforma, takže opravy jdou
+  přenášet beze změny). **V tomto repozitáři je vypnutých všech pět.** Přepínače jsou ve dvou
+  souborech, které musí mít stejné hodnoty (hlídá `CorePagesTest`):
 
   | Soubor | Co vypíná |
   |---|---|
@@ -91,11 +92,19 @@ Platforma je **core** se zapojenými **aplikacemi**:
   - `apps` – Core → Aplikace; stav a přepínač údržby zůstávají na nástěnkách aplikací,
   - `languages` – Core → Jazyky; `false` = vše jen česky: veřejné stránky nabízí jen češtinu
     (`LanguageCatalog`), v Textech webu není okno „Jazyky“ ani řada jazyků a administrace nemá
-    přepínač jazyka. Soubor `languages.json` se nemění – po zapnutí se jazyky vrátí.
+    přepínač jazyka. Veřejné adresy nemají jazyk (`/services`, ne `/cs/services`): `language-url.ts`
+    a `PublicLanguage::path()` nic nepřidávají ani neodebírají, sitemap nemá `hreflang`. Nová
+    instalace dostane české znění ochrany osobních údajů (`data/document_sections_cz.php`).
+    Soubor `languages.json` se nemění – po zapnutí se jazyky vrátí,
+  - `cookies` – lišta cookies a její souhlasy (`POST cookie-consents` 404), metrika a retence souhlasů,
+    zásady cookies a Google Analytics ve firemním profilu. `false` platí jen pro core: lištu ani
+    měření nesmí mít ani layout webu a adresy Googlu nejsou v CSP (`deploy/docker/Caddyfile`),
+  - `terms` – obchodní podmínky mezi právními dokumenty.
 
-  Veřejné adresy mají jazyk (`/cs/…`) i s jediným jazykem. Testy mají všechny stránky zapnuté
+  Vypnuté `languages` mění i proxy: `Caddyfile` posílá na `/` přímo `index.html` (bez přesměrování na
+  jazyk) a nemá přesměrování starých adres na `/cs/…`. Testy mají všechny přepínače zapnuté
   (`TestCase`, `useAllCorePages()` v `erp/src/testing/core-pages.ts`), takže stejná sada projde
-  i v repozitáři s vypnutými stránkami.
+  i v repozitáři s vypnutými částmi.
 - **Aplikace jen pro sysadmina:** `AppManifest::sysadminOnly()` (API) / `sysadminOnly: true`
   (manifest administrace) – její záložka, data, záznamy kalendáře, upozornění, poznámky k vydání
   a karta jsou jen pro roli sysadmin, žádné oprávnění je neotevře (`AppManifest::openTo()`,
