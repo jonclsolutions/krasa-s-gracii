@@ -4,15 +4,22 @@
   @project JS web-platform
   @author JS
   @created 2026
-  @description Short introduction (in Czech) of the web-platform monorepo: what it is, its parts and
-  applications, the quick start and the links to the detailed documentation in docs/.
+  @description Short introduction (in Czech) of the repository krasa-s-gracii: what it is, its parts and
+  applications, its relation to web-platform, the quick start and the links to the detailed
+  documentation in docs/.
 -->
 
-# RPSW Web – web-platform
+# Krása s grácií
 
-Komerční webová platforma: **veřejný web**, **e-shop** a další aplikace s jednou společnou
-**administrací**, nad zabezpečeným **Laravel API**. Vyvíjí se a provozuje v souladu s právem EU
-(GDPR, ePrivacy).
+Web osobní značky **Krása s grácií** – jednostránková vizitka kosmetické poradkyně s vlastní
+**administrací**, nad zabezpečeným **Laravel API**. Jen česky, bez prodeje, bez formuláře a bez
+sledovacích cookies. Vyvíjí se a provozuje v souladu s právem EU (GDPR, ePrivacy).
+
+Projekt vznikl z platformy [web-platform](https://github.com/jonclsolutions/web-platform) (stav
+`c131d551`, 16. 12. 2026) a má stejné **core**. Historie platformy tu není.
+
+> Repozitář je **veřejný**: nikdy sem nepatří fotky ani kontakty klientky, manuál značky, `.env`
+> ani výpis databáze. Fotky a texty se nahrávají v administraci.
 
 | Část | Technologie | Složka |
 |---|---|---|
@@ -44,8 +51,8 @@ Jak core a aplikace spolupracují: [docs/architecture.md](docs/architecture.md).
 Potřebuješ jen **Docker** a **git** (vše ostatní běží v kontejnerech):
 
 ```bash
-git clone git@github.com:jonclsolutions/web-platform.git
-cd web-platform
+git clone git@github.com:jonclsolutions/krasa-s-gracii.git
+cd krasa-s-gracii
 ./init-workspace.sh        # Windows: init-workspace.cmd
 ./dev.sh                   # Windows: dev.cmd
 ```

@@ -10,7 +10,7 @@
 #   One image runs three services of deploy/compose.prod.yaml: `app` (php-fpm, behind Caddy),
 #   `queue` (queue:work) and `scheduler` (schedule:work) - see api-entrypoint.sh.
 # @usage From the repository root (the context must be the root):
-#   docker build -f deploy/docker/api.Dockerfile --build-arg APP_VERSION=v2026.11.1 -t web-platform-api:v2026.11.1 .
+#   docker build -f deploy/docker/api.Dockerfile --build-arg APP_VERSION=v2026.11.1 -t krasa-s-gracii-api:v2026.11.1 .
 # @note Data are NOT in the image: storage/ (uploads, logs) is the volume `storage`, the settings
 #   come from the environment (/srv/app/.env on the server via env_file). A new release only
 #   replaces the image.
@@ -78,7 +78,7 @@ FROM base AS runtime
 
 ARG APP_VERSION=local
 ARG VCS_REF=unknown
-LABEL org.opencontainers.image.title="web-platform-api" \
+LABEL org.opencontainers.image.title="krasa-s-gracii-api" \
       org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}"
 # Release of the code: GET /api/version, the deploy smoke test, the logs.

@@ -9,7 +9,7 @@
 #   by Caddy with HTTPS (Let's Encrypt), the /api route to php-fpm and the security headers
 #   (Caddyfile). Container `proxy` of deploy/compose.prod.yaml.
 # @usage From the repository root:
-#   docker build -f deploy/docker/web.Dockerfile --build-arg APP_VERSION=v2026.11.1 -t web-platform-web:v2026.11.1 .
+#   docker build -f deploy/docker/web.Dockerfile --build-arg APP_VERSION=v2026.11.1 -t krasa-s-gracii-web:v2026.11.1 .
 # @note The Turnstile site key is NOT built in - web-entrypoint.sh writes it at start from the
 #   environment, so one image serves every client.
 # @note Base images are pinned by digest (tag@sha256:...): a build always uses exactly the
@@ -42,7 +42,7 @@ FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9
 
 ARG APP_VERSION=local
 ARG VCS_REF=unknown
-LABEL org.opencontainers.image.title="web-platform-web" \
+LABEL org.opencontainers.image.title="krasa-s-gracii-web" \
       org.opencontainers.image.version="${APP_VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}"
 ENV APP_VERSION=${APP_VERSION}

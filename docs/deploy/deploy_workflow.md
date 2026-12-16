@@ -85,7 +85,7 @@ cache Laravelu ([kapitola 16](#16-redis-a-ochrana-proti-zahlcení-audit-2026-11)
   funguje jako `deploy`, `/srv/app/compose.yaml` a `/srv/app/.env` (600) vyplněné.
 - V `/srv/app/.env`:
   - `IMAGE_PREFIX=ghcr.io/<owner>/<repo>` – **malými písmeny**, přesně podle repozitáře
-    (pro `jonclsolutions/web-platform` → `ghcr.io/jonclsolutions/web-platform`),
+    (pro `jonclsolutions/krasa-s-gracii` → `ghcr.io/jonclsolutions/krasa-s-gracii`),
   - `RELEASE=` prázdné (vyplní první vydání).
 - Repozitář: Settings → Actions → General → *Allow all actions* (nebo aspoň actions od GitHubu,
   `docker/*` a `shivammathur/setup-php`).

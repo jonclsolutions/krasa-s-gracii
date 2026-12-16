@@ -22,7 +22,7 @@
 #   docker compose up -d
 #   Locally (images built by hand from deploy/docker/*.Dockerfile with the tag `local`): copy this
 #   file as compose.yaml into an empty folder with a test .env (RELEASE=local, IMAGE_PREFIX=
-#   web-platform, SITE_DOMAIN=localhost) and run `docker compose up -d` there.
+#   krasa-s-gracii, SITE_DOMAIN=localhost) and run `docker compose up -d` there.
 # @note RELEASE = the tag of both images; IMAGE_PREFIX = their name without -api / -web
 #   (ghcr.io/<organisation>/<repository>). A release changes only RELEASE.
 # @note MariaDB is pinned by digest (tag@sha256:...) like the base images of deploy/docker: the
@@ -50,10 +50,10 @@
 #   Linux capabilities than it needs.
 # =============================================================================
 
-name: web-platform
+name: krasa-s-gracii
 
 x-api: &api
-  image: ${IMAGE_PREFIX:-ghcr.io/jonclsolutions/web-platform}-api:${RELEASE:?set RELEASE - the image tag to run}
+  image: ${IMAGE_PREFIX:-ghcr.io/jonclsolutions/krasa-s-gracii}-api:${RELEASE:?set RELEASE - the image tag to run}
   env_file: [.env]
   environment:
     # The database of this stack; the root password stays with the db container only.
@@ -85,7 +85,7 @@ x-api: &api
 
 services:
   proxy:
-    image: ${IMAGE_PREFIX:-ghcr.io/jonclsolutions/web-platform}-web:${RELEASE:?set RELEASE - the image tag to run}
+    image: ${IMAGE_PREFIX:-ghcr.io/jonclsolutions/krasa-s-gracii}-web:${RELEASE:?set RELEASE - the image tag to run}
     ports:
       - "80:80"
       - "443:443"

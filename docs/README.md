@@ -8,7 +8,10 @@
     what it covers. The documentation of the project lives only here (and in the root README.md).
 -->
 
-# Dokumentace web-platform
+# Dokumentace Krása s grácií
+
+Projekt vznikl z platformy web-platform a má stejné core – průvodci ji proto jmenují. Pro tento
+repozitář platí stejně.
 
 Veškerá dokumentace projektu je v této složce a je česky. Kořenový [README.md](../README.md) je
 jen krátký úvod s rychlým startem a odkazy sem.

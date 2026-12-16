@@ -24,8 +24,8 @@ se nestřetne s balíčky systému. Na každé platformě platí **clone → ini
 | poznámky | Docker startuje na vyžádání (`docker.socket`) | potřebuje [Homebrew](https://brew.sh) a `brew install bash` (macOS má bash 3.2; skripty se na novější přepnou samy) | projekt se klonuje **do WSL** (`~/<složka>`) – Docker je na `C:\` velmi pomalý a `ng serve` tam nevidí změny; uprav ho ve VS Code s rozšířením WSL (skript nabídne otevření) |
 
 ```bash
-git clone git@github.com:jonclsolutions/web-platform.git
-cd web-platform
+git clone git@github.com:jonclsolutions/krasa-s-gracii.git
+cd krasa-s-gracii
 ./init-workspace.sh        # Windows: init-workspace.cmd
 ./dev.sh                   # Windows: dev.cmd
 ```
@@ -41,7 +41,7 @@ WSL. Konce řádků určuje `.gitattributes` (`*.sh` vždy LF), takže checkout 
 skripty nerozbije.
 
 Ještě nemáš SSH klíč na GitHubu (`Permission denied (publickey)`)? Klonuj přes HTTPS
-(`git clone https://github.com/jonclsolutions/web-platform.git`) – první krok skriptu připojí tento
+(`git clone https://github.com/jonclsolutions/krasa-s-gracii.git`) – první krok skriptu připojí tento
 počítač ke GitHubu přes SSH a pak nabídne přepnutí remote na SSH.
 
 Skript je univerzální – stejný nezměněný soubor funguje pro web-platform i každou aplikaci z něj

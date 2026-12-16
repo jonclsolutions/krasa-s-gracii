@@ -35,10 +35,10 @@
 #   for production (VPS: deploy/compose.prod.yaml, docs/deploy/deploy_workflow.md).
 # =============================================================================
 
-name: ${COMPOSE_PROJECT_NAME:-web-platform}
+name: ${COMPOSE_PROJECT_NAME:-krasa-s-gracii}
 
 x-app: &app
-  image: ${COMPOSE_PROJECT_NAME:-web-platform}-dev:php${PHP_VERSION:-8.5}
+  image: ${COMPOSE_PROJECT_NAME:-krasa-s-gracii}-dev:php${PHP_VERSION:-8.5}
   build:
     context: docker
     args:
