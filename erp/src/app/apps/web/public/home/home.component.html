@@ -320,12 +320,6 @@
 
         </section>
 
-        <div class="kb-cta-wrp" appReveal>
-          <a routerLink="/knowledge-base" class="home-cta-btn">
-            {{ t?.knowlegde_base_btn }}
-          </a>
-        </div>
-
         <div class="gradient-seep-wrp">
           <div class="gradient-line-separator" appScrollEffect="draw-x"></div>
         </div>
@@ -418,15 +412,6 @@
           <section class="home-cta-section">
             <div class="home-cta-row">
               <div class="home-cta-block" appReveal>
-                <p class="home-cta-text">{{ t?.cta.references?.text }}</p>
-                <a routerLink="/references" class="home-cta-btn">
-                  {{ t?.cta.references?.btn }}
-                </a>
-              </div>
-
-              <div class="home-cta-divider" aria-hidden="true" appScrollEffect="draw-y"></div>
-
-              <div class="home-cta-block" appReveal [revealDelay]="0.14">
                 <p class="home-cta-text">{{ t?.cta.contact?.text }}</p>
                 <a routerLink="/contact" class="home-cta-btn home-cta-btn--accent">
                   {{ t?.cta.contact?.btn }}

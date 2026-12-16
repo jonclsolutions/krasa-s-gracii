@@ -138,12 +138,11 @@ s oprávněním logu aplikace.
 
 | Aplikace | Skupina | Metriky | Oprávnění |
 |---|---|---|---|
-| web | `inbox` | `inquiries` (poptávky), `job_applications` (přihlášky) – up_good | `web-user-requests-view`, `web-job-applications-view` |
 | web | `operation` | `changes`, `log_entries`, `errors` | `web-view-web-logs` |
 
 | Aplikace | Pozornost |
 |---|---|
-| web | `inquiries_new`, `job_applications_new` (předvolby `new`), `texts_missing` (chybějící texty, titulky a obsah webu; `web-edit-website-update`, info), `errors_recent` |
+| web | `texts_missing` (chybějící texty, titulky a obsah webu; `web-edit-website-update`, info), `errors_recent` |
 
 **Změny dat aplikace.** Log, který zapisuje vlastní typy akcí, přepíše `static changeEvents()`
 (výchozí `AuditLog::CHANGE_EVENTS`) a přidá je ke sdíleným.
@@ -182,7 +181,7 @@ Pro vizuální kontrolu na **lokální** instalaci (`APP_ENV=local`, jinde pří
 | Příkaz | Co zapíše | Značka (pro `--remove`) |
 |---|---|---|
 | `php artisan demo:core` | log core, bezpečnostní události, souhlasy s cookies, kalendář | `[demo] `, `"demo": true`, `de300000-` |
-| `php artisan demo:web` | poptávky, přihlášky, log webu | předmět / pozice / popis `[demo] ` |
+| `php artisan demo:web` | log webu | popis `[demo] ` |
 
 Všechny mají `--days=180` (7–365) a `--remove`; nový běh nejdřív smaže data předchozího.
 Všechny příkazy dědí `App\Console\Commands\Demo\DemoDataCommand` (prostředí, `--days`, odstranění,

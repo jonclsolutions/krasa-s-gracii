@@ -477,16 +477,6 @@ tbody tr:last-child .pm-value-col { border-bottom: none; }
   color: var(--text);
 }
 
-.svc-cta-section {
-  position: relative;
-  z-index: 1;
-  max-width: calc(var(--max-w) + var(--gutter) * 2);
-  margin: 0 auto;
-  /* cta-block has its own vertical padding -> half section spacing here */
-  padding: 0 var(--gutter) calc(var(--section-y) / 2);
-  animation: fadeUp 0.6s ease-out both;
-}
-
 .cta-btn {
   display: inline-flex;
   align-items: center;
@@ -509,21 +499,6 @@ tbody tr:last-child .pm-value-col { border-bottom: none; }
 }
 
 .cta-btn--accent:hover { background: #7d35ae; }
-
-/* Divider – cta-block top padding completes the section spacing */
-.svc-divider {
-  max-width: 700px;
-  margin: 0 auto calc(var(--section-y) / 2);
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--accent-dark) 30%,
-    var(--accent-dark) 70%,
-    transparent
-  );
-  opacity: 0.5;
-}
 
 @keyframes fadeDown {
   from { opacity: 0; transform: translateY(-16px); }
@@ -658,9 +633,6 @@ tbody tr:last-child .pm-value-col { border-bottom: none; }
 }
 
 @media (max-width: 860px) {
-  .cta-row { flex-direction: column; }
-  .cta-divider { width: 120px; height: 1px; }
-  .cta-block { padding: 32px 28px; }
 
   /* Bento on tablet – stack into one column */
   .features-row,
@@ -729,7 +701,6 @@ tbody tr:last-child .pm-value-col { border-bottom: none; }
   .wf-body { margin-top: 8px; }
   .wf-title { max-width: 75%; }
 }
-
 
 @media (hover: hover) {
   .faq-trigger:hover { background: #161631; }

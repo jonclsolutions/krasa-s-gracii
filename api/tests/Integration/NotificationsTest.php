@@ -12,24 +12,14 @@
  *   the tab permission of its module, "seen" resets a kind (only the user's own and only visible
  *   kinds), every admin has their own marks, validation, no record details in the answer.
  * @dependencies
- * - Tests\TestCase (InteractsWithAccounts), SecondTestApp; the clock frozen at
+ * - Tests\TestCase (InteractsWithAccounts), SecondTestFixtures (a second application with its records); the clock frozen at
  *   2026-11-11 10:00 and moved forward by the tests.
  */
 
 namespace Tests\Integration;
 
-use App\Apps\Web\WebApp;
 use App\Apps\Web\Models\WebFaqCategory;
 use App\Apps\Web\Models\WebFaqItem;
-use App\Apps\Web\Models\WebJob;
-use App\Apps\Web\Models\WebJobApplication;
-use App\Apps\Web\Models\WebJobSection;
-use App\Apps\Web\Models\WebKbSection;
-use App\Apps\Web\Models\WebRawRequestCommission;
-use App\Apps\Web\Models\WebReference;
-use App\Apps\Web\Models\WebReferenceFeature;
-use App\Apps\Web\Models\WebSiteSetting;
-use App\Apps\Web\Support\RawRequestEmailTemplate;
 use App\Console\Commands\SyncTranslationsCommand;
 use App\Models\Core\CoreNotificationMark;
 use App\Models\Core\CoreSecurityEvent;
@@ -37,8 +27,7 @@ use App\Models\Legal\SiteSetting;
 use App\Support\I18n\LanguageCompleteness;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
-use Tests\Support\Apps\SecondTestApp;
+use Tests\Support\Apps\SecondTestFixtures;
 use Tests\TestCase;
 
 /**
@@ -46,8 +35,10 @@ use Tests\TestCase;
  */
 class NotificationsTest extends TestCase
 {
+    use SecondTestFixtures;
+
     /** @description Every kind of the sysadmin, in menu order (applications, then the core). */
-    private const ALL_KINDS = ['web_inquiries', 'web_job_applications', 'web_texts_missing', 'web_page_titles_missing', 'web_faq_missing', 'web_jobs_missing', 'web_references_missing', 'web_kb_missing', 'web_inquiry_email_missing', 'core_security_events', 'core_legal_unpublished', 'core_company_texts_missing', 'core_system_status'];
+    private const ALL_KINDS = ['web_texts_missing', 'web_page_titles_missing', 'web_faq_missing', 'second_records', 'core_security_events', 'core_legal_unpublished', 'core_company_texts_missing', 'core_system_status'];
 
     /**
      * @description Freezes the clock.
@@ -56,6 +47,7 @@ class NotificationsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->useSecondApp();
         Carbon::setTestNow('2026-11-11 10:00:00');
     }
 
@@ -83,23 +75,14 @@ class NotificationsTest extends TestCase
     }
 
     /**
-     * @description Creates one inquiry.
-     * @return WebRawRequestCommission
-     */
-    private function inquiry(): WebRawRequestCommission
-    {
-        return WebRawRequestCommission::forceCreate(['thema' => 'other', 'contact_email' => Str::random(6) . '@x.cz', 'order_description' => 'x', 'status' => 'new']);
-    }
-
-    /**
      * @description The sysadmin sees every kind. The first look starts now - records that were
-     *   already there are not counted; what comes after is: new inquiries, job applications and
-     *   security events (not a repeated occurrence of a known one). The answer has only numbers and
+     *   already there are not counted; what comes after is: new records and security events
+     *   (not a repeated occurrence of a known one). The answer has only numbers and
      *   links.
-     * @input own storage: the base texts of the repository, Czech only; complete Czech e-mail; old
+     * @input own storage: the base texts of the repository, Czech only; old
      *   records; GET; +5 min: new records; +2 days: GET.
-     * @output first GET all 0 and 3 marks stored (the texts kinds are attention kinds - no mark); then
-     *   inquiries 1, job applications 2, security events 1; links of the admin pages; no e-mail in
+     * @output first GET all 0 and 2 marks stored (the texts kinds are attention kinds - no mark); then
+     *   records 3, security events 1; links of the admin pages; no e-mail in
      *   the answer.
      */
     public function test_records_after_the_first_look_are_unread(): void
@@ -111,20 +94,16 @@ class NotificationsTest extends TestCase
         ]));
         $this->app->useStoragePath($storage);
         $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($storage));
-        $settings = new WebSiteSetting(['is_web_active' => true]);
-        RawRequestEmailTemplate::completeDefaults($settings);
-        $settings->save();
-        $this->inquiry();
+        $this->secondRecord();
         $known = CoreSecurityEvent::forceCreate(['fingerprint' => str_repeat('a', 64), 'event_type' => 'x', 'first_seen_at' => now(), 'last_seen_at' => now(), 'status' => 'new']);
         $admin = $this->signIn($this->sysadmin());
 
         $this->assertSame(array_fill_keys(self::ALL_KINDS, 0), $this->counts());
-        $this->assertSame(3, CoreNotificationMark::where('user_id', $admin->id)->count());
+        $this->assertSame(2, CoreNotificationMark::where('user_id', $admin->id)->count());
 
         Carbon::setTestNow('2026-11-11 10:05:00');
-        $this->inquiry();
-        foreach ([1, 2] as $index) {
-            WebJobApplication::forceCreate(['first_name' => 'A', 'last_name' => "B{$index}", 'email' => "a{$index}@x.cz", 'position_name' => 'Dev', 'state' => 'new']);
+        foreach ([1, 2, 3] as $index) {
+            $this->secondRecord(['contact_email' => "a{$index}@x.cz"]);
         }
         $known->forceFill(['occurrences' => 5, 'last_seen_at' => now()])->save();
         CoreSecurityEvent::forceCreate(['fingerprint' => str_repeat('b', 64), 'event_type' => 'y', 'first_seen_at' => now(), 'last_seen_at' => now(), 'status' => 'new']);
@@ -132,12 +111,10 @@ class NotificationsTest extends TestCase
         Carbon::setTestNow('2026-11-13 09:00:00');
         $response = $this->getJson('/api/core/notifications')->assertOk();
         $this->assertSame([
-            'web_inquiries' => 1, 'web_job_applications' => 2, 'web_texts_missing' => 0, 'web_page_titles_missing' => 0, 'web_faq_missing' => 0,
-            'web_jobs_missing' => 0, 'web_references_missing' => 0, 'web_kb_missing' => 0, 'web_inquiry_email_missing' => 0,
-            'core_security_events' => 1,
+            'web_texts_missing' => 0, 'web_page_titles_missing' => 0, 'web_faq_missing' => 0, 'second_records' => 3, 'core_security_events' => 1,
             'core_legal_unpublished' => 0, 'core_company_texts_missing' => 0, 'core_system_status' => 0,
         ], collect($response->json('data.kinds'))->pluck('count', 'kind')->all());
-        $this->assertSame(['kind' => 'web_inquiries', 'module' => 'web', 'link' => '/admin/web/user-request', 'count' => 1], $response->json('data.kinds.0'));
+        $this->assertSame(['kind' => 'second_records', 'module' => 'second', 'link' => '/admin/second/records', 'count' => 3], $response->json('data.kinds.3'));
         $this->assertStringNotContainsString('@x.cz', $response->getContent());
     }
 
@@ -191,40 +168,6 @@ class NotificationsTest extends TestCase
         } finally {
             File::deleteDirectory($storage);
         }
-    }
-
-    /**
-     * @description The confirmation e-mail lacking texts is an attention kind of its page (Inquiries) -
-     *   Czech and the active languages counted (orange), the switched off ones only as `preparing`
-     *   (grey); only for the admins who may edit the e-mail.
-     * @input Own storage: web cz + en active, sk off; Czech inquiry e-mail complete; editor of the
-     *   inquiries; then a viewer.
-     * @output web_inquiry_email_missing 12 {en: 12} preparing {sk: 12}, link /admin/web/user-request;
-     *   the viewer does not get it.
-     */
-    public function test_confirmation_emails_lacking_texts_are_attention_kinds(): void
-    {
-        $storage = sys_get_temp_dir() . '/rpsw-notification-emails-' . uniqid();
-        File::makeDirectory($storage . '/app/public/translations', 0755, true);
-        File::put($storage . '/app/public/translations/languages.json', json_encode([
-            ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
-            ['code' => 'en', 'module' => 'web', 'active' => true],
-            ['code' => 'sk', 'module' => 'web', 'active' => false],
-        ]));
-        $this->app->useStoragePath($storage);
-        $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($storage));
-        $web = new WebSiteSetting(['is_web_active' => true]);
-        RawRequestEmailTemplate::completeDefaults($web);
-        $web->save();
-        $emailKeys = count(RawRequestEmailTemplate::DEFAULTS);
-
-        $this->signIn($this->userWith(['view-web', 'web-user-requests-view', 'web-user-requests-update']));
-        $kinds = collect($this->getJson('/api/core/notifications')->assertOk()->json('data.kinds'))->keyBy('kind');
-        $this->assertSame(['kind' => 'web_inquiry_email_missing', 'module' => 'web', 'link' => '/admin/web/user-request', 'count' => $emailKeys,
-            'attention' => true, 'languages' => ['en' => $emailKeys], 'preparing' => ['sk' => $emailKeys]], $kinds['web_inquiry_email_missing']);
-
-        $this->signIn($this->userWith(['view-web', 'web-user-requests-view']));
-        $this->assertArrayNotHasKey('web_inquiry_email_missing', $this->counts());
     }
 
     /**
@@ -286,7 +229,6 @@ class NotificationsTest extends TestCase
         ]));
         $this->app->useStoragePath($storage);
         $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($storage));
-        config(['apps.apps' => [WebApp::class, SecondTestApp::class], 'apps.enabled' => []]);
         $site = SiteSetting::forceCreate(['company_name' => 'Acme', 'contact_email' => 'a@b.cz', 'hidden_fields' => [],
             'brand_tagline_i18n' => ['cz' => 'Ahoj', 'en' => 'Hello', 'sk' => ' ']]);
 
@@ -305,13 +247,11 @@ class NotificationsTest extends TestCase
     /**
      * @description Content of the website in the database missing a text in an active language
      *   (attention kinds per tab of Texty webu): a text written in some language but empty in an
-     *   active one counts its record; optional texts nobody wrote, inactive records and inactive
-     *   languages do not count; sub-records count while their parent is active.
+     *   active one counts its record; optional texts nobody wrote and inactive languages do not
+     *   count.
      * @input Languages cz + de active, sk inactive. FAQ: item cz+de (complete), item cz only,
-     *   category cz only. Jobs: active job cz only, inactive job cz only, section of the active
-     *   job cz+de. References: active one with a feature cz only. KB: inactive block cz only.
-     * @output faq 2, jobs 1, references 1, knowledge base 0; after the FAQ item and category
-     *   get German texts: faq 0.
+     *   category cz only.
+     * @output faq 2, link of Texty webu; after the FAQ item and category get German texts: faq 0.
      */
     public function test_missing_web_content_is_an_attention_kind(): void
     {
@@ -328,18 +268,12 @@ class NotificationsTest extends TestCase
             $category = WebFaqCategory::create(['name_i18n' => ['cz' => 'Obecné'], 'sort_order' => 1]);
             WebFaqItem::create(['category_id' => $category->id, 'question_i18n' => ['cz' => 'Q', 'de' => 'F'], 'answer_i18n' => ['cz' => 'A', 'de' => 'A'], 'sort_order' => 1]);
             $half = WebFaqItem::create(['category_id' => $category->id, 'question_i18n' => ['cz' => 'Q2'], 'answer_i18n' => ['cz' => 'A2', 'sk' => 'A2'], 'sort_order' => 2]);
-            $job = WebJob::create(['slug' => 'dev', 'title_i18n' => ['cz' => 'Vývojář'], 'is_active' => true, 'sort_order' => 1]);
-            WebJob::create(['slug' => 'old', 'title_i18n' => ['cz' => 'Staré'], 'is_active' => false, 'sort_order' => 2]);
-            WebJobSection::create(['job_id' => $job->id, 'heading_i18n' => [], 'body_i18n' => ['cz' => 'Text', 'de' => 'Text'], 'sort_order' => 1]);
-            $reference = WebReference::create(['name_i18n' => ['cz' => 'Projekt', 'de' => 'Projekt'], 'is_active' => true, 'sort_order' => 1]);
-            WebReferenceFeature::create(['reference_id' => $reference->id, 'text_i18n' => ['cz' => 'Rychlé'], 'sort_order' => 1]);
-            WebKbSection::create(['is_intro' => false, 'heading_i18n' => ['cz' => 'Blok'], 'text_i18n' => ['cz' => 'Text'], 'is_active' => false, 'sort_order' => 1]);
 
             $this->signIn($this->userWith(['view-web', 'web-edit-website-view', 'web-edit-website-update']));
             $kinds = collect($this->getJson('/api/core/notifications')->assertOk()->json('data.kinds'))->keyBy('kind');
-            $this->assertSame([2, 1, 1, 0], [$kinds['web_faq_missing']['count'], $kinds['web_jobs_missing']['count'], $kinds['web_references_missing']['count'], $kinds['web_kb_missing']['count']]);
+            $this->assertSame(2, $kinds['web_faq_missing']['count']);
             $this->assertTrue($kinds['web_faq_missing']['attention']);
-            $this->assertSame('/admin/web/edit-website', $kinds['web_jobs_missing']['link']);
+            $this->assertSame('/admin/web/edit-website', $kinds['web_faq_missing']['link']);
 
             $half->update(['question_i18n' => ['cz' => 'Q2', 'de' => 'F2'], 'answer_i18n' => ['cz' => 'A2', 'de' => 'A2']]);
             $category->update(['name_i18n' => ['cz' => 'Obecné', 'de' => 'Allgemein']]);
@@ -353,36 +287,36 @@ class NotificationsTest extends TestCase
      * @description A user sees only the kinds of the pages they may open (view permission + tab
      *   permission of the module); "seen" resets the kind of the user, ignores kinds the user may
      *   not see and does not touch the marks of other admins.
-     * @input web user (inquiries only); colleague with the same rights; 2 new inquiries; seen of
-     *   web_inquiries + core_security_events + unknown; 1 more inquiry; user without the web tab permission.
-     * @output kinds [web_inquiries]; 2; after seen 0 and no core_security_events mark; then 1; colleague
+     * @input user of the second application; colleague with the same rights; 2 new records; seen of
+     *   second_records + core_security_events + unknown; 1 more record; user without the tab permission.
+     * @output kinds [second_records]; 2; after seen 0 and no core_security_events mark; then 1; colleague
      *   still 3; without the tab permission no kinds.
      */
     public function test_permissions_and_seen(): void
     {
-        $user = $this->userWith(['view-web', 'web-user-requests-view']);
-        $colleague = $this->userWith(['view-web', 'web-user-requests-view']);
+        $user = $this->userWith(['view-second', 'second-records-view']);
+        $colleague = $this->userWith(['view-second', 'second-records-view']);
         $this->signIn($colleague);
         $this->counts();
         $this->signIn($user);
-        $this->assertSame(['web_inquiries' => 0], $this->counts());
+        $this->assertSame(['second_records' => 0], $this->counts());
 
         Carbon::setTestNow('2026-11-11 10:05:00');
-        $this->inquiry();
-        $this->inquiry();
-        $this->assertSame(['web_inquiries' => 2], $this->counts());
+        $this->secondRecord();
+        $this->secondRecord();
+        $this->assertSame(['second_records' => 2], $this->counts());
 
         Carbon::setTestNow('2026-11-11 10:06:00');
-        $this->assertSame(['web_inquiries' => 0], $this->counts('/api/core/notifications/seen', ['kinds' => ['web_inquiries', 'core_security_events', 'unknown_kind']]));
+        $this->assertSame(['second_records' => 0], $this->counts('/api/core/notifications/seen', ['kinds' => ['second_records', 'core_security_events', 'unknown_kind']]));
         $this->assertFalse(CoreNotificationMark::where('user_id', $user->id)->where('kind', 'core_security_events')->exists());
 
         Carbon::setTestNow('2026-11-11 10:07:00');
-        $this->inquiry();
-        $this->assertSame(['web_inquiries' => 1], $this->counts());
+        $this->secondRecord();
+        $this->assertSame(['second_records' => 1], $this->counts());
         $this->signIn($colleague);
-        $this->assertSame(['web_inquiries' => 3], $this->counts());
+        $this->assertSame(['second_records' => 3], $this->counts());
 
-        $this->signIn($this->userWith(['web-user-requests-view']));
+        $this->signIn($this->userWith(['second-records-view']));
         $this->assertSame([], $this->counts());
     }
 
@@ -394,7 +328,7 @@ class NotificationsTest extends TestCase
     public function test_authentication_and_validation(): void
     {
         $this->getJson('/api/core/notifications')->assertUnauthorized();
-        $this->postJson('/api/core/notifications/seen', ['kinds' => ['web_inquiries']])->assertUnauthorized();
+        $this->postJson('/api/core/notifications/seen', ['kinds' => ['second_records']])->assertUnauthorized();
 
         $this->signIn($this->user());
         $this->postJson('/api/core/notifications/seen', [])->assertStatus(422)->assertJsonValidationErrors(['kinds']);

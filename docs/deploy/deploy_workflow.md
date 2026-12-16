@@ -286,7 +286,7 @@ přihlášeni jen tehdy, když zůstane stejný **`APP_KEY`**.
    a spusť `ssh klient-vps 'cd /srv/app && docker compose up -d'`.)
 2. Den předem sniž TTL DNS záznamů `@` a `www` na 300 s.
 3. Proveď první vydání (krok 7) – web na VPS běží, DNS ještě ukazuje na hosting.
-4. **Zmraz starý web** (krátké okno, např. večer): v adminu vypni veřejné formuláře / zapni
+4. **Zmraz starý web** (krátké okno, např. večer): v adminu zapni
    údržbu, ať po exportu nevznikají nová data.
 5. **Databáze**: phpMyAdmin hostingu → Export → *Vlastní* → formát SQL, **vypnout**
    „CREATE DATABASE / USE“, komprese **gzip** → ulož jako `db.sql.gz`.

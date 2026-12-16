@@ -5,8 +5,7 @@
  * @author JS
  * @created 2025
  * @description Manages the site-wide public header, including dynamic navigation (Home, Services, About
- *   us, Contact; References and FAQ beside it) and scroll-responsive UI animations. The website links
- *   no other application (the e-shop runs on its own address). The language switcher is in the footer
+ *   us, Contact; FAQ beside it) and scroll-responsive UI animations. The language switcher is in the footer
  *   (FooterLanguageSwitcherComponent) - used rarely, it does not need a place in the header (2026-11).
  * @dependencies
  * - Router: Handles route state detection for active link highlighting.

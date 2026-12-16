@@ -9,11 +9,11 @@
 # Generates real HTTP traffic against YOUR OWN dev API that triggers the detection hooks
 # (CaptchaVerificationService, AuthController,
 # the throttle exception handler in bootstrap/app.php, the fallback route in api.php,
-# CheckPermission middleware, AccountActivationController, PasswordResetController,
-# WebSalesLeadController) and, since issue #84 (patches 0388-0390), "who tries what":
-# the probe fallback of routes/seo.php (paths outside /api), RequestInspector (scanning tools,
-# attack patterns, malformed requests), the enumeration counter (other people's IDs) and the
-# samples of requests (payload_sample, secrets hidden, never of a login).
+# CheckPermission middleware, AccountActivationController, PasswordResetController)
+# and, since issue #84 (patches 0388-0390), "who tries what": the probe fallback of
+# routes/seo.php (paths outside /api), RequestInspector (scanning tools, attack patterns,
+# malformed requests), the enumeration counter (other people's IDs) and the samples of
+# requests (payload_sample, secrets hidden, never of a login).
 # @dependencies bash, curl; a running dev environment (./dev.sh) - API on 127.0.0.1:8000.
 #
 # LOCAL DEVELOPMENT / TESTING ONLY - never run it against production or a foreign domain.
@@ -24,13 +24,13 @@
 #   chmod +x attack_security_monitoring.sh
 #   ./attack_security_monitoring.sh
 #
-#   # Optional for sections [18] (resource_enumeration) and [19] (permission_denied) - a real
+#   # Optional for sections [16] (resource_enumeration) and [17] (permission_denied) - a real
 #   # LOW-privilege account WITHOUT 'core-security-view' and WITHOUT forced 2FA (any account
-#   # works for [18]; [19] only reports "access passed" for an account with the permission):
+#   # works for [16]; [17] only reports "access passed" for an account with the permission):
 #   TEST_USER_EMAIL="low-privilege@example.com" TEST_USER_PASSWORD="Password123!" \
 #     ./attack_security_monitoring.sh
 #
-#   # Only the "who tries what" sections [12]-[19] (skips the old [1]-[11]):
+#   # Only the "who tries what" sections [10]-[17] (skips the old [1]-[9]):
 #   ONLY_PROBING=1 ./attack_security_monitoring.sh
 #
 # Needs: bash + curl (Linux / macOS / WSL / Git Bash).
@@ -46,12 +46,12 @@ ROOT_BASE="${API_BASE%/api}"
 FAKE_EMAIL="utok-test@example.com"      # e-mail used for simulating the brute-force login
 SCANNER_UA="Mozilla/5.0 (compatible; SecurityTestBot/1.0)"
 
-# Optional - see section [12] (permission_denied). Empty = the section is skipped.
+# Optional - see section [17] (permission_denied). Empty = the section is skipped.
 TEST_USER_EMAIL="${TEST_USER_EMAIL:-}"
 TEST_USER_PASSWORD="${TEST_USER_PASSWORD:-}"
-# Endpoint the test account must NOT have access to, for section [12] to show something.
+# Endpoint the test account must NOT have access to, for section [17] to show something.
 TEST_PROTECTED_ENDPOINT="${TEST_PROTECTED_ENDPOINT:-core/security_events}"
-# 1 = run only the "who tries what" sections [12]-[19].
+# 1 = run only the "who tries what" sections [10]-[17].
 ONLY_PROBING="${ONLY_PROBING:-0}"
 
 # Timeouts for EVERY curl call - without them curl waits forever for a TCP connection
@@ -94,11 +94,11 @@ echo "✅ The API answered (HTTP ${preflight_code}). Starting the test traffic..
 echo
 
 if [ "$ONLY_PROBING" = "1" ]; then
-  echo "ONLY_PROBING=1 - skipping sections [1]-[11], running the \"who tries what\" sections [12]-[19]."
+  echo "ONLY_PROBING=1 - skipping sections [1]-[9], running the \"who tries what\" sections [10]-[17]."
   echo
 else
 
-# ── [1/19] Brute-force login (login_failed, login_brute_force_suspected,    ──
+# ── [1/17] Brute-force login (login_failed, login_brute_force_suspected,    ──
 # ──        login_captcha_failed - see AuthController::CAPTCHA_THRESHOLD)    ──
 # NOTE: the RateLimiter key 'login-fail:<email>' lives in the cache (CACHE_STORE=database,
 # TTL 15 minutes - AuthController::FAILED_ATTEMPTS_DECAY_SECONDS). Running the script again
@@ -109,7 +109,7 @@ else
 # From the 4th attempt (CAPTCHA_THRESHOLD=3 exceeded) the script sends NO captcha_token,
 # so CaptchaVerificationService::verify() gets an empty token and records
 # `login_captcha_failed` (reason: empty_token) - this section tests that hook as well.
-echo "[1/19] Simulating a brute-force login (10 attempts, e-mail: ${FAKE_EMAIL})..."
+echo "[1/17] Simulating a brute-force login (10 attempts, e-mail: ${FAKE_EMAIL})..."
 for i in $(seq 1 10); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X POST "${API_BASE}/login" \
@@ -120,12 +120,12 @@ for i in $(seq 1 10); do
 done
 echo
 
-# ── [2/19] Throttle of /forgot-password (throttle:5,1) + e-mail rate limit ──
+# ── [2/17] Throttle of /forgot-password (throttle:5,1) + e-mail rate limit ──
 # 8 requests for the SAME e-mail also exceed the per-e-mail limiter of
 # PasswordResetController (EMAIL_MAX_ATTEMPTS=3/15min) - from the 4th call expect
 # `password_reset_email_rate_limited` (limiter of the mailbox, not the IP) besides
 # `throttle_exceeded` (IP throttle of the route).
-echo "[2/19] Flooding /forgot-password (8 fast requests, the limit is 5/min per IP + 3/15 min per e-mail)..."
+echo "[2/17] Flooding /forgot-password (8 fast requests, the limit is 5/min per IP + 3/15 min per e-mail)..."
 for i in $(seq 1 8); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X POST "${API_BASE}/forgot-password" \
@@ -135,25 +135,12 @@ for i in $(seq 1 8); do
 done
 echo
 
-# ── [3/19] Throttle of the public order form (throttle:public-form = 5/min per path + IP) ──
-# project-portal/public/sales-orders (PublicFormGuard). A form never keeps a sample of its
-# request (personal data) - its events have none.
-echo "[3/19] Flooding the public order form (8 fast requests, the limit is 5/min)..."
-for i in $(seq 1 8); do
-  code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
-    -X POST "${API_BASE}/project-portal/public/sales-orders" \
-    -H "Content-Type: application/json" \
-    -d "{\"client_email\":\"spam-cil-${i}@example.com\",\"thema\":\"test\"}")
-  printf "  pokus %-2s -> HTTP %s\n" "$i" "$code"
-done
-echo
-
-# ── [4/19] Scanning / probing - typical paths of automated scanners ─
+# ── [3/17] Scanning / probing - typical paths of automated scanners ─
 # Note: these are paths UNDER /api/... (the fallback of routes/api.php). The same paths at the
-# root of the server (/.env, /wp-login.php) are section [12] (probe fallback of routes/seo.php,
+# root of the server (/.env, /wp-login.php) are section [10] (probe fallback of routes/seo.php,
 # issue #84). Every path is a row of the "tried requests" of ONE scan_probe event per IP and
 # 5 minutes.
-echo "[4/19] Simulating scanning / probing under /api/... (typical paths of vulnerability scanners)..."
+echo "[3/17] Simulating scanning / probing under /api/... (typical paths of vulnerability scanners)..."
 SCAN_PATHS=(
   ".env"
   "wp-login.php"
@@ -174,10 +161,10 @@ for path in "${SCAN_PATHS[@]}"; do
 done
 echo
 
-# ── [5/19] Invalid refresh token (refresh_token_invalid) ───────────────────
+# ── [4/17] Invalid refresh token (refresh_token_invalid) ───────────────────
 # The refresh token is read only from its HttpOnly cookie (jsw_refresh) - a token in the body
 # is ignored (answer "Refresh token is missing.", no event).
-echo "[5/19] Sending invalid refresh tokens (5x)..."
+echo "[4/17] Sending invalid refresh tokens (5x)..."
 for i in $(seq 1 5); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X POST "${API_BASE}/refresh" \
@@ -187,11 +174,11 @@ for i in $(seq 1 5); do
 done
 echo
 
-# ── [6/19] Unauthenticated access to a protected route, NO token ──────────
+# ── [5/17] Unauthenticated access to a protected route, NO token ──────────
 # Caught by the global AuthenticationException handler of bootstrap/app.php
 # (unauthenticated_access_attempt, severity info) - `auth:sanctum` middleware tenhle
 # refuses the request before it reaches CheckPermission.
-echo "[6/19] Calling a protected endpoint (core/users) WITHOUT any token (5x)..."
+echo "[5/17] Calling a protected endpoint (core/users) WITHOUT any token (5x)..."
 for i in $(seq 1 5); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X GET "${API_BASE}/core/users")
@@ -199,11 +186,11 @@ for i in $(seq 1 5); do
 done
 echo
 
-# ── [7/19] Unauthenticated access - INVALID / guessed Bearer token ─────────
-# Same event_type as [6] (unauthenticated_access_attempt), another path to it - the
+# ── [6/17] Unauthenticated access - INVALID / guessed Bearer token ─────────
+# Same event_type as [5] (unauthenticated_access_attempt), another path to it - the
 # token LOOKS like a valid Sanctum token, it just does not exist in the database. Tests
 # the hook with an "almost valid" token, not only with none.
-echo "[7/19] Calling a protected endpoint with an INVALID Bearer token (5x)..."
+echo "[6/17] Calling a protected endpoint with an INVALID Bearer token (5x)..."
 for i in $(seq 1 5); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X GET "${API_BASE}/core/users" \
@@ -212,9 +199,9 @@ for i in $(seq 1 5); do
 done
 echo
 
-# ── [8/19] Account activation - invalid / unknown token (GET and POST) ─────────
+# ── [7/17] Account activation - invalid / unknown token (GET and POST) ─────────
 # account_activation_token_invalid (warning) - AccountActivationController::findValidToken().
-echo "[8/19] Verifying + activating with a NON-EXISTENT activation token (5x GET, 3x POST)..."
+echo "[7/17] Verifying + activating with a NON-EXISTENT activation token (5x GET, 3x POST)..."
 for i in $(seq 1 5); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X GET "${API_BASE}/account-activation/neplatny-aktivacni-token-${i}")
@@ -229,9 +216,9 @@ for i in $(seq 1 3); do
 done
 echo
 
-# ── [9/19] Password reset - invalid / unknown token ────────────────────────
+# ── [8/17] Password reset - invalid / unknown token ────────────────────────
 # password_reset_token_invalid (warning) - PasswordResetController::resetPassword().
-echo "[9/19] Completing a password reset with a NON-EXISTENT token (5x)..."
+echo "[8/17] Completing a password reset with a NON-EXISTENT token (5x)..."
 for i in $(seq 1 5); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X POST "${API_BASE}/reset-password" \
@@ -241,12 +228,12 @@ for i in $(seq 1 5); do
 done
 echo
 
-# ── [10/19] 2FA - invalid / unknown pending-login session ───────────────
+# ── [9/17] 2FA - invalid / unknown pending-login session ───────────────
 # login_2fa_session_invalid (info) - AuthController::verifyTwoFactor()/resendTwoFactor().
 # Tests guessing the `login_token` (opaque session identifier), NOT guessing the 6-digit OTP
 # code (covered by login_2fa_invalid, not tested here - it would need a real account
 # s vynucenou 2FA a platnou pending session).
-echo "[10/19] Verifying + requesting a new code with a NON-EXISTENT 2FA session (3x verify, 3x resend)..."
+echo "[9/17] Verifying + requesting a new code with a NON-EXISTENT 2FA session (3x verify, 3x resend)..."
 for i in $(seq 1 3); do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X POST "${API_BASE}/login/verify-2fa" \
@@ -263,37 +250,25 @@ for i in $(seq 1 3); do
 done
 echo
 
-# ── [11/19] Public lead token - unknown ───────────────────────────────
-# sales_lead_token_invalid (warning) - SalesLeadController::showByToken() of the project portal.
-# The endpoint returns personal data of the contact, so token enumeration is more sensitive
-# than on purely informational public endpoints - hence its own event_type, not a silent 404.
-echo "[11/19] Loading the order form with a NON-EXISTENT lead token (5x)..."
-for i in $(seq 1 5); do
-  code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
-    -X GET "${API_BASE}/project-portal/public/sales-leads/neexistujici-lead-token-${i}")
-  printf "  pokus %-2s -> HTTP %s\n" "$i" "$code"
-done
-echo
-
 fi  # ONLY_PROBING
 
 # =============================================================================
-#  Who tries what (issue #84) - sections [12]-[19]
+#  Who tries what (issue #84) - sections [10]-[17]
 # =============================================================================
 # All requests come from one IP (127.0.0.1 / the Docker gateway): the probing types aggregate
 # every path of that IP into one event per 5 minutes - open its detail to see the tried requests.
 # The local IP has no network (provider / country) - that needs a public IP and the DB-IP
 # database (php artisan security:update-ip-database).
 
-# ── [12/19] Probes OUTSIDE /api (scan_probe + sample of the request) ─────────────
+# ── [10/17] Probes OUTSIDE /api (scan_probe + sample of the request) ─────────────
 # routes/seo.php answers every other path with a plain 404 and records it. The POST to
 # /wp-login.php carries a password: its sample must show pwd=[hidden].
 # A sample is taken of the FIRST request of the event window (one scan_probe event per IP and
-# 5 minutes) - so the POST goes first. In a full run section [4] starts the window earlier (its
+# 5 minutes) - so the POST goes first. In a full run section [3] starts the window earlier (its
 # sample is "GET /api/.env"); to see the POST, run `ONLY_PROBING=1` more than 5 minutes later.
-# The probe fallback has throttle:30,1 (together with the /api fallback of section [4]) - more
+# The probe fallback has throttle:30,1 (together with the /api fallback of section [3]) - more
 # requests = 429 + throttle_exceeded, which is correct.
-echo "[12/19] Probing paths OUTSIDE /api (bots try them on every server)..."
+echo "[10/17] Probing paths OUTSIDE /api (bots try them on every server)..."
 code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X POST "${ROOT_BASE}/wp-login.php?redirect_to=/wp-admin" \
   -H "User-Agent: ${SCANNER_UA}" -H "Content-Type: application/x-www-form-urlencoded" \
   --data "log=admin&pwd=tajne-heslo-123&rememberme=forever")
@@ -316,21 +291,21 @@ for path in "${ROOT_PATHS[@]}"; do
 done
 echo
 
-# ── [13/19] Scanning tools (tool_signature) ─────────────────────────────────────────
+# ── [11/17] Scanning tools (tool_signature) ─────────────────────────────────────────
 # RequestInspector recognises the User-Agent of known tools; the note of the hit is the tool.
-echo "[13/19] Requests with the User-Agent of scanning tools (sqlmap, nikto, nuclei)..."
+echo "[11/17] Requests with the User-Agent of scanning tools (sqlmap, nikto, nuclei)..."
 for ua in "sqlmap/1.8.4#stable (https://sqlmap.org)" "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)" "Mozilla/5.0 (compatible; Nuclei - Open-source project (github.com/projectdiscovery/nuclei))"; do
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X GET "${API_BASE}/web/public/status" -H "User-Agent: ${ua}")
   printf "  %-30s -> HTTP %s\n" "${ua:0:30}" "$code"
 done
 echo
 
-# ── [14/19] Attack patterns (injection_attempt) ─────────────────────────────────────
+# ── [12/17] Attack patterns (injection_attempt) ─────────────────────────────────────
 # Only the NAMES of the pattern and field are in the event ("sqli: query.id"); the whole value is
 # only in the sample of the request (sysadmin). 3+ attempts of one IP in a window = the e-mail
 # "Repeated attack attempt" to accounts that switched it on (My account → Preferences) - it
 # goes through the queue, so the worker must run; see it in Mailpit (http://127.0.0.1:8025).
-echo "[14/19] Sending attack patterns in the query, headers and body..."
+echo "[12/17] Sending attack patterns in the query, headers and body..."
 send_query() {  # $1 = label, $2 = name of the parameter, $3 = value
   local code
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -G "${API_BASE}/web/public/status" --data-urlencode "$2=$3")
@@ -357,9 +332,9 @@ code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X POST "${API_BASE
 printf "  %-34s -> HTTP %s   (no sample - a login)\n" "NoSQL + prototype pollution (login)" "$code"
 echo
 
-# ── [15/19] Malformed requests (malformed_request) ──────────────────────────────────
+# ── [13/17] Malformed requests (malformed_request) ──────────────────────────────────
 # The XML goes first: the sample of the event is its first request (a login is never sampled).
-echo "[15/19] Sending malformed requests (XML, invalid UTF-8, broken JSON)..."
+echo "[13/17] Sending malformed requests (XML, invalid UTF-8, broken JSON)..."
 code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X POST "${ROOT_BASE}/xmlrpc.php" \
   -H "Content-Type: text/xml" \
   --data '<?xml version="1.0"?><methodCall><methodName>wp.getUsersBlogs</methodName><params><param><value>admin</value></param><param><value><password>tajne</password></value></param></params></methodCall>')
@@ -371,17 +346,17 @@ code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X POST "${API_BASE
 printf "  %-34s -> HTTP %s   (note: invalid_json)\n" "Broken JSON (POST /api/login)" "$code"
 echo
 
-# ── [16/19] A wrong method with a body (method_not_allowed + sample) ──────────────
+# ── [14/17] A wrong method with a body (method_not_allowed + sample) ──────────────
 # The route exists only as GET: the body is never processed, but its sample is kept (the
 # password and the API key hidden).
-echo "[16/19] POST with a body to a GET-only endpoint..."
+echo "[14/17] POST with a body to a GET-only endpoint..."
 code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X POST "${API_BASE}/web/public/status" \
   -H "Content-Type: application/json" \
   --data '{"debug":true,"admin":{"password":"tajne","api_key":"sk-test-123"},"note":"try POST"}')
 printf "  %-34s -> HTTP %s   (expected 405)\n" "POST /api/web/public/status" "$code"
 echo
 
-# ── Sign-in of the optional test account (sections [18] and [19]) ─────────────────
+# ── Sign-in of the optional test account (sections [16] and [17]) ─────────────────
 test_token=""
 if [ -n "$TEST_USER_EMAIL" ] && [ -n "$TEST_USER_PASSWORD" ]; then
   login_response=$(curl "${curl_opts[@]}" \
@@ -389,7 +364,7 @@ if [ -n "$TEST_USER_EMAIL" ] && [ -n "$TEST_USER_PASSWORD" ]; then
     -H "Content-Type: application/json" \
     -d "{\"email\":\"${TEST_USER_EMAIL}\",\"password\":\"${TEST_USER_PASSWORD}\"}")
   if echo "$login_response" | grep -q '"requires_2fa"'; then
-    echo "⚠️  ${TEST_USER_EMAIL} has forced 2FA - sections [18] and [19] need an account without it."
+    echo "⚠️  ${TEST_USER_EMAIL} has forced 2FA - sections [16] and [17] need an account without it."
     echo
   else
     # No jq (no extra dependency) - a rough extraction of "token":"..." from the JSON.
@@ -402,27 +377,27 @@ if [ -n "$TEST_USER_EMAIL" ] && [ -n "$TEST_USER_PASSWORD" ]; then
   fi
 fi
 
-# ── [17/19] A signed-in account and attack patterns ───────────────────────────────
+# ── [15/17] A signed-in account and attack patterns ───────────────────────────────
 # The query of a signed-in account is still checked (injection_attempt with its account), its body
 # is not (an admin edits pages and templates - code there is content); a request with a token
 # is NEVER sampled (it could hold data of a real person).
 if [ -n "$test_token" ]; then
-  echo "[17/19] Attack pattern in the query of a SIGNED-IN account (event with the account, no sample)..."
+  echo "[15/17] Attack pattern in the query of a SIGNED-IN account (event with the account, no sample)..."
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -G "${API_BASE}/web/public/status" \
     -H "Authorization: Bearer ${test_token}" --data-urlencode "id=1' OR '1'='1")
   printf "  %-34s -> HTTP %s\n" "SQL injection with a token" "$code"
 else
-  echo "[17/19] SKIPPED - needs TEST_USER_EMAIL / TEST_USER_PASSWORD (an account without 2FA)."
+  echo "[15/17] SKIPPED - needs TEST_USER_EMAIL / TEST_USER_PASSWORD (an account without 2FA)."
 fi
 echo
 
-# ── [18/19] Trying other people's records (resource_enumeration) ───────────────────
+# ── [16/17] Trying other people's records (resource_enumeration) ───────────────────
 # DELETE of a personal calendar event is allowed to every signed-in account, but only for its OWN
 # events - another ID answers 404. From the 10th 404 of one IP + account within 5 minutes it is
 # resource_enumeration (with the account → "Everything about this account" shows it).
 # The IDs 900000001+ do not exist - nothing is deleted.
 if [ -n "$test_token" ]; then
-  echo "[18/19] Trying 12 IDs of other people's calendar events (from the 10th = resource_enumeration)..."
+  echo "[16/17] Trying 12 IDs of other people's calendar events (from the 10th = resource_enumeration)..."
   for i in $(seq 1 12); do
     id=$((900000000 + i))
     code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" -X DELETE "${API_BASE}/core/calendar-events/${id}" \
@@ -430,20 +405,20 @@ if [ -n "$test_token" ]; then
     printf "  DELETE /core/calendar-events/%-10s -> HTTP %s\n" "$id" "$code"
   done
 else
-  echo "[18/19] SKIPPED - needs TEST_USER_EMAIL / TEST_USER_PASSWORD (an account without 2FA)."
+  echo "[16/17] SKIPPED - needs TEST_USER_EMAIL / TEST_USER_PASSWORD (an account without 2FA)."
 fi
 echo
 
-# ── [19/19] OPTIONAL: permission_denied with a real low-privilege account ─
-# Unlike [6] / [7] (missing / invalid token) this section tests a VALIDLY
+# ── [17/17] OPTIONAL: permission_denied with a real low-privilege account ─
+# Unlike [5] / [6] (missing / invalid token) this section tests a VALIDLY
 # logged-in user lacking a specific permission - impossible to simulate
 # without a real account. Without TEST_USER_EMAIL / TEST_USER_PASSWORD the section
 # is skipped (a missing precondition, not an error).
 if [ -z "$test_token" ]; then
-  echo "[19/19] SKIPPED - permission_denied needs a real test account (TEST_USER_EMAIL /"
+  echo "[17/17] SKIPPED - permission_denied needs a real test account (TEST_USER_EMAIL /"
   echo "         TEST_USER_PASSWORD) WITHOUT the permission for '${TEST_PROTECTED_ENDPOINT}'."
 else
-  echo "[19/19] Calling an endpoint without permission (${TEST_PROTECTED_ENDPOINT}) as ${TEST_USER_EMAIL}..."
+  echo "[17/17] Calling an endpoint without permission (${TEST_PROTECTED_ENDPOINT}) as ${TEST_USER_EMAIL}..."
   code=$(curl "${curl_opts[@]}" -o /dev/null -w "%{http_code}" \
     -X GET "${API_BASE}/${TEST_PROTECTED_ENDPOINT}" \
     -H "Authorization: Bearer ${test_token}")
@@ -460,14 +435,14 @@ echo
 echo "=================================================================="
 echo " Done. Check admin -> Core -> Security monitoring."
 echo "=================================================================="
-echo " Expected event types of sections [1]-[11]:"
+echo " Expected event types of sections [1]-[9]:"
 echo "   login_failed, login_brute_force_suspected, login_captcha_failed,"
-echo "   throttle_exceeded, form_captcha_failed, password_reset_email_rate_limited, scan_probe,"
+echo "   throttle_exceeded, password_reset_email_rate_limited, scan_probe,"
 echo "   refresh_token_invalid, unauthenticated_access_attempt,"
 echo "   account_activation_token_invalid, password_reset_token_invalid,"
-echo "   login_2fa_session_invalid, sales_lead_token_invalid"
+echo "   login_2fa_session_invalid"
 echo
-echo " Who tries what [12]-[19] (issue #84):"
+echo " Who tries what [10]-[17] (issue #84):"
 echo "   scan_probe (paths outside /api), tool_signature, injection_attempt,"
 echo "   malformed_request, method_not_allowed, resource_enumeration, permission_denied"
 echo "=================================================================="
@@ -480,13 +455,13 @@ echo "   \"Zobrazit události průzkumu\" = the list of the probing events only.
 echo " • Detail of an event -> \"Zkoušené požadavky\": every tried request (method, address,"
 echo "   names of parameters, what was found - e.g. \"sqli: query.id\", how many times)."
 echo " • \"Vše o této IP\" / \"Vše o tomto účtu\" in the detail: everything the IP / account"
-echo "   did, with a timeline (section [18] has an account -> \"Pravděpodobně člověk\")."
+echo "   did, with a timeline (section [16] has an account -> \"Pravděpodobně člověk\")."
 echo " • As SYSADMIN in the detail of scan_probe / injection_attempt / malformed_request /"
 echo "   method_not_allowed: \"Zobrazit ukázku požadavku\" -> the request as sent, with"
 echo "   pwd / password / api_key shown as [hidden]. A sample is the FIRST request of the event"
-echo "   window (one event per IP and 5 minutes): for the wp-login POST of [12] run"
+echo "   window (one event per IP and 5 minutes): for the wp-login POST of [10] run"
 echo "   ONLY_PROBING=1 again after 5 minutes. A login, a form or a request with a token is"
-echo "   NEVER sampled (by design) - [3], [14] login, [17]."
+echo "   NEVER sampled (by design) - [2], [12] login, [15]."
 echo " • Every view of a sample = a row \"Zobrazena ukázka požadavku…\" in Core -> Logy systému."
 echo " • E-mail \"Repeated attack attempt\": switch it on in Můj účet -> Předvolby (an account"
 echo "   with the monitoring), run the script again (one e-mail per IP and hour), the queue"

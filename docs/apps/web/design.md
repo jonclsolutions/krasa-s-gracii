@@ -6,7 +6,7 @@
   @created 2026
   @description Design pravidla veřejného webu odvozená z redesignu homepage (2026-11). Rozměry,
   rozložení, barvy, typografie, komponenty, pohyb, přístupnost a výkon. Každá další veřejná
-  stránka (služby, reference, kariéra, FAQ, kontakt …) se staví podle tohoto dokumentu, aby web
+  stránka (služby, FAQ, kontakt …) se staví podle tohoto dokumentu, aby web
   vypadal jednotně.
   @dependencies apps/web/public/shared-styles/theme.css (tokeny), CSS guide
   (docs/frontend/css.md), apps/web/public/motion/ (Motion 12, motion.dev, MIT)
@@ -68,7 +68,7 @@ s okrajem 24 px nahoře a dole. Při scrollu se vykreslí od středu.
 
 ### 1.4 Skladba stránky
 ```
-[ fixní header – pill nahoře uprostřed, logo vlevo, Projekty/FAQ vpravo ]
+[ fixní header – pill nahoře uprostřed, logo vlevo, FAQ vpravo ]
 [ hero / úvod stránky ]
 [ obsahový panel (sheet) – sekce oddělené čarou ]
     hlavička sekce: nadpis (H2) + lead, centrované
@@ -323,11 +323,11 @@ rozložení, routy, formuláře a texty ostatních stránek zůstávají).
 ### 7.4 Kolik pohybu na stránku
 - **Jeden hlavní moment na stránku.** Na homepage je to připnutý hero, kde se náhled
   aplikace narovná. **Připnutou scénu (pin) má jen homepage.**
-- Obsahové stránky (O nás, služby, reference, kariéra, FAQ, znalostní báze, kontakt): maska slov
+- Obsahové stránky (O nás, služby, FAQ, kontakt): maska slov
   u nadpisu stránky (`load`) a nadpisů sekcí, vynoření, skupiny postupně, kresba oddělovačů.
   Volitelně jeden scrollovaný efekt na stránku (dlaždice po řádcích, natočený obrázek, přiblížení).
 - **Bez pohybu:** právní stránky (GDPR, obchodní podmínky, cookies), 404, přihlášení (login,
-  aktivace účtu, reset hesla) a veřejný formulář objednávky – jen barvy a písma webu.
+  aktivace účtu, reset hesla) – jen barvy a písma webu.
 
 ---
 

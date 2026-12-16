@@ -57,7 +57,7 @@ Platforma je **core** se zapojenými **aplikacemi**:
 | Část | API | Frontend | Co |
 |---|---|---|---|
 | Core | `api/app` (mimo `Apps/`) | `erp/src/app/{admin,core,public,shared}` | účty, role a oprávnění, nastavení a firemní údaje, právní dokumenty a souhlas s cookies, kalendář, auditní log, bezpečnostní monitoring, stav systému, retence dat, manuál (KB), přílohy, sdílené stránky administrace (auditní log, nástěnka, editor překladů, názvy stránek) a veřejné stránky (právní, 404) |
-| Web | `api/app/Apps/Web` | `erp/src/app/apps/web` | veřejný web, poptávky, žádosti o práci, texty a obsah webu |
+| Web | `api/app/Apps/Web` | `erp/src/app/apps/web` | veřejný web, jeho texty, FAQ a média |
 
 - **Core nikdy nezávisí na aplikaci** – čte je jen z registrů `api/config/apps.php` (manifesty
   `AppManifest`: routy, migrace, view, oprávnění, logy, retence, kalendář, uploady, veřejná

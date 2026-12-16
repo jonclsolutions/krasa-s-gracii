@@ -26,7 +26,7 @@ describe('PublicFooterComponent', () => {
   let footer: PublicFooterComponent;
   const translations = {
     footer: { group_offer: 'Offer', contact_header: 'Contact', ico_label: 'ID', dic_label: 'VAT', language_label: 'Language' },
-    navigation: { services: 'Services', jobs: 'Jobs', login_btn: 'Login' },
+    navigation: { services: 'Services', login_btn: 'Login' },
     legal: { privacy_policy: 'Privacy' }
   };
 
@@ -44,18 +44,15 @@ describe('PublicFooterComponent', () => {
    *   links; renders without a phone, address, DIČ, tagline and copyright in the settings
    *   (missing or switched off in the admin) - no empty rows.
    * @input Translations with group_offer only; settings name, e-mail, IČO.
-   * @output ['Offer', '', '']; 'Services', key for missing; no link to the e-shop (the website
-   *   links no other application); legal 3 links; login '/auth/login' 'Login'; 'RPSW' + 'a@b.cz' rendered; one meta item (IČO);
+   * @output ['Offer', '', '']; 'Services', key for missing; legal 3 links; login '/auth/login' 'Login'; 'RPSW' + 'a@b.cz' rendered; one meta item (IČO);
    *   no tel: link, address, tagline or copyright element.
    */
   it('builds the link groups and renders without a phone', () => {
     expect(ctx.localization.setModule).toHaveBeenCalledWith('web');
     expect(footer.footerLinkGroups.map(g => g.title)).toEqual(['Offer', '', '']);
-    expect(footer.footerLinkGroups[0].links.map(l => [l.route, l.text])).toEqual([
-      ['/services', 'Services'], ['/references', 'navigation.references_full'],
+    expect(footer.footerLinkGroups.map(g => g.links.map(l => [l.route, l.text]))).toEqual([
+      [['/services', 'Services']], [['/about-us', 'navigation.about-us'], ['/contact', 'navigation.contact']], [['/faq', 'navigation.faq_full']],
     ]);
-    expect(footer.footerLinkGroups.flatMap(g => g.links.map(l => l.route))).not.toContain('/shop');
-    expect(fixture.nativeElement.querySelector('a[href*="/shop"], a[target="_blank"]')).toBeNull();
     expect(footer.footerLegalLinks.map(l => [l.route, l.text])).toEqual([['/privacy-policy', 'Privacy'], ['/tos', 'legal.terms_of_service'], ['/cookies-policy', 'legal.cookies_policy']]);
     expect(footer.footerLoginLink).toEqual({ route: '/auth/login', text: 'Login' });
     const text = fixture.nativeElement.textContent;

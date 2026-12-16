@@ -14,7 +14,7 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { BaseTranslationEditorComponent } from '../../../../../admin/components/translation-editor/base-translation-editor.component';
 import {
-  VisualEditorDetailPage, VisualEditorPage, VisualTextEditorViewComponent,
+  VisualEditorPage, VisualTextEditorViewComponent,
 } from '../../../../../admin/components/translation-editor/visual-text-editor/visual-text-editor-view.component';
 import { LeaveConfirmable } from '../../../../../admin/components/translation-editor/unsaved-texts.guard';
 import { TEXT_EDITOR_BANNERS_PATH } from '../../../../../public/text-editor/text-editor-protocol';
@@ -25,11 +25,8 @@ export const WEB_EDITOR_PAGES: VisualEditorPage[] = [
   // the links of the website (the logo, the menu) lead to /home - the same page
   { path: '/', labelKey: 'pt_page_web_home', aliases: ['/home'] },
   { path: '/services', labelKey: 'pt_page_web_services' },
-  { path: '/references', labelKey: 'pt_page_web_references' },
   { path: '/about-us', labelKey: 'pt_page_web_about_us' },
-  { path: '/jobs', labelKey: 'pt_page_web_jobs' },
   { path: '/faq', labelKey: 'pt_page_web_faq' },
-  { path: '/knowledge-base', labelKey: 'pt_page_web_knowledge_base' },
   { path: '/contact', labelKey: 'pt_page_web_contact' },
   { path: '/privacy-policy', labelKey: 'pt_page_web_privacy_policy' },
   { path: '/tos', labelKey: 'pt_page_web_tos' },
@@ -43,11 +40,6 @@ export const WEB_EDITOR_PAGES: VisualEditorPage[] = [
 /** Texts shown on every page of the website: the menu, the footer, the cookie bar, the language offer. */
 export const WEB_EDITOR_SHARED_KEYS = ['navigation.', 'footer.', 'cookie_consent.', 'language_suggestion.'];
 
-/** Details of the website reached by a click in the preview (the page list names them). */
-export const WEB_EDITOR_DETAIL_PAGES: VisualEditorDetailPage[] = [
-  { pattern: /^\/jobs\/[^/]+$/, labelKey: 'pt_page_web_job_detail' },
-];
-
 /**
  * @description Visual text editor of the `web` module.
  * @usage Route `/admin/web/edit-website/editor` (button "Otevřít editor" of the texts page).
@@ -56,7 +48,7 @@ export const WEB_EDITOR_DETAIL_PAGES: VisualEditorDetailPage[] = [
   selector: 'app-web-text-editor',
   standalone: true,
   imports: [VisualTextEditorViewComponent],
-  template: `<app-visual-text-editor-view [e]="this" [pages]="pages" [detailPages]="detailPages" [sharedKeyPrefixes]="sharedKeyPrefixes" backRoute="/admin/web/edit-website" mediaLabelSection="edit-website" />`,
+  template: `<app-visual-text-editor-view [e]="this" [pages]="pages" [sharedKeyPrefixes]="sharedKeyPrefixes" backRoute="/admin/web/edit-website" mediaLabelSection="edit-website" />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WebTextEditorComponent extends BaseTranslationEditorComponent implements LeaveConfirmable {
@@ -71,7 +63,6 @@ export class WebTextEditorComponent extends BaseTranslationEditorComponent imple
 
   /** Pages offered in the editor. */
   readonly pages = WEB_EDITOR_PAGES;
-  readonly detailPages = WEB_EDITOR_DETAIL_PAGES;
   readonly sharedKeyPrefixes = WEB_EDITOR_SHARED_KEYS;
 
   @ViewChild(VisualTextEditorViewComponent) private view?: VisualTextEditorViewComponent;

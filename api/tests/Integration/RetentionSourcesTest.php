@@ -17,13 +17,13 @@ namespace Tests\Integration;
 
 use App\Services\Retention\RetentionPurgeService;
 use App\Services\Retention\RetentionSource;
-use App\Apps\Web\WebApp;
 use App\Apps\Web\Services\WebRetentionSource;
 use App\Models\Core\CoreLog;
 use App\Support\Apps\AppManifest;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
+use Tests\Support\Apps\SecondTestApp;
 use Tests\TestCase;
 
 /**
@@ -66,20 +66,20 @@ class RetentionSourcesTest extends TestCase
 
     /**
      * @description A module whose clean-up fails is reported, the others still run.
-     * @input apps = [manifest of the failing test source, web].
-     * @output failedKeys ['FailingRetentionSource:clean_up']; the result has the kinds of the web;
+     * @input apps = [manifest of the failing test source, second test application].
+     * @output failedKeys ['FailingRetentionSource:clean_up']; the result has its kind of data;
      *   Log::error 'Retention purge failed'.
      */
     public function test_failing_clean_up_is_isolated(): void
     {
-        config(['apps.apps' => [FailingApp::class, WebApp::class]]);
+        config(['apps.apps' => [FailingApp::class, SecondTestApp::class]]);
         Log::spy();
 
         $service = app(RetentionPurgeService::class);
         $result = $service->purgeAll();
 
         $this->assertSame(['FailingRetentionSource:clean_up'], $service->failedKeys());
-        $this->assertSame(0, $result[array_key_first((new WebRetentionSource())->defaults())]);
+        $this->assertSame(0, $result['second_records']);
         Log::shouldHaveReceived('error')->withArgs(fn ($message) => $message === 'Retention purge failed');
     }
 }

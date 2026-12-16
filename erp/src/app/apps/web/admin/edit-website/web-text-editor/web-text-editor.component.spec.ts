@@ -542,18 +542,19 @@ describe('WebTextEditorComponent', () => {
   /**
    * @description A detail reached by a click in the preview is named in the page list (not "Jiná
    *   stránka"); an unknown page keeps "Jiná stránka (path)".
-   * @input scan /jobs/ui-designer; scan /neco
-   * @output selected option 'pt_page_web_job_detail (ui-designer)'; then 'editor_page_other (/neco)'
+   * @input detail pages of the view /news/…; scan /news/first; scan /neco
+   * @output selected option 'pt_page_web_news_detail (first)'; then 'editor_page_other (/neco)'
    */
   it('names a detail page in the page list', fakeAsync(() => {
     setup();
+    view.detailPages = [{ pattern: /^\/news\/[^/]+$/, labelKey: 'pt_page_web_news_detail' }];
     const el = fixture.nativeElement as HTMLElement;
     const selected = () => { const select = el.querySelector('.te-page-select') as HTMLSelectElement; return select.options[select.selectedIndex].textContent!.trim(); };
-    fromPage({ type: 'scan', path: '/jobs/ui-designer', title: 'Volná pozice', visible: [], missing: [], hidden: [] });
+    fromPage({ type: 'scan', path: '/news/first', title: 'Novinka', visible: [], missing: [], hidden: [] });
     flush();
     fixture.detectChanges();
-    expect(selected()).toContain('pt_page_web_job_detail');
-    expect(selected()).toContain('(ui-designer)');
+    expect(selected()).toContain('pt_page_web_news_detail');
+    expect(selected()).toContain('(first)');
     fromPage({ type: 'scan', path: '/neco', title: 'X', visible: [], missing: [], hidden: [] });
     flush();
     fixture.detectChanges();
@@ -597,9 +598,9 @@ describe('WebTextEditorComponent', () => {
    *   it said `ready`; before that, for a new language and for the page of the banners the frame
    *   is loaded again.
    * @input goToPage('/faq') before ready; ready; goToPage('/contact'); the banners page;
-   *   goToPage('/jobs'); switchLang('en')
+   *   goToPage('/services'); switchLang('en')
    * @output loaded /cs/faq; then select null + navigate '/cs/contact' without a load; the
-   *   banners loaded; /cs/jobs loaded (leaving the banners); /en/jobs loaded
+   *   banners loaded; /cs/services loaded (leaving the banners); /en/services loaded
    */
   it('changes pages inside the website without a new load', fakeAsync(() => {
     setup();
@@ -619,13 +620,13 @@ describe('WebTextEditorComponent', () => {
     expect(view.frameUrl).toBe('/cs?jsw-editor=banners');
     expect(view.frameLoading).toBeTrue();
     fromPage({ type: 'ready' });
-    view.goToPage('/jobs');
-    expect(view.frameUrl).toBe('/cs/jobs');
+    view.goToPage('/services');
+    expect(view.frameUrl).toBe('/cs/services');
     expect(view.frameLoading).toBeTrue();
     fromPage({ type: 'ready' });
     view.switchLang('en');
     flush();
-    expect(view.frameUrl).toBe('/en/jobs');
+    expect(view.frameUrl).toBe('/en/services');
     expect(view.frameLoading).toBeTrue();
     discardPeriodicTasks();
   }));

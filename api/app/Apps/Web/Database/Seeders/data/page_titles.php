@@ -27,13 +27,6 @@ return [
     ],
     [
         'area' => 'web',
-        'page_key' => 'references',
-        'route_path' => '/references',
-        'title_i18n' => ['cz' => 'Realizované projekty | Company name', 'en' => 'Projects | Company name'],
-        'sort_order' => 30,
-    ],
-    [
-        'area' => 'web',
         'page_key' => 'about-us',
         'route_path' => '/about-us',
         'title_i18n' => ['cz' => 'O nás | Company name', 'en' => 'About us | Company name'],
@@ -52,27 +45,6 @@ return [
         'route_path' => '/faq',
         'title_i18n' => ['cz' => 'Často kladené otázky | Company name', 'en' => 'FAQ | Company name'],
         'sort_order' => 60,
-    ],
-    [
-        'area' => 'web',
-        'page_key' => 'knowledge-base',
-        'route_path' => '/knowledge-base',
-        'title_i18n' => ['cz' => 'Centrum nápovědy | Company name', 'en' => 'Help center | Company name'],
-        'sort_order' => 70,
-    ],
-    [
-        'area' => 'web',
-        'page_key' => 'jobs',
-        'route_path' => '/jobs',
-        'title_i18n' => ['cz' => 'Kariéra | Company name', 'en' => 'Careers | Company name'],
-        'sort_order' => 80,
-    ],
-    [
-        'area' => 'web',
-        'page_key' => 'job-detail',
-        'route_path' => '/jobs/:id',
-        'title_i18n' => ['cz' => 'Volná pozice | Company name', 'en' => 'Job opening | Company name'],
-        'sort_order' => 90,
     ],
     [
         'area' => 'web',

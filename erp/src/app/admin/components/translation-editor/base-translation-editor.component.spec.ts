@@ -709,10 +709,10 @@ describe('BaseTranslationEditorComponent', () => {
    *   application (`missingPartLinks`, `{lang}` replaced) or of the core (the company profile
    *   texts); an unknown part does nothing.
    * @input extra tab faq; openMissingPart('en', 'texts'), ('pl', 'page_titles'), ('pl', 'faq'),
-   *   ('de', <a part of an installed application, e.g. inquiry_email>), ('fr', 'company_texts'),
+   *   ('de', a part an application links - sample_email), ('fr', 'company_texts'),
    *   ('de', 'unknown').
    * @output showMissingIn('en'); activeTab page_titles + focusLang {pl, 1}; faq + {pl, 2};
-   *   navigateByUrl(its link for de, e.g. '/admin/web/user-request?email-template=de'),
+   *   navigateByUrl('/admin/sample?email-template=de'),
    *   ('/admin/core/settings?tab=brand&lang=fr'); canOpenMissingPart true for texts / faq /
    *   that part / company_texts, false for unknown.
    */
@@ -727,16 +727,20 @@ describe('BaseTranslationEditorComponent', () => {
     expect([component.activeTab, component.focusLang]).toEqual(['page_titles', { code: 'pl', seq: 1 }]);
     component.openMissingPart('pl', 'faq');
     expect([component.activeTab, component.focusLang]).toEqual(['faq', { code: 'pl', seq: 2 }]);
-    // a part of any installed application (the core depends on none of them)
-    const [part, link] = APPS.flatMap(app => Object.entries(app.missingPartLinks ?? {}))[0];
+    // a part linked by an installed application (the manifest of the first one for this test)
+    const owner = APPS[0] as { missingPartLinks?: Record<string, string> };
+    const original = owner.missingPartLinks;
+    const part = 'sample_email';
+    owner.missingPartLinks = { [part]: '/admin/sample?email-template={lang}' };
     component.openMissingPart('de', part);
-    expect(navigate).toHaveBeenCalledWith(link.replace('{lang}', 'de'));
+    expect(navigate).toHaveBeenCalledWith('/admin/sample?email-template=de');
     component.openMissingPart('fr', 'company_texts');
     expect(navigate).toHaveBeenCalledWith('/admin/core/settings?tab=brand&lang=fr');
     navigate.calls.reset();
     component.openMissingPart('de', 'unknown');
     expect(navigate).not.toHaveBeenCalled();
     expect(['texts', 'faq', part, 'company_texts', 'unknown'].map(key => component.canOpenMissingPart(key))).toEqual([true, true, true, true, false]);
+    owner.missingPartLinks = original;
   });
 
   /**

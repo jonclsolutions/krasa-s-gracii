@@ -4,10 +4,9 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Shared styles of the content editors of the public website (FAQ, Jobs,
-      References; ce-*): card, header with save / discard, language bar with the missing
-      translations, collapsible entry cards with sub-entries, one-line list rows, the image of a
-      reference and the form fields.
+    @description: Shared styles of the content editors of the public website (FAQ; ce-*):
+      card, header with save / discard, language bar with the missing translations, collapsible
+      entry cards with sub-entries and the form fields.
     @dependencies: shared/styles/tokens.css (--color-*)
 */
 
@@ -225,8 +224,8 @@
 
 /*
     @module: Entries
-    @description: One collapsible card per category / position (header: title, meta, status,
-      reorder / remove pictograms), its sub-entries (questions / blocks) and the add buttons.
+    @description: One collapsible card per category (header: title, meta, reorder / remove
+      pictograms), its sub-entries (questions) and the add buttons.
     @usage: .ce-entry, .ce-entry-header, .ce-entry-toggle, .ce-entry-actions, .ce-icon-btn,
       .ce-subentry, .ce-add-btn
 */
@@ -235,8 +234,6 @@
   border-radius: 14px;
   background: var(--color-white);
 }
-
-.ce-entry--inactive { background: var(--color-zinc-50); }
 
 .ce-entry-header {
   display: flex;
@@ -250,7 +247,7 @@
 /* Hover over the whole row of the entry (not only the toggle in its middle); an expanded entry
    keeps square bottom corners above its body. */
 .ce-entry-header:hover { background: var(--color-zinc-50); }
-.ce-entry--inactive .ce-entry-header:hover { background: var(--color-zinc-100); }
+
 .ce-entry-header:has(.ce-entry-toggle[aria-expanded="true"]) { border-radius: 13px 13px 0 0; }
 
 .ce-entry-toggle {
@@ -268,7 +265,6 @@
   text-align: left;
   cursor: pointer;
 }
-
 
 .ce-chevron {
   flex-shrink: 0;
@@ -290,24 +286,6 @@
   font-size: 0.74rem;
   color: var(--color-zinc-400);
   white-space: nowrap;
-}
-
-.ce-entry-slug { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-
-.ce-status {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  color: var(--color-emerald-700, #047857);
-  background: var(--color-emerald-50, #ecfdf5);
-  border: 1px solid var(--color-emerald-200, #a7f3d0);
-}
-
-.ce-status--off {
-  color: var(--color-zinc-500);
-  background: var(--color-zinc-100);
-  border-color: var(--color-zinc-200);
 }
 
 .ce-entry-actions {
@@ -396,21 +374,6 @@
   font-weight: 700;
 }
 
-.ce-subentry-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-zinc-600);
-}
-
-.ce-group-title {
-  margin: 4px 0 -4px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-zinc-500);
-}
-
 .ce-add-btn {
   align-self: flex-start;
   padding: 8px 16px;
@@ -437,9 +400,9 @@
 
 /*
     @module: Fields
-    @description: Label with the edited language, inputs / text areas, the URL row with the
-      shown / hidden switch and the "move to category" select.
-    @usage: .ce-field, .ce-label, .ce-input, .ce-textarea, .ce-row, .ce-check, .ce-select
+    @description: Label with the edited language, inputs / text areas and the "move to category"
+      select.
+    @usage: .ce-field, .ce-label, .ce-input, .ce-textarea, .ce-select
 */
 .ce-field {
   display: flex;
@@ -457,8 +420,7 @@
   color: var(--color-zinc-600);
 }
 
-.ce-lang-code,
-.ce-optional {
+.ce-lang-code {
   font-size: 0.64rem;
   font-weight: 700;
   padding: 1px 6px;
@@ -466,8 +428,6 @@
   background: var(--color-zinc-100);
   color: var(--color-zinc-500);
 }
-
-.ce-optional { background: transparent; border: 1px solid var(--color-zinc-200); font-weight: 600; }
 
 .ce-input {
   width: 100%;
@@ -493,36 +453,10 @@
   color: var(--color-zinc-600);
 }
 
-.ce-input--mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-
 .ce-textarea {
   resize: vertical;
   min-height: 90px;
   line-height: 1.55;
-}
-
-.ce-field-hint {
-  font-size: 0.72rem;
-  color: var(--color-zinc-400);
-}
-
-.ce-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.ce-field--grow { flex: 1 1 220px; min-width: 0; }
-
-.ce-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 26px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 .ce-select {
@@ -536,75 +470,6 @@
   color: var(--color-zinc-700);
 }
 
-/*
-    @module: One-line rows and image
-    @description: A list of short texts edited in one line each (key features, stack rows: number,
-      field(s), actions) and the image of a reference (preview + upload / remove).
-    @usage: .ce-line, .ce-line-field(--label), .ce-image, .ce-image-preview, .ce-image-empty,
-      .ce-image-side, .ce-image-actions, .ce-file-btn, .ce-btn-danger
-*/
-.ce-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.ce-line > .ce-subentry-num { margin-top: 8px; flex-shrink: 0; }
-.ce-line > .ce-entry-actions { margin-top: 3px; }
-.ce-line-field { flex: 1 1 0; min-width: 0; }
-.ce-line-field--label { flex: 0 1 200px; }
-
-.ce-image {
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-}
-
-.ce-image-preview,
-.ce-image-empty {
-  width: 160px;
-  aspect-ratio: 4 / 3;
-  flex-shrink: 0;
-  border-radius: 10px;
-  border: 1px solid var(--color-zinc-200);
-}
-
-.ce-image-preview { object-fit: cover; background: var(--color-white); }
-
-.ce-image-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-  text-align: center;
-  font-size: 0.76rem;
-  color: var(--color-zinc-400);
-  background: var(--color-white);
-  border-style: dashed;
-}
-
-.ce-image-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.ce-image-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-/* The file input stays in the label (keyboard / screen reader), visually hidden. */
-.ce-file-btn { position: relative; background: var(--color-white); }
-.ce-file-btn input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-}
-.ce-file-btn:focus-within { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
-.ce-file-btn--busy { opacity: 0.6; }
-
-.ce-btn-danger:hover:not(:disabled) {
-  background: var(--color-rose-50, #fff1f2);
-  border-color: var(--color-rose-200, #fecdd3);
-  color: var(--color-rose-600, #e11d48);
-}
-
 @media (max-width: 640px) {
   .ce-i18n-bar { flex-direction: column; align-items: flex-start; }
   /* The heading and Save stay one row: the heading may shorten (…), the actions keep their size;
@@ -615,12 +480,8 @@
   .ce-header-actions { flex-shrink: 0; gap: 6px; }
   .ce-header-actions .ce-btn { padding: 7px 14px; }
   .ce-header-actions .ce-btn svg { display: none; }
-  .ce-entry-meta,
-  .ce-status { display: none; }
-  .ce-check { margin-top: 0; }
-  .ce-line { flex-wrap: wrap; }
-  .ce-line-field--label { flex: 1 1 100%; order: 0; }
-  .ce-image { flex-direction: column; align-items: flex-start; }
+  .ce-entry-meta { display: none; }
+
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -44,27 +44,27 @@ describe('WebWelcomePageComponent', () => {
   });
 
   /**
-   * @description With all permissions every one of the 4 cards is shown, in menu order.
+   * @description With all permissions every one of the 2 cards is shown, in menu order.
    * @input  granted 'all'
-   * @output 4 links, first '/admin/web/edit-website', last '/admin/web/logs'
+   * @output 2 links, first '/admin/web/edit-website', last '/admin/web/logs'
    */
   it('shows every card to a user with all permissions', async () => {
     await setup('all');
     const links = cardLinks();
-    expect(links.length).toBe(4);
+    expect(links.length).toBe(2);
     expect(links[0]).toBe('/admin/web/edit-website');
-    expect(links[3]).toBe('/admin/web/logs');
-    expect(component.quickLinks.map(l => l.icon)).toEqual(['edit-website', 'user-request', 'job-applications', 'logs']);
+    expect(links[1]).toBe('/admin/web/logs');
+    expect(component.quickLinks.map(l => l.icon)).toEqual(['edit-website', 'logs']);
   });
 
   /**
    * @description Cards are gated by the same permission keys as the left menu.
-   * @input  granted ['web-user-requests-view', 'web-job-applications-view']
-   * @output only '/admin/web/user-request' and '/admin/web/job-applications'
+   * @input  granted ['web-edit-website-view']
+   * @output only '/admin/web/edit-website'
    */
   it('shows only the cards the user may open', async () => {
-    await setup(['web-user-requests-view', 'web-job-applications-view']);
-    expect(cardLinks()).toEqual(['/admin/web/user-request', '/admin/web/job-applications']);
+    await setup(['web-edit-website-view']);
+    expect(cardLinks()).toEqual(['/admin/web/edit-website']);
   });
 
   /**

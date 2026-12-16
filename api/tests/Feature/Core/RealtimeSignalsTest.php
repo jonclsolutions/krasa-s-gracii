@@ -148,7 +148,7 @@ class RealtimeSignalsTest extends TestCase
         $this->realtime->assertSent('core.notifications.seen', fn (array $s) => $s['channels'] === [$n]);
 
         $this->realtime->reset();
-        $this->postJson('/api/core/notifications/seen', ['kinds' => ['web_inquiries']])->assertOk();
+        $this->postJson('/api/core/notifications/seen', ['kinds' => ['unknown_kind']])->assertOk();
         $this->realtime->assertNotSent('core.notifications.seen');
     }
 }

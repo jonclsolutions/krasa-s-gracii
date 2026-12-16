@@ -6,17 +6,13 @@
  * @created 2026
  * @description Texts of the website: translations of the `web` module, the browser page titles
  *   of the website pages (API web/page-titles) and the content of the website stored in the
- *   database - FAQ, open positions, references and the public knowledge base (extra tabs, API
- *   web/faq, web/jobs, web/references, web/knowledge-base) - and the Media tab: images / videos of
- *   the public pages (API media/web, MediaSlotsEditorComponent; saved at once) - and the tab of the
- *   embedded parts: parts of other applications at the end of the pages (API embeds/web,
- *   EmbedPlacementsEditorComponent; saved at once).
+ *   database - the FAQ (extra tab, API web/faq) - and the Media tab: images / videos of
+ *   the public pages (API media/web, MediaSlotsEditorComponent; saved at once).
  *
  * @dependencies
  * - BaseTranslationEditorComponent: language / translation editor logic and tabs.
  * - TranslationEditorViewComponent: the page; the panels of the extra tabs are its content.
- * - FaqEditorComponent, JobsEditorComponent, ReferencesEditorComponent, KnowledgeBaseEditorComponent:
- *   the extra tabs.
+ * - FaqEditorComponent, MediaSlotsEditorComponent: the extra tabs.
  * - FooterCopyrightOptionComponent: the copyright line of the website footer shown / hidden
  *   (web/settings/footer) above the texts.
  * @note Unsaved edits of any tab: leaving the page asks first (unsavedTextsGuard).
@@ -32,11 +28,7 @@ import { TranslationEditorViewComponent } from '../../../../admin/components/tra
 import { FooterCopyrightOptionComponent } from '../../../../admin/components/footer-copyright-option/footer-copyright-option.component';
 import { LeaveConfirmable } from '../../../../admin/components/translation-editor/unsaved-texts.guard';
 import { FaqEditorComponent } from './content-editors/faq-editor/faq-editor.component';
-import { JobsEditorComponent } from './content-editors/jobs-editor/jobs-editor.component';
-import { ReferencesEditorComponent } from './content-editors/references-editor/references-editor.component';
-import { KnowledgeBaseEditorComponent } from './content-editors/knowledge-base-editor/knowledge-base-editor.component';
 import { MediaSlotsEditorComponent } from '../../../../admin/components/media-slots/media-slots-editor.component';
-import { EmbedPlacementsEditorComponent } from '../../../../admin/components/embed-placements/embed-placements-editor.component';
 
 /**
  * @description Translation editor of the `web` module with the content tabs of the website.
@@ -45,7 +37,7 @@ import { EmbedPlacementsEditorComponent } from '../../../../admin/components/emb
 @Component({
   selector: 'app-edit-website',
   standalone: true,
-  imports: [TranslationEditorViewComponent, FaqEditorComponent, JobsEditorComponent, ReferencesEditorComponent, KnowledgeBaseEditorComponent, MediaSlotsEditorComponent, EmbedPlacementsEditorComponent, FooterCopyrightOptionComponent],
+  imports: [TranslationEditorViewComponent, FaqEditorComponent, MediaSlotsEditorComponent, FooterCopyrightOptionComponent],
   templateUrl: './edit-website.component.html',
   styleUrls: ['../../../../admin/shared-styles/settings-page.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,18 +50,12 @@ export class EditWebsiteComponent extends BaseTranslationEditorComponent impleme
   protected override readonly TRANSLATIONS_CACHE_PREFIX = 'edit-website:translations:';
   protected override readonly UPDATE_PERMISSION = 'web-edit-website-update';
 
-  /** FAQ, open positions, references and the knowledge base of the website (orange number =
-   *  records missing a text in an active language, WebNotificationSource). */
+  /** FAQ of the website (orange number = records missing a text in an active language,
+   *  WebNotificationSource) and the media. */
   override readonly extraTabs: TranslationEditorTab[] = [
     { key: 'faq', labelKey: 'tab_faq', icon: 'help-circle', attentionKind: 'web_faq_missing' },
-    { key: 'jobs', labelKey: 'tab_jobs', icon: 'briefcase', attentionKind: 'web_jobs_missing' },
-    { key: 'references', labelKey: 'tab_references', icon: 'star', attentionKind: 'web_references_missing' },
-    { key: 'knowledge_base', labelKey: 'tab_knowledge_base', icon: 'book', attentionKind: 'web_kb_missing' },
     // images / videos of the public pages (AppManifest::mediaSlots() of the web) - saved at once
     { key: 'media', labelKey: 'tab_media', icon: 'image' },
-    // parts of other applications at the end of the pages (core EmbedRegistry - e.g. the
-    // reservation form; WebApp::embedPages()) - saved at once
-    { key: 'embeds', labelKey: 'tab_embeds', icon: 'layout' },
   ];
 
   private readonly route = inject(ActivatedRoute);

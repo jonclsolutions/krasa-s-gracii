@@ -20,15 +20,7 @@
               "cards": [
                 {
                   "title": "Website texts",
-                  "text": "Editing the texts and content of the public pages of the website - translations, page titles, FAQ, jobs, references and the knowledge base."
-                },
-                {
-                  "title": "Inquiries",
-                  "text": "Inquiries visitors sent through the contact form of the website."
-                },
-                {
-                  "title": "Job applicants",
-                  "text": "Job applications sent from the form of a job position."
+                  "text": "Editing the texts and content of the public pages of the website - translations, page titles, FAQ and media."
                 },
                 {
                   "title": "Web logs",
@@ -61,7 +53,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The website dashboard (title Website overview) shows the most important things right away: what is waiting on the website, how inquiries, job applications and the operation of the website develop over the last 1, 3 or 6 months or all time, and the latest actions. With the permission you can also switch the website to maintenance here."
+              "content": "The website dashboard (title Website overview) shows the most important things right away: what is waiting on the website, how the operation of the website develops over the last 1, 3 or 6 months or all time, and the latest actions. With the permission you can also switch the website to maintenance here."
             },
             {
               "type": "alert",
@@ -84,7 +76,7 @@
             {
               "type": "alert",
               "variant": "warning",
-              "content": "A switched-off website is seen by no visitor - a maintenance page with the contacts is shown instead. Neither the contact form nor applications work during maintenance."
+              "content": "A switched-off website is seen by no visitor - a maintenance page with the contacts is shown instead."
             }
           ]
         },
@@ -99,9 +91,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "New inquiries - inquiries of the contact form in the state New (page [Inquiries](/admin/web/user-request) with the preset New inquiries).",
-                "New job applications - applications in the state New (page [Job applicants](/admin/web/job-applications)).",
-                "Texts missing in a language - website texts, page titles and content (FAQ, positions, references, knowledge base) missing in an active language (page [Website texts](/admin/web/edit-website); only with the permission to edit the website texts).",
+                "Texts missing in a language - website texts, page titles and the FAQ missing in an active language (page [Website texts](/admin/web/edit-website); only with the permission to edit the website texts).",
                 "Errors in the log in the last 24 hours - errors written to the log of the application; the link opens Web logs with the errors only."
               ]
             }
@@ -118,10 +108,6 @@
               "type": "grid",
               "cards": [
                 {
-                  "title": "Inquiries and applications",
-                  "text": "Inquiries - new inquiries of the contact form and those entered in the administration; Job applications - new applications. For both a rise is good (green)."
-                },
-                {
                   "title": "Operation",
                   "text": "Data changes - records created, edited, deleted and restored; Log entries - every row of the web log; Errors - errors written to the log. All three have the filter Log area."
                 }
@@ -129,11 +115,11 @@
             },
             {
               "type": "text",
-              "content": "The colour of the change says whether it is good: for metrics where more is better (e.g. new inquiries) a rise is green and a fall red; for errors, cancellations and similar it is the other way round; for the others the change is grey."
+              "content": "The colour of the change says whether it is good: for metrics where more is better a rise is green and a fall red; for errors, cancellations and similar it is the other way round; for the others the change is grey."
             },
             {
               "type": "text",
-              "content": "Large chart: the solid line is this period, the dashed one the previous period. For 1 month it counts by day, for 3 and 6 months by week, for all time by month from the first month with a record (no comparison with a previous period); hover (tap on a phone) to see the values of both periods. Days follow your time zone. All filters are in the head of the chart: the period 1 month / 3 months / 6 months (changes the nodes and the chart) and, for metrics that have one, a filter (e.g. Log area) - it narrows only the chart and shows the chosen part against the whole in the head (“Inquiries: 12 of 40”); the nodes keep the whole numbers. The chosen node, period and filter stay in the page address."
+              "content": "Large chart: the solid line is this period, the dashed one the previous period. For 1 month it counts by day, for 3 and 6 months by week, for all time by month from the first month with a record (no comparison with a previous period); hover (tap on a phone) to see the values of both periods. Days follow your time zone. All filters are in the head of the chart: the period 1 month / 3 months / 6 months (changes the nodes and the chart) and, for metrics that have one, a filter (e.g. Log area) - it narrows only the chart and shows the chosen part against the whole in the head (“Data changes: 12 of 40”); the nodes keep the whole numbers. The chosen node, period and filter stay in the page address."
             }
           ]
         },
@@ -157,7 +143,6 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "Inquiries - permission to the page Inquiries; Job applications - to the page Job applicants.",
                 "Texts missing in a language - permission to edit the Website texts.",
                 "The Operation metrics, the errors of the log and Latest actions - permission to the Web logs.",
                 "Without the permission Website dashboard (web-view-dashboard) the dashboard returns nothing, even with permissions to the pages."
@@ -166,275 +151,7 @@
             {
               "type": "note",
               "highlight": "Why it helps",
-              "content": "At a glance you see whether an inquiry or an applicant is waiting and whether the website runs without errors. The details are on the pages Inquiries, Job applicants and Web logs."
-            }
-          ]
-        }
-      ]
-    },
-    "user-request": {
-      "navLabel": "Inquiries",
-      "header": "Inquiries from the website",
-      "sections": [
-        {
-          "blocks": [
-            {
-              "type": "lead",
-              "content": "On this page you process the inquiries visitors sent through the contact form of the website. Every inquiry has a topic, a contact, a description, a processing status and a priority, and manually added ones also attachments. Here you also edit the text of the confirmation e-mail the customer receives after sending an inquiry."
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "New inquiries are also shown in the calendar in the panel Waiting for you. If nobody goes through them regularly, the customer waits - decide who is in charge of them."
-            }
-          ]
-        },
-        {
-          "heading": "01. How an inquiry is created",
-          "blocks": [
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Form on the website",
-                  "text": "On the Contact page the visitor chooses a topic, fills in the contact e-mail, phone and a description of the request and confirms the consent to the processing of personal data - without the consent the server does not accept the inquiry. The form is protected against robots and flooding; a field the server refuses (e.g. a phone in an invalid format) is marked by the form right under it.",
-                  "active": true
-                },
-                {
-                  "label": "Saving",
-                  "text": "The inquiry is saved with the status New and appears in the table.",
-                  "active": false
-                },
-                {
-                  "label": "Confirmation to the customer",
-                  "text": "The customer automatically receives a confirmation e-mail in the language they used on the website ([chapter 06](#email)).",
-                  "active": false
-                },
-                {
-                  "label": "Processing",
-                  "text": "You take the inquiry over, change its status and write internal notes.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "note",
-              "highlight": "When the website is switched off",
-              "content": "In maintenance mode the form accepts no inquiries."
-            }
-          ]
-        },
-        {
-          "heading": "02. The table of inquiries",
-          "blocks": [
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "ID",
-                  "text": "The number of the inquiry."
-                },
-                {
-                  "title": "Topic",
-                  "text": "The subject of the inquiry - New project / inquiry, Existing project support, Collaboration / careers, Other, or a custom text."
-                },
-                {
-                  "title": "Email",
-                  "text": "The contact e-mail of the customer."
-                },
-                {
-                  "title": "Status",
-                  "text": "New, In progress, Done, Cancelled."
-                },
-                {
-                  "title": "Priority",
-                  "text": "Low, Normal, High."
-                },
-                {
-                  "title": "Created",
-                  "text": "When the inquiry arrived."
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "content": "Filter by ID, topic, e-mail, status and priority. Open an inquiry by clicking its row (the topic is underlined on hover; with the keyboard Tab and Enter). One window opens with the whole inquiry - at the top the data that do not change (ID, when it arrived, the last change), below them the form with the phone, the full description, the internal note and the attachments (View / Download). The window also shows the proof of the consent: when the visitor agreed and to which version of the privacy policy (\"not recorded\" for older inquiries, \"not required (created in the administration)\" for inquiries added in the administration)."
-            },
-            {
-              "type": "text",
-              "content": "An open inquiry has its own address (for example …/user-request?record=12) - send it to a colleague or bookmark it; it stays open after a reload. The browser Back button closes the window."
-            }
-          ]
-        },
-        {
-          "key": "process",
-          "heading": "03. Processing an inquiry",
-          "blocks": [
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Open the inquiry",
-                  "text": "Click its row in the table. The window is both the detail and the edit form.",
-                  "active": true
-                },
-                {
-                  "label": "Without the edit permission",
-                  "text": "Who only views inquiries sees just the data in the window, without changing them.",
-                  "active": false
-                },
-                {
-                  "label": "Processing status",
-                  "text": "Set In progress once you take the inquiry over; Done when handled; Cancelled when it will not go ahead.",
-                  "active": false
-                },
-                {
-                  "label": "Priority",
-                  "text": "Mark the importance - it helps with sorting and filtering.",
-                  "active": false
-                },
-                {
-                  "label": "Internal note",
-                  "text": "A note for colleagues (the customer does not see it) - for example who was talked to and what was agreed.",
-                  "active": false
-                },
-                {
-                  "label": "Save changes",
-                  "text": "The button at the bottom right saves the changes and writes them to the web log. When you close the window with unsaved changes, the system first asks whether to discard them.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "Nothing is sent to the customer when the status changes. Answer them from your own e-mail to the address of the inquiry."
-            }
-          ]
-        },
-        {
-          "key": "create",
-          "heading": "04. Adding an inquiry manually",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "An inquiry that came another way (phone, a meeting) is added with Add record in the Actions menu. Fill in Topic / Subject (3-255 characters), Contact e-mail, Phone, Processing status, Priority, Request description (required), Internal note, and you can attach files (at most 10 files, each up to 20 MB, up to 50 MB in total)."
-            },
-            {
-              "type": "alert",
-              "variant": "warning",
-              "content": "A manually added inquiry also sends the confirmation e-mail to the entered address. Enter only the real address of the customer."
-            }
-          ]
-        },
-        {
-          "key": "import",
-          "heading": "05. Importing inquiries",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Add many inquiries at once (for example a transfer from another system) with Import data in the Actions menu. The procedure - template, file check, confirmation - is in the introductory chapter. Imported inquiries send no confirmation e-mail."
-            }
-          ]
-        },
-        {
-          "key": "email",
-          "heading": "06. Confirmation e-mail to the customer",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "In the Actions menu choose Edit confirmation e-mail. An editor opens with the text the customer receives after sending an inquiry:"
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "E-mail subject",
-                  "text": "Shown in the mailbox; the system adds “ – topic of the inquiry” to it."
-                },
-                {
-                  "title": "E-mail heading and Greeting",
-                  "text": "For example “Your inquiry has been received” and “Hello,”."
-                },
-                {
-                  "title": "Intro message",
-                  "text": "The main message - thanks and what happens next."
-                },
-                {
-                  "title": "Summary",
-                  "text": "The heading of the section and the labels of the table in which the customer sees their topic, e-mail, phone, description, attachments and date received."
-                },
-                {
-                  "title": "Closing message",
-                  "text": "For example “If you have any questions, feel free to contact us.”"
-                }
-              ]
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "The text is filled in separately for every language of the website. Czech is the default language: it must be filled in completely, otherwise the e-mail cannot be saved (the window says so and offers Fill in Czech). An empty field of another language uses the Czech text. Empty fields are marked orange, every language shows their number and while something is missing, a dot is shown at the Actions menu and in the menu - orange, grey when only a switched off language lacks texts.",
-                "The Live preview at the bottom shows how the e-mail looks; the summary in the preview is filled with sample data.",
-                "Save stores the template, Cancel closes the editor without saving."
-              ]
-            },
-            {
-              "type": "text",
-              "content": "Editing the template requires the permission to edit inquiries (web-user-requests-update)."
-            }
-          ]
-        },
-        {
-          "heading": "07. Deleting, the trash and export",
-          "blocks": [
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "The Delete button at the bottom left of the window of an open inquiry moves it to the trash; in the trash you restore it or delete it permanently (with its attachments).",
-                "Inquiries can also be deleted in bulk - select them with the checkboxes and choose Delete selected in the bar.",
-                "The export of inquiries (Actions → export data) contains personal data - handle it with care.",
-                "Old inquiries are deleted automatically according to the retention in Legal documents → Data retention (row Web inquiries)."
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "08. Who may do what",
-          "blocks": [
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "Viewing",
-                  "text": "web-user-requests-view"
-                },
-                {
-                  "title": "Manual adding and import",
-                  "text": "web-user-requests-create"
-                },
-                {
-                  "title": "Editing an inquiry and the confirmation e-mail",
-                  "text": "web-user-requests-update"
-                },
-                {
-                  "title": "Deleting and restoring from the trash",
-                  "text": "web-user-requests-delete"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "09. In the calendar",
-          "blocks": [
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Waiting for you: New inquiries - inquiries in the state New. A click opens the inquiry list filtered to them."
-              ]
+              "content": "At a glance you see whether something is missing on the website and whether it runs without errors. The details are on the pages Website texts and Web logs."
             }
           ]
         }
@@ -448,7 +165,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The web log is the history of all actions in the Web application: who created, edited or deleted an inquiry or an applicant, who changed the website texts and translations, who exported what, when the website was switched off or on and which errors occurred."
+              "content": "The web log is the history of all actions in the Web application: who changed the website texts, the FAQ and the media, who exported what, when the website was switched off or on and which errors occurred."
             },
             {
               "type": "alert",
@@ -469,7 +186,7 @@
                 },
                 {
                   "title": "Module",
-                  "text": "Inquiries, Job applications, Website translations, Web (general)."
+                  "text": "Website translations, FAQ, Web (general) and other parts of the application."
                 },
                 {
                   "title": "Other columns",
@@ -479,7 +196,7 @@
             },
             {
               "type": "text",
-              "content": "An error at an inquiry often means the confirmation e-mail to the customer could not be sent - the description says why. If errors repeat, contact technical support."
+              "content": "If errors repeat, contact technical support."
             }
           ]
         },
@@ -488,7 +205,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Filters, entry details with technical data, export and charts work the same as in System logs - see that chapter and the introductory chapter. Typical questions: who changed the status of an inquiry (module Inquiries, action Updated), who switched the website off (action Maintenance mode changed)."
+              "content": "Filters, entry details with technical data, export and charts work the same as in System logs - see that chapter and the introductory chapter. Typical questions: who changed the texts (action Updated), who switched the website off (action Maintenance mode changed)."
             },
             {
               "type": "alert",
@@ -516,7 +233,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The Website texts page manages all content of the public website: the texts of all pages in all languages, the languages of the website, the page titles in the browser, frequently asked questions (FAQ), job positions, references, the public knowledge base, the media of the pages and the parts of other applications embedded at the end of the pages. Each part is a separate tab at the top."
+              "content": "The Website texts page manages all content of the public website: the texts of all pages in all languages, the languages of the website, the page titles in the browser, frequently asked questions (FAQ) and the media of the pages. Each part is a separate tab at the top."
             },
             {
               "type": "alert",
@@ -533,7 +250,7 @@
               "cards": [
                 {
                   "title": "Translations",
-                  "text": "All texts of the website (headings, paragraphs, buttons, form labels) and the languages of the website."
+                  "text": "All texts of the website (headings, paragraphs, buttons) and the languages of the website."
                 },
                 {
                   "title": "Page titles",
@@ -544,24 +261,8 @@
                   "text": "Frequently asked questions divided into categories."
                 },
                 {
-                  "title": "Jobs",
-                  "text": "Job offers on the Careers page."
-                },
-                {
-                  "title": "References",
-                  "text": "Completed projects."
-                },
-                {
-                  "title": "Knowledge base",
-                  "text": "The public help page (/knowledge-base)."
-                },
-                {
                   "title": "Media",
                   "text": "Selected images and videos of the public pages (home page, Services)."
-                },
-                {
-                  "title": "Embedded parts",
-                  "text": "Parts of other applications at the end of the pages of the website – e.g. the reservations."
                 }
               ]
             },
@@ -603,7 +304,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "In the Languages window Deactivate or Activate switches a language off or on - visitors do not see a switched off language, its texts stay. Only a complete language can be switched on: while it lacks something (texts, page titles, FAQ, positions, references, help center, the confirmation e-mail of the inquiries and of the portal orders, the company profile tagline), Activate is disabled and what is missing is written under the language. Every item (e.g. FAQ 32) is a link - it opens exactly that place in that language, an e-mail directly in its editor. When something is missing in a switched on language after an update of the application, the window shows it there too. A switched off language is offered for editing in the other tabs too (Page titles, FAQ, Job positions, References, Help center) - its tab is dashed and greyer, so you complete it before you switch it on. What a switched off language still lacks is shown by a grey dot (in the menu, at the application in the switcher) and a grey number on the tab; orange means something is missing in a switched on language and visitors see it.",
+                "In the Languages window Deactivate or Activate switches a language off or on - visitors do not see a switched off language, its texts stay. Only a complete language can be switched on: while it lacks something (texts, page titles, FAQ, the company profile tagline), Activate is disabled and what is missing is written under the language. Every item (e.g. FAQ 32) is a link - it opens exactly that place in that language. When something is missing in a switched on language after an update of the application, the window shows it there too. A switched off language is offered for editing in the other tabs too (Page titles, FAQ) - its tab is dashed and greyer, so you complete it before you switch it on. What a switched off language still lacks is shown by a grey dot (in the menu, at the application in the switcher) and a grey number on the tab; orange means something is missing in a switched on language and visitors see it.",
                 "Remove removes the language from the website (after a confirmation; Cancel keeps you in the Languages window). All texts of the website in this language are deleted - translations, page content, page titles and e-mail texts. The language stays in the central languages ([Core → Languages](/admin/core/languages)), where it is also renamed, gets its flag and is deleted from the whole installation. To hide a language only for a while, deactivate it.",
                 "Download JSON and Upload JSON are at every language in the Languages window (see [chapter 06](#chapter-06)).",
                 "When the open language has unsaved edits, adding a language does not throw them away - the open language stays open and the new one is in the row of languages."
@@ -644,7 +345,7 @@
                 "Whoever opens just jonclsolutions.com gets the website in the language of their browser. If the website does not have it, in English.",
                 "Visitors change the language with the switch in the website footer and the website remembers their choice.",
                 "The address of a language the website does not have or has switched off opens the page in the language the visitor uses.",
-                "The e-shop (/en/shop/...) and the project portal (/en/projects/...) work the same. The administration has no language code in its address."
+                "The administration has no language code in its address."
               ]
             },
             {
@@ -734,7 +435,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "The Open editor button in the page header (next to Languages) opens the real pages of the website with all their colours and styles. Texts edited here are outlined in red; content entered in the admin (FAQ, open positions, references, knowledge base) in blue. The list of keys on the Translations tab stays - the editor is a second way to the same texts."
+              "content": "The Open editor button in the page header (next to Languages) opens the real pages of the website with all their colours and styles. Texts edited here are outlined in red; content entered in the admin (FAQ) in blue. The list of keys on the Translations tab stays - the editor is a second way to the same texts."
             },
             {
               "type": "flow",
@@ -778,7 +479,7 @@
                 },
                 {
                   "title": "Other texts of the page",
-                  "text": "Texts that cannot be clicked: an image description, the description for search engines or a text hidden at this screen size. Pick them from the list in the panel. The text in an empty form field (for example your@email.com) is selected with a click into the field; a detail of a position opened from the preview is named in the page list."
+                  "text": "Texts that cannot be clicked: an image description, the description for search engines or a text hidden at this screen size. Pick them from the list in the panel."
                 },
                 {
                   "title": "Cookie bar and language offer",
@@ -797,7 +498,7 @@
             {
               "type": "alert",
               "variant": "info",
-              "content": "The editor shows no cookie bar (except its own item of the page list, where it stores nothing), runs no analytics and sends no forms - working in the editor is not counted as a visit of the website."
+              "content": "The editor shows no cookie bar (except its own item of the page list, where it stores nothing) and runs no analytics - working in the editor is not counted as a visit of the website."
             },
             {
               "type": "text",
@@ -820,7 +521,7 @@
                 "Download JSON (in the Languages window at the language) downloads the saved texts of the language into a file - with every key of the primary language (CZ), missing texts as empty ones. Useful as a backup or for a translator. Unsaved edits are not in the file - the window warns about them at the open language.",
                 "Upload JSON (in the Languages window at the language) uploads a file that must have exactly the keys of the primary language (CZ). When keys are missing or extra, the file is not uploaded, nothing changes and the window lists the keys that do not match. An empty text in the file is fine - it is marked as missing.",
                 "Working with a translator: download the Czech JSON, have only the values (not the keys) translated, upload the file to the new language, check the missing texts and save.",
-                "After an update of the application new texts of the Czech version are added by themselves and texts you have not edited are updated. Texts edited here stay as they are. In other languages the new texts show as missing (filter of missing ones) and texts the application no longer uses are removed. An orange dot at this page in the menu and a banner above the languages of the Translations tab (how many texts are missing in which language and a button that opens the language with only its missing texts) show that texts are missing; numbers at the tabs of the page - Translations, FAQ, Jobs, References and Knowledge base (there the number of items missing a text in an active language; only items shown on the website count) - shows what is missing. The dot, the banner and the numbers disappear once the texts are filled.",
+                "After an update of the application new texts of the Czech version are added by themselves and texts you have not edited are updated. Texts edited here stay as they are. In other languages the new texts show as missing (filter of missing ones) and texts the application no longer uses are removed. An orange dot at this page in the menu and a banner above the languages of the Translations tab (how many texts are missing in which language and a button that opens the language with only its missing texts) show that texts are missing; numbers at the tabs of the page - Translations and FAQ (there the number of items missing a text in an active language) - show what is missing. The dot, the banner and the numbers disappear once the texts are filled.",
                 "Uploading JSON for the open language with unsaved edits keeps them - they stay unsaved changes over the uploaded texts (save or discard them)."
               ]
             },
@@ -837,7 +538,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "The Page titles tab sets the text in the browser tab and the headline in Google search results for every page of the website: Home page, Services, Projects, About us, Contact, FAQ, Help center, Careers (job list and job detail), the legal pages, Website maintenance and Page not found (404)."
+              "content": "The Page titles tab sets the text in the browser tab and the headline in Google search results for every page of the website: Home page, Services, About us, Contact, FAQ, the legal pages, Website maintenance and Page not found (404)."
             },
             {
               "type": "list",
@@ -876,159 +577,8 @@
           ]
         },
         {
-          "key": "tab-jobs",
-          "heading": "09. Jobs",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Positions are shown on the Careers page. The preview (title and short description) is in the list of positions, the type of employment, place and text blocks in the detail of the position, which also holds the application form."
-            },
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Add position",
-                  "text": "Creates a new position (Hidden so far).",
-                  "active": true
-                },
-                {
-                  "label": "Address (URL)",
-                  "text": "Part of the address of the position detail, for example ui-designer. Only lower-case letters without diacritics, digits and hyphens; every position needs its own address. Changing it changes the link of the position.",
-                  "active": false
-                },
-                {
-                  "label": "Preview in the list",
-                  "text": "Title and Short description in every language.",
-                  "active": false
-                },
-                {
-                  "label": "Detail of the position",
-                  "text": "Type of employment, Place and any number of text blocks (Heading of the block + Text), for example What you will do, What we offer. Line breaks and bullets (•) are kept.",
-                  "active": false
-                },
-                {
-                  "label": "Show on the website",
-                  "text": "Ticking it publishes the position (status Shown). Unticking hides it without deleting.",
-                  "active": false
-                },
-                {
-                  "label": "Save",
-                  "text": "Saves all positions at once.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "content": "Change the order of positions with the arrows; Remove position deletes it (after saving). Applications from the form of a position are on the Job applicants page."
-            }
-          ]
-        },
-        {
-          "key": "tab-references",
-          "heading": "10. References",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "Projects are shown on the Projects page in the order of the editor. A row of the list shows the name, year and client, the detail the rest."
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "Category",
-                  "text": "For example Web development, Audit."
-                },
-                {
-                  "title": "Year / period and Client",
-                  "text": "The same in all languages."
-                },
-                {
-                  "title": "Project",
-                  "text": "Project name, Scope, Our role, Description and Result - in every language."
-                },
-                {
-                  "title": "Key features",
-                  "text": "A list of features (Add feature / Remove feature)."
-                },
-                {
-                  "title": "Technology stack",
-                  "text": "Rows Layer (e.g. Frontend) + Technology (e.g. Angular)."
-                },
-                {
-                  "title": "Image",
-                  "text": "JPG, PNG or WebP up to 5 MB; on the website it is on the right next to the key features."
-                },
-                {
-                  "title": "Show on the website",
-                  "text": "Publishes or hides the reference."
-                }
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "The image is saved right after uploading (independently of the Save button). For a new reference you upload it only after saving the reference."
-            }
-          ]
-        },
-        {
-          "key": "tab-knowledge_base",
-          "heading": "11. Knowledge base (public help)",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "The tab edits the public page Help center (/knowledge-base), where visitors learn what the system contains and how it works."
-            },
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Introduction of the page",
-                  "text": "Main heading and the introduction text of the page.",
-                  "active": true
-                },
-                {
-                  "label": "Blocks",
-                  "text": "Below the introduction are the blocks in the order they appear on the website. Each has a Heading of the block and a Text of the block.",
-                  "active": false
-                },
-                {
-                  "label": "Sub-blocks",
-                  "text": "Optionally any number of sub-blocks (a smaller heading + text) - the Add sub-block button.",
-                  "active": false
-                },
-                {
-                  "label": "Image at the end of the block",
-                  "text": "One optional JPG, PNG or WebP image up to 5 MB. Videos or other files cannot be uploaded.",
-                  "active": false
-                },
-                {
-                  "label": "Show on the website",
-                  "text": "Hides or shows a block without deleting it.",
-                  "active": false
-                },
-                {
-                  "label": "Save",
-                  "text": "Saves the whole content at once.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Blocks and sub-blocks are added, moved with the arrows and removed.",
-                "The image is saved at once; the server shrinks it, converts it to WebP and strips its metadata (for example the location). A new block must be saved first, only then can an image be uploaded.",
-                "The text is plain - line breaks are kept."
-              ]
-            }
-          ]
-        },
-        {
           "key": "tab-media",
-          "heading": "12. Media (images and videos of the pages)",
+          "heading": "09. Media (images and videos of the pages)",
           "blocks": [
             {
               "type": "text",
@@ -1071,65 +621,16 @@
           ]
         },
         {
-          "key": "tab-embeds",
-          "heading": "13. Embedded parts (parts of other applications)",
+          "heading": "10. Languages and missing texts of the FAQ tab",
           "blocks": [
             {
               "type": "text",
-              "content": "The Embedded parts tab adds a part of another application at the end of selected pages of the website - for now the reservations (the JS Reservations application): the overview of all public events, or right away the form of one event. A visitor books right on the page of the website, without leaving for the separate reservation page; that one keeps working as before (/booking)."
-            },
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Choose a page",
-                  "text": "Each tile is one page of the website (Home, Services, References, About us, Contact, FAQ, Knowledge base, Careers) with what is embedded on it.",
-                  "active": true
-                },
-                {
-                  "label": "Add a part",
-                  "text": "In the selection choose what to embed (e.g. Bookings – all events, or Booking – the name of an event) and click Add. A page takes at most 10 parts, each only once.",
-                  "active": false
-                },
-                {
-                  "label": "Order and removal",
-                  "text": "The arrows move a part up or down, Remove takes it off the page (no reservation or event is deleted).",
-                  "active": false
-                },
-                {
-                  "label": "Shown at once",
-                  "text": "Every change is saved at once (no Save button); when the save fails, the editor goes back to the last saved state.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "An embedded part sits in a frame on the page that adapts to the height of its content - no scroll bar. From the overview of the events the visitor clicks through to an event and back to the overview, all inside the page of the website. The language of the part is the language of the page.",
-                "When an event stops being public or active (archived, link only) or the reservations are off, the part is not shown on the website and the editor marks it “No longer available” - you can remove it. Paused reservations show the pause notice in the frame.",
-                "Parts can be embedded only on the own website (the same domain); other websites cannot embed the reservations. The embedded version of the reservations is not indexed by search engines - the separate page /booking is."
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "Every save is written to the web log (the number of embedded parts)."
+              "content": "The FAQ tab has its own language switch. A language shows the number of missing translations and a missing field is highlighted with a warning that the website will show “Cannot load text”. An optional field empty in all languages is not shown on the website at all. The Unsaved changes mark warns of unsaved edits."
             }
           ]
         },
         {
-          "heading": "14. Languages and missing texts in the content tabs",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "The tabs FAQ, Jobs, References and Knowledge base have their own language switch. A language shows the number of missing translations and a missing field is highlighted with a warning that the website will show “Cannot load text”. An optional field empty in all languages is not shown on the website at all. The Unsaved changes mark warns of unsaved edits."
-            }
-          ]
-        },
-        {
-          "heading": "15. Who may do what",
+          "heading": "11. Who may do what",
           "blocks": [
             {
               "type": "grid",
@@ -1140,165 +641,13 @@
                 },
                 {
                   "title": "Editing",
-                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ, jobs, references, knowledge base, images and media of the pages, embedded parts."
+                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ and the media of the pages."
                 }
               ]
             },
             {
               "type": "text",
               "content": "All changes are written to the web log."
-            }
-          ]
-        }
-      ]
-    },
-    "job-applications": {
-      "navLabel": "Job applicants",
-      "header": "Job applicants",
-      "sections": [
-        {
-          "blocks": [
-            {
-              "type": "lead",
-              "content": "On this page you manage the job applications applicants sent from the form of a job position on the website. By changing the status you tell colleagues how the hiring goes and in the internal note you record the results of interviews."
-            },
-            {
-              "type": "alert",
-              "variant": "warning",
-              "content": "Applications contain personal data and CVs. Work with them only for hiring, do not share them outside the company and delete applications you no longer need. Without the applicant's consent to a longer record, applications are usually kept 6 months (Legal documents → Data retention)."
-            }
-          ]
-        },
-        {
-          "heading": "01. How an application is created",
-          "blocks": [
-            {
-              "type": "text",
-              "content": "On the detail of a job position the applicant fills in first name, last name, e-mail, phone, a cover message (at most 5,000 characters), attaches a CV (one file up to 20 MB - PDF, Word, ODT, Pages, RTF, TXT, an image or an archive) and confirms the consent to the processing of personal data. The application is saved with the status New applicant and the position applied for - the server takes it from the position on the website, so an application to a hidden or deleted position does not pass (the applicant gets an explanation). Nothing is sent to the applicant automatically. The form is protected against robots; it does not work in the maintenance mode of the website."
-            }
-          ]
-        },
-        {
-          "heading": "02. The table of applicants",
-          "blocks": [
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "ID",
-                  "text": "The number of the application."
-                },
-                {
-                  "title": "Applicant",
-                  "text": "First and last name."
-                },
-                {
-                  "title": "Position",
-                  "text": "The position applied for."
-                },
-                {
-                  "title": "Status",
-                  "text": "New applicant, Invited to interview, Selected / Offer, Rejected, In pool (for the future)."
-                },
-                {
-                  "title": "Received",
-                  "text": "When the application arrived."
-                }
-              ]
-            },
-            {
-              "type": "text",
-              "content": "Filter by ID, last name, position name and status. Click a row to open the application: the full name, position, e-mail, phone, status, cover letter, internal HR note, the proof of the consent (when and to which version of the privacy policy; \"not recorded\" for older applications, \"not required (created in the administration)\" for applications added in the administration), the CV (View / Download) and the date received."
-            }
-          ]
-        },
-        {
-          "key": "process",
-          "heading": "03. Processing an application",
-          "blocks": [
-            {
-              "type": "flow",
-              "steps": [
-                {
-                  "label": "Read the application",
-                  "text": "Click the row of the application - the cover letter and the CV are at the top.",
-                  "active": true
-                },
-                {
-                  "label": "Status / Note",
-                  "text": "Below them are two fields to edit: Applicant status and Internal note.",
-                  "active": false
-                },
-                {
-                  "label": "Applicant status",
-                  "text": "Invited to interview → Selected / Offer or Rejected. Use In pool (for the future) only with the applicant's consent to a longer record.",
-                  "active": false
-                },
-                {
-                  "label": "Internal note",
-                  "text": "Interview result, impression, salary expectation … The applicant does not see it.",
-                  "active": false
-                },
-                {
-                  "label": "Confirm",
-                  "text": "The change is saved and written to the web log.",
-                  "active": false
-                }
-              ]
-            },
-            {
-              "type": "alert",
-              "variant": "info",
-              "content": "The data the applicant entered (name, contact, message, CV) cannot be changed. Answer the applicant from your own e-mail."
-            }
-          ]
-        },
-        {
-          "heading": "04. Deleting, the trash and export",
-          "blocks": [
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Delete moves an application to the trash; in the trash you restore it or delete it permanently together with the CV.",
-                "Applications can also be deleted in bulk (checkboxes → Delete selected).",
-                "New applications are shown in the calendar in the panel Waiting for you.",
-                "The export contains personal data - handle it with care."
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "05. Who may do what",
-          "blocks": [
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "title": "Viewing",
-                  "text": "web-job-applications-view"
-                },
-                {
-                  "title": "Changing the status and the note",
-                  "text": "web-job-applications-update"
-                },
-                {
-                  "title": "Deleting and restoring from the trash",
-                  "text": "web-job-applications-delete"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "heading": "06. In the calendar",
-          "blocks": [
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Waiting for you: New job applications - applications in the state New. A click opens the list filtered to them."
-              ]
             }
           ]
         }

@@ -4,7 +4,7 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description UploadRulesService stub of the specs - answers synchronously with the same rules
+ * @description UploadRulesService stub of the specs - answers synchronously with rules of the shape
  *   the API publishes (App\Support\Uploads\AttachmentPolicy), so the components check files
  *   exactly like in production and no request to `GET upload-rules` is made.
  * @dependencies
@@ -16,7 +16,7 @@ import { of } from 'rxjs';
 import { UploadRulesService } from '../app/shared/services/upload-rules.service';
 import { UploadProfile, UploadRule } from '../app/shared/utils/upload-rules';
 
-const COMMISSION = [
+const MATERIALS = [
   'pdf', 'doc', 'docx', 'dotx', 'odt', 'pages', 'rtf', 'txt', 'csv',
   'xls', 'xlsx', 'xlsm', 'xltx', 'ods', 'numbers', 'ppt', 'pptx', 'key',
   'jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp', 'tiff', 'tif', 'heic', 'heif', 'psd', 'ai', 'eps',
@@ -24,10 +24,10 @@ const COMMISSION = [
   'mp4', 'mov', 'avi', 'wmv', 'mkv', 'webm', 'dwg', 'dxf', 'stp', 'step', 'stl', 'obj',
 ];
 
-/** @description Rules of every profile, equal to `GET upload-rules`. */
-export const TEST_UPLOAD_RULES: Record<UploadProfile, UploadRule> = {
-  raw_request_commission: { extensions: COMMISSION, max_files: 10, max_file_size_mb: 20, max_total_size_mb: 50 },
-  job_application: {
+/** @description Rules of two test profiles: several files of any material, one document. */
+export const TEST_UPLOAD_RULES: Record<'materials' | 'document', UploadRule> = {
+  materials: { extensions: MATERIALS, max_files: 10, max_file_size_mb: 20, max_total_size_mb: 50 },
+  document: {
     extensions: ['pdf', 'doc', 'docx', 'odt', 'pages', 'rtf', 'txt', 'jpg', 'jpeg', 'png', 'heic', 'heif', 'zip', 'rar', '7z'],
     max_files: 1, max_file_size_mb: 20, max_total_size_mb: null,
   },

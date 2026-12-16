@@ -5,7 +5,7 @@
     @author: JS
     @created: 2025
     @description: Template of the public header component (navigation pill Home / Services /
-      About us / Contact, logo, References / FAQ links, mobile header and drawer). The language
+      About us / Contact, logo, FAQ link, mobile header and drawer). The language
       switcher is in the footer; the website links no other application.
 -->
 
@@ -30,7 +30,6 @@
 </a>
 
 <div class="header-side-links">
-  <a routerLink="/references" class="nav-link">{{ t?.navigation?.references }}</a>
   <a routerLink="/faq" class="nav-link">{{ t?.navigation?.faq }}</a>
 </div>
 
@@ -72,17 +71,11 @@
     <a routerLink="/about-us"       class="m-drawer-link" (click)="closeMenu()">
       <span>{{ t?.navigation?.['about-us'] }}</span>
     </a>
-    <a routerLink="/references"     class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.navigation?.references }}</span>
-    </a>
     <a routerLink="/contact"        class="m-drawer-link" (click)="closeMenu()">
       <span>{{ t?.navigation?.contact }}</span>
     </a>
     <a routerLink="/faq"            class="m-drawer-link" (click)="closeMenu()">
       <span>{{ t?.navigation?.faq }}</span>
-    </a>
-    <a routerLink="/knowledge-base" class="m-drawer-link" (click)="closeMenu()">
-      <span>{{ t?.['knowledge-base']?.['knowledge-base_footer'] }}</span>
     </a>
   </nav>
 

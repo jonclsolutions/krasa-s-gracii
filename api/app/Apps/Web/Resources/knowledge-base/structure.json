@@ -12,20 +12,7 @@
       "group": "web",
       "order": 5,
       "permission": "web-view-dashboard",
-      "devNote": "DashboardComponent (apps/web/admin/dashboard) = ModuleDashboardComponent of the core (module 'web', section web-dashboard, appId 'web', log WEB_AUDIT_LOG, activity filters APP_ACTIVITY_FILTERS), route 'web/dashboard', permission 'web-view-dashboard'. Data: GET core/dashboard/trends|attention?module=web (CoreDashboardController -> WebDashboardSource registered by WebApp::dashboardSources(); the whole answer needs WebApp::dashboardPermission() 'web-view-dashboard'). Metrics: inquiries (WebRawRequestCommission), job_applications (WebJobApplication), changes / log_entries / errors of web_logs (AppLogMetrics, filter log_module). Attention: inquiries_new, job_applications_new (presets new), texts_missing (MissingTranslations + MissingPageTitles + WebContentMissing), errors_recent (24 h). Demo data: php artisan demo:web (local only)."
-    },
-    {
-      "id": "user-request",
-      "group": "web",
-      "order": 6,
-      "permission": "web-user-requests-view",
-      "devNote": "UserRequestComponent, route 'web/user-request', permission 'web-user-requests-view' (edit/delete vyžadují navíc -update/-delete).",
-      "sections": {
-        "process": "web-user-requests-update",
-        "create": "web-user-requests-create",
-        "import": "web-user-requests-create",
-        "email": "web-user-requests-update"
-      }
+      "devNote": "DashboardComponent (apps/web/admin/dashboard) = ModuleDashboardComponent of the core (module 'web', section web-dashboard, appId 'web', log WEB_AUDIT_LOG, activity filters APP_ACTIVITY_FILTERS), route 'web/dashboard', permission 'web-view-dashboard'. Data: GET core/dashboard/trends|attention?module=web (CoreDashboardController -> WebDashboardSource registered by WebApp::dashboardSources(); the whole answer needs WebApp::dashboardPermission() 'web-view-dashboard'). Metrics: changes / log_entries / errors of web_logs (AppLogMetrics, filter log_module). Attention: texts_missing (MissingTranslations + MissingPageTitles + WebContentMissing), errors_recent (24 h). Demo data: php artisan demo:web (local only)."
     },
     {
       "id": "web-logs",
@@ -39,17 +26,7 @@
       "group": "web",
       "order": 10,
       "permission": "web-edit-website-view",
-      "devNote": "EditWebsiteComponent (TranslationEditorViewComponent of the core + FAQ / jobs / references / knowledge base tabs), route 'web/edit-website', permission 'web-edit-website-view' (changes 'web-edit-website-update'). Knowledge base: KnowledgeBaseEditorComponent, API GET / PUT web/knowledge-base + POST / DELETE web/knowledge-base/{id}/image (WebKnowledgeBaseController, tables web_kb_sections - the row is_intro = introduction - and web_kb_items, image WebKbImage → public disk knowledge-base/*.webp); public GET public/web/knowledge-base, page /knowledge-base (KnowledgeBaseComponent); the call to action and the footer link stay in the web translations (knowledge-base.cta, knowledge-base_footer). Embedded parts (tab 'embeds'): EmbedPlacementsEditorComponent of the core, API GET / PUT embeds/web (CoreEmbedController, EmbedRegistry, table core_embed_placements; the parts offered by AppManifest::embeds() of the other apps, the pages by WebApp::embedPages()); public GET public/embeds/web, rendered by PageEmbedsComponent at the end of WebLayoutComponent (EmbedFrameComponent, same origin only)."
-    },
-    {
-      "id": "job-applications",
-      "group": "web",
-      "order": 13,
-      "permission": "web-job-applications-view",
-      "devNote": "JobApplicationsComponent, route 'web/job-applications', permission 'web-job-applications-view'.",
-      "sections": {
-        "process": "web-job-applications-update"
-      }
+      "devNote": "EditWebsiteComponent (TranslationEditorViewComponent of the core + FAQ tab), route 'web/edit-website', permission 'web-edit-website-view' (changes 'web-edit-website-update'). FAQ: FaqEditorComponent, API GET / PUT web/faq (WebFaqController, tables web_faq_categories, web_faq_items); public GET public/web/faq. Media: MediaSlotsEditorComponent of the core, slots WebApp::MEDIA_SLOTS."
     }
   ]
 }

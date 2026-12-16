@@ -8,79 +8,20 @@
     },
     "faq": {
         "header_1": "Frequently asked questions",
-        "write_us_prompt": "Didn't find your answer? Write to us",
-        "question_1": "What types of software can you develop?",
-        "answer_1": "We focus on end-to-end software development, from design to deployment. We build websites and web applications, e-shops, mobile apps for iOS and Android, as well as desktop programs for business and individual use. Our services also include advanced solutions based on artificial intelligence and process automation. In addition, we specialise in integrating various systems (e.g. payment gateways, ERP, CRM or cloud services) and in modifying and improving existing projects. We always look for a way to create or optimise a tailor-made solution that genuinely helps your business.",
-        "question_2": "How long does it take to build a project?",
-        "answer_2": "Development time always depends on the scope and complexity of the project. Simpler solutions, such as a presentation website or a smaller company site, can be ready within a few days to two weeks. More demanding projects, such as e-shops, portals or complex web and mobile applications, can take several weeks to months, depending on the number of features, design requirements and integrations with other systems. After the initial consultation, we will prepare a realistic timeline with milestones so you know exactly how development will progress and when you can expect the launch.",
-        "question_3": "How much does it cost to develop a website or an app?",
-        "answer_3": "The price always depends on the scope and complexity of the project. A simple presentation website will cost differently from a full-featured e-shop or a complex application with integrations and advanced features. The final amount is also influenced by the choice of technologies, design complexity, security requirements or connections to other systems. That is why we assess each project individually and, after the initial consultation, prepare an exact quote together with a timeline. Transparency goes without saying – you always know what you are paying for, and we offer different solution variants according to your budget and priorities. This lets you choose the path that best fits your needs and financial possibilities.",
-        "question_4": "How does the collaboration usually work?",
-        "answer_4": "We start our collaboration with an initial consultation, where we listen to your needs, goals and notes. Based on this information, we prepare a solution proposal – it includes the choice of suitable technologies, technical specifications, a design and feature proposal, a completion timeline and a price quote. We present this plan to you for approval. Once everything is agreed, we move on to the actual development, testing and subsequent launch of the project. Throughout the process, we keep you informed about progress, involve you in key decisions and make sure you have full control over the result.",
-        "question_5": "Do you also provide long-term support and maintenance?",
-        "answer_5": "Yes, we provide long-term support and maintenance, because we know that the work does not end with the launch of a project. Our services include regular updates of systems and libraries, performance and security monitoring, operational monitoring, data backups and optimisation according to current needs. In case of problems or new requirements, we respond quickly and flexibly so you can be sure your solution will remain stable, secure and fully functional in the future. We can also help you extend functionality or integrate new technologies, so your project can keep evolving together with your business.",
-        "question_6": "Do you also modify existing applications?",
-        "answer_6": "Yes, we don't always have to start from scratch. We often work on modifications and improvements of existing applications or websites. This may involve extending functionality, modernising an outdated look, increasing speed and performance, improving security or adding integrations with other systems. If you have a project that already works but needs to be taken to the next level, we can take it over, analyse its current state and propose the best way to improve it.",
-        "hero_eyebrow": "Everything you need to know",
         "hero_sub": "Answers to the most common questions about development, pricing and collaboration.",
-        "sidebar_eyebrow": "Direct contact",
         "sidebar_title": "Didn't find an answer?",
         "sidebar_cta": "Send a message",
-        "stat_answers_label": "answers",
-        "stat_response_label": "max. response time",
-        "stat_response_value": "48h",
-        "cta_projects_prompt": "Want to see our projects?",
-        "cta_projects_btn": "References",
         "empty_state_text": "We don't have any questions for this category yet. Try another category or contact us directly."
     },
     "navigation": {
         "home": "Home",
         "services": "Services",
         "contact": "Contact",
-        "references": "Projects",
-        "references_full": "Completed projects",
         "faq": "FAQ",
         "faq_full": "Frequently asked questions",
         "about-us": "About us",
         "login": "Log in",
-        "jobs": "Careers",
         "login_btn": "Log in"
-    },
-    "projects": {
-        "header_1": "Recently completed projects",
-        "table_header_title": "Project name",
-        "table_header_duration": "Duration",
-        "table_header_client": "Client",
-        "more_button_prompt": "Want to see more?",
-        "more_button_link_text": "Full list here",
-        "hero_eyebrow": "Portfolio & work",
-        "hero_sub": "An overview of projects we have worked on. Every project is both a challenge and a story for us.",
-        "stat_1_num": "10+",
-        "stat_1_label": "completed projects",
-        "stat_2_num": "4",
-        "stat_2_label": "years in development",
-        "stat_3_num": "4",
-        "stat_3_label": "platforms",
-        "sidebar_about_eyebrow": "About the portfolio",
-        "sidebar_about_title": "Selected completed work",
-        "sidebar_about_text": "A selection of projects from various fields — web, desktop, mobile and AI development. Click a project to see its details.",
-        "sidebar_legend_eyebrow": "Project categories",
-        "legend_web": "Web development",
-        "legend_desktop": "Desktop development",
-        "legend_mobile": "Mobile development",
-        "legend_ai": "AI & automation",
-        "sidebar_archive_text": "This page shows a selection. You can find the complete project archive on an external portal.",
-        "sidebar_archive_btn": "Full project archive",
-        "cta_1_eyebrow": "Like our approach?",
-        "cta_1_text": "Take a look at our services and find out how we can help you.",
-        "cta_1_btn": "Our services",
-        "cta_2_eyebrow": "Ready to start?",
-        "cta_2_text": "Contact us and let's discuss your project.",
-        "cta_2_btn": "Contact us",
-        "label_features": "Key features",
-        "label_role": "Our role",
-        "label_stack": "Technologies",
-        "label_result": "Result"
     },
     "footer": {
         "group_offer": "Offer",
@@ -102,10 +43,6 @@
         "hero_sub": "We create web, desktop and mobile applications tailored exactly to your needs.",
         "info_header": "Software that fits your business",
         "info_header_2": "what are the steps in software development",
-        "show_projects_header": "Take a look at our completed projects.",
-        "show_contact_header": "Or contact us",
-        "projects_button_text": "Completed projects",
-        "contact_button_text": "Contact",
         "service_main_text": "We develop custom software for companies that need more than an off-the-shelf solution. Web applications and systems, desktop tools for Windows, macOS or Linux, mobile apps for iOS and Android — always built on our own code, adapted to your processes and designed to grow with your business.\n\nIt doesn't matter whether it's an internal company system, a customer portal, an e-shop or a complex CRM. Every project starts with an analysis of your real needs, not a template. The result is a solution that works exactly where you need it — whether in the browser, on the desktop or in your pocket.",
         "cards": {
             "custom_title": "Custom development",
@@ -115,7 +52,7 @@
             "seo_title": "SEO optimisation",
             "seo_text": "We deliver web solutions technically optimised for search engines — proper structure, loading speed, meta tags and sitemap. The foundation for organic traffic.",
             "hosting_title": "Deployment and hosting",
-            "hosting_text": "We take care of server deployment, SSL certificate setup, a CI\/CD pipeline and basic monitoring. Launch isn't extra work — it's part of the project.",
+            "hosting_text": "We take care of server deployment, SSL certificate setup, a CI/CD pipeline and basic monitoring. Launch isn't extra work — it's part of the project.",
             "integrations_title": "Integration with external systems",
             "integrations_text": "We connect your new software with what you already have — ERP, accounting, payment gateways, e-mailing or any API. No manual data transfers.",
             "security_title": "Security and GDPR",
@@ -141,7 +78,7 @@
             ],
             "hosting_tags": [
                 "Server",
-                "CI\/CD",
+                "CI/CD",
                 "SSL"
             ],
             "integrations_tags": [
@@ -260,7 +197,7 @@
                 },
                 {
                     "key": "store_publish",
-                    "label": "Publishing to App Store \/ Google Play",
+                    "label": "Publishing to App Store / Google Play",
                     "values": {
                         "web-presentation": false,
                         "web-app": false,
@@ -359,7 +296,6 @@
         }
     },
     "home": {
-        "knowlegde_base_btn": "Knowledge base",
         "sys_features": {
             "header": "What our systems include",
             "lead": "We build every system with an emphasis on security, performance and long-term sustainability. Here's what you get as standard.",
@@ -422,12 +358,6 @@
             "a4": "Yes, we routinely build on existing solutions, connect systems via API and gradually modernise them without having to stop operations.",
             "more_link": "Show all questions"
         },
-        "stats_projects_text": "Team",
-        "stats_projects_count": "1",
-        "stats_years_text": "Years of development",
-        "stats_years_count": "4",
-        "stats_solutions_text": "Solutions",
-        "stats_solutions_count": "∞",
         "about": {
             "story_heading": "We build software that truly helps your company grow",
             "story_text": "We're not an agency that just builds you a website and then disappears. We focus on custom development across websites, desktop and mobile applications and solutions built on artificial intelligence - always with an emphasis on making the result actually solve your specific problem, not just look good in a presentation. From the first conversation through architecture design to deployment and long-term support, we are with you all the way as one team.",
@@ -442,10 +372,6 @@
             "sr_list_label": "Technologies used"
         },
         "cta": {
-            "references": {
-                "text": "Take a look at our completed projects and get inspired.",
-                "btn": "Our work"
-            },
             "contact": {
                 "text": "Contact us and we'll discuss your project for free.",
                 "btn": "Contact us"
@@ -535,137 +461,14 @@
             }
         },
         "cta": {
-            "ref_text": "Take a look at our completed projects and get inspired.",
-            "ref_btn": "Our work",
             "contact_text": "Contact us and we'll discuss your project for free.",
             "contact_btn": "Contact us"
         }
     },
-    "jobs": {
-        "list_hero_eyebrow": "Careers",
-        "list_header_1": "Careers",
-        "list_hero_sub": "We're looking for enthusiastic people who want to create products they'll be proud of.",
-        "list_section_label": "Open positions",
-        "list_cta_eyebrow": "Didn't find a match?",
-        "list_write_us_prompt": "Write to us",
-        "list_cta_sub": "Send us an unsolicited application — we're always happy to meet exceptional people.",
-        "list_cta_email_btn": "Send an e-mail",
-        "back_link": "Back to job listings",
-        "not_found": "Position not found",
-        "error_eyebrow": "Error",
-        "item_hero_eyebrow": "Open position",
-        "item_desc_label": "About the position",
-        "item_contact_label": "Have a question?",
-        "form_eyebrow": "Application",
-        "form_title": "I'm interested in this position",
-        "form_first_name_label": "First name",
-        "form_first_name_placeholder": "John",
-        "form_first_name_error": "First name is required.",
-        "form_last_name_label": "Last name",
-        "form_last_name_placeholder": "Smith",
-        "form_last_name_error": "Last name is required.",
-        "form_email_label": "E-mail",
-        "form_email_placeholder": "john@example.com",
-        "form_email_required_error": "E-mail is required.",
-        "form_email_invalid_error": "Please enter a valid e-mail address.",
-        "form_phone_label": "Phone",
-        "form_phone_placeholder": "+420 123 456 789",
-        "form_message_label": "Message \/ cover letter",
-        "form_message_placeholder": "What caught your interest about this position?",
-        "form_cv_label": "CV",
-        "form_cv_placeholder": "Click or drag a file here",
-        "form_cv_error": "Please attach your CV.",
-        "form_gdpr_text": "I agree to the",
-        "form_gdpr_link_text": "processing of personal data",
-        "form_submit_btn": "Submit application",
-        "form_submitting": "Sending…",
-        "form_error_generic": "Sorry, the application could not be sent. Please try again later.",
-        "success_title": "Thank you!",
-        "success_text_before": "Your application for the position",
-        "success_text_after": "has been sent. We will contact you as soon as possible.",
-        "success_back_btn": "Back to job listings",
-        "form_first_name_pattern_error": "First name must not contain numbers or special characters.",
-        "form_last_name_pattern_error": "Last name must not contain numbers or special characters.",
-        "form_phone_pattern_error": "Please enter a valid phone number, e.g. +420 777 123 456 or 00420 777 123 456 (digits, spaces, +, brackets, hyphen).",
-        "form_cv_size_error": "The file is too large. Maximum size is 20 MB.",
-        "form_cv_type_error": "This file type cannot be uploaded. Allowed types: {types}",
-        "form_too_many_requests": "Too many attempts. Please try again in a moment.",
-        "form_captcha_failed": "The verification that you are not a robot failed or expired. Please confirm it again and submit the form.",
-        "form_captcha_load": "The verification that you are not a robot could not be loaded. Please refresh the page or allow content from challenges.cloudflare.com.",
-        "form_email_limit": "We have recently received several applications from this e-mail address. You can send another one later, or contact us by e-mail.",
-        "form_check_fields": "Please check the highlighted fields and send the application again.",
-        "form_position_closed": "This position is not open any more. Please have a look at the other positions.",
-        "form_message_max_error": "The message may not be longer than 5,000 characters."
-    },
     "contact": {
-        "attachment_uploader": {
-            "limits_hint": "(max. {max} files, {maxMb} MB\/file, {totalMb} MB in total)",
-            "existing_section_title": "Already uploaded attachments ({count})",
-            "remove_existing_title": "Remove attachment",
-            "dropzone_label": "↑ Select files or drag them here",
-            "error_max_files_with_existing": "You can have a maximum of {max} files uploaded (including {existing} existing ones).",
-            "error_max_files": "You can upload a maximum of {max} files.",
-            "error_file_too_large": "File \"{filename}\" exceeds the {maxMb} MB limit.",
-            "error_total_size_exceeded": "The total size of attachments must not exceed {maxMb} MB.",
-            "total_label": "Total: {count} \/ {max} files",
-            "total_new_suffix": "({size} new)",
-            "error_file_type": "File \"{filename}\" cannot be uploaded – type {ext} is not allowed.",
-            "allowed_types_hint": "Allowed types: {types}"
-        },
         "side_label": "CONTACT",
         "brand_headline": "Let's\nwork together.",
-        "brand_sub": "We'd love to hear your idea — from the first call to the product launch.",
-        "form_title": "Enquiry form",
-        "card_title": "Write to us",
-        "attachment_add": "Add attachment",
-        "labels": {
-            "subject": "Topic",
-            "email": "E-mail",
-            "phone": "Phone",
-            "message": "Message",
-            "attachment": "Attachment",
-            "gdpr_consent": "I agree to the",
-            "gdpr_link": "processing of personal data"
-        },
-        "options": {
-            "placeholder": "Select a topic…",
-            "new_project": "New project \/ enquiry",
-            "support": "Support for an existing project",
-            "careers": "Collaboration \/ careers",
-            "other": "Other question"
-        },
-        "placeholders": {
-            "email": "your@email.com",
-            "phone": "+420 123 456 789",
-            "message": "Describe your project — the more details, the more accurate the offer we can prepare."
-        },
-        "errors": {
-            "subject_required": "Please select the topic of your message.",
-            "email_invalid": "Please enter a valid e-mail.",
-            "phone_pattern": "Please enter a valid phone number, e.g. +420 777 123 456 or 00420 777 123 456 (digits, spaces, +, brackets, hyphen).",
-            "phone_max": "The phone number is too long (max. 25 characters).",
-            "message_required": "Message is required.",
-            "message_minlength": "The message must be at least 10 characters long.",
-            "message_maxlength": "The message must not exceed 10,000 characters.",
-            "submit_error": "Sending failed. Please try again.",
-            "submit_error_title": "Sending failed",
-            "too_many_requests": "Too many attempts. Please try again in a moment.",
-            "attachment_rejected": "The server rejected one of the attachments (disallowed type or size). Please check the attachments and submit the form again.",
-            "captcha_failed": "The verification that you are not a robot failed or expired. Please confirm it again and submit the form.",
-            "captcha_load": "The verification that you are not a robot could not be loaded. Please refresh the page or allow content from challenges.cloudflare.com.",
-            "email_limit": "We have recently received several messages from this e-mail address. You can send another one later, or contact us by phone.",
-            "check_fields": "Please check the highlighted fields and send the form again.",
-            "field_invalid": "Please check this value."
-        },
-        "buttons": {
-            "send": "Send enquiry",
-            "sending": "Sending…",
-            "go_home": "← Back to the home page"
-        },
-        "thank_you": {
-            "title": "Thank you!",
-            "text": "We have received your message. We usually reply within 48 hours — at the latest on the next business day."
-        }
+        "brand_sub": "We'd love to hear your idea — from the first call to the product launch."
     },
     "not_found": {
         "header": "Page not found",
@@ -727,13 +530,6 @@
         "effective_from_text": "This policy is effective from {date}.",
         "fallback_text": "This document is not available in your language yet. It is shown in {lang}.",
         "unpublished_text": "The document is being prepared. Please try again later."
-    },
-    "knowledge-base": {
-        "knowledge-base_footer": "Help centre",
-        "cta": {
-            "text": "If anything is unclear or you'd like to discuss details specific to your project, we'll be happy to get in touch.",
-            "btn": "Contact us"
-        }
     },
     "language_suggestion": {
         "text": "This page is also available in English.",

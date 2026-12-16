@@ -16,10 +16,10 @@
 namespace Tests\Integration;
 
 use App\Models\Core\CoreSecurityEvent;
-use App\Apps\Web\Models\WebLog;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
-use Tests\Apps\Web\Support\WebFixtures;
+use Tests\Support\Apps\SecondTestFixtures;
+use Tests\Support\Apps\SecondTestLog;
 use Tests\TestCase;
 
 /**
@@ -27,7 +27,7 @@ use Tests\TestCase;
  */
 class AttachmentDownloadTest extends TestCase
 {
-    use WebFixtures;
+    use SecondTestFixtures;
 
     /**
      * @description Fake attachment disks.
@@ -38,6 +38,7 @@ class AttachmentDownloadTest extends TestCase
         parent::setUp();
         Storage::fake('private');
         Storage::fake('public');
+        $this->useSecondApp();
     }
 
     /**
@@ -60,7 +61,7 @@ class AttachmentDownloadTest extends TestCase
      */
     public function test_signature_is_required(): void
     {
-        $this->attach($this->rawRequest(), 'web/x/brief.pdf');
+        $this->attach($this->secondRecord(), 'web/x/brief.pdf');
         $signed = $this->signed('download', 'web/x/brief.pdf');
 
         $this->get('/api/attachments/download/web/x/brief.pdf')->assertStatus(403);
@@ -82,7 +83,7 @@ class AttachmentDownloadTest extends TestCase
      */
     public function test_core_attachments(): void
     {
-        $owner = $this->rawRequest();
+        $owner = $this->secondRecord();
         $attachment = $this->attach($owner, 'web/x/abc.pdf');
         $attachment->update(['original_filename' => 'Nabídka 2026.pdf']);
         $public = $this->attach($owner, 'web/x/pub.pdf', 'public');
@@ -117,7 +118,7 @@ class AttachmentDownloadTest extends TestCase
      */
     public function test_view_serves_only_safe_types_inline(): void
     {
-        $owner = $this->rawRequest();
+        $owner = $this->secondRecord();
         $files = [
             'web/x/evil.svg'  => self::SVG_XSS,
             'web/x/page.html' => self::HTML_XSS,
@@ -158,29 +159,29 @@ class AttachmentDownloadTest extends TestCase
     /**
      * @description GDPR (finding #31): legacy single-file paths on the public disk are not served
      *   any more, even with a valid signature - only core_attachments are.
-     * @input Job application with cv_files/a.pdf on the public disk; signed download / view.
+     * @input Record with cv_files/a.pdf on the public disk; signed download / view.
      * @output 404 for both.
      */
     public function test_legacy_files_are_not_served(): void
     {
         Storage::disk('public')->put('cv_files/a.pdf', 'x');
-        $this->jobApplication()->forceFill(['cv_path' => 'cv_files/a.pdf', 'cv_original_name' => 'Eva CV.pdf'])->save();
+        $this->secondRecord(['legacy_path' => 'cv_files/a.pdf']);
 
         $this->get($this->signed('download', 'cv_files/a.pdf'))->assertStatus(404);
         $this->get($this->signed('view', 'cv_files/a.pdf'))->assertStatus(404);
     }
 
     /**
-     * @description Every served file is logged (web log, id / owner / type / size - not the file
+     * @description Every served file is logged (the log of the owning application, id / owner / type / size - not the file
      *   name); a changed or expired signature and a path with '..' are security events.
-     * @input Attachment 'CV Jan Novak.pdf' of an inquiry: download, view; unsigned URL; signed '../.env'.
-     * @output web log attachment_download + attachment_view (CoreAttachment #id of
-     *   WebRawRequestCommission #id), no 'Novak' and no signature in the log; security events
+     * @input Attachment 'CV Jan Novak.pdf' of a record: download, view; unsigned URL; signed '../.env'.
+     * @output its log attachment_download + attachment_view (CoreAttachment #id of
+     *   SecondTestRecord #id), no 'Novak' and no signature in the log; security events
      *   invalid_signed_url, path_traversal_attempt (critical).
      */
     public function test_access_is_logged(): void
     {
-        $owner = $this->rawRequest();
+        $owner = $this->secondRecord();
         $attachment = $this->attach($owner, 'web/x/cv.pdf');
         $attachment->update(['original_filename' => 'CV Jan Novak.pdf']);
 
@@ -189,9 +190,9 @@ class AttachmentDownloadTest extends TestCase
         $this->get('/api/attachments/download/web/x/cv.pdf')->assertStatus(403);
         $this->get($this->signed('download', 'web/../.env'))->assertStatus(404);
 
-        $rows = WebLog::orderBy('id')->get();
+        $rows = SecondTestLog::orderBy('id')->get();
         $this->assertSame(['attachment_download', 'attachment_view'], $rows->pluck('event_type')->all());
-        $this->assertStringContainsString("Attachment #{$attachment->id} of WebRawRequestCommission #{$owner->id}", $rows[0]->description);
+        $this->assertStringContainsString("Attachment #{$attachment->id} of SecondTestRecord #{$owner->id}", $rows[0]->description);
         $this->assertStringNotContainsString('Novak', $rows->toJson());
         $this->assertStringNotContainsString('signature', $rows->toJson());
         $this->assertTrue(CoreSecurityEvent::where('event_type', 'invalid_signed_url')->exists());

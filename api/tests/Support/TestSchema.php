@@ -15,7 +15,8 @@
  *   that SQL. Keep this file in sync with the migrations whenever a tested table changes.
  *   This file holds the tables of the core; every application mirrors its own tables in
  *   tests/Apps/<App>/Support/<App>Schema.php (create()), run here for each application of
- *   config/apps.php - a removed application takes its tables with it.
+ *   config/apps.php - a removed application takes its tables with it. The second test
+ *   application (tests/Support/Apps) has its tables in SecondTestSchema.
  */
 
 namespace Tests\Support;
@@ -23,6 +24,7 @@ namespace Tests\Support;
 use App\Support\Database\AuditLogSchema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Tests\Support\Apps\SecondTestSchema;
 
 /**
  * @description Creates the test schema on the default connection. Called once per test by
@@ -46,6 +48,7 @@ final class TestSchema
                 $schema::create();
             }
         }
+        SecondTestSchema::create();
     }
 
     /**

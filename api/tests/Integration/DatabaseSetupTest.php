@@ -296,7 +296,7 @@ class DatabaseSetupTest extends TestCase
         $this->role('sysadmin');
         $modules = [
             'core' => ['view-core', 'core-view-welcome-page', 'core-administrators-view', 'core-administrators-update', 'core-security-view', 'core-external-links-view', 'core-external-links-create'],
-            'web' => ['view-web', 'web-job-applications-view', 'web-job-applications-create', 'web-job-applications-update', 'web-job-applications-delete', 'web-view-dashboard', 'web-set-maintenance-mode'],
+            'web' => ['view-web', 'web-records-view', 'web-records-create', 'web-records-update', 'web-records-delete', 'web-view-dashboard', 'web-set-maintenance-mode'],
         ];
         foreach ($modules as $module => $keys) {
             foreach ($keys as $key) {
@@ -316,7 +316,7 @@ class DatabaseSetupTest extends TestCase
         $roleKeys = fn (string $name) => CoreRole::where('role_name', $name)->firstOrFail()->permissions()->pluck('permission_key')->sort()->values()->all();
         $sorted = fn (array $keys) => collect($keys)->sort()->values()->all();
         $this->assertSame(['core-administrators-view', 'core-external-links-view', 'core-security-view', 'core-view-welcome-page', 'view-core'], $roleKeys('read-only-core'));
-        $this->assertSame(['view-web', 'web-job-applications-view', 'web-view-dashboard'], $roleKeys('read-only-web'));
+        $this->assertSame(['view-web', 'web-records-view', 'web-view-dashboard'], $roleKeys('read-only-web'));
         $this->assertSame($sorted([...$modules['web'], ...$modules['core']]), $roleKeys('full-web-core'));
         $this->assertSame($sorted(array_merge(...array_values($modules))), $roleKeys('all-permissions'));
         $this->assertStringContainsString('Test role (local development).', CoreRole::where('role_name', 'all-permissions')->value('description'));
@@ -333,7 +333,7 @@ class DatabaseSetupTest extends TestCase
     {
         $this->app['env'] = 'local';
         $this->role('sysadmin');
-        CorePermission::create(['permission_key' => 'web-job-applications-view', 'module' => 'web']);
+        CorePermission::create(['permission_key' => 'web-records-view', 'module' => 'web']);
         $this->seed(DevelopmentSeeder::class);
 
         User::where('user_email', DevelopmentSeeder::TEST_EMAIL)->update(['user_password_hash' => Hash::make('Changed1!')]);
@@ -424,7 +424,6 @@ class DatabaseSetupTest extends TestCase
         $this->assertFalse(DB::table('legal_page_titles')->where('area', 'admin')->exists());
         $this->assertEqualsCanonicalizing(['gdpr', 'tos', 'cookies'], DocumentType::pluck('slug')->all());
         $this->assertTrue(WebSiteSetting::firstOrFail()->is_web_active);
-        $this->assertSame('Your request has been accepted', WebSiteSetting::firstOrFail()->raw_request_email_title_i18n['en']);
         $this->assertSame(0, User::count());
     }
 
@@ -492,7 +491,7 @@ class DatabaseSetupTest extends TestCase
         CorePermission::where('permission_key', 'view-core')->update(['description' => 'edited']);
         WebSiteSetting::firstOrFail()->update(['is_web_active' => false]);
         CoreRole::where('role_name', 'sysadmin')->firstOrFail()->delete();
-        CorePermission::where('permission_key', 'web-job-applications-delete')->delete();
+        CorePermission::where('permission_key', 'web-edit-website-update')->delete();
 
         $this->seed(BaseDataSeeder::class);
 

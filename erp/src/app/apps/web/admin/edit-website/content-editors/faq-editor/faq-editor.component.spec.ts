@@ -148,6 +148,30 @@ describe('FaqEditorComponent', () => {
   });
 
   /**
+   * @description The buttons of the entries: a category is expanded / collapsed (never unsaved), an
+   *   entry stays at the ends of its list, a question stays without another target category.
+   * @input toggle of Ceny twice; move the first category up and the last one down; moveItemTo the
+   *   own and an unknown category.
+   * @output open true, then false; the order, the questions and the unsaved state unchanged.
+   */
+  it('keeps the structure at the ends of the lists', () => {
+    create();
+    const [general, prices] = component.entries;
+    component.toggle(prices);
+    expect(prices.open).toBeTrue();
+    component.toggle(prices);
+    expect(prices.open).toBeFalse();
+
+    component.move(component.entries, 0, -1);
+    component.move(component.entries, 1, 1);
+    component.moveItemTo(general, 0, general.key);
+    component.moveItemTo(general, 0, 999);
+    expect(component.entries).toEqual([general, prices]);
+    expect(general.items.map(i => i.id)).toEqual([10, 11]);
+    expect(component.isDirty).toBeFalse();
+  });
+
+  /**
    * @description A failed save keeps the edits; nothing is sent without changes.
    * @input save() unchanged; edit + PUT fails.
    * @output no PUT; then still dirty, not saving.

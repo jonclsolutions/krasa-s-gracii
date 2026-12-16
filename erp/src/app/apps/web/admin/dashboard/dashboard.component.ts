@@ -6,9 +6,9 @@
  * @created 2026
  * @description Dashboard of the public web (/admin/web/dashboard, permission `web-view-dashboard`)
  *   - the shared module dashboard (ModuleDashboardComponent) for the module web: in the header
- *   the state of the web with its maintenance switch; what needs attention (new inquiries and job
- *   applications, texts missing in a language, errors of the web log of the last day); the nodes
- *   of the inquiries, the job applications and the web log with the chart for 1 / 3 / 6 months;
+ *   the state of the web with its maintenance switch; what needs attention (texts missing in a
+ *   language, errors of the web log of the last day); the nodes of the web log with the chart for
+ *   1 / 3 / 6 months;
  *   the latest actions of the web log (only with its permission). The API (WebDashboardSource)
  *   returns only what the user may see.
  * @dependencies ModuleDashboardComponent, WEB_AUDIT_LOG (labels of the log), APP_ACTIVITY_FILTERS.

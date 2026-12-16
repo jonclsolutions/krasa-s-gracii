@@ -5,8 +5,7 @@
     @author: JS
     @created: 2026
     @description: Texts of the website: the shared translation editor page with the panels of
-        the FAQ, the open positions, the references, the knowledge base and the media (extra tabs, created
-        on their first open; `focusLang` - the language asked for in the window Jazyky) and the
+        the FAQ and the media (extra tabs, created on their first open; `focusLang` - the language asked for in the window Jazyky) and the
         copyright switch of the footer above the texts.
 -->
 
@@ -23,35 +22,10 @@
     </div>
   }
 
-  @if (isTabOpened('jobs')) {
-    <div class="ew-titles-wrap" [style.display]="activeTab === 'jobs' ? null : 'none'">
-      <app-jobs-editor [hostLanguages]="languages" [focusLang]="focusLang" (dirtyChange)="setTabDirty('jobs', $event)"></app-jobs-editor>
-    </div>
-  }
-
-  @if (isTabOpened('references')) {
-    <div class="ew-titles-wrap" [style.display]="activeTab === 'references' ? null : 'none'">
-      <app-references-editor [hostLanguages]="languages" [focusLang]="focusLang" (dirtyChange)="setTabDirty('references', $event)"></app-references-editor>
-    </div>
-  }
-
-  @if (isTabOpened('knowledge_base')) {
-    <div class="ew-titles-wrap" [style.display]="activeTab === 'knowledge_base' ? null : 'none'">
-      <app-knowledge-base-editor [hostLanguages]="languages" [focusLang]="focusLang" (dirtyChange)="setTabDirty('knowledge_base', $event)"></app-knowledge-base-editor>
-    </div>
-  }
-
   <!-- Images / videos of the public pages - every change is saved at once (no unsaved state). -->
   @if (isTabOpened('media')) {
     <div class="ew-titles-wrap" [style.display]="activeTab === 'media' ? null : 'none'">
       <app-media-slots-editor module="web" labelSection="edit-website" />
-    </div>
-  }
-
-  <!-- Parts of other applications at the end of the pages (e.g. the reservation form) - saved at once. -->
-  @if (isTabOpened('embeds')) {
-    <div class="ew-titles-wrap" [style.display]="activeTab === 'embeds' ? null : 'none'">
-      <app-embed-placements-editor module="web" />
     </div>
   }
 </app-translation-editor-view>

@@ -17,10 +17,7 @@
 
 namespace Tests\Integration;
 
-use App\Models\Core\CoreLog;
 use App\Apps\Web\Models\WebLog;
-use App\Apps\Web\Models\WebSiteSetting;
-use App\Apps\Web\Support\RawRequestEmailTemplate;
 use App\Apps\Web\WebApp;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
@@ -30,6 +27,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Tests\Support\Apps\SecondTestApp;
+use Tests\Support\Apps\SecondTestLog;
 use Tests\TestCase;
 
 /**
@@ -90,33 +88,6 @@ class TranslationTest extends TestCase
     private function file(string $relative): string
     {
         return $this->storage . '/app/public/translations/' . $relative;
-    }
-
-    /**
-     * @description Fills every text of the confirmation e-mail of an inquiry in a language (the built-in texts) - a language is switched on
-     *   only with them.
-     * @param string $lang Language code.
-     * @return void
-     */
-    private function completeEmails(string $lang): void
-    {
-        $templates = [
-            [WebSiteSetting::class, RawRequestEmailTemplate::class, ['is_web_active' => true]],
-        ];
-        foreach ($templates as [$model, $template, $attributes]) {
-            $settings = $model::query()->first() ?? new $model($attributes);
-            $labels = $settings->{$template::PREFIX . '_labels_i18n'} ?? [];
-            foreach ($template::DEFAULTS as $key => $text) {
-                if (in_array($key, $template::FLAT, true)) {
-                    $column = $template::PREFIX . "_{$key}_i18n";
-                    $settings->{$column} = array_merge($settings->{$column} ?? [], [$lang => $text]);
-                } else {
-                    $labels[$lang][$key] = $text;
-                }
-            }
-            $settings->{$template::PREFIX . '_labels_i18n'} = $labels;
-            $settings->save();
-        }
     }
 
     /**
@@ -363,16 +334,15 @@ class TranslationTest extends TestCase
 
     /**
      * @description A language other than Czech is switched on only complete: what it lacks per part
-     *   (texts, page titles, content of the applications - also the texts of the confirmation
-     *   e-mails of the inquiries) is listed for the window "Jazyky"; a
+     *   (texts, page titles, content of the applications - the FAQ of the web) is listed for the window "Jazyky"; a
      *   switch-on of an incomplete language is refused (422 with the parts, nothing saved), of a
      *   complete one saved; switching off and keeping an active language as it is are free.
      * @input cz {a, b}; languages web cz, en (off), de (on, incomplete - an update added a text);
-     *   en with a only; GET completeness; switch en on; fill en texts; switch en on; fill the en
-     *   e-mails; switch en on; de stays on, en off
-     * @output completeness en {texts: 1, inquiry_email: 12}, de {texts: 2};
+     *   en with a only; a FAQ category with Czech only; GET completeness; switch en on; fill en
+     *   texts; switch en on; fill the en category; switch en on; de stays on, en off
+     * @output completeness en {texts: 1, faq: 1}, de {texts: 2, faq: 1};
      *   422 errors.incomplete {en: {texts: 1, …}}, en still off; with the texts only 422
-     *   {inquiry_email}; then 204, en on; de kept on (not a switch-on); 204
+     *   {faq}; then 204, en on; de kept on (not a switch-on); 204
      *   switching en off
      */
     public function test_a_language_is_switched_on_only_complete(): void
@@ -387,6 +357,7 @@ class TranslationTest extends TestCase
             ['code' => 'de', 'name' => 'Deutsch', 'module' => 'web', 'active' => true],
         ]);
         \App\Models\Legal\PageTitle::query()->where('area', 'web')->delete();
+        $faq = \App\Apps\Web\Models\WebFaqCategory::create(['name_i18n' => ['cz' => 'Obecné'], 'sort_order' => 1]);
         $list = fn (bool $en) => ['languages' => json_encode([
             ['code' => 'cz', 'name' => 'Čeština', 'active' => true],
             ['code' => 'en', 'name' => 'English', 'active' => $en],
@@ -396,7 +367,7 @@ class TranslationTest extends TestCase
 
         $completeness = $this->getJson('/api/languages/web/completeness')->assertOk()->json('data');
         $this->assertSame(1, $completeness['en']['texts']);
-        $this->assertSame(count(RawRequestEmailTemplate::DEFAULTS), $completeness['en']['inquiry_email']);
+        $this->assertSame([1, 1], [$completeness['en']['faq'], $completeness['de']['faq']]);
         $this->assertSame(2, $completeness['de']['texts']);
         $this->assertArrayNotHasKey('cz', $completeness);
 
@@ -405,8 +376,8 @@ class TranslationTest extends TestCase
 
         File::put($this->file('web/en.json'), json_encode(['a' => 'A en', 'b' => 'B en']));
         $this->postJson('/api/languages/web', $list(true))->assertStatus(422)
-            ->assertJsonPath('errors.incomplete.en', ['inquiry_email' => 12]);
-        $this->completeEmails('en');
+            ->assertJsonPath('errors.incomplete.en', ['faq' => 1]);
+        $faq->update(['name_i18n' => ['cz' => 'Obecné', 'en' => 'General']]);
         $this->postJson('/api/languages/web', $list(true))->assertNoContent();
         $this->assertTrue($active('en'));
         $this->assertTrue($active('de'));
@@ -538,7 +509,6 @@ class TranslationTest extends TestCase
     public function test_save_languages(): void
     {
         $this->signIn($this->userWith(self::EDITOR));
-        $this->completeEmails('en');
         $catalog = [['code' => 'cz', 'name' => 'Čeština', 'isBuiltIn' => true, 'icon_path' => 'translation_images/core/cz.png'], ['code' => 'en', 'name' => 'English', 'isBuiltIn' => false, 'icon_path' => null], ['code' => 'de', 'name' => 'Deutsch', 'isBuiltIn' => false, 'icon_path' => null]];
         $this->catalog($catalog, ['web' => [['code' => 'cz', 'active' => true]], 'second' => [['code' => 'en', 'active' => true]]]);
 
@@ -549,7 +519,7 @@ class TranslationTest extends TestCase
         $this->assertSame([['code' => 'cz', 'active' => true], ['code' => 'en', 'active' => true], ['code' => 'de', 'active' => false]], $stored['modules']['second']);
         $this->assertSame([['code' => 'cz', 'active' => true]], $stored['modules']['web']);
         $this->assertSame($catalog, $stored['languages']);
-        $this->assertTrue(CoreLog::where('module', 'Languages:second')->exists());
+        $this->assertTrue(SecondTestLog::where('module', 'Languages:second')->exists());
 
         $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'en'], ['code' => 'sk']])])
             ->assertStatus(422)->assertJsonPath('errors.unknown', ['sk']);
@@ -630,7 +600,7 @@ class TranslationTest extends TestCase
             ->assertJson(['message' => 'You do not have permission to edit the translations of this module.']);
         $this->postJson('/api/save_translations/web', ['lang' => 'cz', 'data' => ['a' => 1]])->assertOk();
         $this->assertSame('Denied change of the second translations (missing ' . SecondTestApp::TEXTS_PERMISSION . ').',
-            CoreLog::where('event_type', 'update_denied')->value('description'));
+            SecondTestLog::where('event_type', 'update_denied')->value('description'));
 
         $this->signIn($this->userWith([SecondTestApp::TEXTS_PERMISSION]));
         $this->postJson('/api/languages/web', ['languages' => json_encode([['code' => 'cz', 'name' => 'Čeština']])])->assertStatus(403);
@@ -646,7 +616,7 @@ class TranslationTest extends TestCase
 
     /**
      * @description Every change is written into the audit log of its module: the second
-     *   application's translations / languages into its log (the core log, not the web log), the web
+     *   application's translations / languages into its log (not the web log), the web
      *   ones into the web log.
      * @input POST second cz translations; POST second languages; POST web cz translations.
      * @output 2 rows of its log ("Translation:second", "Languages:second"), 1 web log row
@@ -660,20 +630,20 @@ class TranslationTest extends TestCase
         $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'cz', 'name' => 'Čeština']])])->assertNoContent();
         $this->postJson('/api/save_translations/web', ['lang' => 'cz', 'data' => ['home' => ['title' => 'Domů']]])->assertOk();
 
-        $this->assertSame(['Translation:second', 'Languages:second'], CoreLog::orderBy('id')->pluck('module')->all());
+        $this->assertSame(['Translation:second', 'Languages:second'], SecondTestLog::orderBy('id')->pluck('module')->all());
         $this->assertSame(['Translation:web'], WebLog::pluck('module')->all());
     }
 
     /**
      * @description A module that stops offering a language removes its own content in it: the web
-     *   content (FAQ), the inquiry e-mail texts of the web, the page titles of the module (not of
+     *   content (FAQ), the page titles of the module (not of
      *   another module). The content of the central languages - the company profile texts -
      *   stays while the language is in the catalog (deleted
      *   only with it, CoreLanguageTest). Leaving a language out of the saved list does the same.
-     * @input catalog cz, de, fr; web cz + de + fr, second cz + de; FAQ category, web settings,
+     * @input catalog cz, de, fr; web cz + de + fr, second cz + de; FAQ category,
      *   page titles web + second, site settings - all with cz + de (+ fr); DELETE web/de;
      *   DELETE second/de; save of the web list without fr.
-     * @output after web/de: no de in the web content, e-mail, web title; second title and
+     * @output after web/de: no de in the web content, web title; second title and
      *   site texts keep de; after second/de: second title without de; after the list save: no fr
      *   in the web content / title; site texts keep de and fr; cz untouched.
      */
@@ -689,7 +659,6 @@ class TranslationTest extends TestCase
         ]);
         $texts = ['cz' => 'CZ', 'de' => 'DE', 'fr' => 'FR'];
         $faq = \App\Apps\Web\Models\WebFaqCategory::forceCreate(['name_i18n' => $texts, 'sort_order' => 1]);
-        $web = \App\Apps\Web\Models\WebSiteSetting::forceCreate(['raw_request_email_title_i18n' => $texts, 'raw_request_email_labels_i18n' => ['cz' => ['a' => 'A'], 'de' => ['a' => 'B']]]);
         $title = fn (string $area, string $key) => tap(new \App\Models\Legal\PageTitle())->forceFill(['area' => $area, 'page_key' => $key, 'route_path' => '/', 'sort_order' => 1, 'title_i18n' => $texts])->save();
         $title('web', 'home');
         $title('second', 'cart');
@@ -698,8 +667,6 @@ class TranslationTest extends TestCase
 
         $this->deleteJson('/api/languages/web/de')->assertNoContent();
         $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $faq->fresh()->name_i18n);
-        $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $web->fresh()->raw_request_email_title_i18n);
-        $this->assertSame(['cz' => ['a' => 'A']], $web->fresh()->raw_request_email_labels_i18n);
         $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $pageTitle('web'));
         $this->assertSame($texts, $pageTitle('second'));
         $this->assertSame($texts, $site->fresh()->brand_tagline_i18n);

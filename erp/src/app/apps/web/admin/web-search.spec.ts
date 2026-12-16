@@ -25,7 +25,7 @@ describe('WebSearch (admin search)', () => {
 
   /**
    * @description Every page has its label in both languages; its name (as people write it) opens it first.
-   * @input the pages in cz / en; queries logy webu, texty webu, uchazeči, poptávky / web logs, website texts, job applicants, inquiries
+   * @input the pages in cz / en; queries logy webu, texty webu / web logs, website texts
    * @output labels are not keys; the expected page first
    */
   it('finds its pages by their names', () => {
@@ -33,7 +33,7 @@ describe('WebSearch (admin search)', () => {
     const en = pagesIn(adminEn, appEn);
     expect(cz.length).toBeGreaterThan(0);
     for (const page of [...cz, ...en]) expect(page.title).withContext(page.url).not.toMatch(/^nav_/);
-    for (const [query, url] of Object.entries<string>({'logy webu': '/admin/web/logs', 'texty webu': '/admin/web/edit-website', 'uchazeči': '/admin/web/job-applications', 'poptávky': '/admin/web/user-request'})) expect(searchPages(query, cz)[0]?.url).withContext(query).toBe(url);
-    for (const [query, url] of Object.entries<string>({'web logs': '/admin/web/logs', 'website texts': '/admin/web/edit-website', 'job applicants': '/admin/web/job-applications', 'inquiries': '/admin/web/user-request'})) expect(searchPages(query, en)[0]?.url).withContext(query).toBe(url);
+    for (const [query, url] of Object.entries<string>({'logy webu': '/admin/web/logs', 'texty webu': '/admin/web/edit-website'})) expect(searchPages(query, cz)[0]?.url).withContext(query).toBe(url);
+    for (const [query, url] of Object.entries<string>({'web logs': '/admin/web/logs', 'website texts': '/admin/web/edit-website'})) expect(searchPages(query, en)[0]?.url).withContext(query).toBe(url);
   });
 });

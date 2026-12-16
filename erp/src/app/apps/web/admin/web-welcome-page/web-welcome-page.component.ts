@@ -7,8 +7,8 @@
  * @description Welcome / landing page of the "Web" module - seen by a user with the
  * `web-welcome-page-view` permission after switching to the Web module in the header. Unlike
  * `core/welcome-page` (personal profile, role, e-mail) it holds NO data of the logged-in user -
- * it is an informational landing page describing the Web module (editing the public web,
- * forms / inquiries, business processes) with quick links to its pages. Every card is gated by
+ * it is an informational landing page describing the Web module (the texts of the public
+ * web, the log) with quick links to its pages. Every card is gated by
  * the same permission key as the matching item of the left menu of `AdminLayoutComponent`, so
  * the user sees only links to pages they can open.
  * @dependencies
@@ -55,8 +55,6 @@ export class WebWelcomePageComponent {
    */
   readonly quickLinks: QuickLinkCard[] = [
     { icon: 'edit-website', titleKey: 'card_edit_website_title', descKey: 'card_edit_website_desc', route: '/admin/web/edit-website', permission: 'web-edit-website-view' },
-    { icon: 'user-request', titleKey: 'card_user_request_title', descKey: 'card_user_request_desc', route: '/admin/web/user-request', permission: 'web-user-requests-view' },
-    { icon: 'job-applications', titleKey: 'card_job_applications_title', descKey: 'card_job_applications_desc', route: '/admin/web/job-applications', permission: 'web-job-applications-view' },
     { icon: 'logs', titleKey: 'card_logs_title', descKey: 'card_logs_desc', route: '/admin/web/logs', permission: 'web-view-web-logs' },
   ];
 

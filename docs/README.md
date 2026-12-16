@@ -71,8 +71,8 @@ s ní.
 
 | Dokument | Obsah |
 |---|---|
-| [apps/web/README.md](apps/web/README.md) | **Web** – veřejný web, poptávky, žádosti o práci, texty a média |
-| [apps/web/content.md](apps/web/content.md) | obsah veřejného webu – FAQ a volné pozice v administraci |
+| [apps/web/README.md](apps/web/README.md) | **Web** – veřejný web, jeho texty, FAQ a média |
+| [apps/web/content.md](apps/web/content.md) | obsah veřejného webu – FAQ v administraci |
 | [apps/web/design.md](apps/web/design.md) | design veřejného webu – rozměry, barvy, typografie, komponenty, pohyb, přístupnost |
 
 ## Ostatní

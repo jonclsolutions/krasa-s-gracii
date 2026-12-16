@@ -67,23 +67,20 @@ export class PublicFooterComponent extends BasePublicComponent {
     {
       titleKey: 'group_offer',
       links: [
-        { route: '/services',   key: 'navigation.services' },
-        { route: '/references', key: 'navigation.references_full' },
+        { route: '/services', key: 'navigation.services' },
       ],
     },
     {
       titleKey: 'group_company',
       links: [
         { route: '/about-us', key: 'navigation.about-us' },
-        { route: '/jobs',     key: 'navigation.jobs' },
         { route: '/contact',  key: 'navigation.contact' },
       ],
     },
     {
       titleKey: 'group_support',
       links: [
-        { route: '/faq',            key: 'navigation.faq_full' },
-        { route: '/knowledge-base', key: 'knowledge-base.knowledge-base_footer' },
+        { route: '/faq', key: 'navigation.faq_full' },
       ],
     },
   ];

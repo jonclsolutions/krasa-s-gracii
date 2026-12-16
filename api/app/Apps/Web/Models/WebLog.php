@@ -5,8 +5,8 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Audit log of the web application (web_logs): inquiries, leads, orders, job applications,
- *   texts and content of the website.
+ * @description Audit log of the web application (web_logs): the texts, the FAQ, the media and the
+ *   settings of the website.
  * @dependencies AuditLog (columns, casts, author).
  */
 

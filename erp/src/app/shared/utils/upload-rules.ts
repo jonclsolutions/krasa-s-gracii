@@ -10,8 +10,8 @@
  * @note The checks in the browser are only a convenience - the API validates every upload again.
  */
 
-/** @description Upload profiles of the API (keys of `GET upload-rules`). */
-export type UploadProfile = 'raw_request_commission' | 'job_application';
+/** @description Upload profile of an application (a key of `GET upload-rules`, AppManifest::uploadProfiles()). */
+export type UploadProfile = string;
 
 /** @description Rules of one upload profile. */
 export interface UploadRule {

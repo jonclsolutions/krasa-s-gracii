@@ -18,7 +18,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StickyBarDirective } from '../../../../../../shared/directives/sticky-bar.directive';
 import { I18nContentEditorBase } from '../i18n-content-editor.base';
-import { CheckedText, FaqCategoryDraft, FaqItemDraft } from '../content-editor.model';
+import { FaqCategoryDraft, FaqItemDraft, I18nText } from '../content-editor.model';
 import { RowButtonBuilderComponent } from '../../../../../../admin/components/builders/row-button-builder/row-button-builder.component';
 
 @Component({
@@ -56,10 +56,10 @@ export class FaqEditorComponent extends I18nContentEditorBase<FaqCategoryDraft> 
     }));
   }
 
-  protected checkedTexts(): CheckedText[] {
+  protected checkedTexts(): I18nText[] {
     return this.entries.flatMap(category => [
-      { text: category.name_i18n },
-      ...category.items.flatMap(item => [{ text: item.question_i18n }, { text: item.answer_i18n }]),
+      category.name_i18n,
+      ...category.items.flatMap(item => [item.question_i18n, item.answer_i18n]),
     ]);
   }
 

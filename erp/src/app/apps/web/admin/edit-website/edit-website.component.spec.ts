@@ -9,8 +9,8 @@
  *   the configuration through the real editor behaviour: languages and translations of the
  *   'web' module, missing keys against the Czech reference, editing and saving, the
  *   'web-edit-website-update' permission, adding / deleting / toggling languages, JSON upload, the
- *   "Page titles" tab (PageTitlesEditorComponent of the web pages) and the FAQ / Jobs tabs
- *   (FaqEditorComponent, JobsEditorComponent - created on the first open, kept when hidden).
+ *   "Page titles" tab (PageTitlesEditorComponent of the web pages) and the FAQ tab
+ *   (FaqEditorComponent - created on the first open, kept when hidden).
  * @dependencies
  * - src/testing/admin-test-helpers.ts (DataHandler spy, permission stub, alert spy, i18n stub),
  *   ResourceCacheService (real)
@@ -21,15 +21,11 @@ import { of, throwError } from 'rxjs';
 
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { EmbedPlacementsEditorComponent } from '../../../../admin/components/embed-placements/embed-placements-editor.component';
 import { MediaSlotsEditorComponent } from '../../../../admin/components/media-slots/media-slots-editor.component';
 import { PageTitlesEditorComponent } from '../../../../admin/components/page-titles-editor/page-titles-editor.component';
 import { EditWebsiteComponent } from './edit-website.component';
 import { TranslationLanguagesComponent } from '../../../../admin/components/translation-editor/translation-languages/translation-languages.component';
 import { FaqEditorComponent } from './content-editors/faq-editor/faq-editor.component';
-import { JobsEditorComponent } from './content-editors/jobs-editor/jobs-editor.component';
-import { ReferencesEditorComponent } from './content-editors/references-editor/references-editor.component';
-import { KnowledgeBaseEditorComponent } from './content-editors/knowledge-base-editor/knowledge-base-editor.component';
 import { AdminTestContext, createAdminTestContext } from '../../../../../testing/admin-test-helpers';
 import { switchCorePage, useAllCorePages } from '../../../../../testing/core-pages';
 
@@ -54,7 +50,6 @@ describe('EditWebsiteComponent', () => {
       if (url === 'languages') return of([...JSON.parse(JSON.stringify(languages)), { code: 'sk', name: 'Slovenčina', active: false }]);
       if (url === 'translations/web/cz') return of(JSON.parse(JSON.stringify(cz)));
       if (url === 'translations/web/en') return of(JSON.parse(JSON.stringify(en)));
-      if (url === 'embeds/web') return of({ can_update: true, pages: [{ key: 'home', label_i18n: { cz: 'Úvod' } }], items: [], placements: [] });
       if (url === 'media/web') return of({ can_update: true, slots: [
         { key: 'home.hero', type: 'image', page: 'home', width: 1600, height: 971, max_kb: 10240, default: 'assets/images/home/hero.webp', media: null },
         { key: 'services.main', type: 'image', page: 'services', width: 1600, height: 700, max_kb: 10240, default: 'assets/images/services/main.svg', media: null },
@@ -773,7 +768,7 @@ describe('EditWebsiteComponent', () => {
     flush();
     const el: HTMLElement = fixture.nativeElement;
     const tabs = () => el.querySelectorAll('.ew-page-tabs .rbb-btn') as NodeListOf<HTMLButtonElement>;
-    expect(tabs().length).toBe(8);
+    expect(tabs().length).toBe(4);
     expect(el.querySelector('app-page-titles-editor')).toBeNull();
 
     tabs()[1].click();
@@ -798,23 +793,19 @@ describe('EditWebsiteComponent', () => {
   }));
 
   /**
-   * @description The FAQ, Jobs and References tabs create their editor on the first open, keep
-   *   it (hidden) when another tab is shown and show a dot for unsaved changes.
-   * @input  click FAQ, Jobs, FAQ again; jobs editor reports unsaved changes; click References,
-   *   its editor reports unsaved changes.
-   * @output faq editor created once (with the languages of the page) and shown / hidden; jobs
-   *   editor created; dot on the Jobs tab; references editor created with the languages of the
-   *   page, dot on its tab; knowledge base editor created with the languages of the page, dot on
-   *   its tab.
+   * @description The FAQ tab creates its editor on the first open, keeps it (hidden) when another
+   *   tab is shown and shows a dot for unsaved changes.
+   * @input  click FAQ; its editor reports unsaved changes; click the texts, FAQ again.
+   * @output faq editor created once (with the languages of the page) and shown / hidden; dot on its
+   *   tab only.
    */
-  it('manages the FAQ, the jobs, the references and the knowledge base in tabs', fakeAsync(() => {
-    answer({ 'web/faq': of([]), 'web/jobs': of([]), 'web/references': of([]), 'web/knowledge-base': of([]) });
+  it('manages the FAQ in its tab', fakeAsync(() => {
+    answer({ 'web/faq': of([]) });
     fixture.detectChanges();
     flush();
     const el: HTMLElement = fixture.nativeElement;
     const tabs = () => el.querySelectorAll('.ew-page-tabs .rbb-btn') as NodeListOf<HTMLButtonElement>;
     expect(el.querySelector('app-faq-editor')).toBeNull();
-    expect(el.querySelector('app-jobs-editor')).toBeNull();
 
     tabs()[2].click();
     fixture.detectChanges();
@@ -822,86 +813,41 @@ describe('EditWebsiteComponent', () => {
     expect(component.activeTab).toBe('faq');
     expect(faq.languages.map(l => l.code)).toEqual(['cz', 'en']);
     expect((el.querySelector('.ew-root') as HTMLElement).style.display).toBe('none');
-
-    tabs()[3].click();
+    faq.dirtyChange.emit(true);
     fixture.detectChanges();
-    const jobs = fixture.debugElement.query(By.directive(JobsEditorComponent)).componentInstance as JobsEditorComponent;
-    jobs.dirtyChange.emit(true);
-    fixture.detectChanges();
-    expect(tabs()[3].querySelector('.rbb-dot')).not.toBeNull();
-    expect(tabs()[2].querySelector('.rbb-dot')).toBeNull();
+    expect(tabs()[2].querySelector('.rbb-dot')).not.toBeNull();
+    expect(tabs()[3].querySelector('.rbb-dot')).toBeNull();
 
+    tabs()[0].click();
+    fixture.detectChanges();
+    expect((fixture.debugElement.query(By.directive(FaqEditorComponent)).nativeElement.parentElement as HTMLElement).style.display).toBe('none');
     tabs()[2].click();
     fixture.detectChanges();
     expect(fixture.debugElement.query(By.directive(FaqEditorComponent)).componentInstance).toBe(faq);
-    expect((fixture.debugElement.query(By.directive(JobsEditorComponent)).nativeElement.parentElement as HTMLElement).style.display).toBe('none');
-
-    expect(el.querySelector('app-references-editor')).toBeNull();
-    tabs()[4].click();
-    fixture.detectChanges();
-    const references = fixture.debugElement.query(By.directive(ReferencesEditorComponent)).componentInstance as ReferencesEditorComponent;
-    expect(component.activeTab).toBe('references');
-    expect(references.languages.map(l => l.code)).toEqual(['cz', 'en']);
-    references.dirtyChange.emit(true);
-    fixture.detectChanges();
-    expect(tabs()[4].querySelector('.rbb-dot')).not.toBeNull();
-
-    expect(el.querySelector('app-knowledge-base-editor')).toBeNull();
-    tabs()[5].click();
-    fixture.detectChanges();
-    const kb = fixture.debugElement.query(By.directive(KnowledgeBaseEditorComponent)).componentInstance as KnowledgeBaseEditorComponent;
-    expect(component.activeTab).toBe('knowledge_base');
-    expect(kb.languages.map(l => l.code)).toEqual(['cz', 'en']);
-    kb.dirtyChange.emit(true);
-    fixture.detectChanges();
-    expect(tabs()[5].querySelector('.rbb-dot')).not.toBeNull();
     discardPeriodicTasks();
   }));
 
   /**
-   * @description The tab "Media" (before the last) opens the media of the public pages of the
+   * @description The last tab "Media" opens the media of the public pages of the
    *   'web' module (MediaSlotsEditorComponent) only on its first open; the slots are grouped by page.
-   * @input render; click the tab before the last.
+   * @input render; click the last tab.
    * @output no editor at first; then module 'web', labelSection 'edit-website', get('media/web'),
    *   2 groups (home, services) with one card each; the texts hidden.
    */
-  it('opens the media of the public pages in the tab before the last', fakeAsync(() => {
+  it('opens the media of the public pages in the last tab', fakeAsync(() => {
     fixture.detectChanges();
     flush();
     const el: HTMLElement = fixture.nativeElement;
     const tabs = () => el.querySelectorAll('.ew-page-tabs .rbb-btn') as NodeListOf<HTMLButtonElement>;
     expect(el.querySelector('app-media-slots-editor')).toBeNull();
 
-    tabs()[tabs().length - 2].click();
+    tabs()[tabs().length - 1].click();
     fixture.detectChanges();
     const editor = fixture.debugElement.query(By.css('app-media-slots-editor')).componentInstance as MediaSlotsEditorComponent;
     expect([editor.module, editor.labelSection]).toEqual(['web', 'edit-website']);
     expect((ctx.dataHandler as any).get).toHaveBeenCalledWith('media/web');
     expect(el.querySelectorAll('.ms-editor-group').length).toBe(2);
     expect(el.querySelectorAll('app-media-slot-card').length).toBe(2);
-    expect((el.querySelector('.ew-root') as HTMLElement).style.display).toBe('none');
-    discardPeriodicTasks();
-  }));
-
-  /**
-   * @description The last tab "Vložené prvky" opens the parts of other applications at the end of
-   *   the pages of the website (EmbedPlacementsEditorComponent, module 'web') on its first open.
-   * @input render; click the last tab.
-   * @output no editor at first; then module 'web', get('embeds/web'), the pages of the answer; the texts hidden.
-   */
-  it('opens the embedded parts of the pages in the last tab', fakeAsync(() => {
-    fixture.detectChanges();
-    flush();
-    const el: HTMLElement = fixture.nativeElement;
-    const tabs = () => el.querySelectorAll('.ew-page-tabs .rbb-btn') as NodeListOf<HTMLButtonElement>;
-    expect(el.querySelector('app-embed-placements-editor')).toBeNull();
-
-    tabs()[tabs().length - 1].click();
-    fixture.detectChanges();
-    const editor = fixture.debugElement.query(By.css('app-embed-placements-editor')).componentInstance as EmbedPlacementsEditorComponent;
-    expect(editor.module).toBe('web');
-    expect((ctx.dataHandler as any).get).toHaveBeenCalledWith('embeds/web');
-    expect(el.querySelectorAll('.ep-page').length).toBe(1);
     expect((el.querySelector('.ew-root') as HTMLElement).style.display).toBe('none');
     discardPeriodicTasks();
   }));

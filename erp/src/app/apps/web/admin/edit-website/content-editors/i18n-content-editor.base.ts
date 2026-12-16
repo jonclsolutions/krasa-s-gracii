@@ -4,7 +4,7 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Shared logic of the content editors of the public website (FAQ, Jobs, References): the
+ * @description Shared logic of the content editors of the public website (FAQ): the
  *   languages of the web module, the whole content loaded and saved at once (GET / PUT of the
  *   endpoint), unsaved changes (dot on the tab, save / discard), reordering and removing list
  *   entries and the missing translations - counted per language (badge on the language tab) and
@@ -17,8 +17,7 @@
  *   says how the API rows become drafts (fromApi), how drafts are sent (toPayload) and which texts
  *   are checked (checkedTexts).
  * @note A text missing in a language shows 'Cannot load text' on the public website - that is
- *   what the warnings are for. An optional field (heading, type, place) is missing only when it is
- *   filled in another language (empty everywhere = not shown at all).
+ *   what the warnings are for.
  * @dependencies
  * - DataHandler (GET / PUT, languages), ResourceCacheService (languages, 10 minutes),
  *   PermissionService (web-edit-website-update), AdminLocalizationService (section
@@ -37,7 +36,7 @@ import { PermissionService } from '../../../../../core/auth/services/permission.
 import { AdminLocalizationService } from '../../../../../core/services/admin-localization.service';
 import { AlertDialogService } from '../../../../../core/services/alert-dialog.service';
 import { AdminNotificationsService } from '../../../../../core/services/admin-notifications.service';
-import { CheckedText, ContentLang, I18nText } from './content-editor.model';
+import { ContentLang, I18nText } from './content-editor.model';
 import { RowButton, RowButtonItems, languageRowButtons } from '../../../../../admin/components/builders/row-button-builder/row-button';
 import type { FocusLangRequest } from '../../../../../admin/components/translation-editor/focus-lang';
 
@@ -91,10 +90,10 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
 
   /** API endpoint of the content (GET + PUT). */
   protected abstract readonly endpoint: string;
-  /** Key of the list in the PUT payload ('categories', 'jobs'). */
+  /** Key of the list in the PUT payload (e.g. 'categories'). */
   protected abstract readonly payloadKey: string;
 
-  /** Entries of the editor (categories / positions). */
+  /** Entries of the editor (e.g. categories). */
   entries: T[] = [];
   /** Language edited now. */
   lang = 'cz';
@@ -139,7 +138,7 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
   protected abstract toPayload(entries: T[]): unknown[];
 
   /** @description Texts checked for missing translations. */
-  protected abstract checkedTexts(): CheckedText[];
+  protected abstract checkedTexts(): I18nText[];
 
   /** @description Texts of the editors (section `web-content-editor` + shared). */
   get strings(): any {
@@ -319,12 +318,11 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
   }
 
   /**
-   * @description Whether a text is missing in the edited language (see CheckedText).
+   * @description Whether a text is missing in the edited language.
    * @param text Text per language.
-   * @param optional An optional field.
    */
-  isMissing(text: I18nText, optional = false): boolean {
-    return this.isMissingIn(text, this.lang, optional);
+  isMissing(text: I18nText): boolean {
+    return this.isMissingIn(text, this.lang);
   }
 
   /**
@@ -332,7 +330,7 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
    * @param code Language code.
    */
   missingCount(code: string): number {
-    return this.checkedTexts().filter(c => this.isMissingIn(c.text, code, !!c.optional)).length;
+    return this.checkedTexts().filter(text => this.isMissingIn(text, code)).length;
   }
 
   /** "In English 3 texts are missing - ..." warning of the edited language ('' = none missing). */
@@ -355,10 +353,9 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
     return (this.langInactive ? this.strings?.missing_field_inactive : this.strings?.missing_field) ?? '';
   }
 
-  private isMissingIn(text: I18nText, code: string, optional: boolean): boolean {
-    const filled = (value: string | undefined) => typeof value === 'string' && value.trim() !== '';
-    if (filled(text?.[code])) return false;
-    return !optional || Object.values(text ?? {}).some(filled);
+  /** @description Whether the text of the language is empty. */
+  private isMissingIn(text: I18nText, code: string): boolean {
+    return !text[code]?.trim();
   }
 
   /**
@@ -390,21 +387,9 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
     this.changed();
   }
 
-  /**
-   * @description Validation of the subclass before saving ('' = fine, otherwise the message).
-   */
-  protected validate(): string {
-    return '';
-  }
-
   /** @description Saves the whole content; the API returns the fresh state. */
   save(): void {
     if (!this.canUpdate || this.saving || !this.isDirty) return;
-    const problem = this.validate();
-    if (problem) {
-      this.alertDialog.open(this.strings.invalid_title, problem, 'warning');
-      return;
-    }
 
     this.saving = true;
     this.cd.markForCheck();
@@ -431,10 +416,6 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
 
   /** @description Rows of the last snapshot (same shape as the API rows). */
   private snapshotRows(): any[] {
-    try {
-      return JSON.parse(this.snapshot || '[]');
-    } catch {
-      return [];
-    }
+    return JSON.parse(this.snapshot || '[]');
   }
 }

@@ -37,7 +37,7 @@ manuál …) a do něj zapojené **aplikace**, které jde přidat i odebrat, ani
 
 | Aplikace | Co dělá |
 |---|---|
-| [Web](docs/apps/web/README.md) | veřejný web, poptávky, žádosti o práci, texty a obsah webu |
+| [Web](docs/apps/web/README.md) | veřejný web, jeho texty, FAQ a média |
 
 Jak core a aplikace spolupracují: [docs/architecture.md](docs/architecture.md).
 

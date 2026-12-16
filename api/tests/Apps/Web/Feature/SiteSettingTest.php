@@ -7,8 +7,8 @@
  * @author JS
  * @created 2026
  * @description Feature tests of the web settings (WebSiteSettingController, WebPublicController):
- *   maintenance mode with password confirmation, the commission request e-mail template and
- *   the public web status.
+ *   maintenance mode with password confirmation, the options of the
+ *   footer and the public web status.
  * @dependencies
  * - Tests\TestCase, Tests\Apps\Web\Support\WebFixtures.
  */
@@ -18,25 +18,24 @@ namespace Tests\Apps\Web\Feature;
 use App\Models\User;
 use App\Apps\Web\Models\WebLog;
 use App\Apps\Web\Models\WebSiteSetting;
-use App\Apps\Web\Support\RawRequestEmailTemplate;
 use Illuminate\Support\Facades\Cache;
 use Tests\Apps\Web\Support\WebFixtures;
 use Tests\TestCase;
 
 /**
- * @description /api/web/settings, /api/web/settings/raw-request-email-template, /api/web/public/status.
+ * @description /api/web/settings, /api/web/settings/footer, /api/web/public/status.
  */
 class SiteSettingTest extends TestCase
 {
     use WebFixtures;
 
     /**
-     * @description Signs in an account that may switch the maintenance mode and edit the template.
+     * @description Signs in an account that may switch the maintenance mode.
      * @return User
      */
     private function admin(): User
     {
-        return $this->signIn($this->userWith(['web-set-maintenance-mode', 'web-user-requests-update']));
+        return $this->signIn($this->userWith(['web-set-maintenance-mode']));
     }
 
     /**
@@ -117,44 +116,6 @@ class SiteSettingTest extends TestCase
     }
 
     /**
-     * @description The e-mail template: shown (settings created when missing) with the texts
-     *   missing per active web language, saved only with every Czech text (the default language)
-     *   and logged.
-     * @input GET template (empty table); PUT subject + labels i18n without the other Czech texts;
-     *   PUT with the complete Czech texts + English subject / greeting; PUT title 'x'.
-     * @output 200 with null fields and missing cz (every key); 422 errors.missing (title …),
-     *   nothing stored; 200 {success, data} with the arrays; web log 'update'; 422.
-     */
-    public function test_raw_request_email_template(): void
-    {
-        $this->admin();
-        $all = array_keys(RawRequestEmailTemplate::DEFAULTS);
-
-        $this->getJson('/api/web/settings/raw-request-email-template')
-            ->assertOk()->assertJson(['data' => ['raw_request_email_subject_i18n' => null, 'raw_request_email_labels_i18n' => null]])
-            ->assertJsonPath('data.missing.cz', $all);
-
-        $this->putJson('/api/web/settings/raw-request-email-template', [
-            'raw_request_email_subject_i18n' => ['cz' => 'Dekujeme', 'en' => 'Thank you'],
-            'raw_request_email_labels_i18n'  => ['en' => ['greeting' => 'Hi,']],
-        ])->assertStatus(422)->assertJsonPath('errors.missing', array_values(array_diff($all, ['subject'])));
-        $this->assertNull(WebSiteSetting::first()->raw_request_email_subject_i18n);
-
-        $czech = RawRequestEmailTemplate::DEFAULTS;
-        $this->putJson('/api/web/settings/raw-request-email-template', [
-            'raw_request_email_subject_i18n' => ['cz' => 'Dekujeme', 'en' => 'Thank you'],
-            'raw_request_email_title_i18n'   => ['cz' => $czech['title']],
-            'raw_request_email_intro_i18n'   => ['cz' => $czech['intro']],
-            'raw_request_email_outro_i18n'   => ['cz' => $czech['outro']],
-            'raw_request_email_labels_i18n'  => ['cz' => array_diff_key($czech, array_flip(RawRequestEmailTemplate::FLAT)), 'en' => ['greeting' => 'Hi,']],
-        ])->assertOk()->assertJsonPath('data.raw_request_email_subject_i18n.en', 'Thank you');
-
-        $this->assertSame('Hi,', WebSiteSetting::first()->raw_request_email_labels_i18n['en']['greeting']);
-        $this->assertWebLog('update', 'Updated confirmation email template');
-        $this->putJson('/api/web/settings/raw-request-email-template', ['raw_request_email_title_i18n' => 'x'])->assertStatus(422);
-    }
-
-    /**
      * @description The public status is open to everybody and cached; it carries the maintenance
      *   text only while the web is off (null = the page shows its translated text).
      * @input No settings row: GET /api/web/public/status; then the row switched off with a text
@@ -219,25 +180,23 @@ class SiteSettingTest extends TestCase
      * @description Web maintenance blocks the web-only public endpoints (open finding #7: the
      *   `web.active` middleware was registered but used on no route).
      * @input Settings row switched off (is_web_active false, own message), cache cleared; the
-     *   two public form POSTs; then status / legal config; then web on.
-     * @output 503 {success:false, message:<maintenance message>} for the guarded routes; status and
-     *   legal config still 200; with the web active again the form answers 422 (validation), not 503.
+     *   public FAQ; then status / legal config; then web on.
+     * @output 503 {success:false, message:<maintenance message>} for the FAQ; status and legal config
+     *   still 200; with the web active again the FAQ answers 200.
      */
     public function test_maintenance_blocks_public_web_endpoints(): void
     {
         WebSiteSetting::query()->updateOrCreate(['id' => 1], ['is_web_active' => false, 'web_maintenance_message' => 'Back soon']);
         Cache::forget('site_setting_active_web');
 
-        foreach (['raw_request_commissions', 'job_applications'] as $form) {
-            $this->postJson("/api/{$form}", [])->assertStatus(503)->assertExactJson(['message' => 'Back soon']);
-        }
+        $this->getJson('/api/public/web/faq')->assertStatus(503)->assertExactJson(['message' => 'Back soon']);
 
         $this->getJson('/api/web/public/status')->assertOk()->assertJsonPath('data.is_web_active', false);
         $this->getJson('/api/public/legal/config')->assertOk();
 
         WebSiteSetting::query()->update(['is_web_active' => true]);
         Cache::flush();
-        $this->postJson('/api/raw_request_commissions', [])->assertStatus(422);
+        $this->getJson('/api/public/web/faq')->assertOk();
     }
 
     /**
@@ -257,28 +216,5 @@ class SiteSettingTest extends TestCase
         $this->putJson('/api/web/settings', ['confirm_password' => $this->defaultPassword, 'is_web_active' => false])
             ->assertStatus(429)->assertJsonPath('error_code', 'PASSWORD_ATTEMPTS_EXCEEDED');
         $this->assertTrue(WebSiteSetting::first()->is_web_active);
-    }
-
-    /**
-     * @description The migration of 2026-11 completes the Czech texts of the stored inquiry e-mail
-     *   (the edited Czech / English texts stay); without a settings row it creates none.
-     * @input A row with the Czech + English subject only; up(); then no row and up() again.
-     * @output Nothing missing in Czech, the subject kept; no row created.
-     */
-    public function test_migration_completes_the_czech_email_texts(): void
-    {
-        $path = app_path('Apps/Web/Database/Migrations/2026_11_29_000000_web_inquiry_email_czech_complete.php');
-        WebSiteSetting::query()->delete();
-        WebSiteSetting::create(['is_web_active' => true, 'raw_request_email_subject_i18n' => ['cz' => 'Díky', 'en' => 'Thanks']]);
-
-        (require $path)->up();
-
-        $web = WebSiteSetting::sole();
-        $this->assertSame([], RawRequestEmailTemplate::missingDefaults($web));
-        $this->assertSame(['cz' => 'Díky', 'en' => 'Thanks'], $web->raw_request_email_subject_i18n);
-
-        WebSiteSetting::query()->delete();
-        (require $path)->up();
-        $this->assertSame(0, WebSiteSetting::count());
     }
 }

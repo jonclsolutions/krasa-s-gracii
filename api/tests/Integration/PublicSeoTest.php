@@ -9,15 +9,14 @@
  * @description Feature tests of the routes for search engines (PublicSeoController, routes/seo.php):
  *   the bare domain redirects to the visitor's language (Accept-Language, English for robots,
  *   no cookie), robots.txt (private pages disallowed, API allowed, sitemap address), and the
- *   sitemap - the pages of every application in every active language with hreflang + x-default, active
- *   jobs and products only, nothing of an application in maintenance.
+ *   sitemap - the pages of every application in every active language with hreflang + x-default,
+ *   nothing of an application in maintenance.
  * @dependencies Tests\TestCase; a temporary storage folder with translations/languages.json;
- *   WebJob, WebSiteSetting, SecondTestApp.
+ *   WebSiteSetting, SecondTestApp.
  */
 
 namespace Tests\Integration;
 
-use App\Apps\Web\Models\WebJob;
 use App\Apps\Web\Models\WebSiteSetting;
 use App\Apps\Web\WebApp;
 use Illuminate\Support\Facades\File;
@@ -102,17 +101,15 @@ class PublicSeoTest extends TestCase
 
     /**
      * @description Sitemap: every web page in cs and en (not the inactive de), with hreflang
-     *   alternates and x-default (en); active jobs only; the root without a slash; the pages of the
+     *   alternates and x-default (en); the root without a slash; the pages of the
      *   second application.
-     * @input jobs dev (active), old (inactive); both apps on.
-     * @output loc /cs, /en, /cs/services, /en/jobs/dev, /cs/second/page; hreflang cs / en /
-     *   x-default → /en/faq; no /de/, /jobs/old.
+     * @input both apps on.
+     * @output loc /cs, /en, /cs/services, /en/faq, /cs/second/page; hreflang cs / en /
+     *   x-default → /en/faq; no /de/.
      */
     public function test_sitemap_lists_the_public_pages_in_every_language(): void
     {
         WebSiteSetting::create(['is_web_active' => true]);
-        WebJob::create(['slug' => 'dev', 'title_i18n' => ['cz' => 'Vývojář'], 'is_active' => true, 'sort_order' => 1]);
-        WebJob::create(['slug' => 'old', 'title_i18n' => ['cz' => 'Staré'], 'is_active' => false, 'sort_order' => 2]);
 
         $response = $this->get('/sitemap.xml')->assertOk();
         $this->assertStringStartsWith('application/xml', (string) $response->headers->get('Content-Type'));
@@ -122,13 +119,12 @@ class PublicSeoTest extends TestCase
         $xml->registerXPathNamespace('x', 'http://www.w3.org/1999/xhtml');
         $locs = array_map('strval', $xml->xpath('//s:url/s:loc'));
 
-        foreach (['https://example.com/cs', 'https://example.com/en', 'https://example.com/cs/services', 'https://example.com/en/jobs/dev',
+        foreach (['https://example.com/cs', 'https://example.com/en', 'https://example.com/cs/services', 'https://example.com/en/faq',
             'https://example.com/cs/second/page'] as $expected) {
             $this->assertContains($expected, $locs);
         }
         foreach ($locs as $loc) {
             $this->assertStringNotContainsString('/de/', $loc);
-            $this->assertDoesNotMatchRegularExpression('#/jobs/old#', $loc);
         }
 
         $faq = $xml->xpath("//s:url[s:loc='https://example.com/cs/faq']/x:link");

@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
-use Tests\Apps\Web\Support\WebFixtures;
+use Tests\Support\Apps\SecondTestFixtures;
 use Tests\TestCase;
 
 /**
@@ -41,7 +41,7 @@ use Tests\TestCase;
  */
 class HousekeepingTest extends TestCase
 {
-    use WebFixtures;
+    use SecondTestFixtures;
 
     /**
      * @description auth:prune deletes the rows expired or used more than a day ago and keeps the
@@ -96,7 +96,7 @@ class HousekeepingTest extends TestCase
     /**
      * @description storage:prune-orphans deletes only files of the upload folders that no
      *   attachment row refers to and that are older than a day; --dry-run deletes nothing.
-     * @input private disk: an attached old CV, an orphan old CV, an orphan fresh order file, an
+     * @input private disk: an attached old file, an orphan old file, an orphan fresh file, an
      *   old file outside the upload folders; --dry-run; run.
      * @output dry run: "Files without a record: 1", all files kept; run: only the old orphan gone.
      */
@@ -104,22 +104,22 @@ class HousekeepingTest extends TestCase
     {
         $disk = Storage::fake('private');
         Storage::fake('public');
-        $application = $this->jobApplication();
-        $this->attach($application, 'web/cv_files/kept.pdf');
-        foreach (['web/cv_files/orphan.pdf', 'web/sales_orders/fresh.pdf', 'other/old.txt'] as $path) {
+        $this->useSecondApp();
+        $this->attach($this->secondRecord(), 'second/records/kept.pdf');
+        foreach (['second/records/orphan.pdf', 'second/records/fresh.pdf', 'other/old.txt'] as $path) {
             $disk->put($path, 'x');
         }
-        foreach (['web/cv_files/kept.pdf', 'web/cv_files/orphan.pdf', 'other/old.txt'] as $path) {
+        foreach (['second/records/kept.pdf', 'second/records/orphan.pdf', 'other/old.txt'] as $path) {
             touch($disk->path($path), Carbon::now()->subDays(2)->getTimestamp());
         }
 
         $this->artisan('storage:prune-orphans', ['--dry-run' => true])->expectsOutput('Files without a record: 1')->assertSuccessful();
-        $disk->assertExists('web/cv_files/orphan.pdf');
+        $disk->assertExists('second/records/orphan.pdf');
 
         $this->artisan('storage:prune-orphans')->expectsOutput('Deleted files without a record: 1')->assertSuccessful();
-        $disk->assertMissing('web/cv_files/orphan.pdf');
-        $disk->assertExists('web/cv_files/kept.pdf');
-        $disk->assertExists('web/sales_orders/fresh.pdf');
+        $disk->assertMissing('second/records/orphan.pdf');
+        $disk->assertExists('second/records/kept.pdf');
+        $disk->assertExists('second/records/fresh.pdf');
         $disk->assertExists('other/old.txt');
     }
 
@@ -171,7 +171,7 @@ class HousekeepingTest extends TestCase
             }
         }
         foreach (['completed', 'validated'] as $status) {
-            $batch = CoreImportBatch::create(['resource' => 'web/raw_request_commissions', 'format' => 'csv', 'status' => $status]);
+            $batch = CoreImportBatch::create(['resource' => 'second/records', 'format' => 'csv', 'status' => $status]);
             DB::table('core_import_batches')->where('id', $batch->id)->update(['created_at' => Carbon::now()->subDays(800)]);
         }
 

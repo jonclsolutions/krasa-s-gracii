@@ -22,7 +22,7 @@
   - `security:update-ip-database` (04:20, dokud chybí, jinak 6. den v měsíci) – lokální databáze
     DB-IP Lite sítě IP adresy; žádná IP adresa neopustí server
     ([docs/deploy/security_monitoring.md](deploy/security_monitoring.md));
-  - `retention:purge` (03:45) – žádosti o práci (výchozí 6 měsíců), poptávky (2 roky), záznamy souhlasu s cookies (3 roky):
+  - `retention:purge` (03:45) – záznamy souhlasu s cookies (3 roky) a auditní logy (2 roky):
     záznamy nezměněné déle než jejich lhůta se definitivně smažou i s přílohami a soubory, i z koše.
     Lhůty (nebo „vypnuto“) a okamžitý běh: administrace → Core →
     Nastavení → Retence dat.
@@ -114,7 +114,7 @@
   Odmítnutí jsou 422 s `error_code` (`MEDIA_*`), který přeloží administrace.
 - **Auditní logy nikdy neobsahují tajemství**: `LogsActivity` z `context_data` zahodí každý klíč
   odpovídající `password|token|secret` (i vnořený).
-- **Ochrana veřejných formulářů před boty** (kontakt, žádost o práci) – pro návštěvníky neviditelná, nic se neklikne (`PublicFormGuard`, `CaptchaComponent`):
+- **Ochrana veřejných formulářů před boty** (web teď žádný formulář nemá, core ji nabízí aplikacím) – pro návštěvníky neviditelná, nic se neklikne (`PublicFormGuard`, `CaptchaComponent`):
   - Cloudflare Turnstile v režimu `interaction-only` – kontroluje se na pozadí, widget se ukáže jen
     u podezřelého provozu; server ověří token každého odeslání (při chybě odmítne). Lokální vývoj
     používá testovací klíče Cloudflare, které přijmou jakýkoli token.

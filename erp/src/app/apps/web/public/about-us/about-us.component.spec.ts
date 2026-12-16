@@ -37,7 +37,7 @@ const ABOUT_US = {
     m1: { year: '2022', title: 'Founded', text: 'x' }, m2: { year: '2023', title: 'First delivery', text: 'x' },
     m3: { year: '2025', title: 'Website', text: 'x' }, m4: { year: 'Today', title: 'Own systems', text: 'x' },
   },
-  cta: { ref_text: 'See projects', ref_btn: 'References', contact_text: 'Ready?', contact_btn: 'Contact us' },
+  cta: { contact_text: 'Ready?', contact_btn: 'Contact us' },
 };
 
 describe('AboutUsComponent', () => {
@@ -54,7 +54,7 @@ describe('AboutUsComponent', () => {
    * @description Nothing before the texts; then every section with its texts in order.
    * @input No translations; then the complete about_us section.
    * @output Empty page; hero, story, 3 figures, 3 service rows (picture left / right / left, no link to /services), 4 numbered
-   *   client groups, 4 milestones (the last one "now"), CTA links to /references and /contact.
+   *   client groups, 4 milestones (the last one "now"), CTA link to /contact.
    */
   it('renders every section of the page from the texts', () => {
     const { ctx, fixture, root } = create();
@@ -63,7 +63,7 @@ describe('AboutUsComponent', () => {
     ctx.setTranslations({ about_us: ABOUT_US });
     fixture.detectChanges();
     const text = root.textContent ?? '';
-    for (const expected of ['Software company', 'Story heading', 'Story one', 'Story two', 'Three areas', 'Principles', 'See projects', 'Contact us']) {
+    for (const expected of ['Software company', 'Story heading', 'Story one', 'Story two', 'Three areas', 'Principles', 'Contact us']) {
       expect(text).toContain(expected);
     }
 
@@ -81,7 +81,6 @@ describe('AboutUsComponent', () => {
 
     const links = Array.from(root.querySelectorAll('a')).map(a => a.getAttribute('href') ?? '');
     expect(links.some(href => href.endsWith('/services'))).toBeFalse();
-    expect(links.some(href => href.endsWith('/references'))).toBeTrue();
     expect(links.some(href => href.endsWith('/contact'))).toBeTrue();
   });
 

@@ -538,13 +538,6 @@
     gap: 16px;
 }
 
-.home-cta-divider {
-    width: 1px;
-    height: 120px;
-    background: rgba(166, 125, 255, 0.22);
-    flex-shrink: 0;
-}
-
 .home-cta-text {
     font-size: 0.95rem;
     color: #888899;
@@ -584,7 +577,6 @@
 
 @media (max-width: 860px) {
     .home-cta-row { flex-direction: column; }
-    .home-cta-divider { width: 120px; height: 1px; }
     .home-cta-block { padding: 32px 28px; }
 }
 
@@ -1585,14 +1577,6 @@ button.sys-demo-play-btn_temp_new:focus-visible {
     .home-faq-trigger, .home-faq-answer-text { transition: none; }
 }
 
-/* Knowledge base button - closes the tech stack section before the separator */
-.kb-cta-wrp {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    padding: 0 var(--gutter) calc(var(--section-y) / 2);
-    box-sizing: border-box;
-}
 
 /* ═══════════════════════════════════════════════════
    MOBILE SPACING TOKENS

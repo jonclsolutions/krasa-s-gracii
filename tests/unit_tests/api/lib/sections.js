@@ -57,12 +57,9 @@ const SECTIONS = {
     'app/Support/SystemStatus/',
     'app/Traits/LogsActivity.php'
   ],
-  // Web application (public website and forms, leads, orders, job applications, web admin) +
-  // the attachment helpers its forms test most.
+  // Web application (public website and its admin).
   web: [
-    'app/Apps/Web/',
-    'app/Rules/AttachmentsTotalSize.php',
-    'app/Traits/HandlesAttachments.php'
+    'app/Apps/Web/'
   ]
 };
 

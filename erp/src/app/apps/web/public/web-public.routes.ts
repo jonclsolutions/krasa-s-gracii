@@ -5,8 +5,7 @@
  * @author JS
  * @created 2026
  * @description Public routes of the web application: the website in its layout (home, services,
- *   contact, references, FAQ, knowledge base, about us, jobs, the shared
- *   legal pages and the known 404 address), its maintenance page (/maintenance - outside the web
+ *   contact, FAQ, about us, the shared legal pages and the known 404 address), its maintenance page (/maintenance - outside the web
  *   layout and its maintenance guard) and the catch-all 404 of the public web.
  * @usage `publicRoutes` / `publicFallbackRoutes` of WEB_APP (web.app.ts), composed by app.routes.ts.
  * @note The root path ('') and '/home' both resolve directly to HomeComponent (no redirectTo) so the
@@ -57,13 +56,9 @@ export const WEB_PUBLIC_ROUTES: Routes = [
       { path: 'contact', title: 'web.contact', loadComponent: () => import('./contact/contact.component').then(m => m.ContactComponent) },
       legalPageRoute('web', 'tos'),
       legalPageRoute('web', 'gdpr'),
-      { path: 'references', title: 'web.references', loadComponent: () => import('./references/references.component').then(m => m.ReferencesComponent) },
       { path: 'faq', title: 'web.faq', loadComponent: () => import('./faq/faq.component').then(m => m.FaqComponent) },
-      { path: 'knowledge-base', title: 'web.knowledge-base', loadComponent: () => import('./knowledge-base/knowledge-base.component').then(m => m.KnowledgeBaseComponent) },
       legalPageRoute('web', 'cookies'),
       { path: 'about-us', title: 'web.about-us', loadComponent: () => import('./about-us/about-us.component').then(m => m.AboutUsComponent) },
-      { path: 'jobs', title: 'web.jobs', loadComponent: () => import('./jobs/jobs-list/jobs-list.component').then(m => m.JobsListComponent) },
-      { path: 'jobs/:id', title: 'web.job-detail', loadComponent: () => import('./jobs/job-item/job-item.component').then(m => m.JobItemComponent) },
       // Known address of the web 404 page (e.g. for links); unknown URLs use the catch-all at the end.
       { ...publicNotFoundRoute('web'), path: '404' },
     ]

@@ -12,7 +12,7 @@
  *   logs of downloads / exports / translations, calendar modules, orphan file folders) follow the
  *   registered applications only.
  * @dependencies
- * - Tests\TestCase, Tests\Apps\Web\Support\WebFixtures, SecondTestApp; test manifests at the end of the file.
+ * - Tests\TestCase, SecondTestFixtures, SecondTestApp; test manifests at the end of the file.
  */
 
 namespace Tests\Integration;
@@ -21,7 +21,6 @@ use App\Console\Commands\PruneOrphanFilesCommand;
 use App\Models\Core\CoreAttachment;
 use App\Models\Core\CoreLog;
 use App\Apps\Web\Models\WebLog;
-use App\Apps\Web\Models\WebRawRequestCommission;
 use App\Apps\Web\Http\Middleware\CheckWebActive;
 use App\Apps\Web\WebApp;
 use App\Support\Apps\AppManifest;
@@ -32,8 +31,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
-use Tests\Apps\Web\Support\WebFixtures;
+use Tests\Support\Apps\SecondTestFixtures;
 use Tests\Support\Apps\SecondTestApp;
+use Tests\Support\Apps\SecondTestLog;
+use Tests\Support\Apps\SecondTestRecord;
 use Tests\TestCase;
 
 /**
@@ -41,15 +42,16 @@ use Tests\TestCase;
  */
 class AppRegistryTest extends TestCase
 {
-    use WebFixtures;
+    use SecondTestFixtures;
 
     /**
      * @description The configured applications in order; a missing class, a class that is no
      *   manifest and a duplicate id are skipped; everything the core reads comes from them.
      * @input apps = [web, missing class, stdClass, second application, second manifest with the id 'web'].
-     * @output ids [web, second]; the seeder, the retention, agenda and notification source of the web;
-     *   its upload profiles, folders and morph aliases; logs WebLog / CoreLog; translation permissions
-     *   of both; the middleware alias of the web registered; app('nope') null; owner of an inquiry = web.
+     * @output ids [web, second]; the seeder of the web; retention and notification sources of both,
+     *   the agenda source, upload profile, folder and morph alias of the second; logs and translation
+     *   permissions of both; the middleware alias of the web registered; app('nope') null; owner of a
+     *   record = second.
      */
     public function test_registered_applications(): void
     {
@@ -59,16 +61,16 @@ class AppRegistryTest extends TestCase
         $this->assertInstanceOf(WebApp::class, AppRegistry::app('web'));
         $this->assertNull(AppRegistry::app('nope'));
         $this->assertSame([WebBaseDataSeeder::class], AppRegistry::baseDataSeeders());
-        $this->assertCount(1, AppRegistry::retentionSources());
-        $this->assertSame(['web'], array_map(fn ($pair) => $pair[0]->id(), AppRegistry::agendaSources()));
-        $this->assertSame(['web'], array_map(fn ($pair) => $pair[0]->id(), AppRegistry::notificationSources()));
-        $this->assertSame(['raw_request_commission', 'job_application'], array_keys(AppRegistry::uploadProfiles()));
-        $this->assertContains('web/raw_request_commissions', AppRegistry::uploadFolders());
-        $this->assertSame(WebRawRequestCommission::class, AppRegistry::morphMap()['raw_request_commission']);
-        $this->assertSame([WebLog::class, CoreLog::class], AppRegistry::logModels());
+        $this->assertCount(2, AppRegistry::retentionSources());
+        $this->assertSame(['second'], array_map(fn ($pair) => $pair[0]->id(), AppRegistry::agendaSources()));
+        $this->assertSame(['web', 'second'], array_map(fn ($pair) => $pair[0]->id(), AppRegistry::notificationSources()));
+        $this->assertSame([SecondTestApp::UPLOAD_RECORD], array_keys(AppRegistry::uploadProfiles()));
+        $this->assertSame(['second/records'], AppRegistry::uploadFolders());
+        $this->assertSame(['second_record' => SecondTestRecord::class], AppRegistry::morphMap());
+        $this->assertSame([WebLog::class, SecondTestLog::class], AppRegistry::logModels());
         $this->assertSame(['web-edit-website-update', SecondTestApp::TEXTS_PERMISSION], AppRegistry::translationPermissions());
-        $this->assertSame('web', AppRegistry::ownerOfMorph('raw_request_commission')?->id());
-        $this->assertSame('web', AppRegistry::ownerOfMorph(WebRawRequestCommission::class)?->id());
+        $this->assertSame('second', AppRegistry::ownerOfMorph('second_record')?->id());
+        $this->assertSame('second', AppRegistry::ownerOfMorph(SecondTestRecord::class)?->id());
         $this->assertNull(AppRegistry::ownerOfMorph('App\\Models\\Gone'));
         $this->assertSame(CheckWebActive::class, app('router')->getMiddleware()['web.active']);
     }
@@ -77,7 +79,7 @@ class AppRegistryTest extends TestCase
      * @description Without any application the core still works: no profiles, folders or logs of
      *   applications; the upload rules are empty; the orphan check keeps the core folder.
      * @input apps = [].
-     * @output apps []; upload rules {}; profile('raw_request_commission') refused; prune folders = avatars only.
+     * @output apps []; upload rules {}; profile('second_record') refused; prune folders = avatars only.
      */
     public function test_core_without_applications(): void
     {
@@ -87,7 +89,7 @@ class AppRegistryTest extends TestCase
         $this->getJson('/api/upload-rules')->assertOk()->assertExactJson(['data' => []]);
         $this->assertSame(PruneOrphanFilesCommand::CORE_FOLDERS, PruneOrphanFilesCommand::folders());
         $this->expectException(\InvalidArgumentException::class);
-        AttachmentPolicy::profile(WebApp::UPLOAD_RAW_REQUEST_COMMISSION);
+        AttachmentPolicy::profile(SecondTestApp::UPLOAD_RECORD);
     }
 
     /**
@@ -108,22 +110,23 @@ class AppRegistryTest extends TestCase
      * @description A new attachment stores the morph alias of its owner, the relation resolves it
      *   back; the download is logged into the log of the owning application (the core log for an
      *   owner no application knows).
-     * @input inquiry with an attachment; signed download; an attachment with an unknown type.
-     * @output attachable_type 'raw_request_commission'; attachable is the inquiry; 1 WebLog row
-     *   attachment_download 'of WebRawRequestCommission #id'; unknown owner → 1 CoreLog row.
+     * @input record of the second application with an attachment; signed download; an attachment with an unknown type.
+     * @output attachable_type 'second_record'; attachable is the record; 1 row of its log
+     *   attachment_download 'of SecondTestRecord #id'; unknown owner → 1 CoreLog row.
      */
     public function test_attachments_use_morph_aliases_and_the_owner_log(): void
     {
         Storage::fake('private');
-        $request = $this->rawRequest();
-        $attachment = $this->attach($request, 'web/raw_request_commissions/a.pdf');
+        $this->useSecondApp();
+        $record = $this->secondRecord();
+        $attachment = $this->attach($record, 'second/records/a.pdf');
 
-        $this->assertSame('raw_request_commission', DB::table('core_attachments')->where('id', $attachment->id)->value('attachable_type'));
-        $this->assertTrue(CoreAttachment::find($attachment->id)->attachable->is($request));
+        $this->assertSame('second_record', DB::table('core_attachments')->where('id', $attachment->id)->value('attachable_type'));
+        $this->assertTrue(CoreAttachment::find($attachment->id)->attachable->is($record));
 
-        $this->get(URL::temporarySignedRoute('attachments.download', now()->addMinutes(5), ['path' => 'web/raw_request_commissions/a.pdf']))->assertOk();
-        $log = WebLog::where('event_type', 'attachment_download')->sole();
-        $this->assertStringContainsString("of WebRawRequestCommission #{$request->id}", $log->description);
+        $this->get(URL::temporarySignedRoute('attachments.download', now()->addMinutes(5), ['path' => 'second/records/a.pdf']))->assertOk();
+        $log = SecondTestLog::where('event_type', 'attachment_download')->sole();
+        $this->assertStringContainsString("of SecondTestRecord #{$record->id}", $log->description);
 
         Storage::disk('private')->put('x/b.pdf', 'b');
         DB::table('core_attachments')->insert(['attachable_type' => 'removed_thing', 'attachable_id' => 1, 'disk' => 'private', 'path' => 'x/b.pdf',
@@ -133,19 +136,20 @@ class AppRegistryTest extends TestCase
     }
 
     /**
-     * @description The calendar offers only the registered applications: without the web its
-     *   reminders disappear, the core stays.
-     * @input apps = [second application without a calendar source]; sysadmin; a new inquiry.
-     * @output modules [personal, core]; no reminder of the web.
+     * @description The calendar offers only the registered applications: without the second one
+     *   its reminders disappear, the core stays (the web has no calendar source).
+     * @input A new record of the second application, sysadmin; then apps = [web].
+     * @output a reminder of the second application; then modules [personal, core], no reminder.
      */
     public function test_calendar_follows_the_registered_applications(): void
     {
-        $this->rawRequest();
+        $this->useSecondApp();
+        $this->secondRecord();
         $this->signIn($this->sysadmin());
         $agenda = fn () => $this->getJson('/api/core/agenda?from=' . now()->toDateString() . '&to=' . now()->addDays(10)->toDateString())->assertOk()->json('data');
-        $this->assertSame(['web'], array_column($agenda()['reminders'], 'module'));
+        $this->assertSame(['second'], array_column($agenda()['reminders'], 'module'));
 
-        config(['apps.apps' => [SecondTestApp::class]]);
+        config(['apps.apps' => [WebApp::class]]);
         $this->assertSame(['personal', 'core'], $agenda()['modules']);
         $this->assertSame([], $agenda()['reminders']);
     }

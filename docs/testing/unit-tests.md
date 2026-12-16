@@ -134,8 +134,8 @@ počítá, když proběhly všechny její řádky) po souborech, s čísly nepok
 - Každá sekce měří své soubory – vyjmenovává je `api/lib/sections.js`: **Core** (administrace
   core + přihlášení: login, 2FA, obnova hesla, aktivace, uživatelé, role, oprávnění, bezpečnostní
   monitoring, politika e-mailového přístupu, externí odkazy, auditní log), **Web**
-  (`api/app/Apps/Web`: veřejné formuláře, nastavení webu, FAQ / pozice / reference, poptávky,
-  žádosti o práci, importy, log webu) a **Other** = každý soubor `api/app`, který není v žádné z nich.
+  (`api/app/Apps/Web`: nastavení webu, FAQ, média, log webu) a **Other** = každý soubor `api/app`,
+  který není v žádné z nich (část z nich – např. přílohy – testuje sada Integration).
   `run_integration.sh` a `run_all_api.sh` měří celé `api/app`.
 - Runner zapíše dočasnou kopii `api/phpunit.xml`, jejíž `<source>` obsahuje jen soubory sekce,
   takže `coverage/index.html` ukazuje přesně měřené soubory.

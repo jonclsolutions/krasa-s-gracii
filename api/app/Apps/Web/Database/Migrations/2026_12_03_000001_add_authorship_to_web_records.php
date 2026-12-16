@@ -22,15 +22,6 @@ return new class extends Migration
     private const TABLES = [
         'web_faq_categories',
         'web_faq_items',
-        'web_jobs',
-        'web_job_sections',
-        'web_kb_items',
-        'web_kb_sections',
-        'web_references',
-        'web_reference_features',
-        'web_reference_stack',
-        'web_job_applications',
-        'web_raw_request_commissions',
     ];
 
     public function up(): void

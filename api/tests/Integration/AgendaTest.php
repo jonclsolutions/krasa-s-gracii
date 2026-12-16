@@ -20,9 +20,8 @@ namespace Tests\Integration;
 
 use App\Models\AccountActivationToken;
 use App\Models\Core\CoreSecurityEvent;
-use App\Apps\Web\Models\WebJobApplication;
-use App\Apps\Web\Models\WebRawRequestCommission;
 use Illuminate\Support\Carbon;
+use Tests\Support\Apps\SecondTestFixtures;
 use Tests\TestCase;
 
 /**
@@ -30,6 +29,8 @@ use Tests\TestCase;
  */
 class AgendaTest extends TestCase
 {
+    use SecondTestFixtures;
+
     /** @description Range of the month view of November 2026. */
     private const RANGE = '/api/core/agenda?from=2026-10-26&to=2026-12-06';
 
@@ -41,11 +42,11 @@ class AgendaTest extends TestCase
     {
         parent::setUp();
         Carbon::setTestNow('2026-11-11 10:00:00');
+        $this->useSecondApp();
 
-        foreach (['new', 'new', 'new', 'interview'] as $index => $state) {
-            WebJobApplication::forceCreate(['first_name' => 'A', 'last_name' => "B{$index}", 'email' => "a{$index}@x.cz", 'position_name' => 'Dev', 'state' => $state]);
+        foreach (['new', 'new', 'new', 'done'] as $index => $state) {
+            $this->secondRecord(['title' => "B{$index}", 'contact_email' => "a{$index}@x.cz", 'state' => $state]);
         }
-        WebRawRequestCommission::forceCreate(['thema' => 'other', 'contact_email' => 'c@x.cz', 'order_description' => 'x', 'status' => 'new']);
         CoreSecurityEvent::forceCreate(['fingerprint' => str_repeat('a', 64), 'event_type' => 'x', 'first_seen_at' => now(), 'last_seen_at' => now(), 'status' => 'new']);
         $pending = $this->user(['user_email' => 'new.admin@x.cz', 'activated_at' => null]);
         AccountActivationToken::forceCreate(['user_id' => $pending->id, 'token_hash' => hash('sha256', 'a'), 'expires_at' => '2026-11-13 08:00:00']);
@@ -65,8 +66,8 @@ class AgendaTest extends TestCase
      * @description The sysadmin sees every source: the events of the range and the reminders with
      *   counts, links and the oldest date.
      * @input Month view range of November 2026.
-     * @output today 2026-11-11; event activation (11-13, deep link, icon user); modules personal, web,
-     *   core; reminders job applicants 3, inquiries 1, security events 1 - each linking the list
+     * @output today 2026-11-11; event activation (11-13, deep link, icon user); modules personal,
+     *   second, core; reminders records 3, security events 1 - each linking the list
      *   preset of its page.
      */
     public function test_sysadmin_gets_all_events_and_reminders(): void
@@ -75,15 +76,14 @@ class AgendaTest extends TestCase
         $data = $this->getJson(self::RANGE)->assertOk()->json('data');
 
         $this->assertSame('2026-11-11', $data['today']);
-        $this->assertSame(['personal', 'web', 'core'], $data['modules']);
+        $this->assertSame(['personal', 'second', 'core'], $data['modules']);
         $this->assertSame([['activation_expiry', '2026-11-13', 'new.admin@x.cz', 'warning', 'user']],
             array_map(fn ($e) => [$e['type'], $e['date'], $e['subject'], $e['severity'], $e['icon']], $data['events']));
         $this->assertMatchesRegularExpression('#^/admin/core/administrators\?record=\d+$#', $data['events'][0]['link']);
 
-        $this->assertSame(['job_applications_new' => 3, 'inquiries_new' => 1, 'security_events_new' => 1], array_column($data['reminders'], 'count', 'type'));
+        $this->assertSame(['second_records_new' => 3, 'security_events_new' => 1], array_column($data['reminders'], 'count', 'type'));
         $this->assertSame([
-            'job_applications_new' => '/admin/web/job-applications?preset=new', 'inquiries_new' => '/admin/web/user-request?preset=new',
-            'security_events_new' => '/admin/core/security-events?preset=new',
+            'second_records_new' => '/admin/second/records?preset=new', 'security_events_new' => '/admin/core/security-events?preset=new',
         ], array_column($data['reminders'], 'link', 'type'));
         $this->assertSame('2026-11-11', $data['reminders'][0]['since']);
     }
@@ -91,18 +91,17 @@ class AgendaTest extends TestCase
     /**
      * @description The list preset of every reminder link shows exactly the counted records (the
      *   same query scope on the list endpoint of the page).
-     * @input Sysadmin; GET each list with its preset.
-     * @output applicants 3, inquiries 1, security events 1; an unknown preset changes nothing (4).
+     * @input Sysadmin; a new and a resolved security event; GET the list with its preset.
+     * @output security events 1; an unknown preset changes nothing (2).
      */
     public function test_list_presets_match_the_reminders(): void
     {
+        CoreSecurityEvent::forceCreate(['fingerprint' => str_repeat('b', 64), 'event_type' => 'x', 'first_seen_at' => now(), 'last_seen_at' => now(), 'status' => 'resolved']);
         $this->signIn($this->sysadmin());
         $total = fn (string $url) => $this->getJson($url)->assertOk()->json('meta.total');
 
-        $this->assertSame(3, $total('/api/web/job_applications?preset=new'));
-        $this->assertSame(1, $total('/api/web/raw_request_commissions?preset=new'));
         $this->assertSame(1, $total('/api/core/security_events?preset=new'));
-        $this->assertSame(4, $total('/api/web/job_applications?preset=nope'));
+        $this->assertSame(2, $total('/api/core/security_events?preset=nope'));
     }
 
     /**
@@ -150,21 +149,20 @@ class AgendaTest extends TestCase
 
     /**
      * @description Only the sources of the user's view permissions (with the tab permission of
-     *   the module); nothing personal of the sources is returned (no e-mails of applicants /
-     *   inquiries); `modules` lists the visible modules.
-     * @input Account with view-web + web-job-applications-view; account without permissions.
-     * @output No event; reminder job applicants only (no inquiries); modules personal, web; no 'a0@x.cz' / 'c@x.cz' in the answer; the account without
+     *   the module); nothing personal of the sources is returned (no e-mails of the
+     *   records); `modules` lists the visible modules.
+     * @input Account with view-second + second-records-view; account without permissions.
+     * @output No event; reminder of the records only; modules personal, second; no 'a0@x.cz' in the answer; the account without
      *   permissions gets 200 with nothing and only the personal module.
      */
     public function test_sources_follow_the_permissions(): void
     {
-        $this->signIn($this->userWith(['view-web', 'web-job-applications-view']));
+        $this->signIn($this->userWith(['view-second', 'second-records-view']));
         $response = $this->getJson(self::RANGE)->assertOk();
         $this->assertSame([], $response->json('data.events'));
-        $this->assertSame(['job_applications_new'], array_column($response->json('data.reminders'), 'type'));
-        $this->assertSame(['personal', 'web'], $response->json('data.modules'));
+        $this->assertSame(['second_records_new'], array_column($response->json('data.reminders'), 'type'));
+        $this->assertSame(['personal', 'second'], $response->json('data.modules'));
         $this->assertStringNotContainsString('a0@x.cz', $response->getContent());
-        $this->assertStringNotContainsString('c@x.cz', $response->getContent());
 
         $this->signIn($this->user());
         $this->getJson(self::RANGE)->assertOk()->assertJsonPath('data.events', [])->assertJsonPath('data.reminders', [])
@@ -174,17 +172,17 @@ class AgendaTest extends TestCase
     /**
      * @description Without the tab permission of a module (the module is hidden in the admin
      *   menu) none of its sources is returned, even with the page permissions.
-     * @input Account with the page view permissions of web and core, but only the tab permission
-     *   view-web.
-     * @output Only web reminders (no expiring activation); modules personal, web.
+     * @input Account with the page view permissions of the second application and of the core,
+     *   but only the tab permission view-second.
+     * @output Only its reminders (no expiring activation); modules personal, second.
      */
     public function test_module_without_tab_permission_is_hidden(): void
     {
-        $this->signIn($this->userWith(['view-web', 'web-job-applications-view', 'web-user-requests-view', 'core-administrators-view', 'core-security-view']));
+        $this->signIn($this->userWith(['view-second', 'second-records-view', 'core-administrators-view', 'core-security-view']));
         $data = $this->getJson(self::RANGE)->assertOk()->json('data');
         $this->assertSame([], $data['events']);
-        $this->assertSame(['web'], array_values(array_unique(array_column($data['reminders'], 'module'))));
-        $this->assertSame(['personal', 'web'], $data['modules']);
+        $this->assertSame(['second'], array_values(array_unique(array_column($data['reminders'], 'module'))));
+        $this->assertSame(['personal', 'second'], $data['modules']);
     }
 
     /**

@@ -73,7 +73,6 @@ erp/src/
         │   ├── content-page.css            rám .content-page / .content-page-hero
         │   ├── cta.css                     řada výzvy k akci
         │   ├── faq-list.css                akordeon FAQ (FAQ + služby)
-        │   ├── form-fields.css             stavy polí formuláře (kontakt + žádost o práci)
         │   └── animations.css              keyframes fadeUp
 ```
 
@@ -139,7 +138,7 @@ Aplikace má tři vzhledy, které používají **stejné názvy tokenů s jiným
 | Vzhled | Soubor | Používají ho |
 |---|---|---|
 | administrace (světlý, zinc) | `admin/shared-styles/theme.css` | layout administrace, edit-roles, knowledge base, editor překladů (texty webu) |
-| veřejný web (tmavý, fialový) | `apps/web/public/shared-styles/theme.css` | úvod, o nás, FAQ, reference, služby, pozice, detail pozice, patička |
+| veřejný web (tmavý, fialový) | `apps/web/public/shared-styles/theme.css` | úvod, o nás, FAQ, služby, patička |
 | přihlášení (tmavý, fialový) | `shared/styles/auth-form.css` | přihlášení do administrace, aktivace účtu, obnova hesla (`<app-auth-shell>`) |
 
 Vzhled je blok `:host { --accent: …; }`, takže je omezený jako každý soubor komponenty a vzhledy

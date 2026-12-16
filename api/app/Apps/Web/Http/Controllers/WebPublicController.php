@@ -8,7 +8,7 @@
  * @description Public (unauthenticated) status endpoint used by `webMaintenanceGuard` on
  * the frontend to decide whether to redirect visitors to the web maintenance page, and by the
  * maintenance page itself for the text written by the admin when switching the web off (null =
- * the page shows its own translated text). Mirror of ShopPublicController::getStatus().
+ * the page shows its own translated text).
  */
 
 namespace App\Apps\Web\Http\Controllers;

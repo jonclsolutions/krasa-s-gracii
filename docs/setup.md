@@ -191,12 +191,12 @@ Bezpečnostní události starší než nastavená retence (výchozí 90 dní) sm
 Stejně se naplní nástěnky, seznamy a logy aplikací (každý příkaz má `--days` a `--remove`):
 
 ```bash
-./dev.sh artisan demo:web              # inquiries, job applications, web log
+./dev.sh artisan demo:web              # web log
 ```
 
 | Příkaz | Jak je označené |
 |---|---|
-| `demo:web` | předmět poptávky, pozice přihlášky a popis řádku logu začínají `[demo] ` |
+| `demo:web` | popis řádku logu začíná `[demo] ` |
 
 Ani aplikační data nezakládají účty, role, oprávnění ani nastavení a na veřejných stránkách nic
 nového neukážou. Řádky se vkládají přímo, takže neodejde žádný e-mail ani notifikace; e-maily jsou jen

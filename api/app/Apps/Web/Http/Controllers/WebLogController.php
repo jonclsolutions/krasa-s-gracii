@@ -5,8 +5,8 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Read access to the web-domain audit log (web_logs) - inquiries, sales
- * leads and orders, job applications, texts and content of the website. The endpoints are
+ * @description Read access to the web-domain audit log (web_logs) - the texts, the
+ * FAQ, the media and the settings of the website. The endpoints are
  * shared by AuditLogController; this class only names the model.
  * @dependencies
  * - App\Http\Controllers\Api\AuditLogController: index / show.

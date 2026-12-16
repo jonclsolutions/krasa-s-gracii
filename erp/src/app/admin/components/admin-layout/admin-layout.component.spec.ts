@@ -846,15 +846,15 @@ describe('AdminLayoutComponent', () => {
    *   the application switcher their totals ("99+" above 99), a collapsed section the sum of its
    *   pages; a click on the page marks it seen; the menu button shows a dot while the menu is
    *   closed; the label (tooltip + screen reader) names the kind and its count.
-   * @input  web inquiries 3, core security events 120; module web; collapse the section of the
-   *   inquiries (as a large module with sections); close the menu; logout.
+   * @input  unread records of a web page 3, core security events 120; module web; collapse the section of
+   *   the page (as a large module with sections); close the menu; logout.
    * @output start(); item badge '3' with aria label; switcher button '99+' (all modules); its menu:
    *   core '99+', web '3'; section badge '3';
-   *   markSeenLink('/admin/web/user-request'); dot on the menu button; stop().
+   *   markSeenLink('/admin/web/edit-website'); dot on the menu button; stop().
    */
   it('shows unread badges in the menu and the module switcher', () => {
     requiresApps('web');
-    ctx.permissions.granted = new Set(['view-web', 'web-user-requests-view', 'view-core', 'core-security-view']);
+    ctx.permissions.granted = new Set(['view-web', 'web-edit-website-view', 'view-core', 'core-security-view']);
     const notifications = TestBed.inject(AdminNotificationsService);
     spyOn(notifications, 'start');
     spyOn(notifications, 'stop');
@@ -863,14 +863,14 @@ describe('AdminLayoutComponent', () => {
     expect(notifications.start).toHaveBeenCalled();
 
     notifications.kinds.set([
-      { kind: 'web_inquiries', module: 'web', link: '/admin/web/user-request', count: 3 },
+      { kind: 'web_news', module: 'web', link: '/admin/web/edit-website', count: 3 },
       { kind: 'core_security_events', module: 'core', link: '/admin/core/security-events', count: 120 },
     ]);
     component.currentModule = 'web';
     component.isMenuOpen = true;
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
-    const link = el.querySelector('.admin-nav a[href="/admin/web/user-request"]') as HTMLAnchorElement;
+    const link = el.querySelector('.admin-nav a[href="/admin/web/edit-website"]') as HTMLAnchorElement;
     const badge = link.querySelector('app-nav-badge') as HTMLElement;
     expect(badge.querySelector('.nb-count')!.textContent!.trim()).toBe('3');
     expect(badge.querySelector('.nb-dot')).toBeNull();
@@ -886,11 +886,11 @@ describe('AdminLayoutComponent', () => {
     expect(el.querySelector('.menu-toggle-btn .unread-dot')).toBeNull();
 
     link.click();
-    expect(notifications.markSeenLink).toHaveBeenCalledWith('/admin/web/user-request');
+    expect(notifications.markSeenLink).toHaveBeenCalledWith('/admin/web/edit-website');
 
     // Section titles exist only in a large module (a small one is a flat list) - simulate one.
     spyOnProperty(component, 'isFlatNav').and.returnValue(false);
-    const group = navOf('web').find(g => g.items.some(i => i.path === 'user-request'))!;
+    const group = navOf('web').find(g => g.items.some(i => i.path === 'edit-website'))!;
     component.toggleGroup(group.key);
     fixture.detectChanges();
     expect(el.querySelector(`button[aria-controls="nav-group-${group.key}"] .nb-count`)!.textContent!.trim()).toBe('3');
@@ -909,20 +909,20 @@ describe('AdminLayoutComponent', () => {
    *   the text editor page, the module in the switcher menu and the switcher button; the dot of
    *   the closed menu is orange too. With unread records the red number shows and the orange dot
    *   stays next to it (the attention never gets lost); the menu dot turns red.
-   * @input web texts missing 4 (attention); module web; close the menu; then inquiries 1.
+   * @input web texts missing 4 (attention); module web; close the menu; then one unread record.
    * @output page: dot, no number, label 'notifications.kind_generic: 4'; switcher dot; orange
-   *   menu dot; with the inquiry the switcher shows red '1' + the dot, the menu dot red.
+   *   menu dot; with the record the switcher shows red '1' + the dot, the menu dot red.
    */
   it('shows things needing attention in orange', () => {
     requiresApps('web');
-    ctx.permissions.granted = new Set(['view-web', 'web-edit-website-view', 'web-user-requests-view', 'view-core', 'core-view-welcome-page']);
+    ctx.permissions.granted = new Set(['view-web', 'web-edit-website-view', 'view-core', 'core-view-welcome-page']);
     const notifications = TestBed.inject(AdminNotificationsService);
     spyOn(notifications, 'start');
     fixture.detectChanges();
 
     notifications.kinds.set([
       { kind: 'web_texts_missing', module: 'web', link: '/admin/web/edit-website', count: 4, attention: true },
-      { kind: 'web_inquiries', module: 'web', link: '/admin/web/user-request', count: 0 },
+      { kind: 'web_news', module: 'web', link: '/admin/web/edit-website', count: 0 },
     ]);
     component.currentModule = 'web';
     component.isMenuOpen = true;
@@ -945,7 +945,7 @@ describe('AdminLayoutComponent', () => {
     fixture.detectChanges();
     expect(el.querySelector('.menu-toggle-btn .unread-dot')!.classList).toContain('unread-dot--attention');
 
-    notifications.kinds.update(kinds => kinds.map(k => (k.kind === 'web_inquiries' ? { ...k, count: 1 } : k)));
+    notifications.kinds.update(kinds => kinds.map(k => (k.kind === 'web_news' ? { ...k, count: 1 } : k)));
     fixture.detectChanges();
     const both = el.querySelector('.apps-switcher-btn app-nav-badge') as HTMLElement;
     expect(both.querySelector('.nb-count')!.textContent!.trim()).toBe('1');

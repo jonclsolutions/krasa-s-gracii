@@ -4,8 +4,8 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Audit log of the web application (web_logs): inquiries, job applications and
- *   the texts of the website.
+ * @description Audit log of the web application (web_logs): the texts, the FAQ, the
+ *   media and the settings of the website.
  * @dependencies AuditLogPageConfig (admin/components/audit-log-page).
  */
 
@@ -21,8 +21,5 @@ export const WEB_AUDIT_LOG: AuditLogPageConfig = {
     'export', 'error', 'delete_bulk', 'maintenance_status_changed',
     'unauthorized_maintenance_toggle_attempt',
   ],
-  modules: [
-    'WebJobApplication', 'WebRawRequestCommission', 'Web',
-    'Translation:web',
-  ],
+  modules: ['Web', 'Translation:web'],
 };

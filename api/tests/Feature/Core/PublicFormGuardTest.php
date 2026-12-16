@@ -2,45 +2,53 @@
 
 /**
  * @file PublicFormGuardTest.php
- * @path api/tests/Apps/Web/Feature/PublicFormGuardTest.php
+ * @path api/tests/Feature/Core/PublicFormGuardTest.php
  * @project JS web-platform
  * @author JS
  * @created 2026
  * @description Feature tests of the anti-abuse protection of the public web forms
  *   (PublicFormGuard + the named limiter `public-form`): captcha on every submission, quota per
  *   recipient e-mail address, limits per IP and form that are never shared between visitors, the
- *   admin routes untouched, and the parsing of TRUSTED_PROXIES (config/trustedproxy.php).
+ *   and the parsing of TRUSTED_PROXIES (config/trustedproxy.php).
  * @dependencies
- * - Tests\TestCase, Tests\Apps\Web\Support\WebFixtures; Http / Mail fakes.
+ * - Tests\TestCase, CommonFixtures (captcha); Http fakes; a test route with the
+ *   guard - this repository has no public form, the core offers the guard to its applications.
  */
 
-namespace Tests\Apps\Web\Feature;
+namespace Tests\Feature\Core;
 
 use App\Http\Middleware\PublicFormGuard;
 use App\Models\Core\CoreSecurityEvent;
-use App\Apps\Web\Models\WebRawRequestCommission;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
-use Tests\Apps\Web\Support\WebFixtures;
+use Illuminate\Support\Facades\Route;
+use Tests\Support\CommonFixtures;
 use Tests\TestCase;
 
 /**
- * @description POST /api/raw_request_commissions (contact form) as the representative public form.
+ * @description POST /api/test-form - a public form with the limit and the guard, as an application registers it.
  */
 class PublicFormGuardTest extends TestCase
 {
-    use WebFixtures;
+    use CommonFixtures;
+
+    /** @var int Submissions that reached the controller. */
+    private int $stored = 0;
 
     /**
-     * @description Fake disks and mailer; the captcha is accepted unless a test says otherwise.
+     * @description The test route (validates a message, counts what it stores); the captcha is accepted
+     *   unless a test says otherwise.
      * @return void
      */
     protected function setUp(): void
     {
         parent::setUp();
-        Storage::fake('private');
-        Mail::fake();
+        Route::post('api/test-form', function (Request $request) {
+            $request->validate(['contact_email' => 'required|email', 'message' => 'required|string|min:3']);
+            $this->stored++;
+
+            return response()->json(['data' => ['id' => $this->stored]], 201);
+        })->middleware(['api', 'throttle:public-form', 'public.form:test_form,contact_email']);
         $this->fakeCaptcha();
     }
 
@@ -55,7 +63,7 @@ class PublicFormGuardTest extends TestCase
     }
 
     /**
-     * @description Sends the contact form from one IP address.
+     * @description Sends the form from one IP address.
      * @param array<string, mixed> $overrides Field overrides.
      * @param string $ip REMOTE_ADDR of the visitor.
      * @return \Illuminate\Testing\TestResponse
@@ -63,18 +71,17 @@ class PublicFormGuardTest extends TestCase
     private function submit(array $overrides = [], string $ip = '10.0.0.1')
     {
         $data = array_merge([
-            'thema' => 'New website', 'contact_email' => 'client@example.com', 'contact_phone' => '+420 777 123 456',
-            'order_description' => 'Please call me.', 'lang' => 'en', 'privacy_consent' => '1',
+            'contact_email' => 'client@example.com', 'message' => 'Please call me.',
         ] + $this->captcha(), $overrides);
 
-        return $this->withServerVariables(['REMOTE_ADDR' => $ip])->postJson('/api/raw_request_commissions', $data);
+        return $this->withServerVariables(['REMOTE_ADDR' => $ip])->postJson('/api/test-form', $data);
     }
 
     /**
      * @description A missing or rejected captcha stops the submission before the controller and
      *   is recorded as the security event `form_captcha_failed` with the name of the form.
      * @input No captcha_token; then a token Cloudflare rejects.
-     * @output 422 with captcha_required twice; nothing stored; event form_captcha_failed (form raw_request) with 2 occurrences
+     * @output 422 with captcha_required twice; nothing stored; event form_captcha_failed (form test_form) with 2 occurrences
      *   (repeated events of one IP are aggregated).
      */
     public function test_captcha_is_required(): void
@@ -84,18 +91,18 @@ class PublicFormGuardTest extends TestCase
         $this->fakeCaptcha(false);
         $this->submit()->assertStatus(422)->assertJsonPath('captcha_required', true);
 
-        $this->assertSame(0, WebRawRequestCommission::count());
+        $this->assertSame(0, $this->stored);
         $event = CoreSecurityEvent::where('event_type', 'form_captcha_failed')->sole();
         $this->assertSame(2, (int) $event->occurrences);
-        $this->assertSame('raw_request', $event->context_data['form'] ?? null);
+        $this->assertSame('test_form', $event->context_data['form'] ?? null);
     }
 
     /**
      * @description A filled honeypot (hidden field a person never fills) is a bot: the submission
-     *   is dropped silently - no error the bot could learn from, nothing stored, no e-mail, the
+     *   is dropped silently - no error the bot could learn from, nothing stored, the
      *   recipient quota untouched; only the event `form_honeypot`. An empty field passes.
      * @input website 'http://spam.example' (×4, same e-mail); then website '' once.
-     * @output 204 ×4; nothing stored, no mail; an event form_honeypot per IP (form raw_request); then 201.
+     * @output 204 ×4; nothing stored; an event form_honeypot per IP (form test_form); then 201.
      */
     public function test_honeypot_drops_bot_submissions_silently(): void
     {
@@ -103,11 +110,10 @@ class PublicFormGuardTest extends TestCase
             $this->submit([PublicFormGuard::HONEYPOT_FIELD => 'http://spam.example'], "10.0.6.{$i}")->assertNoContent();
         }
 
-        $this->assertSame(0, WebRawRequestCommission::count());
-        Mail::assertNothingQueued();
+        $this->assertSame(0, $this->stored);
         $events = CoreSecurityEvent::where('event_type', 'form_honeypot')->get();
         $this->assertCount(PublicFormGuard::RECIPIENT_PER_HOUR + 1, $events);
-        $this->assertSame('raw_request', $events->first()->context_data['form'] ?? null);
+        $this->assertSame('test_form', $events->first()->context_data['form'] ?? null);
 
         $this->submit([PublicFormGuard::HONEYPOT_FIELD => ''], '10.0.7.1')->assertCreated();
     }
@@ -125,7 +131,7 @@ class PublicFormGuardTest extends TestCase
         $this->submit(['captcha_token' => ['x']], '10.0.8.3')->assertStatus(422)->assertJsonPath('captcha_required', true);
         $this->submit(['contact_email' => ['x']], '10.0.8.4')->assertStatus(422);
 
-        $this->assertSame(0, WebRawRequestCommission::count());
+        $this->assertSame(0, $this->stored);
     }
 
     /**
@@ -153,7 +159,7 @@ class PublicFormGuardTest extends TestCase
         Http::swap(new \Illuminate\Http\Client\Factory());
         Http::fake([config('services.turnstile.verify_url') => Http::response(['success' => true, 'hostname' => 'Example.org'])]);
         $this->submit([], '10.0.9.3')->assertCreated();
-        $this->assertSame(1, WebRawRequestCommission::count());
+        $this->assertSame(1, $this->stored);
     }
 
     /**
@@ -169,7 +175,7 @@ class PublicFormGuardTest extends TestCase
 
         $this->submit()->assertStatus(422)->assertJsonPath('captcha_required', true);
 
-        $this->assertSame(0, WebRawRequestCommission::count());
+        $this->assertSame(0, $this->stored);
         $this->assertSame(1, CoreSecurityEvent::where('event_type', 'form_captcha_service_error')->count());
     }
 
@@ -183,8 +189,8 @@ class PublicFormGuardTest extends TestCase
      */
     public function test_recipient_quota_counts_successful_submissions_only(): void
     {
-        $this->submit(['contact_phone' => 'abc'], '10.0.1.1')->assertStatus(422);
-        $this->submit(['thema' => 'x'], '10.0.1.2')->assertStatus(422);
+        $this->submit(['message' => ''], '10.0.1.1')->assertStatus(422);
+        $this->submit(['message' => 'x'], '10.0.1.2')->assertStatus(422);
 
         for ($i = 0; $i < PublicFormGuard::RECIPIENT_PER_HOUR; $i++) {
             $this->submit(['contact_email' => 'Client@Example.com '], "10.0.2.{$i}")->assertCreated();
@@ -194,7 +200,7 @@ class PublicFormGuardTest extends TestCase
             ->assertJsonPath('retry_after', fn ($v) => is_int($v) && $v > 0);
         $this->submit(['contact_email' => 'other@example.com'], '10.0.3.2')->assertCreated();
 
-        $this->assertSame(PublicFormGuard::RECIPIENT_PER_HOUR + 1, WebRawRequestCommission::count());
+        $this->assertSame(PublicFormGuard::RECIPIENT_PER_HOUR + 1, $this->stored);
     }
 
     /**
@@ -213,27 +219,6 @@ class PublicFormGuardTest extends TestCase
         for ($i = 0; $i < 5; $i++) {
             $this->submit(['contact_email' => "b{$i}@example.com"], "10.0.5.{$i}")->assertCreated();
         }
-    }
-
-    /**
-     * @description The admin creates records through the authenticated route - no captcha and
-     *   neither the public per-IP limit nor the recipient quota (only the per-user limit of the
-     *   auth group), so e.g. many inquiries for one client in a row are possible.
-     * @input Creator: 10 × POST /api/web/raw_request_commissions with the same e-mail, no captcha_token.
-     * @output 201 ×10; no form_captcha_failed event.
-     */
-    public function test_admin_route_is_not_guarded(): void
-    {
-        $this->signIn($this->userWith(['web-user-requests-create']));
-
-        for ($i = 0; $i < 10; $i++) {
-            $this->postJson('/api/web/raw_request_commissions', [
-                'thema' => "Inquiry {$i}", 'contact_email' => 'client@example.com', 'contact_phone' => '+420 777 123 456',
-                'order_description' => 'Imported by the admin.', 'lang' => 'cz',
-            ])->assertCreated();
-        }
-
-        $this->assertSame(0, CoreSecurityEvent::where('event_type', 'form_captcha_failed')->count());
     }
 
     /**

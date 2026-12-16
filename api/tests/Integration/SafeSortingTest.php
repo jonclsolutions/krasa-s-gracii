@@ -26,8 +26,7 @@ class SafeSortingTest extends TestCase
 {
     /** @var string[] Index endpoints sorted through AppliesSafeSorting. */
     private const ENDPOINTS = [
-        'core/users', 'core/logs', 'core/security_events', 'core/external_links',
-        'web/job_applications', 'web/logs', 'web/raw_request_commissions',
+        'core/users', 'core/logs', 'core/security_events', 'core/external_links', 'web/logs',
     ];
 
     /**

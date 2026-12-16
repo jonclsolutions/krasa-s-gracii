@@ -7,10 +7,8 @@
  * @author JS
  * @created 2026
  * @description Content of the website stored in the database whose text is missing in an active
- * language - per tab of the admin page Texty webu (FAQ, open positions, references, knowledge
- * base). Feeds the orange attention numbers of WebNotificationSource and of the page tabs.
- * @note Counted are records the visitors can see (FAQ always; positions, references and
- * knowledge-base blocks while active, with their sub-records). A record is missing a text when
+ * language - per tab of the admin page Texty webu (FAQ). Feeds the orange attention numbers of WebNotificationSource and of the page tabs.
+ * @note A record is missing a text when
  * one of its texts is written in at least one language but empty in an active language - an
  * optional text nobody wrote counts nothing. Inactive languages are not counted.
  * @dependencies TranslationController::activeLanguageCodes(), the Web content models.
@@ -20,13 +18,6 @@ namespace App\Apps\Web\Services;
 
 use App\Apps\Web\Models\WebFaqCategory;
 use App\Apps\Web\Models\WebFaqItem;
-use App\Apps\Web\Models\WebJob;
-use App\Apps\Web\Models\WebJobSection;
-use App\Apps\Web\Models\WebKbItem;
-use App\Apps\Web\Models\WebKbSection;
-use App\Apps\Web\Models\WebReference;
-use App\Apps\Web\Models\WebReferenceFeature;
-use App\Apps\Web\Models\WebReferenceStack;
 use App\Http\Controllers\Api\TranslationController;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -39,25 +30,15 @@ final class WebContentMissing
      * @description Records missing a text in an active language (or in the given languages), per
      *   tab of the content.
      * @param array<int, string>|null $codes Languages to check; null = the active ones.
-     * @return array{faq: int, jobs: int, references: int, knowledge_base: int}
+     * @return array{faq: int}
      */
     public static function counts(?array $codes = null): array
     {
         $languages = array_values(array_unique(array_map('strtolower', $codes ?? TranslationController::activeLanguageCodes(self::MODULE))));
-        $activeJobs = WebJob::where('is_active', true)->pluck('id');
-        $activeReferences = WebReference::where('is_active', true)->pluck('id');
-        $activeSections = WebKbSection::where('is_active', true)->pluck('id');
 
         return [
             'faq' => self::count(WebFaqCategory::query(), ['name_i18n'], $languages)
                 + self::count(WebFaqItem::query(), ['question_i18n', 'answer_i18n'], $languages),
-            'jobs' => self::count(WebJob::where('is_active', true), ['title_i18n', 'summary_i18n', 'type_i18n', 'location_i18n'], $languages)
-                + self::count(WebJobSection::whereIn('job_id', $activeJobs), ['heading_i18n', 'body_i18n'], $languages),
-            'references' => self::count(WebReference::where('is_active', true), ['category_i18n', 'name_i18n', 'size_i18n', 'role_i18n', 'description_i18n', 'result_i18n'], $languages)
-                + self::count(WebReferenceFeature::whereIn('reference_id', $activeReferences), ['text_i18n'], $languages)
-                + self::count(WebReferenceStack::whereIn('reference_id', $activeReferences), ['label_i18n', 'value_i18n'], $languages),
-            'knowledge_base' => self::count(WebKbSection::where('is_active', true), ['heading_i18n', 'text_i18n'], $languages)
-                + self::count(WebKbItem::whereIn('section_id', $activeSections), ['title_i18n', 'text_i18n'], $languages),
         ];
     }
 
@@ -69,7 +50,7 @@ final class WebContentMissing
      */
     public static function byLanguage(array $codes): array
     {
-        $result = ['faq' => [], 'jobs' => [], 'references' => [], 'knowledge_base' => []];
+        $result = ['faq' => []];
         foreach (array_unique(array_map('strtolower', $codes)) as $code) {
             foreach (self::counts([$code]) as $tab => $count) {
                 if ($count > 0) {

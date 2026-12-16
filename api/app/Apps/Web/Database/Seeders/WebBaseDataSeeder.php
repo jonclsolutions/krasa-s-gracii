@@ -8,7 +8,7 @@
  * @description Base data of the web (WebApp::baseDataSeeders(), run by
  *   BaseDataSeeder): the web permission keys incl. the tab permission `view-web`
  *   (data/permissions.php), the browser tab titles of the web pages (data/page_titles.php), the
- *   default row of the web settings with the e-mail texts (data/web_site_settings.php). The flag
+ *   default row of the web settings (data/web_site_settings.php). The flag
  *   of Czech belongs to the central languages (BaseDataSeeder::DEFAULT_FLAG_PATH).
  * @note Idempotent and never destructive - only missing keys / titles / the missing settings row
  *   are added.

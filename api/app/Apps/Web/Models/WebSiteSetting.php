@@ -6,8 +6,7 @@
  * @author JS
  * @created 2026
  * @description Global settings of the public web: maintenance mode (flag + message for
- * visitors) and the editable i18n template of the WebRawRequestCommission confirmation e-mail
- * (heading / introduction / closing).
+ * visitors) and the copyright line of the footer.
  */
 
 namespace App\Apps\Web\Models;
@@ -16,14 +15,11 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * @description Stores the public web's global availability state (maintenance mode),
- * the message shown to visitors while it is disabled, and the editable per-language
- * confirmation e-mail template of the inquiries (raw_request_email_*, VT-15).
+ * the message shown to visitors while it is disabled and whether the footer shows the copyright line.
  *
  * @property bool $is_web_active Whether the public web is enabled.
  * @property string|null $web_maintenance_message Message displayed to visitors when disabled.
- * @property array|null $raw_request_email_title_i18n Email heading, keyed by language code.
- * @property array|null $raw_request_email_intro_i18n Email intro paragraph, keyed by language code.
- * @property array|null $raw_request_email_outro_i18n Email closing paragraph, keyed by language code.
+ * @property bool $show_footer_copyright Whether the footer shows the copyright line.
  */
 class WebSiteSetting extends Model
 {
@@ -40,23 +36,13 @@ class WebSiteSetting extends Model
         // Footer of the public pages: the copyright line shown (migration 2026_11_30_000000).
         'show_footer_copyright',
         'web_maintenance_message',
-        'raw_request_email_title_i18n',
-        'raw_request_email_intro_i18n',
-        'raw_request_email_outro_i18n',
-        'raw_request_email_labels_i18n',
-        'raw_request_email_subject_i18n',
     ];
 
     /**
      * @var array<string, string> The attributes that should be cast.
      */
     protected $casts = [
-        'is_web_active'                  => 'boolean',
+        'is_web_active'         => 'boolean',
         'show_footer_copyright' => 'boolean',
-        'raw_request_email_title_i18n'   => 'array',
-        'raw_request_email_intro_i18n'   => 'array',
-        'raw_request_email_outro_i18n'   => 'array',
-        'raw_request_email_labels_i18n'  => 'array',
-        'raw_request_email_subject_i18n' => 'array',
     ];
 }
