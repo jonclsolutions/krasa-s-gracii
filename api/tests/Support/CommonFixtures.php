@@ -21,7 +21,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * @description Used by the test traits of the applications (WebFixtures, ShopFixtures …) and
+ * @description Used by the test traits of the applications (WebFixtures …) and
  *   directly by core tests.
  */
 trait CommonFixtures

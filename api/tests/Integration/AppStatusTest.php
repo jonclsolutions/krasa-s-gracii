@@ -7,8 +7,8 @@
  * @author JS
  * @created 2026
  * @description Integration tests of the status overview of the applications
- *   (CoreAppStatusController, AppManifest::availability() of the web, the e-shop and the project
- *   portal): which applications the user gets, online / maintenance, the diagnosis from the audit
+ *   (CoreAppStatusController, AppManifest::availability() of the web and of a test
+ *   application): which applications the user gets, online / maintenance, the diagnosis from the audit
  *   logs (activity, errors in the last hour / 24 hours) and the health derived from it, the
  *   errors preset of the log lists and the indexes of the logs.
  * @dependencies
@@ -17,15 +17,15 @@
 
 namespace Tests\Integration;
 
-use App\Apps\JsCreator\Models\JsCreatorLog;
-use App\Apps\ProjectPortal\Models\ProjectPortalLog;
-use App\Apps\ProjectPortal\Models\ProjectPortalSetting;
-use App\Apps\Shop\Models\ShopSiteSetting;
 use App\Apps\Web\Models\WebLog;
 use App\Apps\Web\Models\WebSiteSetting;
+use App\Apps\Web\WebApp;
+use App\Models\Core\CoreLog;
+use App\Support\Apps\AppManifest;
 use App\Support\Database\AuditLogSchema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Tests\Support\Apps\SecondTestApp;
 use Tests\TestCase;
 
 /**
@@ -71,47 +71,54 @@ class AppStatusTest extends TestCase
      *   counts in errors_24h (a fixed problem does not stay amber), one 3 days old only shows as
      *   the last error; the diagnosis counts the log rows of the last 24 hours and reports no
      *   response time (it measured the log reads, not the application).
-     * @input Web: 2 rows now (1 error); e-shop off with a text; portal: 1 row, an error 5 hours
-     *   ago and one 3 days ago.
-     * @output web warning, activity 2, errors_1h 1, errors_24h 1; shop offline, active false, its
-     *   text; portal ok, activity 2, errors_1h 0, errors_24h 1, last_error_at set; no response_ms.
+     * @input Web: 2 rows now (1 error); the second application off with a text; then the web with 1
+     *   row, an error 5 hours ago and one 3 days ago.
+     * @output web warning, activity 2, errors_1h 1, errors_24h 1; second offline, active false, its
+     *   text; then web ok, activity 2, errors_1h 0, errors_24h 1, last_error_at set; no response_ms.
      */
     public function test_health_and_diagnostics(): void
     {
+        config(['apps.apps' => [WebApp::class, SecondTestApp::class], 'apps.enabled' => []]);
+        SecondTestApp::$active = false;
+        $this->beforeApplicationDestroyed(function () {
+            SecondTestApp::$active = true;
+        });
         $this->signIn($this->sysadmin());
         WebSiteSetting::create(['is_web_active' => true]);
-        ShopSiteSetting::create(['is_shop_active' => false, 'maintenance_message' => 'Inventory today']);
         $this->logRow(WebLog::class, 'create');
         $this->logRow(WebLog::class, 'error');
-        $this->logRow(ProjectPortalLog::class, 'update');
-        $this->logRow(ProjectPortalLog::class, 'error', now()->subHours(5)->toDateTimeString());
-        $this->logRow(ProjectPortalLog::class, 'error', now()->subDays(3)->toDateTimeString());
+        $apps = fn () => collect($this->getJson('/api/core/apps/status')->assertOk()->json('data'))->keyBy('id');
 
-        $apps = collect($this->getJson('/api/core/apps/status')->assertOk()->json('data'))->keyBy('id');
-
-        $web = $apps['web'];
+        $web = $apps()['web'];
         $this->assertSame(['warning', true, 2, 1, 1], [$web['health'], $web['active'], $web['diagnostics']['activity_24h'], $web['diagnostics']['errors_1h'], $web['diagnostics']['errors_24h']]);
         $this->assertArrayNotHasKey('response_ms', $web['diagnostics']);
-        $this->assertSame(['offline', false, 'Inventory today'], [$apps['shop']['health'], $apps['shop']['active'], $apps['shop']['maintenance_message']]);
-        $portal = $apps['project-portal'];
-        $this->assertSame(['ok', true, 2, 0, 1], [$portal['health'], $portal['active'], $portal['diagnostics']['activity_24h'], $portal['diagnostics']['errors_1h'], $portal['diagnostics']['errors_24h']]);
-        $this->assertNotNull($portal['diagnostics']['last_error_at']);
-        $this->assertNotNull($portal['diagnostics']['last_activity_at']);
+        $second = $apps()['second'];
+        $this->assertSame(['offline', false, 'Moving'], [$second['health'], $second['active'], $second['maintenance_message']]);
+
+        WebLog::query()->delete();
+        $this->logRow(WebLog::class, 'update');
+        $this->logRow(WebLog::class, 'error', now()->subHours(5)->toDateTimeString());
+        $this->logRow(WebLog::class, 'error', now()->subDays(3)->toDateTimeString());
+        $web = $apps()['web'];
+        $this->assertSame(['ok', true, 2, 0, 1], [$web['health'], $web['active'], $web['diagnostics']['activity_24h'], $web['diagnostics']['errors_1h'], $web['diagnostics']['errors_24h']]);
+        $this->assertNotNull($web['diagnostics']['last_error_at']);
+        $this->assertNotNull($web['diagnostics']['last_activity_at']);
     }
 
     /**
      * @description An application without a public part (no switch) reports active null; its
      *   health still follows its errors.
-     * @input js-creator: an error now.
-     * @output js-creator active null, health warning, errors_1h 1.
+     * @input Test application without availability(): an error now.
+     * @output active null, health warning, errors_1h 1.
      */
     public function test_application_without_public_part(): void
     {
+        config(['apps.apps' => [InternalTestApp::class], 'apps.enabled' => []]);
         $this->signIn($this->sysadmin());
-        $this->logRow(JsCreatorLog::class, 'error');
+        $this->logRow(CoreLog::class, 'error');
 
-        $creator = collect($this->getJson('/api/core/apps/status')->json('data'))->firstWhere('id', 'js-creator');
-        $this->assertSame([null, 'warning', 1], [$creator['active'], $creator['health'], $creator['diagnostics']['errors_1h']]);
+        $app = collect($this->getJson('/api/core/apps/status')->json('data'))->firstWhere('id', 'internal');
+        $this->assertSame([null, 'warning', 1], [$app['active'], $app['health'], $app['diagnostics']['errors_1h']]);
     }
 
     /**
@@ -160,16 +167,38 @@ class AppStatusTest extends TestCase
     }
 
     /**
-     * @description The switch of the portal is read fresh from its settings row.
-     * @input Portal settings off with a text.
-     * @output project-portal offline, active false, the text.
+     * @description The switch of the web is read fresh from its settings row.
+     * @input Web settings off with a text.
+     * @output web offline, active false, the text.
      */
-    public function test_portal_maintenance_is_reported(): void
+    public function test_web_maintenance_is_reported(): void
     {
         $this->signIn($this->sysadmin());
-        ProjectPortalSetting::current()->update(['is_portal_active' => false, 'portal_maintenance_message' => 'Moving servers']);
+        WebSiteSetting::create(['is_web_active' => false, 'web_maintenance_message' => 'Moving servers']);
 
-        $portal = collect($this->getJson('/api/core/apps/status')->json('data'))->firstWhere('id', 'project-portal');
-        $this->assertSame(['offline', false, 'Moving servers'], [$portal['health'], $portal['active'], $portal['maintenance_message']]);
+        $web = collect($this->getJson('/api/core/apps/status')->json('data'))->firstWhere('id', 'web');
+        $this->assertSame(['offline', false, 'Moving servers'], [$web['health'], $web['active'], $web['maintenance_message']]);
+    }
+}
+
+/** @description Test application without a public part (no switch). */
+final class InternalTestApp extends AppManifest
+{
+    /** @description Test id. */
+    public function id(): string
+    {
+        return 'internal';
+    }
+
+    /** @description Test tab permission. */
+    public function tabPermission(): string
+    {
+        return 'view-internal';
+    }
+
+    /** @description The core log (any log model). */
+    public function logModel(): string
+    {
+        return CoreLog::class;
     }
 }

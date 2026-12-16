@@ -85,10 +85,11 @@ insert('erp/src/app/apps/apps.registry.ts', r"\n\nexport type \{ AppId, AppManif
 insert('erp/src/app/apps/apps.registry.ts', r"\n\];\n\n/\*\* Ids of the installed applications", f"\n  {const}_APP,")
 insert('erp/src/app/apps/app-manifest.ts', r";\n\n/\*\* Manifest of one application", f" | '{app_id}'")
 
-# 3. Unit test runners (erp admin, api suite) - copies of the project portal ones.
+# 3. Unit test runners (erp admin, api suite) - copies of the web ones (the display names first, then the paths).
 for kind, src_name, dst_name, old, new in [
-    ('erp', 'run_project_portal_admin.sh', f'run_{snake}_admin.sh', ('project-portal', 'project portal', 'Project portal', 'run_project_portal_admin.sh'), (app_id, name, name, f'run_{snake}_admin.sh')),
-    ('api', 'run_project_portal.sh', f'run_{snake}.sh', ('ProjectPortal', 'run_project_portal.sh'), (studly, f'run_{snake}.sh')),
+    ('erp', 'run_web_admin.sh', f'run_{snake}_admin.sh', ('the web application', 'Web admin', 'run_web_admin.sh', 'apps/web/admin'), (name, f'{name} admin', f'run_{snake}_admin.sh', f'apps/{app_id}/admin')),
+    ('api', 'run_web.sh', f'run_{snake}.sh', ('run_web.sh', 'suite Web', 'Apps/Web', 'the Web section', '--group "Web"', '--suite Web'),
+     (f'run_{snake}.sh', f'suite {studly}', f'Apps/{studly}', f'the {studly} section', f'--group "{name}"', f'--suite {studly}')),
 ]:
     src = os.path.join(repo, 'tests', 'unit_tests', kind, src_name)
     dst = os.path.join(repo, 'tests', 'unit_tests', kind, dst_name)

@@ -12,23 +12,24 @@
  *   checks of module / language codes (the catalog itself: CoreLanguageTest).
  * @dependencies
  * - Tests\TestCase; a temporary storage folder (useStoragePath) + Storage fake (public disk).
+ * - SecondTestApp: a second application with its own texts (this repository has only the web).
  */
 
 namespace Tests\Integration;
 
 use App\Models\Core\CoreLog;
-use App\Apps\Shop\Models\ShopLog;
 use App\Apps\Web\Models\WebLog;
 use App\Apps\Web\Models\WebSiteSetting;
 use App\Apps\Web\Support\RawRequestEmailTemplate;
-use App\Apps\ProjectPortal\Models\ProjectPortalSetting;
-use App\Apps\ProjectPortal\Support\SalesOrderEmailTemplate;
-use App\Apps\Shop\Models\ShopSiteSetting;
-use App\Apps\Shop\Support\ShopOrderEmailTemplate;
+use App\Apps\Web\WebApp;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Bootstrap\LoadConfiguration;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\Apps\SecondTestApp;
 use Tests\TestCase;
 
 /**
@@ -39,9 +40,24 @@ class TranslationTest extends TestCase
     /** @var string Temporary storage folder of the test (translations are real files). */
     private string $storage;
 
-    /** @var string[] Permission of the translation editors. */
     /** @var string[] Editor of both modules (each write checks the module's own permission, finding #32). */
-    private const EDITOR = ['web-edit-website-update', 'shop-edit-eshop-update'];
+    private const EDITOR = ['web-edit-website-update', SecondTestApp::TEXTS_PERMISSION];
+
+    /**
+     * @description The application booted with the web and the second test application - set before
+     *   the boot, because the routes of the translations take the permissions of the applications.
+     * @return Application
+     */
+    public function createApplication(): Application
+    {
+        $app = require Application::inferBasePath() . '/bootstrap/app.php';
+        $app->afterBootstrapping(LoadConfiguration::class, fn (Application $app) => $app['config']->set([
+            'apps.apps' => [WebApp::class, SecondTestApp::class], 'apps.enabled' => [],
+        ]));
+        $app->make(Kernel::class)->bootstrap();
+
+        return $app;
+    }
 
     /**
      * @description Points storage_path() to an empty temporary folder and fakes the public disk.
@@ -77,8 +93,8 @@ class TranslationTest extends TestCase
     }
 
     /**
-     * @description Fills every text of the confirmation e-mails (inquiry, portal order, e-shop
-     *   order) in a language (the built-in texts) - a language is switched on only with them.
+     * @description Fills every text of the confirmation e-mail of an inquiry in a language (the built-in texts) - a language is switched on
+     *   only with them.
      * @param string $lang Language code.
      * @return void
      */
@@ -86,8 +102,6 @@ class TranslationTest extends TestCase
     {
         $templates = [
             [WebSiteSetting::class, RawRequestEmailTemplate::class, ['is_web_active' => true]],
-            [ProjectPortalSetting::class, SalesOrderEmailTemplate::class, []],
-            [ShopSiteSetting::class, ShopOrderEmailTemplate::class, ['is_shop_active' => true]],
         ];
         foreach ($templates as [$model, $template, $attributes]) {
             $settings = $model::query()->first() ?? new $model($attributes);
@@ -350,15 +364,15 @@ class TranslationTest extends TestCase
     /**
      * @description A language other than Czech is switched on only complete: what it lacks per part
      *   (texts, page titles, content of the applications - also the texts of the confirmation
-     *   e-mails of the inquiries and the portal orders) is listed for the window "Jazyky"; a
+     *   e-mails of the inquiries) is listed for the window "Jazyky"; a
      *   switch-on of an incomplete language is refused (422 with the parts, nothing saved), of a
      *   complete one saved; switching off and keeping an active language as it is are free.
      * @input cz {a, b}; languages web cz, en (off), de (on, incomplete - an update added a text);
      *   en with a only; GET completeness; switch en on; fill en texts; switch en on; fill the en
      *   e-mails; switch en on; de stays on, en off
-     * @output completeness en {texts: 1, inquiry_email: 12, portal_order_email: 14}, de {texts: 2};
+     * @output completeness en {texts: 1, inquiry_email: 12}, de {texts: 2};
      *   422 errors.incomplete {en: {texts: 1, …}}, en still off; with the texts only 422
-     *   {inquiry_email, portal_order_email}; then 204, en on; de kept on (not a switch-on); 204
+     *   {inquiry_email}; then 204, en on; de kept on (not a switch-on); 204
      *   switching en off
      */
     public function test_a_language_is_switched_on_only_complete(): void
@@ -382,8 +396,7 @@ class TranslationTest extends TestCase
 
         $completeness = $this->getJson('/api/languages/web/completeness')->assertOk()->json('data');
         $this->assertSame(1, $completeness['en']['texts']);
-        $this->assertSame([count(RawRequestEmailTemplate::DEFAULTS), count(SalesOrderEmailTemplate::DEFAULTS)],
-            [$completeness['en']['inquiry_email'], $completeness['en']['portal_order_email']]);
+        $this->assertSame(count(RawRequestEmailTemplate::DEFAULTS), $completeness['en']['inquiry_email']);
         $this->assertSame(2, $completeness['de']['texts']);
         $this->assertArrayNotHasKey('cz', $completeness);
 
@@ -392,7 +405,7 @@ class TranslationTest extends TestCase
 
         File::put($this->file('web/en.json'), json_encode(['a' => 'A en', 'b' => 'B en']));
         $this->postJson('/api/languages/web', $list(true))->assertStatus(422)
-            ->assertJsonPath('errors.incomplete.en', ['inquiry_email' => 12, 'portal_order_email' => 14]);
+            ->assertJsonPath('errors.incomplete.en', ['inquiry_email' => 12]);
         $this->completeEmails('en');
         $this->postJson('/api/languages/web', $list(true))->assertNoContent();
         $this->assertTrue($active('en'));
@@ -409,7 +422,7 @@ class TranslationTest extends TestCase
      * @description The central languages (core pages such as the legal documents): the catalog -
      *   one entry per code (a former flat file converted: the first entry of a code gives its name,
      *   the first icon its icon), `active` where an application shows it; public.
-     * @input former flat languages.json: cz (web), EN (web, on), en (shop, on), de (shop, off, icon).
+     * @input former flat languages.json: cz (web), EN (web, on), en (second, on), de (second, off, icon).
      * @output GET /api/languages: codes [cz, en, de], name 'English (web)', active [true, true,
      *   false], de iconUrl set, no icon_path.
      */
@@ -418,8 +431,8 @@ class TranslationTest extends TestCase
         $this->languages([
             ['code' => 'cz', 'name' => 'Čeština', 'active' => true, 'module' => 'web'],
             ['code' => 'EN', 'name' => 'English (web)', 'active' => true, 'module' => 'web'],
-            ['code' => 'en', 'name' => 'English (shop)', 'active' => true, 'module' => 'shop'],
-            ['code' => 'de', 'name' => 'Deutsch', 'active' => false, 'module' => 'shop', 'icon_path' => 'translation_images/de.png'],
+            ['code' => 'en', 'name' => 'English (second)', 'active' => true, 'module' => 'second'],
+            ['code' => 'de', 'name' => 'Deutsch', 'active' => false, 'module' => 'second', 'icon_path' => 'translation_images/de.png'],
         ]);
 
         $data = $this->getJson('/api/languages')->assertOk()->json('data');
@@ -481,34 +494,34 @@ class TranslationTest extends TestCase
      * @description Language lists: a module that stored nothing offers the defaults (cz, en); a
      *   stored module offers its languages of the catalog (Czech always first) with the name and
      *   icon of the catalog (an icon URL, never the stored path).
-     * @input No folder: POST shop [en] (creates translations/languages.json); no file: GET web /
-     *   shop; catalog cz (icon), en, de with web [cz], shop [en]: GET web / shop / sales (unknown).
-     * @output stored modules {shop: [cz on, en off]}, the default catalog; web [cz, en] / shop
-     *   [cz, en]; web [cz with iconUrl]; shop [cz, en]; sales [cz, en]; no icon_path in the answer.
+     * @input No folder: POST second [en] (creates translations/languages.json); no file: GET web /
+     *   second; catalog cz (icon), en, de with web [cz], second [en]: GET web / second / sales (unknown).
+     * @output stored modules {second: [cz on, en off]}, the default catalog; web [cz, en] / second
+     *   [cz, en]; web [cz with iconUrl]; second [cz, en]; sales [cz, en]; no icon_path in the answer.
      */
     public function test_get_languages(): void
     {
         $this->signIn($this->userWith(self::EDITOR));
         $this->assertFalse(File::isDirectory($this->file('')));
-        $this->postJson('/api/languages/shop', ['languages' => json_encode([['code' => 'en']])])->assertNoContent();
+        $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'en']])])->assertNoContent();
         $stored = json_decode(File::get($this->file('languages.json')), true);
-        $this->assertSame(['shop' => [['code' => 'cz', 'active' => true], ['code' => 'en', 'active' => false]]], $stored['modules']);
+        $this->assertSame(['second' => [['code' => 'cz', 'active' => true], ['code' => 'en', 'active' => false]]], $stored['modules']);
         $this->assertSame(['cz', 'en'], array_column($stored['languages'], 'code'));
         File::deleteDirectory($this->file(''));
 
         $this->getJson('/api/languages/web')->assertOk()->assertJsonPath('data.*.code', ['cz', 'en']);
-        $this->getJson('/api/languages/shop')->assertOk()->assertJsonPath('data.*.code', ['cz', 'en']);
+        $this->getJson('/api/languages/second')->assertOk()->assertJsonPath('data.*.code', ['cz', 'en']);
 
         $this->catalog(
             [['code' => 'cz', 'name' => 'Čeština', 'icon_path' => 'translation_images/core/cz.png'], ['code' => 'en', 'name' => 'English'], ['code' => 'de', 'name' => 'Deutsch']],
-            ['web' => [['code' => 'cz', 'active' => true]], 'shop' => [['code' => 'en', 'active' => true]]]
+            ['web' => [['code' => 'cz', 'active' => true]], 'second' => [['code' => 'en', 'active' => true]]]
         );
         $web = $this->getJson('/api/languages/web')->assertOk()->assertJsonPath('data.*.code', ['cz'])->json('data');
         $this->assertStringEndsWith('/storage/translation_images/core/cz.png', $web[0]['iconUrl']);
         $this->assertArrayNotHasKey('icon_path', $web[0]);
         $this->assertTrue($web[0]['isBuiltIn']);
-        $shop = $this->getJson('/api/languages/shop')->assertJsonPath('data.*.code', ['cz', 'en'])->json('data');
-        $this->assertNull($shop[1]['iconUrl']);
+        $second = $this->getJson('/api/languages/second')->assertJsonPath('data.*.code', ['cz', 'en'])->json('data');
+        $this->assertNull($second[1]['iconUrl']);
         $this->getJson('/api/languages/sales')->assertJsonPath('data.*.code', ['cz', 'en']);
     }
 
@@ -516,35 +529,35 @@ class TranslationTest extends TestCase
      * @description Saving the languages a module offers: only codes of the central catalog, names /
      *   icons / built-in flags never taken from the client, Czech always kept on, the other modules
      *   untouched; invalid lists are refused; a module without languages of its own is 404.
-     * @input catalog cz (icon), en, de; web [cz], shop [en on]. POST shop [{en on}, {de off}];
-     *   POST web [{cz, name Česky, active false, iconUrl}]; POST shop [{sk}] (not in the catalog);
+     * @input catalog cz (icon), en, de; web [cz], second [en on]. POST second [{en on}, {de off}];
+     *   POST web [{cz, name Česky, active false, iconUrl}]; POST second [{sk}] (not in the catalog);
      *   invalid lists (no code, '../x', duplicate, empty, not JSON); code 'tur'; POST core / admin.
-     * @output shop [cz on, en on, de off]; web [cz on]; catalog unchanged (Čeština, its icon); shop
+     * @output second [cz on, en on, de off]; web [cz on]; catalog unchanged (Čeština, its icon); second
      *   log; 422 errors.unknown [sk]; 422s; 'tur' with the readable message; 404 for core / admin.
      */
     public function test_save_languages(): void
     {
         $this->signIn($this->userWith(self::EDITOR));
-        $this->completeEmails('en');  // en of the e-shop is switched on - its order e-mails complete
+        $this->completeEmails('en');
         $catalog = [['code' => 'cz', 'name' => 'Čeština', 'isBuiltIn' => true, 'icon_path' => 'translation_images/core/cz.png'], ['code' => 'en', 'name' => 'English', 'isBuiltIn' => false, 'icon_path' => null], ['code' => 'de', 'name' => 'Deutsch', 'isBuiltIn' => false, 'icon_path' => null]];
-        $this->catalog($catalog, ['web' => [['code' => 'cz', 'active' => true]], 'shop' => [['code' => 'en', 'active' => true]]]);
+        $this->catalog($catalog, ['web' => [['code' => 'cz', 'active' => true]], 'second' => [['code' => 'en', 'active' => true]]]);
 
-        $this->postJson('/api/languages/shop', ['languages' => json_encode([['code' => 'en', 'active' => true], ['code' => 'de', 'name' => 'Ignored', 'active' => false]])])->assertNoContent();
+        $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'en', 'active' => true], ['code' => 'de', 'name' => 'Ignored', 'active' => false]])])->assertNoContent();
         $this->postJson('/api/languages/web', ['languages' => json_encode([['code' => 'cz', 'name' => 'Česky', 'isBuiltIn' => false, 'active' => false, 'iconUrl' => 'http://127.0.0.1:8000/storage/x.png']])])->assertNoContent();
 
         $stored = json_decode(File::get($this->file('languages.json')), true);
-        $this->assertSame([['code' => 'cz', 'active' => true], ['code' => 'en', 'active' => true], ['code' => 'de', 'active' => false]], $stored['modules']['shop']);
+        $this->assertSame([['code' => 'cz', 'active' => true], ['code' => 'en', 'active' => true], ['code' => 'de', 'active' => false]], $stored['modules']['second']);
         $this->assertSame([['code' => 'cz', 'active' => true]], $stored['modules']['web']);
         $this->assertSame($catalog, $stored['languages']);
-        $this->assertTrue(ShopLog::where('module', 'Languages:shop')->exists());
+        $this->assertTrue(CoreLog::where('module', 'Languages:second')->exists());
 
-        $this->postJson('/api/languages/shop', ['languages' => json_encode([['code' => 'en'], ['code' => 'sk']])])
+        $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'en'], ['code' => 'sk']])])
             ->assertStatus(422)->assertJsonPath('errors.unknown', ['sk']);
         foreach ([[['name' => 'No code']], [['code' => '../x', 'name' => 'X']], [['code' => 'en', 'name' => 'A'], ['code' => 'en', 'name' => 'B']], []] as $invalid) {
-            $this->postJson('/api/languages/shop', ['languages' => json_encode($invalid)])->assertStatus(422)->assertJson(['message' => 'Invalid language list.']);
+            $this->postJson('/api/languages/second', ['languages' => json_encode($invalid)])->assertStatus(422)->assertJson(['message' => 'Invalid language list.']);
         }
-        $this->postJson('/api/languages/shop', ['languages' => 'not json'])->assertStatus(422)->assertJsonValidationErrors(['languages']);
-        $this->postJson('/api/languages/shop', ['languages' => json_encode([['code' => 'en', 'name' => 'English'], ['code' => 'tur', 'name' => 'Türkçe']])])
+        $this->postJson('/api/languages/second', ['languages' => 'not json'])->assertStatus(422)->assertJsonValidationErrors(['languages']);
+        $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'en', 'name' => 'English'], ['code' => 'tur', 'name' => 'Türkçe']])])
             ->assertStatus(422)
             ->assertJsonPath('errors', ['languages.1.code' => ['The language code must be 2 lowercase letters (e.g. sk, de, fr).']]);
         $this->signIn($this->sysadmin());
@@ -557,9 +570,9 @@ class TranslationTest extends TestCase
      * @description A module stops offering a language: its entry and texts file of that module go,
      *   the language stays in the catalog (with its icon) and in the other modules; Czech and
      *   unknown codes are refused.
-     * @input catalog cz, de (icon); web [cz, de] + web/de.json; shop [cz, de]; DELETE web/de;
+     * @input catalog cz, de (icon); web [cz, de] + web/de.json; second [cz, de]; DELETE web/de;
      *   web/cz; web/xx; core/de (unknown module).
-     * @output 204, web/de.json gone, web [cz], shop [cz, de], de still in the catalog with its
+     * @output 204, web/de.json gone, web [cz], second [cz, de], de still in the catalog with its
      *   icon file; web log; 403; 404; 404.
      */
     public function test_destroy_language(): void
@@ -570,7 +583,7 @@ class TranslationTest extends TestCase
         File::put($this->file('web/de.json'), '{}');
         $this->catalog(
             [['code' => 'cz', 'name' => 'Čeština'], ['code' => 'de', 'name' => 'Deutsch', 'icon_path' => 'translation_images/core/de.png']],
-            ['web' => [['code' => 'cz', 'active' => true], ['code' => 'de', 'active' => true]], 'shop' => [['code' => 'de', 'active' => false]]]
+            ['web' => [['code' => 'cz', 'active' => true], ['code' => 'de', 'active' => true]], 'second' => [['code' => 'de', 'active' => false]]]
         );
 
         $this->deleteJson('/api/languages/web/de')->assertNoContent();
@@ -578,7 +591,7 @@ class TranslationTest extends TestCase
         Storage::disk('public')->assertExists('translation_images/core/de.png');
         $stored = json_decode(File::get($this->file('languages.json')), true);
         $this->assertSame(['cz'], array_column($stored['modules']['web'], 'code'));
-        $this->assertSame(['cz', 'de'], array_column($stored['modules']['shop'], 'code'));
+        $this->assertSame(['cz', 'de'], array_column($stored['modules']['second'], 'code'));
         $this->assertSame(['cz', 'de'], array_column($stored['languages'], 'code'));
         $this->assertTrue(WebLog::where('description', 'Language no longer offered: de')->exists());
 
@@ -604,26 +617,26 @@ class TranslationTest extends TestCase
 
     /**
      * @description SECURITY (finding #32): each write checks the permission of the module in the URL -
-     *   a web editor cannot change the shop translations / languages and vice versa; an unknown module
-     *   is sysadmin-only; the denial is logged.
-     * @input Web editor: save shop / save web; shop editor: languages web, icon of a central language, delete web language,
-     *        save shop; editor of both: save module 'blog'; sysadmin: save 'blog'.
-     * @output 403 / 200; 403 ×3 / 200; 403 'blog'; 200 for sysadmin; shop log 'update_denied' (log of the module in the URL).
+     *   a web editor cannot change the translations / languages of the second application and vice
+     *   versa; an unknown module is sysadmin-only; the denial is logged.
+     * @input Web editor: save second / save web; second editor: languages web, icon of a central language, delete web language,
+     *        save second; editor of both: save module 'blog'; sysadmin: save 'blog'.
+     * @output 403 / 200; 403 ×3 / 200; 403 'blog'; 200 for sysadmin; second log 'update_denied' (log of the module in the URL).
      */
     public function test_module_permission(): void
     {
         $this->signIn($this->userWith(['web-edit-website-update']));
-        $this->postJson('/api/save_translations/shop', ['lang' => 'cz', 'data' => ['a' => 1]])->assertStatus(403)
+        $this->postJson('/api/save_translations/second', ['lang' => 'cz', 'data' => ['a' => 1]])->assertStatus(403)
             ->assertJson(['message' => 'You do not have permission to edit the translations of this module.']);
         $this->postJson('/api/save_translations/web', ['lang' => 'cz', 'data' => ['a' => 1]])->assertOk();
-        $this->assertSame('Denied change of the shop translations (missing shop-edit-eshop-update).',
-            ShopLog::where('event_type', 'update_denied')->value('description'));
+        $this->assertSame('Denied change of the second translations (missing ' . SecondTestApp::TEXTS_PERMISSION . ').',
+            CoreLog::where('event_type', 'update_denied')->value('description'));
 
-        $this->signIn($this->userWith(['shop-edit-eshop-update']));
+        $this->signIn($this->userWith([SecondTestApp::TEXTS_PERMISSION]));
         $this->postJson('/api/languages/web', ['languages' => json_encode([['code' => 'cz', 'name' => 'Čeština']])])->assertStatus(403);
         $this->postJson('/api/core/languages/cz/icon', [])->assertStatus(403);
         $this->deleteJson('/api/languages/web/de')->assertStatus(403);
-        $this->postJson('/api/save_translations/shop', ['lang' => 'cz', 'data' => ['a' => 1]])->assertOk();
+        $this->postJson('/api/save_translations/second', ['lang' => 'cz', 'data' => ['a' => 1]])->assertOk();
 
         $this->signIn($this->userWith(self::EDITOR));
         $this->postJson('/api/save_translations/blog', ['lang' => 'cz', 'data' => ['a' => 1]])->assertStatus(403);
@@ -632,37 +645,37 @@ class TranslationTest extends TestCase
     }
 
     /**
-     * @description Every change is written into the audit log of its module: the e-shop
-     *   translations / languages into the shop log (not the web log), the web ones into the web log.
-     * @input POST shop cz translations; POST shop languages; POST web cz translations.
-     * @output 2 shop log rows ("Translation:shop", "Languages:shop"), 1 web log row
-     *   ("Translation:web"), no core log row.
+     * @description Every change is written into the audit log of its module: the second
+     *   application's translations / languages into its log (the core log, not the web log), the web
+     *   ones into the web log.
+     * @input POST second cz translations; POST second languages; POST web cz translations.
+     * @output 2 rows of its log ("Translation:second", "Languages:second"), 1 web log row
+     *   ("Translation:web").
      */
     public function test_changes_go_to_the_log_of_their_module(): void
     {
         $this->signIn($this->userWith(self::EDITOR));
 
-        $this->postJson('/api/save_translations/shop', ['lang' => 'cz', 'data' => ['cart' => ['title' => 'Košík']]])->assertOk();
-        $this->postJson('/api/languages/shop', ['languages' => json_encode([['code' => 'cz', 'name' => 'Čeština']])])->assertNoContent();
+        $this->postJson('/api/save_translations/second', ['lang' => 'cz', 'data' => ['cart' => ['title' => 'Košík']]])->assertOk();
+        $this->postJson('/api/languages/second', ['languages' => json_encode([['code' => 'cz', 'name' => 'Čeština']])])->assertNoContent();
         $this->postJson('/api/save_translations/web', ['lang' => 'cz', 'data' => ['home' => ['title' => 'Domů']]])->assertOk();
 
-        $this->assertSame(['Translation:shop', 'Languages:shop'], ShopLog::orderBy('id')->pluck('module')->all());
+        $this->assertSame(['Translation:second', 'Languages:second'], CoreLog::orderBy('id')->pluck('module')->all());
         $this->assertSame(['Translation:web'], WebLog::pluck('module')->all());
-        $this->assertSame(0, CoreLog::count());
     }
 
     /**
      * @description A module that stops offering a language removes its own content in it: the web
      *   content (FAQ), the inquiry e-mail texts of the web, the page titles of the module (not of
-     *   another module). The content of the central languages - the company profile texts and the
-     *   order e-mail of the project portal - stays while the language is in the catalog (deleted
+     *   another module). The content of the central languages - the company profile texts -
+     *   stays while the language is in the catalog (deleted
      *   only with it, CoreLanguageTest). Leaving a language out of the saved list does the same.
-     * @input catalog cz, de, fr; web cz + de + fr, shop cz + de; FAQ category, web settings, portal
-     *   settings, page titles web + shop, site settings - all with cz + de (+ fr); DELETE web/de;
-     *   DELETE shop/de; save of the web list without fr.
-     * @output after web/de: no de in the web content, e-mail, web title; shop title, portal e-mail
-     *   and site texts keep de; after shop/de: shop title without de; after the list save: no fr
-     *   in the web content / title; portal e-mail and site texts keep de and fr; cz untouched.
+     * @input catalog cz, de, fr; web cz + de + fr, second cz + de; FAQ category, web settings,
+     *   page titles web + second, site settings - all with cz + de (+ fr); DELETE web/de;
+     *   DELETE second/de; save of the web list without fr.
+     * @output after web/de: no de in the web content, e-mail, web title; second title and
+     *   site texts keep de; after second/de: second title without de; after the list save: no fr
+     *   in the web content / title; site texts keep de and fr; cz untouched.
      */
     public function test_deleting_a_language_removes_all_its_texts(): void
     {
@@ -671,16 +684,15 @@ class TranslationTest extends TestCase
             ['code' => 'cz', 'name' => 'Čeština', 'module' => 'web', 'isBuiltIn' => true, 'active' => true],
             ['code' => 'de', 'name' => 'Deutsch', 'module' => 'web', 'active' => true],
             ['code' => 'fr', 'name' => 'Français', 'module' => 'web', 'active' => true],
-            ['code' => 'cz', 'name' => 'Čeština', 'module' => 'shop', 'isBuiltIn' => true, 'active' => true],
-            ['code' => 'de', 'name' => 'Deutsch', 'module' => 'shop', 'active' => true],
+            ['code' => 'cz', 'name' => 'Čeština', 'module' => 'second', 'isBuiltIn' => true, 'active' => true],
+            ['code' => 'de', 'name' => 'Deutsch', 'module' => 'second', 'active' => true],
         ]);
         $texts = ['cz' => 'CZ', 'de' => 'DE', 'fr' => 'FR'];
         $faq = \App\Apps\Web\Models\WebFaqCategory::forceCreate(['name_i18n' => $texts, 'sort_order' => 1]);
         $web = \App\Apps\Web\Models\WebSiteSetting::forceCreate(['raw_request_email_title_i18n' => $texts, 'raw_request_email_labels_i18n' => ['cz' => ['a' => 'A'], 'de' => ['a' => 'B']]]);
-        $portal = \App\Apps\ProjectPortal\Models\ProjectPortalSetting::forceCreate(['sales_order_email_subject_i18n' => $texts]);
         $title = fn (string $area, string $key) => tap(new \App\Models\Legal\PageTitle())->forceFill(['area' => $area, 'page_key' => $key, 'route_path' => '/', 'sort_order' => 1, 'title_i18n' => $texts])->save();
         $title('web', 'home');
-        $title('shop', 'cart');
+        $title('second', 'cart');
         $site = \App\Models\Legal\SiteSetting::forceCreate(['company_name' => 'Acme', 'contact_email' => 'info@acme.cz', 'brand_tagline_i18n' => $texts]);
         $pageTitle = fn (string $area) => \App\Models\Legal\PageTitle::where('area', $area)->first()->title_i18n;
 
@@ -689,18 +701,16 @@ class TranslationTest extends TestCase
         $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $web->fresh()->raw_request_email_title_i18n);
         $this->assertSame(['cz' => ['a' => 'A']], $web->fresh()->raw_request_email_labels_i18n);
         $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $pageTitle('web'));
-        $this->assertSame($texts, $portal->fresh()->sales_order_email_subject_i18n);
-        $this->assertSame($texts, $pageTitle('shop'));
+        $this->assertSame($texts, $pageTitle('second'));
         $this->assertSame($texts, $site->fresh()->brand_tagline_i18n);
 
-        $this->deleteJson('/api/languages/shop/de')->assertNoContent();
-        $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $pageTitle('shop'));
+        $this->deleteJson('/api/languages/second/de')->assertNoContent();
+        $this->assertSame(['cz' => 'CZ', 'fr' => 'FR'], $pageTitle('second'));
         $this->assertSame($texts, $site->fresh()->brand_tagline_i18n);
 
         $this->postJson('/api/languages/web', ['languages' => json_encode([['code' => 'cz', 'active' => true]])])->assertNoContent();
         $this->assertSame(['cz' => 'CZ'], $faq->fresh()->name_i18n);
         $this->assertSame(['cz' => 'CZ'], $pageTitle('web'));
-        $this->assertSame($texts, $portal->fresh()->sales_order_email_subject_i18n);
         $this->assertSame($texts, $site->fresh()->brand_tagline_i18n);
         $this->assertSame(['cz', 'de', 'fr'], \App\Support\I18n\LanguageCatalog::codes());
     }

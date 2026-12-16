@@ -10,8 +10,7 @@
   metrics and derived metrics, the shared log metrics of the applications (AppLogMetrics), the
   permissions, what the dashboards of the core and of the applications show and the demo data.
   @dependencies CoreDashboardController, DashboardSource, DashboardContext, TrendRange,
-  AppLogMetrics, CoreDashboardSource, WebDashboardSource, ProjectPortalDashboardSource,
-  BookingDashboardSource, ShopDashboardSource, AppManifest::dashboardSources() / dashboardPermission(),
+  AppLogMetrics, CoreDashboardSource, WebDashboardSource, AppManifest::dashboardSources() / dashboardPermission(),
   DemoDataCommand
 -->
 
@@ -43,7 +42,7 @@ Jedna metrika obsahuje:
 U metriky s `distinct` (různí lidé) jsou úseky počty různých hodnot v úseku a součty počty
 různých hodnot za celé období, takže jeden člověk přihlášený pět dní je 1.
 
-U metriky se `sum` (např. částky objednávek, osoby rezervací) jsou úseky součty sloupce
+U metriky se `sum` (např. částky) jsou úseky součty sloupce
 (`TrendRange::sumSeries()`, zaokrouhleno na 2 desetinná místa). Odvozenou metriku (např. průměrná
 objednávka = tržby / počet objednávek) zdroj sestaví sám: `DashboardContext::average($sums, $counts)`
 a `$dashboard->derived('avg_order', $series, 'up_good', 'sales', 'EUR')`. Hodnota období je pak
@@ -59,7 +58,7 @@ pole nebo víc než 5 filtrů vrátí 422.
 Obě routy mají vlastní pojmenovaný limit 60 požadavků za minutu (`core-dashboard-trends`,
 `core-dashboard-attention`). Neznámý modul nebo období vrátí 422. Aplikace, kterou uživatel nesmí
 otevřít, aplikace bez oprávnění její stránky nástěnky (`AppManifest::dashboardPermission()`, např.
-`shop-view-dashboard`) nebo aplikace bez zdroje vrátí prázdné seznamy.
+`web-view-dashboard`) nebo aplikace bez zdroje vrátí prázdné seznamy.
 
 ## Období a úseky
 
@@ -141,36 +140,17 @@ s oprávněním logu aplikace.
 |---|---|---|---|
 | web | `inbox` | `inquiries` (poptávky), `job_applications` (přihlášky) – up_good | `web-user-requests-view`, `web-job-applications-view` |
 | web | `operation` | `changes`, `log_entries`, `errors` | `web-view-web-logs` |
-| project-portal | `sales` | `leads`, `orders` – up_good | `project-portal-sales-leads-view`, `…-sales-orders-view` |
-| project-portal | `projects` | `projects` (+ `total`), `checkpoints_done` (kroky `done` podle `status_changed_at`) | `project-portal-projects-view` |
-| project-portal | `clients` | `client_messages` (zprávy klientů, ne interní), `portal_logins` (řádky `portal_login`) | projekty / `project-portal-view-logs` |
-| project-portal | `operation` | `changes`, `log_entries`, `errors` | `project-portal-view-logs` |
-| booking | `reservations` | `reservations` (vytvoření, filtr `source`), `visits` (probíhající podle `starts_at`), `persons` (`sum: persons`), `cancellations` (`cancelled_at`, up_bad), `no_shows` (up_bad) | `booking-reservations-view` |
-| booking | `operation` | `changes`, `log_entries`, `errors` | `booking-view-logs` |
-| shop | `sales` | `revenue` (součet `final_amount` zaplacených, nezrušených a nevrácených objednávek, EUR), `orders` (filtr `order_status`), `avg_order` (EUR, odvozená), `lost_orders` (zrušené a vrácené, up_bad) | `shop-orders-view` |
-| shop | `customers` | `customers` (+ `total`) | `shop-customers-view` |
-| shop | `operation` | `changes`, `log_entries`, `errors` | `shop-view-logs` |
 
 | Aplikace | Pozornost |
 |---|---|
 | web | `inquiries_new`, `job_applications_new` (předvolby `new`), `texts_missing` (chybějící texty, titulky a obsah webu; `web-edit-website-update`, info), `errors_recent` |
-| project-portal | `waiting` (danger), `approvals_pending`, `checkpoints_overdue`, `projects_overdue`, `leads_follow_up`, `orders_without_project` (info), `errors_recent` (PP-18) |
-| booking | `unresolved` (předvolba `unresolved`), `paused` (globální pauza, `countable: false`; `booking-settings-view`), `errors_recent` |
-| shop | `orders_open` (předvolba `open`), `low_stock` (předvolba `low_stock`), `texts_missing` (`shop-edit-eshop-update`, info), `errors_recent` |
 
 **Změny dat aplikace.** Log, který zapisuje vlastní typy akcí, přepíše `static changeEvents()`
-(výchozí `AuditLog::CHANGE_EVENTS`) a přidá je ke sdíleným: rezervace `BookingLog::BOOKING_CHANGE_EVENTS`
-(`reservation_*`, `event_*`, pauza příjmu, texty e-mailů, patička), portál
-`ProjectPortalLog::PORTAL_CHANGE_EVENTS` (šablony, vlákna, kroky, schválení, novinky, účty klientů
-a rozhodnutí klientů), e-shop `ShopLog::SHOP_CHANGE_EVENTS` (`payment`, `auto_cancel`, `anonymize`).
+(výchozí `AuditLog::CHANGE_EVENTS`) a přidá je ke sdíleným.
 Přihlášení, odkazy, tokeny, předvolby e-mailů ani chyby změnou nejsou (`LogChangeEventsTest`).
 
-**Vlastní seznamy nástěnky** (jen sloupce, které nástěnka ukazuje – GDPR, minimalizace údajů):
-
-| Endpoint | Oprávnění, limit | Odpověď (`data`) |
-|---|---|---|
-| `GET booking/dashboard/today` | `booking-reservations-view`, `throttle:60,1,booking-dashboard-today` | `items` (nejvýš 12 dnešních konaných rezervací v zóně uživatele od nejdřívější: `id`, `starts_at`, `ends_at`, `name`, `persons`, `status`, `event` {`id`, `name`, `capacity_unit`}), `total` (všechny dnešní) |
-| `GET shop/dashboard/recent-orders` | `shop-orders-view`, `throttle:60,1,shop-dashboard-orders` | 8 nejnovějších objednávek: `id`, `order_number`, `buyer` (jméno kupujícího, jinak `null`), `status`, `payment_status`, `final_amount`, `created_at` – bez e-mailu, telefonu a adresy |
+**Vlastní seznam nástěnky** aplikace (vlastní endpoint s oprávněním a limitem) vrací jen sloupce,
+které nástěnka ukazuje – GDPR, minimalizace údajů.
 
 ## Metriky nové aplikace
 
@@ -203,9 +183,6 @@ Pro vizuální kontrolu na **lokální** instalaci (`APP_ENV=local`, jinde pří
 |---|---|---|
 | `php artisan demo:core` | log core, bezpečnostní události, souhlasy s cookies, kalendář | `[demo] `, `"demo": true`, `de300000-` |
 | `php artisan demo:web` | poptávky, přihlášky, log webu | předmět / pozice / popis `[demo] ` |
-| `php artisan demo:project-portal` | leady, objednávky, soukromé projekty s kroky a vlákny, log portálu | `[demo] ` v předmětu, klientovi, názvu projektu, popisu |
-| `php artisan demo:booking` | 2 archivované události jen na odkaz, rezervace (minulé, dnešní, příští týden), log | název události / popis `[demo] ` |
-| `php artisan demo:shop` | zákazníci, objednávky bez platební metody, log e-shopu | `DEMO-` číslo, `demo-zakaznik-` e-mail, `[demo] ` |
 
 Všechny mají `--days=180` (7–365) a `--remove`; nový běh nejdřív smaže data předchozího.
 Všechny příkazy dědí `App\Console\Commands\Demo\DemoDataCommand` (prostředí, `--days`, odstranění,
@@ -222,7 +199,7 @@ poslední akce.
 ## Testy
 
 `api/tests/Feature/Core/DashboardTest.php` (core) a `tests/Apps/<App>/Feature/<App>DashboardTest.php`
-(metriky, oprávnění a pozornost každé aplikace, peníze a průměr e-shopu, filtr původu rezervací)
+(metriky, oprávnění a pozornost každé aplikace)
 ověřují:
 
 - dny podle zóny uživatele, včetně zóny s půlhodinovým posunem;
@@ -234,9 +211,7 @@ ověřují:
 - položky pozornosti;
 - předvolby logu.
 
-Testy aplikací ověřují i vlastní seznamy nástěnky (`booking/dashboard/today`: zóna, limit, počet,
-jen zobrazené sloupce; `shop/dashboard/recent-orders`: pořadí, smazané, žádný kontakt) a změny dat
-podle vlastních typů logu.
+Testy aplikací ověřují i vlastní seznamy nástěnky a změny dat podle vlastních typů logu.
 
 Pojmenované limity hlídá `RouteThrottleTest`. Ukázková data testují `DemoCoreDataCommandTest` a
 `Demo<App>DataCommandTest` (jen lokálně, značky, bez zdvojení, `--remove` smaže jen ukázková data).

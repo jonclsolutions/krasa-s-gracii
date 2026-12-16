@@ -25,8 +25,7 @@ povolují jeho oprávnění (`App\Support\KnowledgeBase\KnowledgeBase`).
 - `structure.json` obsahuje část nezávislou na jazyce. Je to jediné místo, kde se nastavuje přístup.
   - `id`: slug routy (`/admin/intranet/knowledge-base/{id}`), kebab-case. Po zveřejnění ho nikdy
     neměň.
-  - `group`: skupina menu, jedna z `general`, `roles`, `core` nebo id aplikace (`web`, `shop`,
-    `project-portal`). Nadpis pochází z klíče administrace `knowledge-base.nav_group_{group}`.
+  - `group`: skupina menu, jedna z `general`, `roles`, `core` nebo id aplikace (`web`). Nadpis pochází z klíče administrace `knowledge-base.nav_group_{group}`.
   - `order`: pořadí v menu. Skupiny se řadí podle svého nejnižšího `order`.
   - `permission`: kdo stránku vidí. Obvykle je to oprávnění stránky administrace, kterou popisuje
     (stejná hodnota jako `data.permission` v `admin-routing.module.ts`).

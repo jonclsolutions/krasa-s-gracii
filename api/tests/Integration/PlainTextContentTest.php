@@ -10,12 +10,11 @@
  *   section and the descriptions of a product are saved without HTML, and the migration
  *   2026_11_28_000000_plain_text_content turns the HTML of the stored translations and rows into
  *   plain text (files without HTML untouched, invalid JSON left as it is).
- * @dependencies DocumentSection, DocumentType, ShopProduct, the migration file, temporary storage.
+ * @dependencies DocumentSection, DocumentType, the migration file, temporary storage.
  */
 
 namespace Tests\Integration;
 
-use App\Apps\Shop\Models\ShopProduct;
 use App\Models\Legal\DocumentSection;
 use App\Models\Legal\DocumentType;
 use Illuminate\Support\Facades\DB;
@@ -50,27 +49,23 @@ class PlainTextContentTest extends TestCase
     }
 
     /**
-     * @description Saving a legal section and a product keeps only plain text.
-     * @input section content '<p>A</p><p>B<br>C</p><script>x</script>'; product description
-     *   '<b>Hrnek</b><br>keramika', short '<i>krátce</i>'
-     * @output "A\n\nB\nCx"; "Hrnek\nkeramika"; 'krátce'
+     * @description Saving a legal section keeps only plain text.
+     * @input section content '<p>A</p><p>B<br>C</p><script>x</script>'
+     * @output "A\n\nB\nCx"
      */
     public function test_models_store_plain_text(): void
     {
         $type = DocumentType::create(['slug' => 'gdpr', 'title' => 'GDPR']);
         $section = DocumentSection::create(['document_type_id' => $type->id, 'position' => 0, 'heading' => 'Úvod', 'content' => '<p>A</p><p>B<br>C</p><script>x</script>', 'lang' => 'cz']);
         $this->assertSame("A\n\nB\nCx", $section->fresh()->content);
-
-        $product = ShopProduct::create(['name' => 'Hrnek', 'slug' => 'hrnek', 'stock_quantity' => 1, 'description' => '<b>Hrnek</b><br>keramika', 'short_description' => '<i>krátce</i>']);
-        $this->assertSame(["Hrnek\nkeramika", 'krátce'], [$product->fresh()->description, $product->fresh()->short_description]);
     }
 
     /**
      * @description The migration: translation files with HTML are rewritten as plain text, files
-     *   without HTML and invalid JSON stay byte for byte; rows of the legal sections and the
-     *   products with HTML (written past the models) become plain text.
+     *   without HTML and invalid JSON stay byte for byte; rows of the legal sections
+     *   with HTML (written past the model) become plain text.
      * @input web/cz.json {hero.heading 'A<br>B', text '<p>X</p><p>Y</p>'}; web/en.json plain
-     *   (own formatting); web/de.json invalid; a section and a product updated with HTML in SQL
+     *   (own formatting); web/de.json invalid; a section updated with HTML in SQL
      * @output cz.json {heading "A\nB", text "X\n\nY"}; en.json, de.json unchanged; rows plain
      */
     public function test_migration_turns_stored_html_into_plain_text(): void
@@ -81,9 +76,7 @@ class PlainTextContentTest extends TestCase
         File::put("$dir/de.json", '{not json');
         $type = DocumentType::create(['slug' => 'tos', 'title' => 'ToS']);
         $section = DocumentSection::create(['document_type_id' => $type->id, 'position' => 0, 'heading' => 'H', 'content' => 'x', 'lang' => 'cz']);
-        $product = ShopProduct::create(['name' => 'P', 'slug' => 'p', 'stock_quantity' => 1, 'description' => 'x']);
         DB::table('document_sections')->where('id', $section->id)->update(['content' => 'Řádek<br/>další']);
-        DB::table('shop_products')->where('id', $product->id)->update(['description' => '<p>Jedna</p><p>Dvě</p>']);
 
         (require database_path('migrations/2026_11_28_000000_plain_text_content.php'))->up();
 
@@ -91,6 +84,5 @@ class PlainTextContentTest extends TestCase
         $this->assertSame("{\"a\":  \"plain\"}", File::get("$dir/en.json"));
         $this->assertSame('{not json', File::get("$dir/de.json"));
         $this->assertSame("Řádek\ndalší", DB::table('document_sections')->where('id', $section->id)->value('content'));
-        $this->assertSame("Jedna\n\nDvě", DB::table('shop_products')->where('id', $product->id)->value('description'));
     }
 }

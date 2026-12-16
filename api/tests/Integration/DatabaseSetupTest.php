@@ -30,11 +30,6 @@ use App\Models\Legal\DocumentSection;
 use App\Models\Legal\DocumentType;
 use App\Models\Legal\DocumentVersion;
 use App\Models\Legal\SiteSetting;
-use App\Apps\Shop\Models\ShopPaymentMethod;
-use App\Apps\Shop\Models\ShopShippingMethod;
-use App\Apps\Shop\Models\ShopSiteSetting;
-use App\Apps\Booking\Models\BookingSetting;
-use App\Apps\ProjectPortal\Models\ProjectPortalSetting;
 use App\Apps\Web\Models\WebSiteSetting;
 use Database\Seeders\BaseDataSeeder;
 use Database\Seeders\DatabaseSeeder;
@@ -287,7 +282,7 @@ class DatabaseSetupTest extends TestCase
     /**
      * @description DevelopmentSeeder (local): test sysadmin with the known password, the test
      *   domain allowed, the test roles with permissions chosen from the existing keys by module.
-     * @input APP_ENV local; role sysadmin; permissions of core / web / shop / project-portal
+     * @input APP_ENV local; role sysadmin; permissions of core / web
      *   (view, create, update, delete, maintenance, tab permissions of their application,
      *   administrators, security).
      * @output user sysadmin@sysadmin.sysadmin (activated, password 123456Ab., role sysadmin);
@@ -302,8 +297,6 @@ class DatabaseSetupTest extends TestCase
         $modules = [
             'core' => ['view-core', 'core-view-welcome-page', 'core-administrators-view', 'core-administrators-update', 'core-security-view', 'core-external-links-view', 'core-external-links-create'],
             'web' => ['view-web', 'web-job-applications-view', 'web-job-applications-create', 'web-job-applications-update', 'web-job-applications-delete', 'web-view-dashboard', 'web-set-maintenance-mode'],
-            'shop' => ['view-eshop', 'shop-products-view', 'shop-products-update', 'shop-products-delete'],
-            'project-portal' => ['view-project-portal', 'project-portal-projects-view', 'project-portal-projects-update'],
         ];
         foreach ($modules as $module => $keys) {
             foreach ($keys as $key) {
@@ -324,11 +317,7 @@ class DatabaseSetupTest extends TestCase
         $sorted = fn (array $keys) => collect($keys)->sort()->values()->all();
         $this->assertSame(['core-administrators-view', 'core-external-links-view', 'core-security-view', 'core-view-welcome-page', 'view-core'], $roleKeys('read-only-core'));
         $this->assertSame(['view-web', 'web-job-applications-view', 'web-view-dashboard'], $roleKeys('read-only-web'));
-        $this->assertSame(['shop-products-view', 'view-eshop'], $roleKeys('read-only-shop'));
-        $this->assertSame(['project-portal-projects-view', 'view-project-portal'], $roleKeys('read-only-project-portal'));
-        foreach (['web', 'shop', 'project-portal'] as $app) {
-            $this->assertSame($sorted([...$modules[$app], ...$modules['core']]), $roleKeys("full-{$app}-core"), $app);
-        }
+        $this->assertSame($sorted([...$modules['web'], ...$modules['core']]), $roleKeys('full-web-core'));
         $this->assertSame($sorted(array_merge(...array_values($modules))), $roleKeys('all-permissions'));
         $this->assertStringContainsString('Test role (local development).', CoreRole::where('role_name', 'all-permissions')->value('description'));
         $this->assertSame(3 + 2 * count(AppRegistry::apps()), CoreRole::count());
@@ -376,18 +365,25 @@ class DatabaseSetupTest extends TestCase
     }
 
     /**
+     * @description Number of the default page titles of the registered applications.
+     * @return int
+     */
+    private function defaultTitles(): int
+    {
+        return array_sum(array_map(fn (string $seeder) => count($seeder::pageTitles()), BaseDataSeeder::modules()));
+    }
+
+    /**
      * @description Base data of every installation: all permission keys, the sysadmin role with
-     *   all of them, the page titles, document types and the web / e-shop settings rows.
+     *   all of them, the page titles, document types and the web settings row.
      * @input empty database (test schema); BaseDataSeeder.
      * @output permissions = the data files of the core and of every registered application (keys incl.
-     *   view-core, view-web, view-eshop, view-project-portal, core-administrators-view);
-     *   sysadmin with every permission and protected; 33 titles (6 of the reservations) incl. web.not-found and shop.cookies-policy, none of the
-     *   administration (its tab title is a text of the admin UI); types gdpr / tos / cookies; web + shop active; placeholder company details
-     *   (English, example.com, no analytics ID - the GA field switched off) with the default logo;
-     *   neutral page titles ("Company name", no brand); English legal templates
-     *   8 / 10 / 7 sections with placeholders; logo + flags on the public disk; the e-shop row
-     *   with the Czech order e-mail texts; the 8 payment methods (only cash active, fees 0, no
-     *   bank details, default icons on the public disk) and the active store pickup; no account.
+     *   view-core, view-web, core-administrators-view); sysadmin with every permission and protected;
+     *   the default titles of the applications incl. web.not-found, none of the administration (its
+     *   tab title is a text of the admin UI); types gdpr / tos / cookies; web active; placeholder
+     *   company details (English, example.com, no analytics ID - the GA field switched off) with the
+     *   default logo; neutral page titles ("Company name", no brand); English legal templates
+     *   8 / 10 / 7 sections with placeholders; logo + flag on the public disk; no account.
      */
     public function test_base_data_seeder(): void
     {
@@ -418,62 +414,18 @@ class DatabaseSetupTest extends TestCase
         Storage::disk('public')->assertExists([BaseDataSeeder::DEFAULT_LOGO_PATH, BaseDataSeeder::DEFAULT_FLAG_PATH]);
 
         $expected = array_column(BaseDataSeeder::permissions(), 'permission_key');
-        $this->assertContains('view-project-portal', $expected);
+        $this->assertContains('view-web', $expected);
         $this->assertEqualsCanonicalizing($expected, CorePermission::pluck('permission_key')->all());
         $sysadmin = CoreRole::where('role_name', 'sysadmin')->firstOrFail();
         $this->assertTrue($sysadmin->isProtected());
         $this->assertSame(count($expected), $sysadmin->permissions()->count());
-        $this->assertSame(33, DB::table('legal_page_titles')->count());
+        $this->assertSame($this->defaultTitles(), DB::table('legal_page_titles')->count());
         $this->assertTrue(DB::table('legal_page_titles')->where(['area' => 'web', 'page_key' => 'not-found'])->exists());
-        $this->assertSame('/projects/login/:token', DB::table('legal_page_titles')->where(['area' => 'project-portal', 'page_key' => 'login'])->value('route_path'));
-        $this->assertSame('/booking/cancel/:token', DB::table('legal_page_titles')->where(['area' => 'booking', 'page_key' => 'cancel'])->value('route_path'));
         $this->assertFalse(DB::table('legal_page_titles')->where('area', 'admin')->exists());
         $this->assertEqualsCanonicalizing(['gdpr', 'tos', 'cookies'], DocumentType::pluck('slug')->all());
         $this->assertTrue(WebSiteSetting::firstOrFail()->is_web_active);
         $this->assertSame('Your request has been accepted', WebSiteSetting::firstOrFail()->raw_request_email_title_i18n['en']);
-        $this->assertTrue(ShopSiteSetting::firstOrFail()->is_shop_active);
-        $this->assertSame(['cz' => 'Potvrzení objednávky'], ShopSiteSetting::firstOrFail()->order_email_subject_i18n);
-        $this->assertSame('Celkem k úhradě vč. DPH', ShopSiteSetting::firstOrFail()->order_email_labels_i18n['cz']['label_total']);
-
-        $payments = ShopPaymentMethod::orderBy('sort_order')->get();
-        $this->assertSame(['bank_transfer_cz', 'bank_transfer_sepa', 'stripe_card', 'apple_pay', 'google_pay', 'paypal', 'cash_on_delivery', 'cash'], $payments->pluck('code')->all());
-        $this->assertSame(['cash'], $payments->where('is_active', true)->pluck('code')->values()->all());
-        $this->assertSame(0.0, (float) $payments->sum('price'));
-        $this->assertSame([null], $payments->pluck('bank_iban')->unique()->values()->all());
-        $this->assertSame('payment-methods-images/default-cash.svg', $payments->last()->image_path);
-        Storage::disk('public')->assertExists(array_values(array_unique($payments->pluck('image_path')->all())));
-        $shipping = ShopShippingMethod::sole();
-        $this->assertSame(['local_pickup', 'Osobní odběr na prodejně', 'store', 0.0, true], [$shipping->code, $shipping->name, $shipping->shipping_type, (float) $shipping->base_price, (bool) $shipping->is_active]);
         $this->assertSame(0, User::count());
-    }
-
-    /**
-     * @description The e-shop methods are added by code only: edited ones stay, a deleted shipping
-     *   method is not created again, a missing payment method is added; a former logo on the
-     *   public disk is used instead of the default icon.
-     * @input Former logo payment-methods-images/paypal.png on the disk; seeded; cash renamed and
-     *   switched off, store pickup deleted, apple_pay row removed; seeded again.
-     * @output paypal with its former logo; cash edited; no active shipping method (the deleted
-     *   one stays deleted); apple_pay back; still 8 payment methods.
-     */
-    public function test_base_data_seeder_shop_methods_only_add(): void
-    {
-        Storage::fake('public');
-        Storage::disk('public')->put('payment-methods-images/paypal.png', 'logo');
-        $this->seed(BaseDataSeeder::class);
-        $this->assertSame('payment-methods-images/paypal.png', ShopPaymentMethod::where('code', 'paypal')->value('image_path'));
-
-        ShopPaymentMethod::where('code', 'cash')->update(['name' => 'Hotově', 'is_active' => false]);
-        ShopShippingMethod::where('code', 'local_pickup')->firstOrFail()->delete();
-        ShopPaymentMethod::where('code', 'apple_pay')->forceDelete();
-
-        $this->seed(BaseDataSeeder::class);
-
-        $this->assertSame(['Hotově', false], [ShopPaymentMethod::where('code', 'cash')->value('name'), (bool) ShopPaymentMethod::where('code', 'cash')->value('is_active')]);
-        $this->assertSame(0, ShopShippingMethod::count());
-        $this->assertSame(1, ShopShippingMethod::withTrashed()->count());
-        $this->assertTrue(ShopPaymentMethod::where('code', 'apple_pay')->exists());
-        $this->assertSame(8, ShopPaymentMethod::count());
     }
 
     /**
@@ -482,10 +434,10 @@ class DatabaseSetupTest extends TestCase
      *   sysadmin role gets the core permissions only.
      * @input config apps.apps = [missing manifest, a non-manifest class]; BaseDataSeeder; then
      *   only the web application registered.
-     * @output modules() []; 28 core permissions incl. view-core, no web-/shop- key; sysadmin 28;
-     *   no page title (the administration has none); no web / shop settings rows; logo and the flag
-     *   of Czech (central languages); company details + legal types; then web only: 43 permissions incl. view-web (no project-portal-* - they
-     *   belong to the project portal), web settings row, no shop row.
+     * @output modules() []; 28 core permissions incl. view-core, no web- key; sysadmin 28;
+     *   no page title (the administration has none); no web settings row; logo and the flag
+     *   of Czech (central languages); company details + legal types; then with the web: its permissions
+     *   incl. view-web and its settings row.
      */
     public function test_base_data_seeder_without_modules(): void
     {
@@ -498,12 +450,10 @@ class DatabaseSetupTest extends TestCase
         $keys = CorePermission::pluck('permission_key')->all();
         $this->assertCount(28, $keys);
         $this->assertContains('view-core', $keys);
-        $this->assertSame([], array_values(array_filter($keys, fn ($k) => preg_match('/^(web|shop)-|^view-(web|eshop)$/', $k))));
+        $this->assertSame([], array_values(array_filter($keys, fn ($k) => preg_match('/^web-|^view-web$/', $k))));
         $this->assertSame(28, CoreRole::where('role_name', 'sysadmin')->firstOrFail()->permissions()->count());
         $this->assertSame(0, DB::table('legal_page_titles')->count());
         $this->assertSame(0, WebSiteSetting::count());
-        $this->assertSame(0, ShopSiteSetting::count());
-        $this->assertSame(0, ShopPaymentMethod::count());
         // the flag of Czech belongs to the central languages - also without any application
         Storage::disk('public')->assertExists([BaseDataSeeder::DEFAULT_LOGO_PATH, BaseDataSeeder::DEFAULT_FLAG_PATH]);
         $this->assertTrue(SiteSetting::query()->exists());
@@ -512,23 +462,21 @@ class DatabaseSetupTest extends TestCase
         config(['apps.apps' => [\App\Apps\Web\WebApp::class]]);
         $this->seed(BaseDataSeeder::class);
 
-        $this->assertSame(43, CorePermission::count());
-        $this->assertSame(43, CoreRole::where('role_name', 'sysadmin')->firstOrFail()->permissions()->count());
+        $this->assertSame(count(BaseDataSeeder::permissions()), CorePermission::count());
+        $this->assertSame(CorePermission::count(), CoreRole::where('role_name', 'sysadmin')->firstOrFail()->permissions()->count());
         $this->assertTrue(CorePermission::where('permission_key', 'view-web')->exists());
         $this->assertSame(1, WebSiteSetting::count());
-        $this->assertSame(0, ProjectPortalSetting::count());
-        $this->assertSame(0, ShopSiteSetting::count());
     }
 
     /**
      * @description Running it again only adds: edited texts / settings stay, a deleted sysadmin role
      *   is restored, a new permission key goes to the sysadmin role, nothing is duplicated.
-     * @input seeded; title + permission description + shop setting + company name edited; gdpr
+     * @input seeded; title + permission description + web setting + company name edited; gdpr
      *   sections replaced by an own Czech one; logo file replaced, one flag deleted; sysadmin
      *   soft-deleted; one permission row removed; seeded again.
      * @output edits kept (company, own gdpr section only, own logo); deleted flag restored; role
-     *   restored with every permission of the data files; no duplicate; 33 titles, 1 row in each
-     *   settings table.
+     *   restored with every permission of the data files; no duplicate title; 1 web
+     *   settings row.
      */
     public function test_base_data_seeder_only_adds(): void
     {
@@ -542,7 +490,7 @@ class DatabaseSetupTest extends TestCase
         Storage::disk('public')->delete(BaseDataSeeder::DEFAULT_FLAG_PATH);
         DB::table('legal_page_titles')->where(['area' => 'web', 'page_key' => 'home'])->update(['title_i18n' => '{"cz":"Můj titulek"}']);
         CorePermission::where('permission_key', 'view-core')->update(['description' => 'edited']);
-        ShopSiteSetting::firstOrFail()->update(['is_shop_active' => false]);
+        WebSiteSetting::firstOrFail()->update(['is_web_active' => false]);
         CoreRole::where('role_name', 'sysadmin')->firstOrFail()->delete();
         CorePermission::where('permission_key', 'web-job-applications-delete')->delete();
 
@@ -550,15 +498,12 @@ class DatabaseSetupTest extends TestCase
 
         $this->assertSame('{"cz":"Můj titulek"}', DB::table('legal_page_titles')->where(['area' => 'web', 'page_key' => 'home'])->value('title_i18n'));
         $this->assertSame('edited', CorePermission::where('permission_key', 'view-core')->value('description'));
-        $this->assertFalse(ShopSiteSetting::firstOrFail()->is_shop_active);
+        $this->assertFalse(WebSiteSetting::firstOrFail()->is_web_active);
         $role = CoreRole::where('role_name', 'sysadmin')->firstOrFail();
         $this->assertSame(count(BaseDataSeeder::permissions()), $role->permissions()->count());
         $this->assertSame(count(BaseDataSeeder::permissions()), CorePermission::count());
-        $this->assertSame(33, DB::table('legal_page_titles')->count());
+        $this->assertSame($this->defaultTitles(), DB::table('legal_page_titles')->count());
         $this->assertSame(1, WebSiteSetting::count());
-        $this->assertSame(1, ProjectPortalSetting::count());
-        $this->assertSame(1, BookingSetting::count());
-        $this->assertSame(1, ShopSiteSetting::count());
         $this->assertSame('My company', SiteSetting::firstOrFail()->company_name);
         $this->assertSame(1, SiteSetting::count());
         $this->assertSame(['Mine'], DocumentSection::where('document_type_id', $gdprId)->pluck('heading')->all());

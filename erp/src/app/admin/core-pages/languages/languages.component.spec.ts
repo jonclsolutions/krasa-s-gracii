@@ -25,10 +25,11 @@ describe('LanguagesComponent', () => {
   let fixture: ComponentFixture<LanguagesComponent>;
   let component: LanguagesComponent;
 
-  // two installed applications with their own languages (any - the core depends on none of them)
-  const [first, second] = APPS.filter(app => !!app.languagesPage);
+  // at most two installed applications with their own languages (any - the core depends on none)
+  const own = APPS.filter(app => !!app.languagesPage).slice(0, 2);
+  const [first] = own;
   const languages = (): CoreLanguage[] => [
-    { code: 'cz', name: 'Čeština', isBuiltIn: true, iconUrl: '/storage/cz.png', apps: [{ module: first.id, active: true }, { module: second.id, active: true }] },
+    { code: 'cz', name: 'Čeština', isBuiltIn: true, iconUrl: '/storage/cz.png', apps: own.map(app => ({ module: app.id, active: true })) },
     { code: 'de', name: 'Deutsch', isBuiltIn: false, iconUrl: null, apps: [{ module: first.id, active: false }] },
   ];
 
@@ -47,9 +48,9 @@ describe('LanguagesComponent', () => {
    * @description The list: every central language, the built-in one marked; where it is offered in
    *   each application with its own languages (on / off / not offered) - a link to the window
    *   "Jazyky" of the application (`?languages=open`).
-   * @input core/languages cz (the first and the second installed application with own languages
-   *   on), de (the first off)
-   * @output 2 rows; cz states first on, second on; de first off, second none; links to
+   * @input core/languages cz (on in every installed application with own languages, at most two),
+   *   de (off in the first one)
+   * @output 2 rows; cz states all on; de first off, the second (when installed) none; links to
    *   /admin/<first>/<its languages page>?languages=open; edit / delete buttons (no delete for cz)
    */
   it('lists the central languages with where they are offered', async () => {
@@ -58,9 +59,9 @@ describe('LanguagesComponent', () => {
     expect(rows.length).toBe(2);
     const [cz, de] = component.languages!;
     // the applications of this test (another installed application with its own languages is listed too)
-    const states = (language: typeof cz) => component.appsOf(language).filter(a => a.id === first.id || a.id === second.id).map(a => [a.id, a.state]);
-    expect(states(cz)).toEqual([[first.id, 'on'], [second.id, 'on']]);
-    expect(states(de)).toEqual([[first.id, 'off'], [second.id, 'none']]);
+    const states = (language: typeof cz) => component.appsOf(language).filter(a => own.some(app => app.id === a.id)).map(a => [a.id, a.state]);
+    expect(states(cz)).toEqual(own.map(app => [app.id, 'on']));
+    expect(states(de)).toEqual(own.map((app, i) => [app.id, i === 0 ? 'off' : 'none']));
     const link = rows[1].querySelector('a.lang-app') as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe(`/admin/${first.id}/${first.languagesPage}?languages=open`);
     expect(rows[0].querySelectorAll('.am-btn--danger').length).toBe(0);

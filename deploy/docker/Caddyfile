@@ -21,9 +21,7 @@
 #     an idle keep-alive connection closed after 2 min;
 #   - /api bodies up to 256 KB (JSON, forms) are read whole BEFORE php-fpm gets them
 #     (request_buffers), so a slowly sent request does not hold one of its 10 workers; bigger
-#     uploads go on as a stream, limited by read_body and by request_terminate_timeout of php-fpm;
-#   - the pages of the client portal and of the order form carry X-Robots-Tag: noindex (private
-#     links - the SPA also sets the robots meta tag).
+#     uploads go on as a stream, limited by read_body and by request_terminate_timeout of php-fpm.
 #   Validated automatically by CI (.github/workflows/ci.yml, job `caddyfile`); by hand before a
 #   release (no Caddy on the development machine is needed):
 #     docker run --rm -e SITE_DOMAIN=example.com -e ACME_EMAIL=a@example.com \
@@ -142,15 +140,13 @@ www.{$SITE_DOMAIN} {
 		@realtimeInternal path /realtime /realtime/*
 		respond @realtimeInternal 404
 
-		# Old public addresses without a language (before 2026-11: /services, /shop/catalog …) → the
+		# Old public addresses without a language (/services …) → the
 		# same page in Czech, the language they were indexed in: a permanent redirect, so search
 		# engines move their ranking to the new address. Not: the root (language of the visitor,
-		# below), the API, uploads, files, admin / sign-in (no language), the portal and its order
-		# form, the secret link of a reservation event and the cancel link of a reservation (private
-		# links - the frontend adds the visitor's language) and addresses that already start with a
-		# language (/cs/…, /en/…, /pt-br/…).
+		# below), the API, uploads, files, admin / sign-in (no language) and addresses that already
+		# start with a language (/cs/…, /en/…, /pt-br/…).
 		@legacy {
-			not path / /api /api/* /storage/* /admin /admin/* /auth/* /projects/* /order_form/* /booking/link/* /booking/cancel/* /.well-known/* /up
+			not path / /api /api/* /storage/* /admin /admin/* /auth/* /.well-known/* /up
 			not path_regexp ^/[A-Za-z]{2}(-[A-Za-z]{2,4})?(/|$)
 			not path_regexp \.[A-Za-z0-9]+$
 		}
@@ -212,13 +208,6 @@ www.{$SITE_DOMAIN} {
 		handle {
 			import security_headers
 			root * /srv/www
-
-			# The client portal and the order form (with or without a language: /projects/…,
-			# /cs/projects/…, the old /order_form/…) - private links, never in a search engine.
-			@portal path /projects/* /order_form/*
-			header @portal X-Robots-Tag "noindex, nofollow"
-			@portalLang path_regexp portalLang ^/[A-Za-z]{2}(-[A-Za-z]{2,4})?/projects/
-			header @portalLang X-Robots-Tag "noindex, nofollow"
 
 			# Bundles with a content hash in the name never change → cached for a year.
 			@hashed path_regexp hashed -[A-Z0-9]{8}\.(js|css)$

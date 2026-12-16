@@ -170,7 +170,7 @@ function coverageDriver() {
 
 /**
  * @description The <source> element of the temporary phpunit config: the files of the
- *   section (core/web/shop), everything outside those three (other), or all of app/ (All).
+ *   section (core/web), everything outside those two (other), or all of app/ (All).
  * @param {string|null} section Lower-case section name, null = all.
  * @returns {string} XML of the <source> element.
  */
@@ -182,7 +182,7 @@ function sourceXml(section) {
     return `<source><include>${SECTIONS[section].map(entry).join('')}</include></source>`;
   }
   const exclude = section === 'other'
-    ? `<exclude>${['core', 'web', 'shop', 'projectportal'].flatMap(n => SECTIONS[n]).map(entry).join('')}</exclude>` : '';
+    ? `<exclude>${['core', 'web'].flatMap(n => SECTIONS[n]).map(entry).join('')}</exclude>` : '';
   return `<source><include>${entry('app/')}</include>${exclude}</source>`;
 }
 

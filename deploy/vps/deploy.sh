@@ -227,9 +227,6 @@ check_env() {
         || errors+=("REALTIME_ENABLED must be true or false (is '$v')")
     realtime_enabled || warnings+=("REALTIME_ENABLED is off - no instant updates, every page uses its polling")
 
-    # --- shop ---
-    [[ "$(env_get SHOP_PAYMENT_SIMULATION)" =~ ^(true|1|on|yes)$ ]] && errors+=("SHOP_PAYMENT_SIMULATION is on - anybody could mark orders as paid")
-
     for v in "${warnings[@]}"; do warn "$v"; done
     if [[ ${#errors[@]} -gt 0 ]]; then
         for v in "${errors[@]}"; do printf '\e[31m    ✗ %s\e[0m\n' "$v" >&2; done

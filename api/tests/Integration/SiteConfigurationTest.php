@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
- * @description /api/legal/config/*, /api/{web,shop}/page-titles, /api/public/legal/{config,page-titles}.
+ * @description /api/legal/config/*, /api/web/page-titles, /api/public/legal/{config,page-titles}.
  */
 class SiteConfigurationTest extends TestCase
 {
@@ -59,7 +59,7 @@ class SiteConfigurationTest extends TestCase
 
     /**
      * @description Creates a page title row (rows are defined by SQL in production).
-     * @param string $area web / shop / admin.
+     * @param string $area web / the id of another application.
      * @param string $key Page key.
      * @param int $sort Sort order.
      * @param array<string, string>|null $titles title_i18n.
@@ -267,46 +267,42 @@ class SiteConfigurationTest extends TestCase
 
     /**
      * @description Page titles are managed per module, each area on its own endpoint with the
-     *   permissions of its module (web/edit-website, shop/edit-eshop, core/settings): a list
+     *   permissions of its module (web/edit-website): a list
      *   contains only its area (sort order); an update merges the sent languages, strips HTML,
      *   collapses whitespace (max 120 chars), ignores invalid language keys, logs only changed
      *   rows into the module's log and refuses ids of another area or stale ids; the public map
      *   leaves out empty translations.
-     * @input shop.cart (1), web.home (2) {cz, en Home}, web.about (1); accounts without
-     *   permission, web editor, shop editor, core config editor.
-     * @output 403 without permission and for other modules; web [about, home], shop [cart]; no
+     * @input second.cart (1), web.home (2) {cz, en Home}, web.about (1); accounts without
+     *   permission, web editor, core config editor.
+     * @output 403 without permission; web [about, home] without the page of the other area; no
      *   endpoint of the administration any more (404 / 405 for the core config editor); home
      *   cz '<b>…</b>  x' → '… x', en kept, de without <i>, fr (not a web language)
      *   and a stored title of a deleted language (sk) dropped; 1 web_logs row; cart id
-     *   on the web endpoint / id 999 → 422; shop_logs rows; public map.
+     *   on the web endpoint / id 999 → 422; the public map has all areas.
      */
     public function test_page_titles(): void
     {
-        // Languages of the modules: web cz, en, de; shop cz (titles are stored only in them).
+        // Languages of the web: cz, en, de (titles are stored only in them).
         $storage = sys_get_temp_dir() . '/jsw-page-titles-' . uniqid();
         \Illuminate\Support\Facades\File::makeDirectory($storage . '/app/public/translations', 0755, true);
         \Illuminate\Support\Facades\File::put($storage . '/app/public/translations/languages.json', json_encode([
             ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
             ['code' => 'en', 'module' => 'web', 'active' => true],
             ['code' => 'de', 'module' => 'web', 'active' => false],
-            ['code' => 'cz', 'module' => 'shop', 'active' => true, 'isBuiltIn' => true],
         ]));
         $this->app->useStoragePath($storage);
         $this->beforeApplicationDestroyed(fn () => \Illuminate\Support\Facades\File::deleteDirectory($storage));
 
-        $cart = $this->pageTitle('shop', 'cart', 1, ['cz' => '', 'en' => null]);
+        $cart = $this->pageTitle('second', 'cart', 1, ['cz' => 'Košík', 'en' => null]);
         $home = $this->pageTitle('web', 'home', 2, ['cz' => 'Domů', 'en' => 'Home', 'sk' => 'Domov']);
         $about = $this->pageTitle('web', 'about', 1);
 
         $this->signIn($this->user());
-        foreach (['/api/web/page-titles', '/api/shop/page-titles'] as $url) {
-            $this->getJson($url)->assertStatus(403);
-        }
+        $this->getJson('/api/web/page-titles')->assertStatus(403);
 
         // Web module: only web pages, nothing of the other modules.
         $this->signIn($this->userWith(['web-edit-website-view', 'web-edit-website-update']));
         $this->getJson('/api/web/page-titles')->assertOk()->assertJsonPath('data.*.id', [$about->id, $home->id]);
-        $this->getJson('/api/shop/page-titles')->assertStatus(403);
 
         $this->putJson('/api/web/page-titles', ['titles' => [
             ['id' => $home->id, 'title_i18n' => ['CZ' => "<b>Úvod</b>\n  x", 'de' => '<i>' . str_repeat('d', 110) . '</i>', 'bad key!' => 'x', 'fr' => 'Accueil']],
@@ -321,17 +317,10 @@ class SiteConfigurationTest extends TestCase
 
         $this->putJson('/api/web/page-titles', ['titles' => [['id' => $cart->id, 'title_i18n' => ['cz' => 'Hack']]]])->assertStatus(422)
             ->assertJson(['message' => 'Some pages do not exist anymore. Reload the page.']);
-        $this->assertSame('', $cart->fresh()->title_i18n['cz']);
+        $this->assertSame('Košík', $cart->fresh()->title_i18n['cz']);
         $this->putJson('/api/web/page-titles', ['titles' => [['id' => 999, 'title_i18n' => []]]])->assertStatus(422);
         $this->putJson('/api/web/page-titles', ['titles' => [['id' => $home->id, 'title_i18n' => 'x']]])->assertStatus(422);
         $this->putJson('/api/web/page-titles', [])->assertStatus(422)->assertJsonValidationErrors(['titles']);
-
-        // E-shop module.
-        $this->signIn($this->userWith(['shop-edit-eshop-view', 'shop-edit-eshop-update']));
-        $this->getJson('/api/shop/page-titles')->assertOk()->assertJsonPath('data.*.id', [$cart->id]);
-        $this->putJson('/api/shop/page-titles', ['titles' => [['id' => $cart->id, 'title_i18n' => ['cz' => 'Košík']]]])->assertOk();
-        $this->assertTrue(\App\Apps\Shop\Models\ShopLog::where('description', 'Updated page title: shop.cart')->exists());
-        $this->getJson('/api/web/page-titles')->assertStatus(403);
 
         // Administration: no editable titles (the tab title is a text of the admin UI).
         $this->signIn($this->userWith(['core-legal-config-view', 'core-legal-config-update']));
@@ -342,7 +331,7 @@ class SiteConfigurationTest extends TestCase
         $this->app['auth']->forgetGuards();
         $public = $this->getJson('/api/public/legal/page-titles')->assertOk()->json('data');
         $this->assertSame(['cz' => 'Úvod x', 'en' => 'Home', 'de' => str_repeat('d', 110)], $public['web.home']);
-        $this->assertSame(['cz' => 'Košík'], $public['shop.cart']);
+        $this->assertSame(['cz' => 'Košík'], $public['second.cart']);
         $this->assertSame([], $public['web.about']);
     }
 

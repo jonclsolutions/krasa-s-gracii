@@ -19,10 +19,10 @@
 # - git, rsync, PHP 8.2+ with api/vendor, Node.js with erp/node_modules, Chrome/Chromium
 #   (CHROME_BIN or on PATH) - the same as tests/unit_tests.
 # @usage
-#   tests/module_removal/check.sh web              (one application: web | shop | project-portal)
+#   tests/module_removal/check.sh web              (one application: its id, e.g. web)
 #   tests/module_removal/check.sh all              (every application, one after another)
-#   tests/module_removal/check.sh shop --keep      (keep the temporary copy for inspection)
-#   tests/module_removal/check.sh shop --skip-erp  (API only; --skip-api = frontend only)
+#   tests/module_removal/check.sh web --keep       (keep the temporary copy for inspection)
+#   tests/module_removal/check.sh web --skip-erp   (API only; --skip-api = frontend only)
 # @note Exit code 0 = the application can be removed, 1 = a check failed, 2 = wrong usage.
 #   The copy (tests/module_removal/.work, git-ignored - on the file system of the repository, so
 #   api/vendor can be hard-linked instead of copied) contains api/.env (needed by artisan) and is
@@ -52,7 +52,7 @@ if [ -z "$TARGET" ]; then
   exit 2
 fi
 
-# @description Id of the frontend (kebab case) -> folder of the API (StudlyCase): project-portal -> ProjectPortal.
+# @description Id of the frontend (kebab case) -> folder of the API (StudlyCase): my-app -> MyApp.
 studly() { echo "$1" | awk -F- '{ for (i = 1; i <= NF; i++) printf "%s", toupper(substr($i, 1, 1)) substr($i, 2) }'; }
 
 # @description Checks the removal of one application; prints a summary line per check.

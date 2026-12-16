@@ -8,8 +8,8 @@
         Suites follow the API sections - which app/ files belong to which section (for the
         coverage report) is defined in tests/unit_tests/api/lib/sections.js:
           Core  = core administration + authentication (users, roles, login, 2FA, password reset, …)
-          Web   = web section, Shop = e-shop section, Other = everything else (legal, translations, import, …)
-        Runners: tests/unit_tests/api/run_{all_api,core,web,shop,other}.sh in the repository root.
+          Web   = web application, Other = everything else (legal, translations, import, …)
+        Runners: tests/unit_tests/api/run_{all_api,core,web,other,integration}.sh in the repository root.
         Database: SQLite in-memory with the schema from tests/Support/TestSchema.php - the
         DB_* values are forced, tests/TestCase.php refuses to run on anything else.
     -->
@@ -20,21 +20,6 @@
         </testsuite>
         <testsuite name="Web">
             <directory>tests/Apps/Web</directory>
-        </testsuite>
-        <testsuite name="Shop">
-            <directory>tests/Apps/Shop</directory>
-        </testsuite>
-        <testsuite name="ProjectPortal">
-            <directory>tests/Apps/ProjectPortal</directory>
-        </testsuite>
-        <testsuite name="JsCreator">
-            <directory>tests/Apps/JsCreator</directory>
-        </testsuite>
-        <testsuite name="JsServers">
-            <directory>tests/Apps/JsServers</directory>
-        </testsuite>
-        <testsuite name="Booking">
-            <directory>tests/Apps/Booking</directory>
         </testsuite>
         <testsuite name="Other">
             <directory>tests/Unit/Other</directory>
@@ -61,8 +46,6 @@
         <env name="DB_DATABASE" value=":memory:" force="true"/>
         <env name="LOG_CHANNEL" value="null"/>
         <env name="MAIL_MAILER" value="array"/>
-        <!-- JS Servery is switched on only on the central installation; the tests need its routes -->
-        <env name="JS_SERVERS_ENABLED" value="true" force="true"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

@@ -11,13 +11,12 @@
   the accessibility rules, the reload every minute, the dashboards of the core and of the
   applications built from them and how a new application gets its dashboard.
   @dependencies erp/src/app/admin/components/dashboard/*, CoreDashboardComponent, the dashboards
-  of web / project-portal / booking / shop, API core/dashboard/trends + attention (docs/api/dashboard.md)
+  of web, API core/dashboard/trends + attention (docs/api/dashboard.md)
 -->
 
 # Nástěnky modulů – sdílené části
 
-Nástěnka má dávat nejdůležitější informace hned. Všechny nástěnky (core, web, projektový portál,
-rezervace, e-shop) jsou stejná komponenta `<app-module-dashboard>` se třemi částmi nad sebou, každá
+Nástěnka má dávat nejdůležitější informace hned. Všechny nástěnky (core a aplikace) jsou stejná komponenta `<app-module-dashboard>` se třemi částmi nad sebou, každá
 přes celou šířku:
 
 1. **Vyžaduje pozornost:** co je teď potřeba vyřešit, s odkazem přímo na ty záznamy.
@@ -113,7 +112,7 @@ Společné typy a čisté funkce jsou v `dashboard.models.ts`:
   takže tlačítko „Aktualizovat“ se uvolní i po chybě a čas aktualizace se posune jen po úspěchu.
 - **Pozornost bez počtu:** položka s `countable: false` (např. „Stav systému se nekontroluje“)
   ukáže jen text.
-- **Peníze:** metrika s `unit: 'money'` (tržby, průměrná objednávka e-shopu) ukáže hodnoty jako
+- **Peníze:** metrika s `unit: 'money'` (tržby, průměrná objednávka) ukáže hodnoty jako
   částky své měny v uzlu, v části proti celku, v textovém shrnutí, na ose i v tooltipu grafu.
 
 ## Texty
@@ -130,23 +129,20 @@ Ve sdílené sekci jsou i texty, které má každá aplikace: `trend_changes`, `
 `trend_errors`, `group_operation`, `filter_log_module`, `attention_errors_recent` a
 `attention_texts_missing`. Část je najde, když je sekce nástěnky nemá.
 
-Sekce nástěnky modulu (např. `core-dashboard`, `shop-dashboard`) má `header_title`,
+Sekce nástěnky modulu (např. `core-dashboard`, `web-dashboard`) má `header_title`,
 `trend_<key>` (a `trend_<key>_ratio` s `{pct}`), `group_<key>`, `filter_<key>`,
 `filter_<key>_<hodnota>` a `attention_<key>` (a texty vlastních částí, např. `today_*`, `orders_*`). Popisky akcí jsou ze sekce stránky logu (`core-logs.event_*`,
 `audit-log.event_*`), takže nový typ události potřebuje text jen jednou.
 
 ## Nástěnky
 
-Lokálně je naplníš ukázkovými daty: `php artisan demo:core`, `demo:web`, `demo:project-portal`,
-`demo:booking`, `demo:shop` ([setup.md](../setup.md#ukázková-data)).
+Lokálně je naplníš ukázkovými daty: `php artisan demo:core`, `demo:web`
+([setup.md](../setup.md#ukázková-data)).
 
 | Nástěnka | Komponenta | Vlastní části |
 |---|---|---|
 | core | `CoreDashboardComponent` (`admin/core-pages/dashboard`) – `module="core"`, všechny filtry akcí | – |
 | web | `apps/web/admin/dashboard` – `appId="web"` | – |
-| projektový portál | `apps/project-portal/admin/dashboard` – `appId="project-portal"` | – |
-| rezervace | `apps/booking/admin/dashboard` – `appId="booking"` | `[dashboardTop]` dnešní rezervace (`<app-dashboard-list>`, `booking/dashboard/today` – jen zobrazené sloupce a počet všech; předchozí požadavek se zruší); signál `booking.reservations.changed` → `reload()` |
-| e-shop | `apps/shop/admin/dashboard` – `appId="shop"` | `[dashboardBottom]` poslední objednávky (`shop/dashboard/recent-orders` – bez kontaktu kupujícího, částky EUR) |
 
 Co přesně ukazují, popisuje [api/dashboard.md](../api/dashboard.md) a manuál (KB `*-dashboard`).
 

@@ -9,7 +9,7 @@
  * (manifests, AppManifest). A listed class that does not exist or is no manifest is skipped, so
  * deleting an application's folder never breaks the core; classes a manifest names are checked
  * the same way.
- * @note Switched-off applications (config/apps.php `enabled`, e.g. `JS_SERVERS_ENABLED=false`):
+ * @note Switched-off applications (config/apps.php `enabled`):
  *   apps() and everything built on it (routes, scheduled jobs, commands, middleware, views, tabs,
  *   knowledge base, notifications, calendar, uploads, translations, release notes, the
  *   application status) leave them out - for the installation they do not exist. installed()

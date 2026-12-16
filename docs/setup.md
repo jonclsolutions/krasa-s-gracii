@@ -134,15 +134,12 @@ Data žijí ve volume Dockeru `<app>_db-data` – `./dev.sh stop` / `down` je za
   a na databázi, která tabulky už má, nedělá nic. Každá pozdější změna schématu je nová migrace
   Laravelu – kvůli ní nikdy needituj `baseline.sql`.
 - **Základní data** (`BaseDataSeeder`, každá instalace): oprávnění, chráněná role `sysadmin`
-  se všemi oprávněními, názvy stránek, typy právních dokumentů, výchozí nastavení webu / e-shopu,
+  se všemi oprávněními, názvy stránek, typy právních dokumentů, výchozí nastavení webu,
   **zástupné firemní údaje** („Company name Ltd.“, info@example.com – potřebuje je patička,
   kontaktní stránka a FAQ) s neutrálním výchozím logem, **anglické šablony právních dokumentů**
   (zásady ochrany osobních údajů, obchodní podmínky, zásady cookies – zástupné texty jako
-  `[Company name]`, `[Contact e-mail]`), **platební metody e-shopu** (8 pevných metod – administrace
-  je upravuje, ale nemůže žádnou přidat ani smazat; aktivní je jen „Platba při osobním odběru“,
-  ostatní nejdřív potřebují bankovní údaje / klíče brány), **výchozí způsob dopravy „Osobní odběr na
-  prodejně“** (zdarma) a výchozí soubory, na které odkazují (logo, vlajka vestavěného jazyka,
-  neutrální ikony plateb – `storage/` není v gitu). Běží při každém `./dev.sh up` a každém vydání
+  `[Company name]`, `[Contact e-mail]`) a výchozí
+  soubory, na které odkazují (logo, vlajka vestavěného jazyka – `storage/` není v gitu). Běží při každém `./dev.sh up` a každém vydání
   (`db:seed --force`) a jen přidává, co chybí (podle kódu – způsob dopravy smazaný v administraci
   zůstane smazaný). **Před spuštěním naostro:** vyplň v administraci firemní údaje a nahraď
   zástupné texty právních dokumentů (a nech texty zkontrolovat); vyplň bankovní údaje / klíče brány
@@ -195,23 +192,15 @@ Stejně se naplní nástěnky, seznamy a logy aplikací (každý příkaz má `-
 
 ```bash
 ./dev.sh artisan demo:web              # inquiries, job applications, web log
-./dev.sh artisan demo:project-portal   # leads, orders, private projects with steps and threads, portal log
-./dev.sh artisan demo:booking          # 2 archived link-only events, reservations (past, today, next week), log
-./dev.sh artisan demo:shop             # customers, orders (EUR) without a payment method, shop log
 ```
 
 | Příkaz | Jak je označené |
 |---|---|
 | `demo:web` | předmět poptávky, pozice přihlášky a popis řádku logu začínají `[demo] ` |
-| `demo:project-portal` | předmět leadu, klient objednávky, název projektu (kroky a vlákna jdou s ním) a popis řádku logu začínají `[demo] ` |
-| `demo:booking` | název události (rezervace jdou s ní) a popis řádku logu začínají `[demo] ` |
-| `demo:shop` | číslo objednávky `DEMO-…`, e-mail zákazníka `demo-zakaznik-…@example.com`, popis řádku logu `[demo] ` |
 
 Ani aplikační data nezakládají účty, role, oprávnění ani nastavení a na veřejných stránkách nic
-nového neukážou: ukázkové události rezervací jsou archivované a jen na odkaz, e-shop nedostane
-žádný produkt a objednávky nemají platební metodu (připomínky nezaplacených převodů se jich
-netýkají). Řádky se vkládají přímo, takže neodejde žádný e-mail ani notifikace; e-maily jsou jen
-z domény `example.com`. Položku „Produkty s nízkou zásobou“ uvidíte jen s vlastními produkty.
+nového neukážou. Řádky se vkládají přímo, takže neodejde žádný e-mail ani notifikace; e-maily jsou jen
+z domény `example.com`.
 
 ## Nová aplikace z web-platform
 

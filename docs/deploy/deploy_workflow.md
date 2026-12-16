@@ -304,7 +304,7 @@ přihlášeni jen tehdy, když zůstane stejný **`APP_KEY`**.
    Import: potvrzení doménou → záloha `pre-import` → databáze nahrazena → `storage/app`
    doplněno → migrace + seed aktuální verze → start → smoke test.
 8. **Přepni DNS** (setup_hosting.md, krok 12). Do pár minut Caddy vydá certifikát; ověř web,
-   e-shop, admin, přihlášení s 2FA, odeslání formuláře, staré nahrané soubory. Pak
+   admin, přihlášení s 2FA, odeslání formuláře, staré nahrané soubory. Pak
    **zaregistruj sitemap v Google Search Console** (setup_hosting.md, krok 13).
 9. **Smaž kopie dat** (osobní údaje): `ssh klient-vps 'rm -rf ~/import'` a lokální `db.sql.gz`,
    `storage.tar.gz`, stažená složka. Lokální `deploy/production.env` smaž, až jsou hodnoty
@@ -328,13 +328,13 @@ věta, `changelog:check` i vydání odmítnou – citovat český název z UI v 
 | Pole | Hodnoty |
 |---|---|
 | `type` | `security`, `added`, `changed`, `fixed`, `removed` |
-| `area` | `core` nebo id aplikace (`web`, `shop`, `project-portal`, …) |
+| `area` | `core` nebo id aplikace (`web`) |
 | `part` | `admin` (administrace) nebo `public` (co vidí návštěvníci) |
 | `ref` | nepovinné číslo tiketu (`#57`) – nahlášená chyba → GitHub issue → oprava → záznam |
 | `audience` | nepovinné `sysadmin` – změna funkce jen pro sysadmina (např. Stav systému): Core → Verze ji ukáže jen roli sysadmin, nikdy ve veřejném changelogu (jen s `part: admin`) |
 
 Admin to ukáže v **Core → Verze** (běžící verze je v záhlaví té stránky; po aktualizaci se objeví
-upozornění jen v části, kterou vydání změnilo – oprava jádra neruší v e-shopu). Veřejné části
+upozornění jen v části, kterou vydání změnilo – oprava jádra neruší ve webu). Veřejné části
 aplikací changelog neukazují, pokud ho aplikace v manifestu API nezapne (`publicChangelog()`).
 
 **Vydání:**
@@ -392,8 +392,8 @@ znovu. Nic se neopravuje ani necommituje samo.
 Lokálně po sloučení PR: `git pull`, pak `./dev.sh composer install` (změnil se `api/composer.lock`)
 a `./dev.sh npm ci` (změnil se `erp/package-lock.json`) a `./dev.sh test`.
 
-**Texty webu a e-shopu (překlady).** V repozitáři jsou výchozí texty
-(`api/resources/translations/{web,shop}/cz.json` – součást kódu, mění se jen commitem), každá
+**Texty webu (překlady).** V repozitáři jsou výchozí texty
+(`api/resources/translations/web/cz.json` – součást kódu, mění se jen commitem), každá
 instalace má vlastní texty upravované v adminu (`api/storage/app/public/translations`, mimo git –
 lokálně i na serveru). Při startu každého vydání je kontejner `app` sloučí (`php artisan
 translations:sync`, výpis v `docker compose logs app`); lokálně totéž udělá `./dev.sh up` a
@@ -589,7 +589,6 @@ změna – digest zjistí `docker buildx imagetools inspect redis:<tag>` (řáde
 | tělo API do 256 KB | Caddyfile `request_buffers` | načte se celé před PHP | nic – větší požadavky jdou proudem jako dřív |
 | doba jednoho požadavku | php-fpm `request_terminate_timeout` | 300 s | synchronní operace delší než 5 min (patří do fronty) |
 | spojení z jedné IP | `bootstrap.sh` `CONN_LIMIT` (iptables, řetězec `DOCKER-USER`) | 100 | firma s mnoha uživateli za jednou IP; **Cloudflare / jiná proxy před serverem** (všichni přicházejí z pár adres) → `CONN_LIMIT=0` |
-| `X-Robots-Tag: noindex` | Caddyfile | `/projects/*`, `/<jazyk>/projects/*`, `/order_form/*` | nic – klientský portál a formulář objednávky nemají být ve vyhledávačích |
 
 Caddyfile a php-fpm přijdou s vydáním (jsou v image). **Limit spojení je nastavení serveru** –
 na běžícím serveru ho zapne nový běh `bootstrap.sh` (bezpečný, každý krok nejdřív zjistí stav):
@@ -631,7 +630,7 @@ jeho kontejneru, z `.env` přečte jen `SITE_DOMAIN` a `RELEASE`).
 | Část | Jak | Co kontroluje |
 |---|---|---|
 | `server` | SSH jako `deploy` (zkratka z `~/.ssh/config`) | `deploy.sh check`, `.env` 600, všechny kontejnery běží / healthy, Redis odpovídá s heslem, aplikace se k Redisu dostane, cache Laravelu = redis, paměť Redisu, poslední záloha < 26 h, noční záloha v cronu, kopie záloh mimo VPS, disk, ven publikuje porty jen proxy (80, 443) |
-| `external` | `curl` / `openssl` z tvého počítače | stránka 200, certifikát (WARN < 21 dní, FAIL < 7), `http` → `https`, `www` → doména, bezpečnostní hlavičky, web bez `noindex`, portál s `noindex`, `/.env`, `/.git`, `/composer.json` = 404, `/api/version` = `RELEASE` z `.env`, CSP odpovědí API, `robots.txt` se sitemapou |
+| `external` | `curl` / `openssl` z tvého počítače | stránka 200, certifikát (WARN < 21 dní, FAIL < 7), `http` → `https`, `www` → doména, bezpečnostní hlavičky, web bez `noindex`, `/.env`, `/.git`, `/composer.json` = 404, `/api/version` = `RELEASE` z `.env`, CSP odpovědí API, `robots.txt` se sitemapou |
 | `root` | SSH jako root tvým klíčem (`--key`, výchozí `~/.ssh/id_ed25519_server`) | ufw aktivní a jen 22/80/443, limit spojení na IP + jeho služba, fail2ban, SSH bez hesel, root jen klíčem, automatické aktualizace, čekající restart, porty naslouchající ven |
 
 - **Návratový kód** 0 = žádný `FAIL` (varování nevadí), 1 = aspoň jeden `FAIL`, 2 = špatné
@@ -644,7 +643,7 @@ jeho kontejneru, z `.env` přečte jen `SITE_DOMAIN` a `RELEASE`).
 
 ## 18. Okamžité aktualizace – realtime (WebSocket)
 
-Kontejner `realtime` (Laravel Reverb) posílá otevřené administraci a portálu klienta krátké
+Kontejner `realtime` (Laravel Reverb) posílá otevřené administraci krátké
 **signály** („ve vlákně 12 je nová zpráva“, „změnila se čísla v menu“, „tvoje relace skončila“).
 Data v nich nejsou nikdy – prohlížeč si je načte přes běžné API, které kontroluje oprávnění.
 Zadání a plán jsou v dokumentech projektu mimo repozitář (`claude/websocket-realtime-zadani-2026-11.md`,
@@ -657,7 +656,7 @@ Zadání a plán jsou v dokumentech projektu mimo repozitář (`claude/websocket
 | Cesta | prohlížeč `wss://<doména>/realtime/app/<klíč>` → Caddy → `realtime:8080`; zbytek `/realtime/*` (HTTP API serveru, `/realtime/up`) je zvenku 404 – publikuje jen API uvnitř sítě Dockeru |
 | Paměť | `mem_limit: 192m` |
 | Spojení | každá otevřená karta = 1 trvalé spojení; počítá se do limitu spojení na IP (`CONN_LIMIT`, kap. 16.3). Server přijme nejvýš `REVERB_APP_MAX_CONNECTIONS` (výchozí 800) – připojit se může kdokoli i bez přihlášení (kanál ale jen přihlášený), proto Stav systému varuje od 80 % („busy“); pak zjisti, kdo spojení drží, nebo limit zvyš. **Bez PHP rozšíření `uv` je strop 900** (`config/reverb.php` vyšší hodnotu sníží): výchozí smyčka Reverbu (`stream_select`) zvládne asi 1024 otevřených souborů. Nad 900 spojení nejdřív přidat `uv` do obrazu API (`install-php-extensions uv` v `api.Dockerfile`, Reverb ho použije sám) a zvýšit `mem_limit`. Stránky bez spojení jedou dál na pollingu |
-| Domény | WebSocket přijme jen `Origin` z domén `APP_URL` / `FRONTEND_URL`. Běží-li web nebo portál ještě na jiné doméně, vyjmenuj všechny v `REVERB_ALLOWED_ORIGINS=example.com,shop.example.com` (a doplň ji do CSP `connect-src` v Caddyfile) |
+| Domény | WebSocket přijme jen `Origin` z domén `APP_URL` / `FRONTEND_URL`. Běží-li web ještě na jiné doméně, vyjmenuj všechny v `REVERB_ALLOWED_ORIGINS=example.com,www.example.com` (a doplň ji do CSP `connect-src` v Caddyfile) |
 | Odolnost | odesílá se až po odpovědi; po chybě odeslání se 30 s neposílá (zaseknutý server nedrží PHP procesy), `migrate` / `db:seed` neposílají nic |
 | Kontrola | `deploy.sh` smoke test (`php artisan realtime:check`: server odpovídá uvnitř sítě **a přijímá podpis API**; `/realtime/up` zvenku 404), Core → Stav systému „Okamžité aktualizace“, `verify.sh` (kontejner běží / healthy) |
 | Logy | `docker compose logs realtime` – bez obsahu zpráv; selhání odeslání loguje API s typem signálu a odpovědí serveru (např. „HTTP 401“) |

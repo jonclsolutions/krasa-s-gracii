@@ -15,7 +15,9 @@
 
 namespace Tests\Integration;
 
+use App\Apps\Web\WebApp;
 use App\Support\Changelog\Changelog;
+use Tests\Support\Apps\SecondTestApp;
 use Tests\TestCase;
 
 /**
@@ -32,9 +34,10 @@ class ReleaseNotesTest extends TestCase
         $this->file = (string) tempnam(sys_get_temp_dir(), 'changelog');
         $change = fn (string $area, string $part) => ['type' => 'fixed', 'area' => $area, 'part' => $part, 'text' => "{$area} {$part}"];
         file_put_contents($this->file, json_encode(['unreleased' => [$change('core', 'admin')], 'releases' => [
-            ['version' => 'v2', 'date' => '2026-02-01', 'changes' => [$change('shop', 'admin')]],
+            ['version' => 'v2', 'date' => '2026-02-01', 'changes' => [$change('second', 'admin')]],
             ['version' => 'v1', 'date' => '2026-01-01', 'changes' => [$change('core', 'admin'), $change('web', 'public')]],
         ]]));
+        config(['apps.apps' => [WebApp::class, SecondTestApp::class], 'apps.enabled' => []]);
         $this->app->instance(Changelog::class, new Changelog($this->file));
     }
 
@@ -84,7 +87,7 @@ class ReleaseNotesTest extends TestCase
         ]]));
         config(['app.version' => 'v1']);
 
-        $this->signIn($this->userWith(['view-core', 'view-web', 'view-eshop', 'core-logs-view', 'core-security-view', 'sysadmin']));
+        $this->signIn($this->userWith(['view-core', 'view-web', 'view-second', 'core-logs-view', 'core-security-view', 'sysadmin']));
         $this->assertSame(['everybody'], array_column($this->getJson('/api/core/releases')->json('data.releases.0.changes'), 'text'));
 
         $this->signIn($this->sysadmin());
@@ -106,12 +109,12 @@ class ReleaseNotesTest extends TestCase
     /**
      * @description The public endpoint: none of the installed applications publishes its notes;
      *   an unknown application is 404 as well.
-     * @input GET public/releases/web, /shop, /project-portal, /nothing.
+     * @input GET public/releases/web, /second, /nothing.
      * @output 404 each time.
      */
     public function test_public_release_notes_are_off_by_default(): void
     {
-        foreach (['web', 'shop', 'project-portal', 'nothing'] as $app) {
+        foreach (['web', 'second', 'nothing'] as $app) {
             $this->getJson("/api/public/releases/{$app}")->assertNotFound();
         }
     }

@@ -12,14 +12,13 @@
  *   the tab permission of its module, "seen" resets a kind (only the user's own and only visible
  *   kinds), every admin has their own marks, validation, no record details in the answer.
  * @dependencies
- * - Tests\TestCase (InteractsWithAccounts), Tests\Apps\Shop\Support\ShopFixtures; the clock frozen at
+ * - Tests\TestCase (InteractsWithAccounts), SecondTestApp; the clock frozen at
  *   2026-11-11 10:00 and moved forward by the tests.
  */
 
 namespace Tests\Integration;
 
-use App\Apps\ProjectPortal\Models\SalesLead;
-use App\Apps\ProjectPortal\Models\SalesOrder;
+use App\Apps\Web\WebApp;
 use App\Apps\Web\Models\WebFaqCategory;
 use App\Apps\Web\Models\WebFaqItem;
 use App\Apps\Web\Models\WebJob;
@@ -31,10 +30,6 @@ use App\Apps\Web\Models\WebReference;
 use App\Apps\Web\Models\WebReferenceFeature;
 use App\Apps\Web\Models\WebSiteSetting;
 use App\Apps\Web\Support\RawRequestEmailTemplate;
-use App\Apps\ProjectPortal\Models\ProjectPortalSetting;
-use App\Apps\ProjectPortal\Support\SalesOrderEmailTemplate;
-use App\Apps\Shop\Models\ShopSiteSetting;
-use App\Apps\Shop\Support\ShopOrderEmailTemplate;
 use App\Console\Commands\SyncTranslationsCommand;
 use App\Models\Core\CoreNotificationMark;
 use App\Models\Core\CoreSecurityEvent;
@@ -43,7 +38,7 @@ use App\Support\I18n\LanguageCompleteness;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Tests\Apps\Shop\Support\ShopFixtures;
+use Tests\Support\Apps\SecondTestApp;
 use Tests\TestCase;
 
 /**
@@ -51,10 +46,8 @@ use Tests\TestCase;
  */
 class NotificationsTest extends TestCase
 {
-    use ShopFixtures;
-
     /** @description Every kind of the sysadmin, in menu order (applications, then the core). */
-    private const ALL_KINDS = ['web_inquiries', 'web_job_applications', 'web_texts_missing', 'web_page_titles_missing', 'web_faq_missing', 'web_jobs_missing', 'web_references_missing', 'web_kb_missing', 'web_inquiry_email_missing', 'shop_orders', 'shop_low_stock', 'shop_texts_missing', 'shop_page_titles_missing', 'shop_order_email_missing', 'portal_orders', 'portal_leads_overdue', 'portal_order_email_missing', 'js_servers_problems', 'booking_reservations', 'booking_texts_missing', 'booking_page_titles_missing', 'booking_email_missing', 'booking_pause_missing', 'booking_events_missing', 'core_security_events', 'core_legal_unpublished', 'core_company_texts_missing', 'core_system_status'];
+    private const ALL_KINDS = ['web_inquiries', 'web_job_applications', 'web_texts_missing', 'web_page_titles_missing', 'web_faq_missing', 'web_jobs_missing', 'web_references_missing', 'web_kb_missing', 'web_inquiry_email_missing', 'core_security_events', 'core_legal_unpublished', 'core_company_texts_missing', 'core_system_status'];
 
     /**
      * @description Freezes the clock.
@@ -100,16 +93,14 @@ class NotificationsTest extends TestCase
 
     /**
      * @description The sysadmin sees every kind. The first look starts now - records that were
-     *   already there are not counted; what comes after is: new inquiries, job applications,
-     *   orders of both applications and security events (not a repeated occurrence of a known
-     *   one), low-stock products that changed, leads that became overdue (not those overdue
-     *   before, nor closed ones). The answer has only numbers and links.
-     * @input own storage: the base texts of the repository, Czech only (web, e-shop); complete
-     *   Czech e-mails; old records; GET; +5 min: new records, stock of a low product changed;
-     *   +2 days: GET.
-     * @output first GET all 0 and 8 marks stored (the texts kinds are attention kinds - no mark); then inquiries 1, job applications 2, shop
-     *   orders 1, low stock 1, portal orders 1, overdue leads 1, security events 1; links of the
-     *   admin pages; no e-mail in the answer.
+     *   already there are not counted; what comes after is: new inquiries, job applications and
+     *   security events (not a repeated occurrence of a known one). The answer has only numbers and
+     *   links.
+     * @input own storage: the base texts of the repository, Czech only; complete Czech e-mail; old
+     *   records; GET; +5 min: new records; +2 days: GET.
+     * @output first GET all 0 and 3 marks stored (the texts kinds are attention kinds - no mark); then
+     *   inquiries 1, job applications 2, security events 1; links of the admin pages; no e-mail in
+     *   the answer.
      */
     public function test_records_after_the_first_look_are_unread(): void
     {
@@ -117,35 +108,24 @@ class NotificationsTest extends TestCase
         File::copyDirectory(SyncTranslationsCommand::defaultSeed(), $storage . '/app/public/translations');
         File::put($storage . '/app/public/translations/languages.json', json_encode([
             ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
-            ['code' => 'cz', 'module' => 'shop', 'active' => true, 'isBuiltIn' => true],
         ]));
         $this->app->useStoragePath($storage);
         $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($storage));
-        foreach ([[new WebSiteSetting(['is_web_active' => true]), RawRequestEmailTemplate::class], [new ProjectPortalSetting(), SalesOrderEmailTemplate::class],
-            [new ShopSiteSetting(['is_shop_active' => true]), ShopOrderEmailTemplate::class]] as [$settings, $template]) {
-            $template::completeDefaults($settings);
-            $settings->save();
-        }
+        $settings = new WebSiteSetting(['is_web_active' => true]);
+        RawRequestEmailTemplate::completeDefaults($settings);
+        $settings->save();
         $this->inquiry();
-        $mug = $this->product(['name' => 'Mug', 'stock_quantity' => 2, 'stock_warning_level' => 5]);
-        $this->product(['name' => 'Cup', 'stock_quantity' => 1, 'stock_warning_level' => 5]);
         $known = CoreSecurityEvent::forceCreate(['fingerprint' => str_repeat('a', 64), 'event_type' => 'x', 'first_seen_at' => now(), 'last_seen_at' => now(), 'status' => 'new']);
-        SalesLead::forceCreate(['salesman_name' => 'S', 'subject_name' => 'Soon', 'source_channel' => 'web', 'status' => 'negotiating', 'last_contact_date' => '2026-10-29']);
-        SalesLead::forceCreate(['salesman_name' => 'S', 'subject_name' => 'Old', 'source_channel' => 'web', 'status' => 'new', 'last_contact_date' => '2026-10-01']);
-        SalesLead::forceCreate(['salesman_name' => 'S', 'subject_name' => 'Won', 'source_channel' => 'web', 'status' => 'closed_won', 'last_contact_date' => '2026-10-29']);
         $admin = $this->signIn($this->sysadmin());
 
         $this->assertSame(array_fill_keys(self::ALL_KINDS, 0), $this->counts());
-        $this->assertSame(8, CoreNotificationMark::where('user_id', $admin->id)->count());
+        $this->assertSame(3, CoreNotificationMark::where('user_id', $admin->id)->count());
 
         Carbon::setTestNow('2026-11-11 10:05:00');
         $this->inquiry();
         foreach ([1, 2] as $index) {
             WebJobApplication::forceCreate(['first_name' => 'A', 'last_name' => "B{$index}", 'email' => "a{$index}@x.cz", 'position_name' => 'Dev', 'state' => 'new']);
         }
-        $this->order(null, ['status' => 'pending']);
-        SalesOrder::forceCreate(['client_name' => 'Acme']);
-        $mug->update(['stock_quantity' => 1]);
         $known->forceFill(['occurrences' => 5, 'last_seen_at' => now()])->save();
         CoreSecurityEvent::forceCreate(['fingerprint' => str_repeat('b', 64), 'event_type' => 'y', 'first_seen_at' => now(), 'last_seen_at' => now(), 'status' => 'new']);
 
@@ -153,15 +133,11 @@ class NotificationsTest extends TestCase
         $response = $this->getJson('/api/core/notifications')->assertOk();
         $this->assertSame([
             'web_inquiries' => 1, 'web_job_applications' => 2, 'web_texts_missing' => 0, 'web_page_titles_missing' => 0, 'web_faq_missing' => 0,
-            'web_jobs_missing' => 0, 'web_references_missing' => 0, 'web_kb_missing' => 0, 'web_inquiry_email_missing' => 0, 'shop_orders' => 1,
-            'shop_low_stock' => 1, 'shop_texts_missing' => 0, 'shop_page_titles_missing' => 0, 'shop_order_email_missing' => 0,
-            'portal_orders' => 1, 'portal_leads_overdue' => 1, 'portal_order_email_missing' => 0, 'js_servers_problems' => 0,
-            'booking_reservations' => 0, 'booking_texts_missing' => 0, 'booking_page_titles_missing' => 0, 'booking_email_missing' => 0, 'booking_pause_missing' => 0, 'booking_events_missing' => 0,
+            'web_jobs_missing' => 0, 'web_references_missing' => 0, 'web_kb_missing' => 0, 'web_inquiry_email_missing' => 0,
             'core_security_events' => 1,
             'core_legal_unpublished' => 0, 'core_company_texts_missing' => 0, 'core_system_status' => 0,
         ], collect($response->json('data.kinds'))->pluck('count', 'kind')->all());
         $this->assertSame(['kind' => 'web_inquiries', 'module' => 'web', 'link' => '/admin/web/user-request', 'count' => 1], $response->json('data.kinds.0'));
-        $this->assertSame('/admin/project-portal/sales-leads', collect($response->json('data.kinds'))->firstWhere('kind', 'portal_leads_overdue')['link']);
         $this->assertStringNotContainsString('@x.cz', $response->getContent());
     }
 
@@ -171,43 +147,37 @@ class NotificationsTest extends TestCase
      *   active language; inactive languages not counted), "seen" does not clear it and stores no
      *   mark, it drops when the texts are filled; only admins who may edit the texts get it.
      * @input Temporary storage: web cz {a, g.b, g.c: ''}, de (active) {a, g.b: ''}, sk inactive;
-     *   shop cz complete. Editor (view + update) and viewer (view only).
+     *   Editor (view + update) and viewer (view only).
      * @output web_texts_missing 3 with attention and the split per language (cz 1, de 2), the
-     *   switched off sk only as `preparing` (sk 3 - no file); shop_texts_missing 0 without a split;
+     *   switched off sk only as `preparing` (sk 3 - no file);
      *   after seen still 3, no mark; after de filled 1 (cz 1); viewer has no texts kind. Page
      *   titles (web home {cz, de ''}, about {cz}; switched off sk not counted, preparing 2):
-     *   web_page_titles_missing 2 split de 2 (attention); shop 0.
+     *   web_page_titles_missing 2 split de 2 (attention).
      */
     public function test_missing_texts_are_an_attention_kind(): void
     {
         $storage = sys_get_temp_dir() . '/rpsw-notification-texts-' . uniqid();
         $dir = $storage . '/app/public/translations';
         File::makeDirectory($dir . '/web', 0755, true);
-        File::makeDirectory($dir . '/shop', 0755, true);
         File::put($dir . '/languages.json', json_encode([
             ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
             ['code' => 'de', 'module' => 'web', 'active' => true, 'isBuiltIn' => false],
             ['code' => 'sk', 'module' => 'web', 'active' => false, 'isBuiltIn' => false],
-            ['code' => 'cz', 'module' => 'shop', 'active' => true, 'isBuiltIn' => true],
         ]));
         File::put($dir . '/web/cz.json', json_encode(['a' => 'A', 'g' => ['b' => 'B', 'c' => '']]));
         File::put($dir . '/web/de.json', json_encode(['a' => 'A de', 'g' => ['b' => ' ']]));
-        File::put($dir . '/shop/cz.json', json_encode(['checkout' => ['title' => 'Pokladna']]));
         $this->app->useStoragePath($storage);
         foreach (['home' => ['cz' => 'Domů', 'de' => ' ', 'sk' => ''], 'about' => ['cz' => 'O nás']] as $key => $titles) {
             (new \App\Models\Legal\PageTitle())->forceFill(['area' => 'web', 'page_key' => $key, 'route_path' => '/', 'sort_order' => 1, 'title_i18n' => $titles])->save();
         }
 
         try {
-            $editor = $this->signIn($this->userWith(['view-web', 'web-edit-website-view', 'web-edit-website-update', 'view-eshop', 'shop-edit-eshop-view', 'shop-edit-eshop-update']));
+            $editor = $this->signIn($this->userWith(['view-web', 'web-edit-website-view', 'web-edit-website-update']));
             $kinds = collect($this->getJson('/api/core/notifications')->assertOk()->json('data.kinds'))->keyBy('kind');
             $this->assertSame(['kind' => 'web_texts_missing', 'module' => 'web', 'link' => '/admin/web/edit-website', 'count' => 3, 'attention' => true,
                 'languages' => ['cz' => 1, 'de' => 2], 'preparing' => ['sk' => 3]], $kinds['web_texts_missing']);
-            $this->assertSame(0, $kinds['shop_texts_missing']['count']);
-            $this->assertArrayNotHasKey('languages', $kinds['shop_texts_missing']);
             $this->assertSame(['kind' => 'web_page_titles_missing', 'module' => 'web', 'link' => '/admin/web/edit-website', 'count' => 2,
                 'attention' => true, 'languages' => ['de' => 2], 'preparing' => ['sk' => 2]], $kinds['web_page_titles_missing']);
-            $this->assertSame(0, $kinds['shop_page_titles_missing']['count']);
 
             $this->assertSame(3, $this->counts('/api/core/notifications/seen', ['kinds' => ['web_texts_missing']])['web_texts_missing']);
             $this->assertFalse(CoreNotificationMark::where('user_id', $editor->id)->where('kind', 'web_texts_missing')->exists());
@@ -224,14 +194,13 @@ class NotificationsTest extends TestCase
     }
 
     /**
-     * @description The confirmation e-mails lacking texts are attention kinds of their pages: the
-     *   inquiry e-mail (Inquiries), the e-shop order e-mails (Orders) - Czech and the active
-     *   languages counted (orange), the switched off ones only as `preparing` (grey); only for the
-     *   admins who may edit the e-mail.
-     * @input Own storage: web cz + en active, sk off; shop cz; Czech inquiry e-mail complete, e-shop
-     *   e-mail empty; editor of the inquiries and the orders; then a viewer of the inquiries.
+     * @description The confirmation e-mail lacking texts is an attention kind of its page (Inquiries) -
+     *   Czech and the active languages counted (orange), the switched off ones only as `preparing`
+     *   (grey); only for the admins who may edit the e-mail.
+     * @input Own storage: web cz + en active, sk off; Czech inquiry e-mail complete; editor of the
+     *   inquiries; then a viewer.
      * @output web_inquiry_email_missing 12 {en: 12} preparing {sk: 12}, link /admin/web/user-request;
-     *   shop_order_email_missing 34 {cz: 34}, link /admin/shop/orders; the viewer gets neither.
+     *   the viewer does not get it.
      */
     public function test_confirmation_emails_lacking_texts_are_attention_kinds(): void
     {
@@ -241,7 +210,6 @@ class NotificationsTest extends TestCase
             ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
             ['code' => 'en', 'module' => 'web', 'active' => true],
             ['code' => 'sk', 'module' => 'web', 'active' => false],
-            ['code' => 'cz', 'module' => 'shop', 'active' => true, 'isBuiltIn' => true],
         ]));
         $this->app->useStoragePath($storage);
         $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($storage));
@@ -250,13 +218,10 @@ class NotificationsTest extends TestCase
         $web->save();
         $emailKeys = count(RawRequestEmailTemplate::DEFAULTS);
 
-        $this->signIn($this->userWith(['view-web', 'web-user-requests-view', 'web-user-requests-update', 'view-eshop', 'shop-orders-view', 'shop-orders-update']));
+        $this->signIn($this->userWith(['view-web', 'web-user-requests-view', 'web-user-requests-update']));
         $kinds = collect($this->getJson('/api/core/notifications')->assertOk()->json('data.kinds'))->keyBy('kind');
         $this->assertSame(['kind' => 'web_inquiry_email_missing', 'module' => 'web', 'link' => '/admin/web/user-request', 'count' => $emailKeys,
             'attention' => true, 'languages' => ['en' => $emailKeys], 'preparing' => ['sk' => $emailKeys]], $kinds['web_inquiry_email_missing']);
-        $shopKeys = count(ShopOrderEmailTemplate::DEFAULTS);
-        $this->assertSame(['kind' => 'shop_order_email_missing', 'module' => 'shop', 'link' => '/admin/shop/orders', 'count' => $shopKeys,
-            'attention' => true, 'languages' => ['cz' => $shopKeys]], $kinds['shop_order_email_missing']);
 
         $this->signIn($this->userWith(['view-web', 'web-user-requests-view']));
         $this->assertArrayNotHasKey('web_inquiry_email_missing', $this->counts());
@@ -302,10 +267,10 @@ class NotificationsTest extends TestCase
      *   language are an attention kind of the company profile: Czech and the languages switched on
      *   in any module counted (orange), the languages switched off everywhere only as `preparing`
      *   (grey); switched-off fields not counted; only for the admins who may edit the company details.
-     * @input Own storage: web cz + en active, sk off; shop de active; company details with the
+     * @input Own storage: web cz + en active, sk off; second application de active; company details with the
      *   tagline in cz / en (sk blank); an editor; a viewer; then the tagline switched off.
      * @output core_company_texts_missing 1 {de: 1} preparing {sk: 1}, module core, link
-     *   /admin/core/settings; the completeness of de in the shop lists company_texts 1; switched
+     *   /admin/core/settings; the completeness of de in the second application lists company_texts 1; switched
      *   off: count 0; the viewer gets no kind.
      */
     public function test_missing_company_texts_are_an_attention_kind(): void
@@ -316,11 +281,12 @@ class NotificationsTest extends TestCase
             ['code' => 'cz', 'module' => 'web', 'active' => true, 'isBuiltIn' => true],
             ['code' => 'en', 'module' => 'web', 'active' => true],
             ['code' => 'sk', 'module' => 'web', 'active' => false],
-            ['code' => 'cz', 'module' => 'shop', 'active' => true, 'isBuiltIn' => true],
-            ['code' => 'de', 'module' => 'shop', 'active' => true],
+            ['code' => 'cz', 'module' => 'second', 'active' => true, 'isBuiltIn' => true],
+            ['code' => 'de', 'module' => 'second', 'active' => true],
         ]));
         $this->app->useStoragePath($storage);
         $this->beforeApplicationDestroyed(fn () => File::deleteDirectory($storage));
+        config(['apps.apps' => [WebApp::class, SecondTestApp::class], 'apps.enabled' => []]);
         $site = SiteSetting::forceCreate(['company_name' => 'Acme', 'contact_email' => 'a@b.cz', 'hidden_fields' => [],
             'brand_tagline_i18n' => ['cz' => 'Ahoj', 'en' => 'Hello', 'sk' => ' ']]);
 
@@ -328,7 +294,7 @@ class NotificationsTest extends TestCase
         $kinds = collect($this->getJson('/api/core/notifications')->assertOk()->json('data.kinds'))->keyBy('kind');
         $this->assertSame(['kind' => 'core_company_texts_missing', 'module' => 'core', 'link' => '/admin/core/settings', 'count' => 1,
             'attention' => true, 'languages' => ['de' => 1], 'preparing' => ['sk' => 1]], $kinds['core_company_texts_missing']);
-        $this->assertSame(['company_texts' => 1], array_intersect_key(LanguageCompleteness::missing('shop', 'de'), ['company_texts' => 0]));
+        $this->assertSame(['company_texts' => 1], array_intersect_key(LanguageCompleteness::missing('second', 'de'), ['company_texts' => 0]));
         $site->update(['hidden_fields' => ['brand_tagline']]);
         $this->assertSame(0, $this->counts()['core_company_texts_missing']);
 
@@ -388,8 +354,8 @@ class NotificationsTest extends TestCase
      *   permission of the module); "seen" resets the kind of the user, ignores kinds the user may
      *   not see and does not touch the marks of other admins.
      * @input web user (inquiries only); colleague with the same rights; 2 new inquiries; seen of
-     *   web_inquiries + shop_orders + unknown; 1 more inquiry; user without the web tab permission.
-     * @output kinds [web_inquiries]; 2; after seen 0 and no shop_orders mark; then 1; colleague
+     *   web_inquiries + core_security_events + unknown; 1 more inquiry; user without the web tab permission.
+     * @output kinds [web_inquiries]; 2; after seen 0 and no core_security_events mark; then 1; colleague
      *   still 3; without the tab permission no kinds.
      */
     public function test_permissions_and_seen(): void
@@ -407,8 +373,8 @@ class NotificationsTest extends TestCase
         $this->assertSame(['web_inquiries' => 2], $this->counts());
 
         Carbon::setTestNow('2026-11-11 10:06:00');
-        $this->assertSame(['web_inquiries' => 0], $this->counts('/api/core/notifications/seen', ['kinds' => ['web_inquiries', 'shop_orders', 'unknown_kind']]));
-        $this->assertFalse(CoreNotificationMark::where('user_id', $user->id)->where('kind', 'shop_orders')->exists());
+        $this->assertSame(['web_inquiries' => 0], $this->counts('/api/core/notifications/seen', ['kinds' => ['web_inquiries', 'core_security_events', 'unknown_kind']]));
+        $this->assertFalse(CoreNotificationMark::where('user_id', $user->id)->where('kind', 'core_security_events')->exists());
 
         Carbon::setTestNow('2026-11-11 10:07:00');
         $this->inquiry();

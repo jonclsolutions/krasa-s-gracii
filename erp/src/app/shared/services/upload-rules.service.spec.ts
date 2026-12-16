@@ -34,33 +34,33 @@ describe('UploadRulesService', () => {
   /**
    * @description Two profiles, asked at different times, share ONE request; the profile of the
    *   envelope is returned.
-   * @input rules('sales_order'), rules('project_thread') then later rules('job_application').
+   * @input rules('raw_request_commission'), rules('job_application') then later rules('job_application').
    * @output one GET upload-rules; the matching profiles of the answer.
    */
   it('loads all profiles once and shares them', () => {
     const got: any[] = [];
-    service.rules('sales_order').subscribe(r => got.push(r));
-    service.rules('project_thread').subscribe(r => got.push(r));
+    service.rules('raw_request_commission').subscribe(r => got.push(r));
+    service.rules('job_application').subscribe(r => got.push(r));
     http.expectOne(url).flush({ data: TEST_UPLOAD_RULES });
     service.rules('job_application').subscribe(r => got.push(r));
     http.expectNone(url);
-    expect(got).toEqual([TEST_UPLOAD_RULES.sales_order, TEST_UPLOAD_RULES.project_thread, TEST_UPLOAD_RULES.job_application]);
+    expect(got).toEqual([TEST_UPLOAD_RULES.raw_request_commission, TEST_UPLOAD_RULES.job_application, TEST_UPLOAD_RULES.job_application]);
   });
 
   /**
    * @description A profile missing from the answer and an answer without data give null.
-   * @input answer { data: { sales_order } } and rules('job_application'); a fresh service answered with {}.
+   * @input answer { data: { raw_request_commission } } and rules('job_application'); a fresh service answered with {}.
    * @output null; null.
    */
   it('answers null for a missing profile or empty answer', () => {
     let got: any = 'unset';
     service.rules('job_application').subscribe(r => (got = r));
-    http.expectOne(url).flush({ data: { sales_order: TEST_UPLOAD_RULES.sales_order } });
+    http.expectOne(url).flush({ data: { raw_request_commission: TEST_UPLOAD_RULES.raw_request_commission } });
     expect(got).toBeNull();
 
     const fresh = TestBed.runInInjectionContext(() => new UploadRulesService());
     got = 'unset';
-    fresh.rules('sales_order').subscribe(r => (got = r));
+    fresh.rules('raw_request_commission').subscribe(r => (got = r));
     http.expectOne(url).flush({});
     expect(got).toBeNull();
   });
@@ -74,7 +74,7 @@ describe('UploadRulesService', () => {
   it('answers null when the API cannot be reached', () => {
     let got: any = 'unset';
     let failed = false;
-    service.rules('sales_order').subscribe({ next: r => (got = r), error: () => (failed = true) });
+    service.rules('raw_request_commission').subscribe({ next: r => (got = r), error: () => (failed = true) });
     http.expectOne(url).flush('down', { status: 500, statusText: 'Server Error' });
     expect(got).toBeNull();
     expect(failed).toBeFalse();

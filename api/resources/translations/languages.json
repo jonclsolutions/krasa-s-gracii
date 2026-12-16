@@ -32,12 +32,6 @@
         }
     ],
     "modules": {
-        "shop": [
-            {
-                "code": "cz",
-                "active": true
-            }
-        ],
         "web": [
             {
                 "code": "cz",

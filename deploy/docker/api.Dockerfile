@@ -59,7 +59,7 @@ WORKDIR /var/www/html
 COPY api/composer.json api/composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --no-progress --prefer-dist
 COPY api/ ./
-# The base translations of the public web / shop are code (resources/translations, the seed of the
+# The base translations of the public web are code (resources/translations, the seed of the
 # release) - api-entrypoint.sh brings them into the volume (translations:sync: new keys and texts
 # added, texts edited in the admin kept). Here the storage skeleton, bootstrap/cache, the
 # authoritative class map and package discovery (no .env needed).

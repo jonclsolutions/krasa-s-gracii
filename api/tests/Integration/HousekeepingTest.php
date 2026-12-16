@@ -24,7 +24,6 @@ use App\Models\Core\CoreLog;
 use App\Models\Core\CoreRetentionSetting;
 use App\Models\PasswordResetToken;
 use App\Models\RefreshToken;
-use App\Apps\Shop\Models\ShopLog;
 use App\Models\TwoFactorCode;
 use App\Apps\Web\Models\WebLog;
 use App\Services\Retention\RetentionPurgeService;
@@ -156,30 +155,30 @@ class HousekeepingTest extends TestCase
     }
 
     /**
-     * @description The audit_logs retention deletes log rows of all three modules and finished
+     * @description The audit_logs retention deletes log rows of the core and the web and finished
      *   import batches created before the cut-off (in batches), keeps younger rows and unfinished
      *   batches; switched off it deletes nothing.
      * @input Per log table one row 800 days and one 10 days old; a completed and a validated batch
      *   800 days old; purge('audit_logs', now - 730 days); retention off + purgeAll().
-     * @output 4 deleted; one row per log table left; the validated batch kept; off -> null.
+     * @output 3 deleted; one row per log table left; the validated batch kept; off -> null.
      */
     public function test_audit_logs_retention(): void
     {
-        foreach ([CoreLog::class, WebLog::class, ShopLog::class] as $model) {
+        foreach ([CoreLog::class, WebLog::class] as $model) {
             foreach ([800, 10] as $days) {
                 $log = $model::create(['event_type' => 'update', 'module' => 'Test', 'description' => 'x', 'origin' => '127.0.0.1']);
                 DB::table($log->getTable())->where('id', $log->id)->update(['created_at' => Carbon::now()->subDays($days)]);
             }
         }
         foreach (['completed', 'validated'] as $status) {
-            $batch = CoreImportBatch::create(['resource' => 'project-portal/sales_leads', 'format' => 'csv', 'status' => $status]);
+            $batch = CoreImportBatch::create(['resource' => 'web/raw_request_commissions', 'format' => 'csv', 'status' => $status]);
             DB::table('core_import_batches')->where('id', $batch->id)->update(['created_at' => Carbon::now()->subDays(800)]);
         }
 
         $deleted = app(RetentionPurgeService::class)->purge('audit_logs', Carbon::now()->subDays(CoreRetentionSetting::DEFAULTS['audit_logs']));
 
-        $this->assertSame(4, $deleted);
-        $this->assertSame([1, 1, 1], [CoreLog::count(), WebLog::count(), ShopLog::count()]);
+        $this->assertSame(3, $deleted);
+        $this->assertSame([1, 1], [CoreLog::count(), WebLog::count()]);
         $this->assertSame(['validated'], CoreImportBatch::pluck('status')->all());
 
         CoreRetentionSetting::allInOrder();

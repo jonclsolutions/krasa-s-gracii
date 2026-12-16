@@ -22,22 +22,15 @@
   - `security:update-ip-database` (04:20, dokud chybí, jinak 6. den v měsíci) – lokální databáze
     DB-IP Lite sítě IP adresy; žádná IP adresa neopustí server
     ([docs/deploy/security_monitoring.md](deploy/security_monitoring.md));
-  - `retention:purge` (03:45) – žádosti o práci (výchozí 6 měsíců), poptávky a obchodní
-    příležitosti (2 roky), objednávky a projekty (10 let), záznamy souhlasu s cookies (3 roky):
-    záznamy nezměněné déle než jejich lhůta se definitivně smažou i s přílohami a soubory, i z koše;
-    prošlé relace portálu vždy. Lhůty (nebo „vypnuto“) a okamžitý běh: administrace → Core →
-    Nastavení → Retence dat. Objednávky / zákazníci e-shopu se nemažou (účetnictví).
-- Odkaz na objednávkový formulář příležitosti platí 30 dní (`SalesLead::PUBLIC_TOKEN_TTL_DAYS`);
-  každé „vygenerovat odkaz“ v administraci spustí platnost znovu, prošlý odkaz dostane nový token.
+  - `retention:purge` (03:45) – žádosti o práci (výchozí 6 měsíců), poptávky (2 roky), záznamy souhlasu s cookies (3 roky):
+    záznamy nezměněné déle než jejich lhůta se definitivně smažou i s přílohami a soubory, i z koše.
+    Lhůty (nebo „vypnuto“) a okamžitý běh: administrace → Core →
+    Nastavení → Retence dat.
 - Rozhodnutí o souhlasu s cookies se ukládají na serveru jako doklad souhlasu
   (`legal_cookie_consents`: náhodné id souhlasu, verze, kategorie, čas – žádná IP adresa).
 - Produkce vždy běží s vypnutým `APP_DEBUG` a session cookie jen přes HTTPS, ať `.env` říká cokoli
   (`AppServiceProvider::enforceProductionSafety`); `deploy.sh check` takový `.env` odmítne před
   každým vydáním.
-- Simulace platby e-shopu je vypnutá, pokud není `SHOP_PAYMENT_SIMULATION=true` (nikdy v produkci),
-  a potřebuje `payment_token`, který create-order vrátí kupujícímu.
-- Jednorázová hesla projektového portálu se ukazují jen v otevřeném okně administrace – nikdy se
-  neukládají v prohlížeči; ztracené heslo jde jen vygenerovat znovu.
 - `dev/.env`, `dev/logs/`, `dev/pids/` jsou ignorované gitem; před každým commitem zkontroluj `git status`.
 - **Politika e-mailového přístupu** (administrace → Správa účtů → E-mailové domény) platí pro každou
   roli včetně sysadmina: účet mimo povolené domény / výjimky se nepřihlásí a jeho otevřené relace
@@ -121,8 +114,7 @@
   Odmítnutí jsou 422 s `error_code` (`MEDIA_*`), který přeloží administrace.
 - **Auditní logy nikdy neobsahují tajemství**: `LogsActivity` z `context_data` zahodí každý klíč
   odpovídající `password|token|secret` (i vnořený).
-- **Ochrana veřejných formulářů před boty** (kontakt, objednávkový formulář, žádost o práci,
-  rezervace) – pro návštěvníky neviditelná, nic se neklikne (`PublicFormGuard`, `CaptchaComponent`):
+- **Ochrana veřejných formulářů před boty** (kontakt, žádost o práci) – pro návštěvníky neviditelná, nic se neklikne (`PublicFormGuard`, `CaptchaComponent`):
   - Cloudflare Turnstile v režimu `interaction-only` – kontroluje se na pozadí, widget se ukáže jen
     u podezřelého provozu; server ověří token každého odeslání (při chybě odmítne). Lokální vývoj
     používá testovací klíče Cloudflare, které přijmou jakýkoli token.

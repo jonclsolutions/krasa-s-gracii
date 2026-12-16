@@ -7,7 +7,7 @@
  * @author JS
  * @created 2026
  * @description Unit tests of the retention module registry (VT-18): unknown keys are refused by the
- *   core and the module sources, the e-shop source contributes only its log, an invalid config
+ *   core and the module sources, an invalid config
  *   entry is skipped and a failing clean-up of a module does not stop the purge.
  * @dependencies
  * - Tests\TestCase (SQLite in-memory schema).
@@ -15,14 +15,11 @@
 
 namespace Tests\Integration;
 
-use App\Apps\Shop\Models\ShopLog;
 use App\Services\Retention\RetentionPurgeService;
 use App\Services\Retention\RetentionSource;
-use App\Apps\Shop\Services\ShopRetentionSource;
-use App\Apps\ProjectPortal\ProjectPortalApp;
-use App\Apps\ProjectPortal\Services\ProjectPortalRetentionSource;
 use App\Apps\Web\WebApp;
 use App\Apps\Web\Services\WebRetentionSource;
+use App\Models\Core\CoreLog;
 use App\Support\Apps\AppManifest;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
@@ -36,12 +33,12 @@ class RetentionSourcesTest extends TestCase
 {
     /**
      * @description A key no registered module declares is refused - by the core and by each source.
-     * @input purge('unknown') on the service, the web, e-shop and project portal sources.
-     * @output InvalidArgumentException ×4.
+     * @input purge('unknown') on the service and the web source.
+     * @output InvalidArgumentException ×2.
      */
     public function test_unknown_keys_are_refused(): void
     {
-        foreach ([app(RetentionPurgeService::class), new WebRetentionSource(), new ShopRetentionSource(), new ProjectPortalRetentionSource()] as $target) {
+        foreach ([app(RetentionPurgeService::class), new WebRetentionSource()] as $target) {
             try {
                 $target->purge('unknown', Carbon::now());
                 $this->fail('No exception for ' . $target::class);
@@ -49,19 +46,6 @@ class RetentionSourcesTest extends TestCase
                 $this->assertStringContainsString('unknown', $e->getMessage());
             }
         }
-    }
-
-    /**
-     * @description The e-shop has no kinds of data and no clean-up, only its audit log.
-     * @input ShopRetentionSource.
-     * @output defaults [], cleanUp [], auditLogModels [ShopLog].
-     */
-    public function test_shop_source_contributes_only_its_log(): void
-    {
-        $source = new ShopRetentionSource();
-        $this->assertSame([], $source->defaults());
-        $this->assertSame([], $source->cleanUp());
-        $this->assertSame([ShopLog::class], $source->auditLogModels());
     }
 
     /**
@@ -82,20 +66,20 @@ class RetentionSourcesTest extends TestCase
 
     /**
      * @description A module whose clean-up fails is reported, the others still run.
-     * @input apps = [manifest of the failing test source, project portal].
-     * @output failedKeys ['FailingRetentionSource:clean_up']; result has expired_portal_sessions 0;
+     * @input apps = [manifest of the failing test source, web].
+     * @output failedKeys ['FailingRetentionSource:clean_up']; the result has the kinds of the web;
      *   Log::error 'Retention purge failed'.
      */
     public function test_failing_clean_up_is_isolated(): void
     {
-        config(['apps.apps' => [FailingApp::class, ProjectPortalApp::class]]);
+        config(['apps.apps' => [FailingApp::class, WebApp::class]]);
         Log::spy();
 
         $service = app(RetentionPurgeService::class);
         $result = $service->purgeAll();
 
         $this->assertSame(['FailingRetentionSource:clean_up'], $service->failedKeys());
-        $this->assertSame(0, $result['expired_portal_sessions']);
+        $this->assertSame(0, $result[array_key_first((new WebRetentionSource())->defaults())]);
         Log::shouldHaveReceived('error')->withArgs(fn ($message) => $message === 'Retention purge failed');
     }
 }
@@ -150,7 +134,7 @@ final class FailingApp extends AppManifest
     /** @description Any log model (not used). */
     public function logModel(): string
     {
-        return ShopLog::class;
+        return CoreLog::class;
     }
 
     /** @description The failing source. */
@@ -180,7 +164,7 @@ final class MixedSourcesApp extends AppManifest
     /** @description Any log model (not used). */
     public function logModel(): string
     {
-        return ShopLog::class;
+        return CoreLog::class;
     }
 
     /** @description Web source, a missing class and a class that is no source. */

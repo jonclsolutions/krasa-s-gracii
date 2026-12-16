@@ -122,7 +122,7 @@ Na webmail.forpsi.com jako **postmaster** → správa schránek → *Nový úče
 
 | Schránka | K čemu | Nastavení |
 |---|---|---|
-| `noreply@` | odesílá e-maily aplikace (2FA, potvrzení, portál) | **vypnout** „změna hesla uživatelem“ a „reset hesla po prvním přihlášení“ – heslo zná jen `.env` serveru |
+| `noreply@` | odesílá e-maily aplikace (2FA, potvrzení) | **vypnout** „změna hesla uživatelem“ a „reset hesla po prvním přihlášení“ – heslo zná jen `.env` serveru |
 | `info@` | odpovědi zákazníků (Reply-To e-mailů aplikace), kontakt webu | běžná schránka klienta |
 | `sysadmin@` | Let's Encrypt, bezpečnostní upozornění, první sysadmin účet aplikace | tvoje / správcovská |
 
@@ -322,7 +322,7 @@ neukazuje). Prázdné zůstávají jen `RELEASE`, `TRUSTED_PROXIES`, `CORS_ALLOW
 **Okamžité aktualizace (WebSocket):** `REALTIME_ENABLED=true` je výchozí, klíče se odvozují
 z `APP_KEY` – nic dalšího se nenastavuje. Kontejner `realtime` běží na tomtéž VPS (data neopouštějí
 server ani EU) a posílá jen signály bez osobních údajů (co se změnilo, čísla záznamů). Nevzniká
-tím nová kategorie zpracování – do popisu zpracování stačí uvést, že administrace a portál klienta
+tím nová kategorie zpracování – do popisu zpracování stačí uvést, že administrace
 dostávají okamžitá upozornění přes šifrované spojení se serverem. Podrobnosti:
 `docs/deploy/deploy_workflow.md`, kap. 18.
 
@@ -387,7 +387,7 @@ Udělej, až web běží na doméně s certifikátem (krok 12). **Nezapomeň** �
 najde jen pomalu a nevidíš, co z něj zaindexoval.
 
 Web si **sitemap generuje sám**: `https://<domena>/sitemap.xml` (všechny veřejné stránky webu
-a e-shopu ve všech aktivních jazycích) a odkazuje na ni z `/robots.txt`. Na web se nic
+ve všech aktivních jazycích) a odkazuje na ni z `/robots.txt`. Na web se nic
 nepřidává (žádný skript, žádné cookies) – GDPR beze změny.
 
 1. **search.google.com/search-console** → přihlas se Google účtem **firmy klienta** (ne

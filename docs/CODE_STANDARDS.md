@@ -19,6 +19,9 @@ i dokumentaci – pro lidi i pro AI asistenty. Změna, která pravidlo porušuje
 Když se kód a tento dokument rozcházejí, oprav jedno z nich ve stejné změně; rozdíl nikdy
 nenechávej potichu.
 
+Standardy jsou společné s platformou web-platform: příklady názvů a cest jsou i z jejích aplikací
+(`Booking`, `ProjectPortal` …), které tento repozitář nemá – platí pro aplikaci **Web** i každou další.
+
 Obsah:
 [1 Zásady](#1-zásady) ·
 [2 Hlavičky souborů a komentáře](#2-hlavičky-souborů-a-komentáře) ·
@@ -231,8 +234,7 @@ snake_case (`project_portal_`).
 
 ## 4. Architektura a hranice modulů
 
-Platforma je **core** s **aplikacemi** (`web`, `shop`, `project-portal`, `js-creator`,
-`js-servers`, `booking`) – viz [docs/architecture.md](architecture.md).
+Platforma je **core** s **aplikacemi** (tady jen `web`) – viz [docs/architecture.md](architecture.md).
 
 ```
 api/app/…                      core (účty, role, nastavení, právní dokumenty, logy, média, KB, …)

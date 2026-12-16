@@ -98,7 +98,7 @@ těla (`payload_size`).
 | Pravidlo | Proč |
 |---|---|
 | Hodnoty klíčů `pass`, `pwd`, `secret`, `token`, `auth`, `key`, `card`, `iban`, `cvv`, `otp`, `code`, `signature`, `captcha`, `session`, `cookie` → `[hidden]` (JSON, formulář i XML / text) | minimalizace údajů |
-| Nikdy u přihlášení, hesel, aktivace, přihlášení do portálu (`login`, `refresh`, `forgot-password`, `reset-password`, `confirm-password`, `account-activation` …) | boti zkoušejí uniklá skutečná hesla |
+| Nikdy u přihlášení, hesel, aktivace (`login`, `refresh`, `forgot-password`, `reset-password`, `confirm-password`, `account-activation` …) | boti zkoušejí uniklá skutečná hesla |
 | Nikdy u veřejného formuláře (middleware `public.form` – kontakt, poptávky, objednávky, pokladna) | údaje skutečných lidí |
 | Nikdy u požadavku s tokenem nebo cookie | přihlášený člověk (admin, klient, návštěvník) |
 | Soubory multipart se nečtou – jen názvy polí | – |

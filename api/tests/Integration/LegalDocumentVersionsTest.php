@@ -154,7 +154,7 @@ class LegalDocumentVersionsTest extends TestCase
     /**
      * @description The migration of the existing texts: shared positions become distinct, every
      *   document and language becomes version 1 exactly as visitors saw it (numbered headings,
-     *   auto_numbering false, from the day of the last change, the hash the e-shop orders keep),
+     *   auto_numbering false, from the day of the last change, the hash of the version),
      *   the drafts lose the numbers of their headings and positions become unique; a second run
      *   changes nothing.
      * @input the table and index dropped; gdpr cz "1. Intro" (pos 0, changed 2026-05-01),

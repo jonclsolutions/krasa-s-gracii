@@ -594,7 +594,7 @@ describe('FormBuilderComponent', () => {
       expect(component.rulesFor(plain)).toBeNull();
       expect(component.allowedTypesFor(plain)).toBe('');
       expect((fixture.nativeElement.querySelector('#plain') as HTMLInputElement).hasAttribute('accept')).toBeFalse();
-      expect(component.rulesFor({ column_name: 'x', label: 'X', type: 'file', uploadProfile: 'sales_order' } as any)).toBeNull();
+      expect(component.rulesFor({ column_name: 'x', label: 'X', type: 'file', uploadProfile: 'unused_profile' } as any)).toBeNull();
     });
 
     /**

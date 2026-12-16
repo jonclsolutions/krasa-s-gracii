@@ -35,7 +35,7 @@ export class UploadRulesService {
 
   /**
    * @description Rules of one profile.
-   * @param profile Upload profile, e.g. 'sales_order'.
+   * @param profile Upload profile, e.g. 'job_application'.
    * @returns {Observable<UploadRule | null>} Null when the rules are not available.
    */
   rules(profile: UploadProfile): Observable<UploadRule | null> {

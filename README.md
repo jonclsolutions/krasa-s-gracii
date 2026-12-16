@@ -38,11 +38,6 @@ manuál …) a do něj zapojené **aplikace**, které jde přidat i odebrat, ani
 | Aplikace | Co dělá |
 |---|---|
 | [Web](docs/apps/web/README.md) | veřejný web, poptávky, žádosti o práci, texty a obsah webu |
-| [E-shop](docs/apps/shop/README.md) | katalog, košík a pokladna, objednávky, zákazníci, kupóny |
-| [Projektový portál](docs/apps/project-portal/README.md) | obchodní příležitosti, objednávky, zákaznické projekty a klientský portál |
-| [JS Creator](docs/apps/js-creator/README.md) | grafika příspěvků na sociální sítě z vlastních šablon |
-| [JS Servery](docs/apps/js-servers/README.md) | servery klientů na jednom místě (jen centrální instalace, jen sysadmin) |
-| [JS Rezervace](docs/apps/booking/README.md) | rezervační události, veřejné stránky rezervací, rezervace v administraci |
 
 Jak core a aplikace spolupracují: [docs/architecture.md](docs/architecture.md).
 

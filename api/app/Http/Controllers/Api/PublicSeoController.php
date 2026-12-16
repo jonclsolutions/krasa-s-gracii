@@ -35,7 +35,7 @@ class PublicSeoController extends Controller
 {
     /** @description Paths search engines should not crawl (private links, sign-in, utility pages);
      *  the applications add their own (AppManifest::robotsDisallowed()). */
-    private const DISALLOWED = ['/admin', '/auth/', '/*/projects/', '/*/maintenance', '/*/shop/cart', '/*/shop/checkout'];
+    private const DISALLOWED = ['/admin', '/auth/', '/*/maintenance'];
 
     /**
      * @description The bare domain: the home page in the visitor's language. The query string is

@@ -4,8 +4,7 @@
   @project JS web-platform
   @author JS
   @created 2026
-  @description Developer guide (in Czech) to the texts of the public website, the e-shop and the
-  public reservation pages: the base texts of the repository (api/resources/translations, the
+  @description Developer guide (in Czech) to the texts of the public website: the base texts of the repository (api/resources/translations, the
   seed) and the runtime texts of an installation, the primary language, how a release brings new
   texts to a client without overwriting the client's own edits (translations:sync), the orange
   "missing texts" number of the admin and what that means for adding, changing, renaming and
@@ -14,19 +13,16 @@
   MissingTranslations
 -->
 
-# Texty veřejného webu a e-shopu
+# Texty veřejného webu
 
-Texty, které návštěvníci vidí na veřejném webu a v e-shopu (tlačítka, nadpisy, hlášky pokladny …),
+Texty, které návštěvníci vidí na veřejném webu (tlačítka, nadpisy, hlášky …),
 nejsou zkompilované do frontendu. Jsou to JSON soubory načítané za běhu, které klient upravuje
-v administraci (**Web → Texty webu**, **E-shop → Texty e-shopu**, **JS Rezervace → Texty rezervací**).
+v administraci (**Web → Texty webu**).
 
 ```
 api/resources/translations/
 ├── languages.json      centrální jazyky (kód, název, vlajka) + které z nich každý modul nabízí / má zapnuté
-├── web/cz.json         texty veřejného webu – primární jazyk
-├── shop/cz.json        texty e-shopu – primární jazyk
-└── booking/            texty veřejných stránek rezervací – cz.json (primární) a en.json
-                        (nový modul nabízí češtinu a angličtinu – obě se dodávají kompletní)
+└── web/cz.json         texty veřejného webu – primární jazyk
 ```
 
 Texty administrace (`erp/src/assets/i18n/admin`, `erp/src/app/apps/*/admin/i18n`) jsou jiná věc:
@@ -101,14 +97,14 @@ seedu shodí příkaz, ale kontejner přesto nastartuje s texty, které má.
 ## Chybějící texty v administraci (oranžové číslo)
 
 Po releasu si klient musí všimnout, co přeložit. Menu administrace ukazuje **oranžové číslo**
-u **Texty webu** / **Texty e-shopu** (a v přepínači modulů) – počet textů chybějících
+u **Texty webu** – počet textů chybějících
 v **aktivních** jazycích modulu podle stejného pravidla jako počítadlo „Chybí“ v editoru: každý
 klíč `cz.json` potřebuje neprázdnou hodnotu v každém aktivním jazyce (počítá se i prázdná hodnota
 samotné češtiny). Neaktivní jazyky se nepočítají (návštěvníci se na ně přepnout nemůžou).
 
 - Počítá `api/app/Support/I18n/MissingTranslations.php`, vrací ho `WebNotificationSource` /
   `ShopNotificationSource` jako druh *attention* (`NotificationContext::attention()`) – jen
-  administrátorům, kteří smí texty upravovat (`web-edit-website-update`, `shop-edit-eshop-update`).
+  administrátorům, kteří smí texty upravovat (`web-edit-website-update`).
 - Na rozdíl od červených čísel nepřečtených záznamů je to aktuální stav: otevření stránky ho
   nevynuluje, klesne, když se texty vyplní. Když vzroste (release), vyskočí upozornění; červené
   číslo nepřečtených má ve společném odznaku přednost (modul, sekce menu).
@@ -117,7 +113,7 @@ samotné češtiny). Neaktivní jazyky se nepočítají (návštěvníci se na n
 
 ## Práce s klíči
 
-- **Přidat text:** přidej klíč do `api/resources/translations/web/cz.json` nebo `shop/cz.json`
+- **Přidat text:** přidej klíč do `api/resources/translations/web/cz.json`
   (ručně – lokální editor zapisuje do runtime textů, ne sem), v šabloně ho použij s náhradou
   (`t?.checkout?.alerts?.email_limit ?? …`), commitni. Release ho přidá na každý server; klienti
   ho uvidí jako chybějící ve svých dalších jazycích (oranžové číslo v menu).
@@ -148,7 +144,7 @@ samotné češtiny). Neaktivní jazyky se nepočítají (návštěvníci se na n
 
 - Na serveru po releasu:
   `cd /srv/app && docker compose logs app | grep translations`
-  (např. `translations shop/cz.json: 3 added, 0 updated, 0 removed, 1 kept as edited in the admin`,
+  (např. `translations web/cz.json: 3 added, 0 updated, 0 removed, 1 kept as edited in the admin`,
   nebo `translations: up to date`).
 - Náhled beze změn:
   `cd /srv/app && docker compose exec app php artisan translations:sync --dry-run`
@@ -156,4 +152,4 @@ samotné češtiny). Neaktivní jazyky se nepočítají (návštěvníci se na n
   jazyky klienta, poškozené soubory, texty repozitáře se čistě sloučí). Checkout bez runtime textů
   (CI, nový klon) dostane `api/resources/translations` zkopírované přes `tests/TestCase.php`.
 - Provozní manuál: [docs/deploy/deploy_workflow.md](../deploy/deploy_workflow.md), kapitola 11
-  (Texty webu a e-shopu).
+  (Texty webu).

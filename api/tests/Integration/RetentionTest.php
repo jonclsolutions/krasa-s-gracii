@@ -10,7 +10,7 @@
  *   (CoreRetentionSettingController - defaults, validation, permissions, log) and the purge
  *   (`retention:purge`, RetentionPurgeService) - records last changed before the period are
  *   deleted for good with their files, also from the trash; fresh records, records of a switched
- *   off retention and projects with a recent message stay; expired portal sessions go.
+ *   off retention stays.
  * @dependencies
  * - Tests\TestCase, Tests\Apps\Web\Support\WebFixtures; Storage fake (private / public disks).
  */
@@ -22,16 +22,10 @@ use App\Models\Core\CoreRetentionSetting;
 use App\Models\Core\CoreAttachment;
 use App\Models\Legal\CookieConsent;
 use App\Apps\Web\Models\WebJobApplication;
-use App\Apps\ProjectPortal\Models\Project;
-use App\Apps\ProjectPortal\Models\ProjectSession;
-use App\Apps\ProjectPortal\Models\ProjectThreadMessage;
-use App\Apps\ProjectPortal\Models\SalesLead;
-use App\Apps\ProjectPortal\Models\SalesOrder;
 use App\Apps\Web\Models\WebRawRequestCommission;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Tests\Apps\ProjectPortal\Support\ProjectFixtures;
 use Tests\Apps\Web\Support\WebFixtures;
 use Tests\TestCase;
 
@@ -40,7 +34,7 @@ use Tests\TestCase;
  */
 class RetentionTest extends TestCase
 {
-    use ProjectFixtures, WebFixtures;
+    use WebFixtures;
 
     /**
      * @description Fake disks of the attachments and the legacy uploads.
@@ -68,7 +62,7 @@ class RetentionTest extends TestCase
      * @description The settings list every kind of data with its default in a fixed order (rows
      *   created on first use); view and update need the legal config permissions.
      * @input GET as viewer; GET / PUT without permissions.
-     * @output 8 rows = defaults() (web kinds + audit_logs) in order; 403 ×2.
+     * @output rows = defaults() (web kinds + audit_logs) in order; 403 ×2.
      */
     public function test_settings_defaults_and_permissions(): void
     {
@@ -85,7 +79,7 @@ class RetentionTest extends TestCase
     /**
      * @description Update: periods are stored and every real change is logged; null switches
      *   the deletion off; unknown keys, too short / long periods and a missing value are refused.
-     * @input PUT raw_requests 365, job_applications null, sales_leads unchanged; invalid bodies.
+     * @input PUT raw_requests 365, job_applications null, cookie_consents unchanged; invalid bodies.
      * @output 200 with the new values; 2 core log entries 'retention_updated'; 422 ×4.
      */
     public function test_update_validates_and_logs(): void
@@ -95,14 +89,14 @@ class RetentionTest extends TestCase
         $rows = $this->putJson('/api/core/retention_settings', ['settings' => [
             ['data_key' => 'raw_requests', 'retention_days' => 365],
             ['data_key' => 'job_applications', 'retention_days' => null],
-            ['data_key' => 'sales_leads', 'retention_days' => 730],
+            ['data_key' => 'cookie_consents', 'retention_days' => CoreRetentionSetting::DEFAULTS['cookie_consents']],
         ]])->assertOk()->json('data');
         $values = array_column($rows, 'retention_days', 'data_key');
-        $this->assertSame([365, null, 730], [$values['raw_requests'], $values['job_applications'], $values['sales_leads']]);
+        $this->assertSame([365, null], [$values['raw_requests'], $values['job_applications']]);
         $this->assertSame(2, CoreLog::where('event_type', 'retention_updated')->count());
 
         foreach ([
-            [['data_key' => 'shop_orders', 'retention_days' => 365]],
+            [['data_key' => 'unknown_kind', 'retention_days' => 365]],
             [['data_key' => 'raw_requests', 'retention_days' => CoreRetentionSetting::MIN_DAYS - 1]],
             [['data_key' => 'raw_requests', 'retention_days' => CoreRetentionSetting::MAX_DAYS + 1]],
             [['data_key' => 'raw_requests']],
@@ -114,15 +108,12 @@ class RetentionTest extends TestCase
     /**
      * @description The purge deletes every expired record with its files (also trashed ones and
      *   legacy single files), keeps fresh ones, keeps everything of a switched off retention,
-     *   keeps a project with a recent message, deletes old consents and expired portal sessions,
-     *   and stores the result on the settings.
+     *   deletes old consents and stores the result on the settings.
      * @input Per kind one record older and one younger than the default; a trashed old inquiry;
-     *        an old project with a message 10 days ago; consents 4 years / 1 day old;
-     *        an expired portal session; `artisan retention:purge`; then leads off, a lead
+     *        consents 4 years / 1 day old; `artisan retention:purge`; then inquiries off, one
      *        5000 days old, purge again.
-     * @output Old records, their attachment rows and files gone; young ones and the
-     *   active project kept; last_deleted_count per kind; expired session gone; a kind switched
-     *   off afterwards (leads) keeps even a very old record.
+     * @output Old records, their attachment rows and files gone; young ones kept;
+     *   last_deleted_count per kind; a kind switched off afterwards keeps even a very old record.
      */
     public function test_purge_deletes_expired_records_and_files(): void
     {
@@ -141,29 +132,6 @@ class RetentionTest extends TestCase
         $this->age($oldRequest, 731);
         $freshRequest = $this->rawRequest();
 
-        $oldLead = $this->lead();
-        $this->age($oldLead, 731);
-        $this->lead();
-
-        $oldOrder = $this->salesOrder();
-        $this->attach($oldOrder, 'web/sales_orders/old.pdf');
-        $this->age($oldOrder, 3651);
-        $this->salesOrder();
-
-        $oldProject = $this->project();
-        $thread = $this->thread($oldProject, [], [['customer', 'Hello']]);
-        $this->attach($thread->messages->first(), 'web/project_threads/old.png');
-        $this->portalSession($oldProject);
-        $this->age($oldProject, 3651);
-        DB::table('project_portal_project_thread_messages')->update(['created_at' => now()->subDays(3651)]);
-        $activeProject = $this->project();
-        $this->thread($activeProject, [], [['customer', 'Still here']]);
-        $this->age($activeProject, 3651);
-        DB::table('project_portal_project_thread_messages')->where('thread_id', '!=', $thread->id)->update(['created_at' => now()->subDays(10)]);
-        ProjectSession::query()->where('project_id', $activeProject->id)->delete();
-        $this->portalSession($activeProject);
-        DB::table('project_portal_project_sessions')->where('project_id', $activeProject->id)->update(['expires_at' => now()->subMinute()]);
-
         CookieConsent::create(['consent_id' => '11111111-1111-4111-8111-111111111111', 'version' => 1, 'functional' => true, 'analytics' => false, 'marketing' => false]);
         DB::table('legal_cookie_consents')->update(['created_at' => now()->subYears(4)]);
         CookieConsent::create(['consent_id' => '22222222-2222-4222-8222-222222222222', 'version' => 1, 'functional' => true, 'analytics' => true, 'marketing' => false]);
@@ -172,33 +140,25 @@ class RetentionTest extends TestCase
 
         $this->assertSame([$freshCv->id], WebJobApplication::withTrashed()->pluck('id')->all());
         $this->assertSame([$freshRequest->id], WebRawRequestCommission::withTrashed()->pluck('id')->all());
-        $this->assertSame(1, SalesLead::withTrashed()->count());
-        $this->assertFalse(SalesLead::withTrashed()->whereKey($oldLead->id)->exists());
-        $this->assertSame(1, SalesOrder::count());
-        $this->assertSame([$activeProject->id], Project::withTrashed()->pluck('id')->all());
-        $this->assertSame(1, ProjectThreadMessage::count());
-        $this->assertSame(0, ProjectSession::count());
         $this->assertSame(['22222222-2222-4222-8222-222222222222'], CookieConsent::pluck('consent_id')->all());
 
         $this->assertSame(0, CoreAttachment::count());
-        foreach (['web/cv_files/old.pdf', 'web/raw_request_commissions/old.pdf', 'web/sales_orders/old.pdf', 'web/project_threads/old.png'] as $path) {
+        foreach (['web/cv_files/old.pdf', 'web/raw_request_commissions/old.pdf'] as $path) {
             Storage::disk('private')->assertMissing($path);
         }
         Storage::disk('public')->assertMissing('cv_files/legacy.pdf');
 
         $counts = CoreRetentionSetting::pluck('last_deleted_count', 'data_key')->all();
         $this->assertSame(
-            ['job_applications' => 1, 'raw_requests' => 1, 'sales_leads' => 1, 'sales_orders' => 1, 'projects' => 1, 'js_creator_trash' => 0, 'booking_reservations' => 0,
-                'cookie_consents' => 1, 'audit_logs' => 0],
+            ['job_applications' => 1, 'raw_requests' => 1, 'cookie_consents' => 1, 'audit_logs' => 0],
             $counts
         );
         $this->assertNotNull(CoreRetentionSetting::where('data_key', 'raw_requests')->value('last_run_at'));
 
-        CoreRetentionSetting::where('data_key', 'sales_leads')->update(['retention_days' => null]);
-        $keptLead = $this->lead();
-        $this->age($keptLead, 5000);
+        CoreRetentionSetting::where('data_key', 'raw_requests')->update(['retention_days' => null]);
+        $this->age($freshRequest, 5000);
         $this->artisan('retention:purge')->assertSuccessful();
-        $this->assertTrue(SalesLead::whereKey($keptLead->id)->exists());
+        $this->assertTrue(WebRawRequestCommission::whereKey($freshRequest->id)->exists());
     }
 
     /**
@@ -216,7 +176,6 @@ class RetentionTest extends TestCase
         $this->confirmPassword('retention-purge');
         $this->postJson('/api/core/retention_settings/purge')->assertOk()
             ->assertJsonPath('data.deleted.raw_requests', 1)
-            ->assertJsonPath('data.deleted.expired_portal_sessions', 0)
             ->assertJsonPath('data.failed', [])
             ->assertJsonCount(count(CoreRetentionSetting::defaults()), 'data.settings');
         $this->assertSame(1, CoreLog::where('event_type', 'retention_purge')->count());

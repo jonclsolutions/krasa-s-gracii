@@ -241,7 +241,7 @@ Po opravě stiskněte **Zkontrolovat teď** (nebo spusťte `system:check`) – p
 
 - ✅ Stav hostitele (zálohy, kontejnery, bezpečnostní aktualizace) z `deploy.sh host-status`
   (cron uživatele `deploy`), připojený do aplikace jen pro čtení – kapitola 2.
-- ✅ Aplikace **JS Servery** (`js-servers`, jen sysadmin) na centrální instalaci: ostatní instalace
-  posílají podepsaný souhrn, centrála ukazuje přehled a posílá e-maily – zapnutí, přidání serveru
-  a řešení potíží: `docs/deploy/js_servers.md`.
+- ✅ Hlášení na centrálu: instalace posílá podepsaný souhrn aplikaci **JS Servery** na
+  jonclsolutions.com, která ukazuje přehled serverů a posílá e-maily – připojení a řešení potíží:
+  `docs/deploy/js_servers.md`.
 - Volitelné bezpečné akce a externí ping (hlídá i výpadek samotné centrály).

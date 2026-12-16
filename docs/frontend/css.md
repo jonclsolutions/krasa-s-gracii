@@ -23,7 +23,7 @@ Každá komponenta má vlastní `*.component.css`. Co několik komponent použí
 složce `shared-styles/` na nejnižší úrovni, kterou mají všechny společnou, a komponenta si to
 načte přes `styleUrls`. Barvy pocházejí z **tokenů**: surové hodnoty palety v jednom globálním
 souboru a význam barvy (akcent, text, okraj …) v jednom `theme.css` na každý vzhled. Moduly na sobě
-nikdy nezávisí do strany – web nikdy nenačítá soubory e-shopu, administrace a veřejná část se
+nikdy nezávisí do strany – aplikace nikdy nenačítá soubory jiné aplikace, administrace a veřejná část se
 potkávají jen v `app/shared/styles/`.
 
 ---
@@ -38,9 +38,9 @@ erp/src/
     │   ├── tokens.css                      globální barevné primitivy (:root, --color-*)
     │   ├── base.css                        reset box-modelu pro komponentu (*, ::before, ::after)
     │   └── auth-form.css                   tmavý přihlašovací vzhled: tokeny + prvky karty (login, aktivace,
-    │                                       obnova hesla, přihlášení portálu) – s <app-auth-shell>
+    │                                       obnova hesla) – s <app-auth-shell>
     ├── shared/components/maintenance-shell/maintenance-shell.component.css   JEDINÁ stránka údržby
-    │                                       každého modulu (web, e-shop, projektový portál) – <app-maintenance-shell>
+    │                                       každé aplikace – <app-maintenance-shell>
     │
     ├── admin/
     │   ├── shared-styles/                  celá administrace (core + každá aplikace, přihlášení, layout, intranet)
@@ -51,7 +51,7 @@ erp/src/
     │   │   ├── dashboard.css               akce v hlavičce nástěnky      (<app-module-dashboard>)
     │   │   ├── settings-page.css           nastavení / editor překladů   (nastavení core, editor překladů)
     │   │   ├── modal.css                   obsah sdílený vyskakovacími okny: tlačítka patičky (.am-btn …)
-    │   │   └── welcome-links.css           mřížka karet s odkazy         (uvítací stránky e-shopu a webu)
+    │   │   └── welcome-links.css           mřížka karet s odkazy         (uvítací stránky)
     │   ├── components/admin-modal/admin-modal.component.css   JEDINÝ rám každého okna administrace
     │   │                                   (pozadí, karta, hlavička, posuvné tělo, patička) – <app-admin-modal>
     │   ├── components/page-header/page-header.component.css   JEDINÁ hlavička každé stránky administrace
@@ -65,7 +65,7 @@ erp/src/
     │   └── components/builders/table-style.css  (buildery tabulek)
     │
     ├── public/
-    │   └── legal/legal-page/legal-page.component.css   stránka GDPR / obchodních podmínek / cookies (web + e-shop)
+    │   └── legal/legal-page/legal-page.component.css   stránka GDPR / obchodních podmínek / cookies
     │
     └── apps/                               každá aplikace má své sdílené soubory
         ├── web/public/shared-styles/
@@ -75,11 +75,6 @@ erp/src/
         │   ├── faq-list.css                akordeon FAQ (FAQ + služby)
         │   ├── form-fields.css             stavy polí formuláře (kontakt + žádost o práci)
         │   └── animations.css              keyframes fadeUp
-        ├── shop/admin/shared-styles/
-        │   └── list-page.css               doplňky objednávek a produktů k page.css core (řada nadpisu, okno formuláře)
-        ├── shop/public/shared-styles/
-        │   ├── theme.css                   tokeny vzhledu e-shopu
-        │   └── quantity.css                výběr množství + tlačítka nákupu (košík + detail produktu)
 ```
 
 Aplikace nikdy nepoužívá soubor jiné aplikace (runnery erp to kontrolují) – co sdílí dvě aplikace,
@@ -139,14 +134,13 @@ background: var(--color-emerald-50);
 
 ### 4.2 Vzhledy (themes) – `theme.css`
 
-Aplikace má čtyři vzhledy, které používají **stejné názvy tokenů s jinými hodnotami**:
+Aplikace má tři vzhledy, které používají **stejné názvy tokenů s jinými hodnotami**:
 
 | Vzhled | Soubor | Používají ho |
 |---|---|---|
-| administrace (světlý, zinc) | `admin/shared-styles/theme.css` | layout administrace, edit-roles, knowledge base, editor překladů (texty webu / e-shopu), **veřejný projektový portál** (kromě objednávkového formuláře) |
-| veřejný web (tmavý, fialový) | `apps/web/public/shared-styles/theme.css` | úvod, o nás, FAQ, reference, služby, pozice, detail pozice, patička; objednávkový formulář projektového portálu opakuje hodnoty ve vlastním `:host` (aplikace nikdy nenačítá soubory jiné aplikace) |
-| veřejný e-shop (světlý, černý) | `apps/shop/public/shared-styles/theme.css` | košík, katalog, pokladna, detail produktu, hlavička, patička, buildery |
-| přihlášení (tmavý, fialový) | `shared/styles/auth-form.css` | přihlášení do administrace, aktivace účtu, obnova hesla, přihlášení projektového portálu (`<app-auth-shell>`) |
+| administrace (světlý, zinc) | `admin/shared-styles/theme.css` | layout administrace, edit-roles, knowledge base, editor překladů (texty webu) |
+| veřejný web (tmavý, fialový) | `apps/web/public/shared-styles/theme.css` | úvod, o nás, FAQ, reference, služby, pozice, detail pozice, patička |
+| přihlášení (tmavý, fialový) | `shared/styles/auth-form.css` | přihlášení do administrace, aktivace účtu, obnova hesla (`<app-auth-shell>`) |
 
 Vzhled je blok `:host { --accent: …; }`, takže je omezený jako každý soubor komponenty a vzhledy
 se nikdy nestřetnou.
@@ -163,11 +157,6 @@ se nikdy nestřetnou.
   administrace vykreslené uvnitř layoutu administrace dostanou tokeny layoutu bez načtení vzhledu.
   Nepřidávej komponentě `theme.css` jen proto, že používá `var(--accent)` – pokud už dědí správnou
   hodnotu, přidání vzhledu může změnit, co dědí její potomci.
-- **Projektový portál** je veřejná stránka ve vzhledu administrace; načítá `theme.css`
-  administrace. Je to jediné místo, kde veřejný kód používá sdílený soubor administrace (výslovné
-  rozhodnutí projektu). Jeho veřejný objednávkový formulář (`/projects/order/:token`) místo toho
-  používá tmavý vzhled veřejného webu; přepínač jazyka portálu má pro něj tmavou variantu
-  (`class="pp-lang--dark"`).
 - Stránky údržby (`public/*/…-maintenance`) si schválně drží vlastní paletu.
 
 ---
@@ -177,9 +166,9 @@ se nikdy nestřetnou.
 ```
 Používá ho JEDNA komponenta?                     → *.component.css té komponenty
 Používá ho STEJNĚ několik komponent …
-   … jednoho modulu (např. jen admin e-shopu)    → shared-styles/ toho modulu
-   … několika modulů administrace (core/shop/web) → admin/shared-styles/
-   … několika veřejných modulů (web/shop)         → public/shared-styles/
+   … jednoho modulu (např. jen admin webu)       → shared-styles/ toho modulu
+   … několika modulů administrace (core + aplikace) → admin/shared-styles/
+   … několika veřejných modulů (aplikace + právní) → public/shared-styles/
    … administrace I veřejné části                 → app/shared/styles/
 Je to hodnota barvy použitá v administraci I veřejně? → tokens.css (--color-*)
 Je to význam barvy v jednom vzhledu?               → theme.css toho vzhledu
@@ -192,8 +181,8 @@ Pravidla sdílených souborů:
    vytvoř druhý sdílený soubor pro menší skupinu. Nikdy nepřidávej pravidlo do sdíleného souboru
    „kvůli jedné stránce“.
 2. **Závislosti jen nahoru**: stránka → `shared-styles/` vlastního modulu → `admin/` nebo
-   `public/shared-styles` → `app/shared/styles/`. Nikdy do strany (web ↛ shop) a nikdy
-   administrace ↔ veřejná část (kromě portálu, §4.2).
+   `public/shared-styles` → `app/shared/styles/`. Nikdy do strany (aplikace ↛ aplikace) a nikdy
+   administrace ↔ veřejná část.
 3. **Stejný selektor, stejný význam.** Když stránky sdílí blok pod různými názvy tříd, dej prvkům
    sdílenou třídu vedle vlastní (`class="faq-hero content-page-hero"`), místo aby sdílený soubor
    vyjmenovával třídy stránek.

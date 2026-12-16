@@ -27,30 +27,20 @@ tests/unit_tests/
 │   ├── run_admin_core.sh  admin/ (stránky core, sdílené komponenty administrace, přihlášení, intranet, navigace) + apps.registry
 │   ├── run_web_admin.sh   apps/web/admin
 │   ├── run_web_public.sh  apps/web/public + public/not-found
-│   ├── run_shop_admin.sh  apps/shop/admin
-│   ├── run_shop_public.sh apps/shop/public
-│   ├── run_project_portal_admin.sh   apps/project-portal/admin
-│   ├── run_project_portal_public.sh  apps/project-portal/public
-│   ├── run_js_creator_admin.sh       apps/js-creator/admin
-│   ├── run_js_servers_admin.sh       apps/js-servers/admin
 │   ├── lib/             runner (run.js) a konfigurace Karmy
 │   └── report/          výsledek posledního běhu (ignorovaný gitem)
 └── api/
     ├── run_all_api.sh   všechny sady PHPUnitu
     ├── run_core.sh      sada Core  (api/tests/{Unit,Feature}/Core) – administrace core + přihlášení
     ├── run_web.sh       sada Web   (api/tests/Apps/Web)
-    ├── run_shop.sh      sada Shop  (api/tests/Apps/Shop)
-    ├── run_project_portal.sh  sada ProjectPortal (api/tests/Apps/ProjectPortal)
-    ├── run_js_creator.sh      sada JsCreator (api/tests/Apps/JsCreator)
-    ├── run_js_servers.sh      sada JsServers (api/tests/Apps/JsServers)
     ├── run_other.sh     sada Other (api/tests/{Unit,Feature}/Other) – vše ostatní (právní dokumenty, import, …)
     ├── run_integration.sh  sada Integration (api/tests/Integration) – core se všemi nainstalovanými aplikacemi
     ├── lib/             runner (run.js) a mapování sekce → zdrojové soubory (sections.js)
     └── report/          výsledek posledního běhu (ignorovaný gitem)
 ```
 
-Specy `core/` a `shared/` běží jen s `erp/run_all_erp.sh` (a `run_all.sh`). Sady bez vlastního
-skriptu (např. `Booking`) pustíš přes `cd api && php artisan test --testsuite Booking`.
+Specy `core/` a `shared/` běží jen s `erp/run_all_erp.sh` (a `run_all.sh`). Sadu bez vlastního
+skriptu pustíš přes `cd api && php artisan test --testsuite <Sada>`.
 
 Každý runner erp kontroluje i **hranice aplikací** (sada reportu „Application boundaries“): žádný
 soubor `erp/src/app/apps/<app>/` neimportuje soubor jiné aplikace (aplikace se ptá registru,
@@ -59,8 +49,9 @@ dosáhne jen přes `apps/apps.registry.ts`. API kontroluje totéž v
 `api/tests/Unit/Core/ApplicationBoundariesTest.php` (sada Core).
 
 Spec core, který ho ověřuje **spolu s konkrétními aplikacemi** (jejich skutečné routy, menu nebo
-texty), začíná `requiresApps('shop', …)` (`erp/src/testing/requires-apps.ts`): bez nich se test
-přeskočí (pending), místo aby selhal. `tests/module_removal/check.sh <id>|all` spustí všechny
+texty), začíná `requiresApps('web', …)` (`erp/src/testing/requires-apps.ts`): bez nich se test
+přeskočí (pending), místo aby selhal. Specy core jsou společné s platformou web-platform, proto
+některé jmenují i její další aplikace (`shop`, `project-portal` …) – tady se přeskočí. `tests/module_removal/check.sh <id>|all` spustí všechny
 testy (sady API Core, Other a zbývající aplikace; všechny specy erp) v kopii repozitáře bez
 aplikace – viz [docs/architecture.md](../architecture.md).
 
@@ -144,11 +135,7 @@ počítá, když proběhly všechny její řádky) po souborech, s čísly nepok
   core + přihlášení: login, 2FA, obnova hesla, aktivace, uživatelé, role, oprávnění, bezpečnostní
   monitoring, politika e-mailového přístupu, externí odkazy, auditní log), **Web**
   (`api/app/Apps/Web`: veřejné formuláře, nastavení webu, FAQ / pozice / reference, poptávky,
-  žádosti o práci, importy, log webu), **Shop** (`api/app/Apps/Shop`: výloha, pokladna, simulace
-  platby, katalog, objednávky, zákazníci, kupóny, způsoby dopravy / platby, import od dodavatele,
-  log e-shopu, údržba), **ProjectPortal** (`api/app/Apps/ProjectPortal`: obchodní příležitosti,
-  objednávky a objednávkový formulář, zákaznické projekty, klientský portál, šablony, nastavení,
-  log portálu) a **Other** = každý soubor `api/app`, který není v žádné z nich.
+  žádosti o práci, importy, log webu) a **Other** = každý soubor `api/app`, který není v žádné z nich.
   `run_integration.sh` a `run_all_api.sh` měří celé `api/app`.
 - Runner zapíše dočasnou kopii `api/phpunit.xml`, jejíž `<source>` obsahuje jen soubory sekce,
   takže `coverage/index.html` ukazuje přesně měřené soubory.
@@ -176,13 +163,11 @@ Cíl **100 %**. Počty po sekcích níže jsou z posledního úplného měření
 | Skript | Pokrytí |
 |---|---|
 | `erp/run_web_admin.sh` | 100 % (příkazy, větve, funkce, řádky) |
-| `erp/run_shop_admin.sh` | 100 % |
 | `erp/run_admin_core.sh` | 99 % řádků / 98 % příkazů – 430 testů (zbytek: stahování přes `window.location`, callbacky ResizeObserveru) |
-| `erp/run_web_public.sh` + `run_shop_public.sh` | 99,6 % řádků |
+| `erp/run_web_public.sh` | 99,6 % řádků |
 | `erp/run_all_erp.sh` | 99,5 % řádků / 99 % příkazů (poslední měření pokrytí) – 1158 testů 31. 10. 2026 (core 100 %, shared ≥ 99,6 % na soubor) |
 | `api/run_core.sh` | 100 % (řádky, metody) – 186 testů |
 | `api/run_web.sh` | 100 % (řádky, metody) – 107 testů |
-| `api/run_shop.sh` | 100 % (řádky, metody) – 64 testů |
 | `api/run_other.sh` | 100 % (řádky, metody) – 28 testů |
 | `api/run_all_api.sh` | 100 % (řádky, metody) celého `api/app` – 434 testů 31. 10. 2026 |
 

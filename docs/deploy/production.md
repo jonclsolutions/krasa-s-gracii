@@ -23,7 +23,7 @@ instalace včetně klíče Turnstile pochází za běhu z `/srv/app/.env` na jej
 | [docs/deploy/setup_hosting.md](setup_hosting.md) | FORPSI: doména, e-mail (noreply@ / info@ / sysadmin@), SPF / DKIM / DMARC, VPS, SSH klíč, `bootstrap.sh`, `/srv/app/.env`, Turnstile, DNS |
 | [docs/deploy/deploy_workflow.md](deploy_workflow.md) | GitHub Actions: deploy klíč, prostředí `production`, první vydání, sysadmin, zálohy, vydání, rollback, přenos existujícího webu, nový klient (fork) |
 | [docs/deploy/system_status.md](system_status.md) | Core → Stav systému (jen sysadmin): kontroly každých 10 minut, limity, e-maily, co smí API obsahovat, přidání kontroly, řešení problémů |
-| [docs/deploy/js_servers.md](js_servers.md) | JS Servery (centrální instalace, jen sysadmin): zapnutí, přidání serveru klienta, nový klíč / blokace / smazání, stavy a e-maily, protokol hlášení, bezpečnost, řešení problémů |
+| [docs/deploy/js_servers.md](js_servers.md) | JS Servery: připojení serveru k centrále jonclsolutions.com, co se hlásí, odpojení, řešení problémů |
 | [docs/deploy/security_monitoring.md](security_monitoring.md) | Bezpečnostní monitoring – kdo co zkouší: zaznamenané pokusy (i ručně), zkoušené požadavky, síť IP adresy (DB-IP Lite, první stažení), vzorky požadavků (sysadmin, 30 dní), e-maily, GDPR, řešení problémů |
 
 **Changelog** – jeden soubor, `api/resources/changelog/changelog.json`: každá změna, na které
@@ -65,7 +65,7 @@ Rollback / stav: Actions → Release → Run workflow, nebo na serveru
 
 `./dev.sh verify` (`deploy/vps/verify.sh`, patch 0336) zkontroluje běžící instalaci jen pro čtení
 z tvého počítače – jako `deploy` (kontejnery, Redis, zálohy, disk), jako návštěvník (certifikát,
-přesměrování, hlavičky, noindex portálu, skryté soubory, verze) a jako root (firewall, limit
+přesměrování, hlavičky, skryté soubory, verze) a jako root (firewall, limit
 spojení, fail2ban, SSH) – jeden řádek PASS / WARN / FAIL na kontrolu, návratový kód 1 při FAIL
 ([docs/deploy/deploy_workflow.md](deploy_workflow.md), kapitola 17).
 

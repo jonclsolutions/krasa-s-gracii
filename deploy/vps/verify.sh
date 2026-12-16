@@ -12,8 +12,8 @@
 #               containers and their health, Redis, the cache of the app, backups, cron, disk,
 #               mode of .env, published ports
 #     external  as a visitor (curl / openssl from this computer): HTTPS and the certificate,
-#               redirects http → https and www → domain, security headers, noindex only on the
-#               client portal, /.env and /.git hidden, /api/version = the running release,
+#               redirects http → https and www → domain, security headers, no noindex on the
+#               public pages, /.env and /.git hidden, /api/version = the running release,
 #               robots.txt
 #     root      as root with your server key (optional): firewall, connection limit per IP,
 #               fail2ban, SSH without passwords, automatic updates, pending reboot, open ports
@@ -296,11 +296,6 @@ check_external() {
     else report FAIL external "public pages send X-Robots-Tag: $value - they would disappear from search engines"; fi
     if [[ -z "$(header_value "$h" server)" ]]; then report PASS external "no Server header (software not revealed)"
     else report WARN external "Server header present: $(header_value "$h" server)"; fi
-
-    h="$(headers "$base/cs/projects/login/verify-check")"
-    value="$(header_value "$h" x-robots-tag)"
-    if [[ "$value" == *noindex* ]]; then report PASS external "client portal is kept out of search engines ($value)"
-    else report FAIL external "client portal has no X-Robots-Tag noindex"; fi
 
     local path
     for path in /.env /.git/config /api/.env /composer.json; do

@@ -12,8 +12,7 @@
 # Šablona nové aplikace
 
 `new-app.sh` vytvoří novou **aplikaci** (modul) web-platformy – část s vlastními stránkami
-administrace (a volitelně veřejnými stránkami), která se do core zapojí stejně jako `web`, `shop`
-a `project-portal` a kterou jde zase odebrat, aniž by se sáhlo na core.
+administrace (a volitelně veřejnými stránkami), která se do core zapojí stejně jako `web` a kterou jde zase odebrat, aniž by se sáhlo na core.
 
 ```bash
 bash templates/app/new-app.sh my-crm "Moje CRM"
