@@ -14,11 +14,11 @@
     $accent = $accentColor ?? '#18181b';
 @endphp
 
-@section('title', 'Activate your account')
+@section('title', __('Activate your account'))
 
 {{-- Preheader: preview text shown in the inbox list, hidden in the body --}}
 @section('preheader')
-    Your account has been created. Set your password to activate it.
+    {{ __('Your account has been created. Set your password to activate it.') }}
 @endsection
 
 @section('content')
@@ -26,14 +26,13 @@
 <tr>
 <td style="padding:24px 40px 0;">
     <p style="margin:0 0 20px;font-size:16px;line-height:1.5;color:#484848;">
-        Hi {{ $fullName }},
+        {{ __('Hi :name,', ['name' => $fullName]) }}
     </p>
     <p style="margin:0 0 20px;font-size:16px;line-height:1.5;color:#484848;">
-        An administrator account has been created for you. To finish the setup
-        and activate your account, please set your password.
+        {{ __('An administrator account has been created for you. To finish the setup and activate your account, please set your password.') }}
     </p>
     <p style="margin:0 0 28px;font-size:16px;line-height:1.5;color:#484848;">
-        The link is valid for {{ $hours }} hours and can only be used once.
+        {{ __('The link is valid for :validity and can only be used once.', ['validity' => trans_choice(':count hours', $hours)]) }}
     </p>
 </td>
 </tr>
@@ -47,7 +46,7 @@
         <a href="{{ $link }}"
            style="display:inline-block;padding:14px 24px;font-size:16px;font-weight:600;
                   color:#ffffff;text-decoration:none;border-radius:4px;">
-            Set password and activate
+            {{ __('Set password and activate') }}
         </a>
     </td>
     </tr>
@@ -59,8 +58,8 @@
 <tr>
 <td style="padding:0 40px 32px;">
     <p style="margin:0;font-size:16px;line-height:1.5;color:#484848;">
-        Thanks,<br>
-        The {{ $brand }} team
+        {{ __('Thanks,') }}<br>
+        {{ __('The :brand team', ['brand' => $brand]) }}
     </p>
 </td>
 </tr>
@@ -69,11 +68,11 @@
 <tr>
 <td style="padding:0 40px 32px;">
     <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#767676;">
-        Button not working? Copy and paste this link into your browser:<br>
+        {{ __('Button not working? Copy and paste this link into your browser:') }}<br>
         <span style="word-break:break-all;color:#484848;">{{ $link }}</span>
     </p>
     <p style="margin:0;font-size:13px;line-height:1.6;color:#767676;">
-        If you weren't expecting this account, you can safely ignore this message.
+        {{ __("If you weren't expecting this account, you can safely ignore this message.") }}
     </p>
 </td>
 </tr>

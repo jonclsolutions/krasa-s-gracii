@@ -84,7 +84,7 @@ class CoreLanguageController extends Controller
             return response()->json(['message' => 'The name is required.', 'errors' => ['name' => ['The name is required.']]], 422);
         }
         if (LanguageCatalog::find($code) !== null) {
-            return response()->json(['message' => "The language '{$code}' already exists.", 'errors' => ['code' => ["The language '{$code}' already exists."]]], 422);
+            return response()->json(['message' => __("The language ':code' already exists.", ['code' => $code]), 'errors' => ['code' => [__("The language ':code' already exists.", ['code' => $code])]]], 422);
         }
 
         $iconPath = $request->hasFile('icon') ? $this->storeIcon($request->file('icon'), $code) : null;
@@ -99,7 +99,7 @@ class CoreLanguageController extends Controller
         if (!$added) {
             // added meanwhile by another admin - the uploaded icon is not used
             $this->deleteIcon($iconPath);
-            return response()->json(['message' => "The language '{$code}' already exists.", 'errors' => ['code' => ["The language '{$code}' already exists."]]], 422);
+            return response()->json(['message' => __("The language ':code' already exists.", ['code' => $code]), 'errors' => ['code' => [__("The language ':code' already exists.", ['code' => $code])]]], 422);
         }
 
         $this->logAction($request, CoreLog::class, 'create', 'CoreLanguage', "Language added: {$code} ({$name})", null, 'CoreLanguage');
@@ -117,7 +117,7 @@ class CoreLanguageController extends Controller
     {
         $code = strtolower($code);
         if (LanguageCatalog::find($code) === null) {
-            return response()->json(['message' => "Language '{$code}' not found."], 404);
+            return response()->json(['message' => __("Language ':code' not found.", ['code' => $code])], 404);
         }
         $data = $request->validate(['name' => 'required|string|max:50']);
         $name = trim(strip_tags($data['name']));
@@ -148,7 +148,7 @@ class CoreLanguageController extends Controller
     {
         $code = strtolower($code);
         if (LanguageCatalog::find($code) === null) {
-            return response()->json(['message' => "Language '{$code}' not found."], 404);
+            return response()->json(['message' => __("Language ':code' not found.", ['code' => $code])], 404);
         }
         $request->validate(['icon' => 'nullable|' . self::ICON_RULE]);
 
@@ -184,7 +184,7 @@ class CoreLanguageController extends Controller
         $code = strtolower($code);
         $lang = LanguageCatalog::find($code);
         if ($lang === null) {
-            return response()->json(['message' => "Language '{$code}' not found."], 404);
+            return response()->json(['message' => __("Language ':code' not found.", ['code' => $code])], 404);
         }
         if ($code === MissingTranslations::PRIMARY) {
             return response()->json(['message' => 'Built-in languages cannot be deleted.'], 403);

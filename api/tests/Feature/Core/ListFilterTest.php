@@ -94,6 +94,7 @@ class ListFilterTest extends TestCase
             $this->withConditions('/api/core/users', [['full_name', 'contains', str_repeat('x', 201)]]),
             $this->withConditions('/api/core/users', [['status', 'eq', 'deleted']]),
             '/api/core/users?conditions=' . rawurlencode('[{"f":"id","o":"eq"}]'),
+            '/api/core/users?conditions=' . rawurlencode('[{"v":"1"}]'),
         ];
         foreach ($bad as $url) {
             $this->getJson($url)->assertStatus(422)->assertJsonValidationErrors(['conditions']);

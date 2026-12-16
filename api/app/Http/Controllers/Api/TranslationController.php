@@ -537,7 +537,7 @@ class TranslationController extends Controller
         }
         $code = strtolower($code);
         if (!in_array($code, array_column(LanguageCatalog::moduleLanguages($module), 'code'), true)) {
-            return response()->json(['message' => "Language '{$code}' in module '{$module}' not found."], 404);
+            return response()->json(['message' => __("Language ':code' in module ':module' not found.", ['code' => $code, 'module' => $module])], 404);
         }
         if ($code === MissingTranslations::PRIMARY) {
             return response()->json(['message' => 'Built-in languages cannot be deleted.'], 403);

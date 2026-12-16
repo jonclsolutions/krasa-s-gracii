@@ -38,7 +38,7 @@ class TwoFactorDisabledNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Two-factor authentication of your account was turned off',
+            subject: __('Two-factor authentication of your account was turned off'),
         );
     }
 

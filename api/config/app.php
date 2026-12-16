@@ -36,7 +36,9 @@ return [
     'schedule_timezone' => env('APP_TIMEZONE', 'Europe/Prague'),
 
 
-    'locale' => env('APP_LOCALE', 'en'),
+    // Language of the installation (a folder / file of api/lang): the system e-mails, the error texts
+    // of the API and of the validator. A text without a translation stays English (fallback_locale).
+    'locale' => env('APP_LOCALE', 'cs'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 

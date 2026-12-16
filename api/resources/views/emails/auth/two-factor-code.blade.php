@@ -15,11 +15,11 @@
     $accent = $accentColor ?? '#18181b';
 @endphp
 
-@section('title', 'Your verification code')
+@section('title', __('Your verification code'))
 
 {{-- Preheader: deliberately generic - the code must not appear in inbox previews --}}
 @section('preheader')
-    Use this code to complete your sign-in. It expires in {{ $expiresInMinutes }} minutes.
+    {{ __('Use this code to complete your sign-in. It expires in :validity.', ['validity' => trans_choice(':count minutes', $expiresInMinutes)]) }}
 @endsection
 
 @section('content')
@@ -27,10 +27,10 @@
 <tr>
 <td style="padding:24px 40px 0;">
     <p style="margin:0 0 20px;font-size:16px;line-height:1.5;color:#484848;">
-        Hi {{ $user->full_name }},
+        {{ __('Hi :name,', ['name' => $user->full_name]) }}
     </p>
     <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#484848;">
-        Here is your verification code to complete your sign-in:
+        {{ __('Here is your verification code to complete your sign-in:') }}
     </p>
 </td>
 </tr>
@@ -55,9 +55,8 @@
 <tr>
 <td style="padding:0 40px 28px;">
     <p style="margin:0;font-size:16px;line-height:1.5;color:#484848;">
-        The code is valid for {{ $expiresInMinutes }} minutes. If you didn't try
-        to sign in, don't share this code with anyone and change your password
-        right away.
+        {{ __('The code is valid for :validity.', ['validity' => trans_choice(':count minutes', $expiresInMinutes)]) }}
+        {{ __("If you didn't try to sign in, don't share this code with anyone and change your password right away.") }}
     </p>
 </td>
 </tr>
@@ -66,8 +65,8 @@
 <tr>
 <td style="padding:0 40px 32px;">
     <p style="margin:0;font-size:16px;line-height:1.5;color:#484848;">
-        Thanks,<br>
-        The {{ $brand }} team
+        {{ __('Thanks,') }}<br>
+        {{ __('The :brand team', ['brand' => $brand]) }}
     </p>
 </td>
 </tr>

@@ -5,14 +5,14 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description English texts of the system checks for the e-mails (SystemStatusAlertMail - the
- *   e-mails of the administration are English): the name of a check and the sentence of a result
- *   built from its code and values. The admin page has its own texts in the admin i18n
- *   (`system-status.check_<key>`, `system-status.result_<key>_<code>`) - keep both in step when a
- *   check or a code is added.
+ * @description Texts of the system checks for the e-mails (SystemStatusAlertMail): the name of a
+ *   check and the sentence of a result built from its code and values. The sentences are English and
+ *   translated by lang/<locale>.json. The admin page has its own texts in the admin i18n
+ *   (`system-status.check_<key>`, `system-status.result_<key>_<code>`) - keep all of them in step
+ *   when a check or a code is added.
  * @note A key or code without a text falls back to the key / a generic sentence - an e-mail is
  *   never blocked by a missing text.
- * @dependencies none
+ * @dependencies lang/<locale>.json
  */
 
 namespace App\Support\SystemStatus;
@@ -141,7 +141,7 @@ final class SystemStatusTexts
      */
     public static function label(string $key): string
     {
-        return self::LABELS[$key] ?? ucfirst(str_replace('_', ' ', $key));
+        return __(self::LABELS[$key] ?? ucfirst(str_replace('_', ' ', $key)));
     }
 
     /**
@@ -154,17 +154,17 @@ final class SystemStatusTexts
     {
         $template = self::RESULTS["{$check['key']}.{$check['code']}"]
             ?? self::RESULTS["*.{$check['code']}"]
-            ?? 'Result: ' . $check['code'] . '.';
-        $values = [];
+            ?? 'Result: {code}.';
+        $values = ['{code}' => $check['code']];
         foreach ($check['values'] ?? [] as $name => $value) {
             $values['{' . $name . '}'] = match (true) {
-                is_bool($value) => $value ? 'yes' : 'no',
+                is_bool($value) => $value ? __('yes') : __('no'),
                 $value === 0 && in_array($name, self::DURATION_VALUES, true) => '<1',
                 default => (string) $value,
             };
         }
 
         // a value the result does not have (an older run, another version) is shown as '?'
-        return (string) preg_replace('/\{[a-z_]+\}/', '?', strtr($template, $values));
+        return (string) preg_replace('/\{[a-z_]+\}/', '?', strtr(__($template), $values));
     }
 }

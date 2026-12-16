@@ -39,7 +39,7 @@ class AttachmentsTotalSize implements ValidationRule
 
         if ($total > $this->maxTotalBytes) {
             $maxMb = round($this->maxTotalBytes / 1024 / 1024);
-            $fail("The total size of all attachments must not exceed {$maxMb} MB.");
+            $fail(__('The total size of all attachments must not exceed :max MB.', ['max' => $maxMb]));
         }
     }
 }

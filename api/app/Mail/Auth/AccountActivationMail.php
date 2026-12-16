@@ -9,12 +9,15 @@
  * leads to the public frontend page `/activate-account/{token}`.
  * @note Needs `config('app.frontend_url')` (FRONTEND_URL in .env), like the password reset
  * links (PasswordResetController).
+ * @dependencies emails/auth/account-activation.blade.php, CompanyContactInfo (brand and footer),
+ *   AccountActivationToken (validity of the link)
  */
 
 namespace App\Mail\Auth;
 
 use App\Models\AccountActivationToken;
 use App\Models\User;
+use App\Support\Mail\CompanyContactInfo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
@@ -32,9 +35,9 @@ class AccountActivationMail extends Mailable
     {
         $link = rtrim(config('app.frontend_url'), '/') . '/auth/activate-account/' . $this->rawToken;
 
-        return $this->subject('Activating your account')
+        return $this->subject(__('Activating your account'))
             ->view('emails.auth.account-activation')
-            ->with([
+            ->with(CompanyContactInfo::get() + [
                 'fullName' => $this->user->full_name,
                 'link'     => $link,
                 'hours'    => AccountActivationToken::EXPIRES_HOURS,

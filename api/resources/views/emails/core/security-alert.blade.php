@@ -10,6 +10,7 @@
     window (per IP).
     Shell, brand header and company footer: emails/layouts/auth.blade.php (the admin e-mails).
 --}}
+@use('App\Support\Mail\EmailText')
 @extends('emails.layouts.auth')
 @php
     /** Brand name and colour (also used by the layout) - the colour can come from the Mailable (accentColor). */
@@ -18,11 +19,11 @@
     $time   = \App\Support\Time\AppTime::display($event->last_seen_at, 'd.m.Y H:i T'); // the zone of the installation (issue #86)
 @endphp
 
-@section('title', 'Security alert')
+@section('title', __('Security alert'))
 
 {{-- Preheader: preview text shown in the inbox list, hidden in the body --}}
 @section('preheader')
-    {{ $typeLabel }} from {{ $event->ip_address ?? 'an unknown IP address' }} at {{ $time }}.
+    {{ __(':type from :ip at :time.', ['type' => $typeLabel, 'ip' => $event->ip_address ?? __('an unknown IP address'), 'time' => $time]) }}
 @endsection
 
 @section('content')
@@ -32,9 +33,9 @@
     <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:14px 16px;">
         <p style="margin:0;font-size:15px;line-height:1.6;color:#b91c1c;">
             @if (($kind ?? 'critical') === 'probing')
-                <strong>Repeated attack attempt: {{ $typeLabel }}</strong>
+                <strong>{{ __('Repeated attack attempt: :type', ['type' => $typeLabel]) }}</strong>
             @else
-                <strong>Critical security event: {{ $typeLabel }}</strong>
+                <strong>{{ __('Critical security event: :type', ['type' => $typeLabel]) }}</strong>
             @endif
         </p>
     </div>
@@ -45,19 +46,17 @@
 <tr>
 <td style="padding:20px 40px 0;">
     <p style="margin:0 0 12px;font-size:16px;line-height:1.5;color:#484848;">
-        Time: <strong style="color:#222222;">{{ $time }}</strong><br>
-        IP address: <strong style="color:#222222;">{{ $event->ip_address ?? 'unknown' }}</strong><br>
-        Page: <strong style="color:#222222;">{{ $event->route ?? 'unknown' }}</strong><br>
-        Occurrences so far: <strong style="color:#222222;">{{ $event->occurrences }}</strong>
+        {{ EmailText::rich('Time: :value', ['value' => $time]) }}<br>
+        {{ EmailText::rich('IP address: :value', ['value' => $event->ip_address ?? __('unknown')]) }}<br>
+        {{ EmailText::rich('Page: :value', ['value' => $event->route ?? __('unknown')]) }}<br>
+        {{ EmailText::rich('Occurrences so far: :value', ['value' => $event->occurrences]) }}
     </p>
     <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#484848;">
-        Open the event in the security monitoring - it explains what happened and what to do.
+        {{ __('Open the event in the security monitoring - it explains what happened and what to do.') }}
         @if (($kind ?? 'critical') === 'probing')
-            Further attempts from this IP address within {{ $windowMinutes }} minutes are not e-mailed;
-            the monitoring shows them all, with every tried address.
+            {{ __('Further attempts from this IP address within :validity are not e-mailed; the monitoring shows them all, with every tried address.', ['validity' => trans_choice(':count minutes', $windowMinutes)]) }}
         @else
-            Further critical events of this type within {{ $windowMinutes }} minutes are not e-mailed;
-            the monitoring shows them all.
+            {{ __('Further critical events of this type within :validity are not e-mailed; the monitoring shows them all.', ['validity' => trans_choice(':count minutes', $windowMinutes)]) }}
         @endif
     </p>
 </td>
@@ -72,7 +71,7 @@
         <a href="{{ $eventUrl }}"
            style="display:inline-block;padding:14px 24px;font-size:16px;font-weight:600;
                   color:#ffffff;text-decoration:none;border-radius:4px;">
-            Open the event
+            {{ __('Open the event') }}
         </a>
     </td>
     </tr>
@@ -84,12 +83,11 @@
 <tr>
 <td style="padding:0 40px 32px;">
     <p style="margin:0;font-size:13px;line-height:1.5;color:#71717a;">
-        You get these e-mails because you switched them on in My account → Preferences. You can
-        switch them off there at any time.
+        {{ __('You get these e-mails because you switched them on in My account → Preferences. You can switch them off there at any time.') }}
     </p>
     <p style="margin:12px 0 0;font-size:16px;line-height:1.5;color:#484848;">
-        Thanks,<br>
-        The {{ $brand }} team
+        {{ __('Thanks,') }}<br>
+        {{ __('The :brand team', ['brand' => $brand]) }}
     </p>
 </td>
 </tr>

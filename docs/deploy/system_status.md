@@ -211,8 +211,8 @@ konfiguraci.
    `thresholds`.
 3. Texty: admin i18n `system-status.check_<key>`, `system-status.result_<key>_<code>` (cz + en),
    s limity i `system-status.limit_<key>` + `CHECK_LIMITS` v
-   `erp/…/system-status/system-status.models.ts`; anglické texty e-mailu v
-   `App\Support\SystemStatus\SystemStatusTexts`.
+   `erp/…/system-status/system-status.models.ts`; texty e-mailu
+   anglicky v `App\Support\SystemStatus\SystemStatusTexts` a česky v `api/lang/cs.json`.
 4. Testy: každý výsledek kontroly v `api/tests/Unit/Core/SystemChecksTest.php`.
 5. Stránka manuálu `system-status` (`api/resources/knowledge-base`) a tento soubor.
 

@@ -39,7 +39,7 @@ class EmailChangedNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your login e-mail has been changed',
+            subject: __('Your login e-mail has been changed'),
         );
     }
 

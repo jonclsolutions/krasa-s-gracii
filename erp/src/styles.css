@@ -97,30 +97,6 @@ button, .nav-link {
     font-weight: 500;
 }
 
-@font-face {
-    font-family: 'DhuwurLoroRegular';
-    src: url('assets/fonts/DhuwurLoroRegular-KGno.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-@font-face {
-    font-family: 'DhuwurRegular';
-    src: url('assets/fonts/DhuwurRegular-nZ4Y.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-@font-face {
-    font-family: 'HighSansSerif7';
-    src: url('assets/fonts/HighSansSerif7-xZeR.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-@font-face {
-    font-family: 'ValderoRegular';
-    src: url('assets/fonts/ValderoRegular-Vd06.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
 a { cursor: pointer; }
 button { cursor: pointer; }
 input, textarea { cursor: text; }

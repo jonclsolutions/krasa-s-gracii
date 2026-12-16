@@ -137,31 +137,31 @@ final class ListFilter
             self::fail('The filter conditions must be a list.');
         }
         if (count($list) > self::MAX_CONDITIONS) {
-            self::fail('At most ' . self::MAX_CONDITIONS . ' filter conditions are allowed.');
+            self::fail('At most :max filter conditions are allowed.', ['max' => self::MAX_CONDITIONS]);
         }
 
         $out = [];
         foreach ($list as $i => $item) {
             $n = $i + 1;
             if (!is_array($item) || !is_string($item['f'] ?? null) || !is_string($item['o'] ?? null)) {
-                self::fail("Condition {$n} needs a field and an operator.");
+                self::fail('Condition :number needs a field and an operator.', ['number' => $n]);
             }
             $key = $item['f'];
             $op = $item['o'];
             $field = $fields[$key] ?? null;
             if (!$field) {
-                self::fail("The list cannot be filtered by \"{$key}\".");
+                self::fail('The list cannot be filtered by ":field".', ['field' => $key]);
             }
             if (!in_array($op, self::OPERATORS[$field->type], true)) {
-                self::fail("The field \"{$key}\" does not take the operator \"{$op}\".");
+                self::fail('The field ":field" does not take the operator ":operator".', ['field' => $key, 'operator' => $op]);
             }
             $value = $item['v'] ?? null;
             if (!is_string($value) && !is_int($value) && !is_float($value)) {
-                self::fail("Condition {$n} needs a value.");
+                self::fail('Condition :number needs a value.', ['number' => $n]);
             }
             $value = trim((string) $value);
             if ($value === '' || mb_strlen($value) > self::MAX_VALUE_LENGTH) {
-                self::fail("The value of condition {$n} must have 1 to " . self::MAX_VALUE_LENGTH . ' characters.');
+                self::fail('The value of condition :number must have 1 to :max characters.', ['number' => $n, 'max' => self::MAX_VALUE_LENGTH]);
             }
             self::checkValue($field, $key, $value, $n);
             $out[] = [$key, $op, $value];
@@ -183,7 +183,7 @@ final class ListFilter
             default  => true,
         };
         if (!$ok) {
-            self::fail("The value of condition {$n} is not valid for \"{$key}\".");
+            self::fail('The value of condition :number is not valid for ":field".', ['number' => $n, 'field' => $key]);
         }
     }
 
@@ -302,10 +302,12 @@ final class ListFilter
 
     /**
      * @description Ends the request with 422 on the `conditions` parameter.
+     * @param string $message English sentence (translated by lang/<locale>.json).
+     * @param array<string, string|int> $values Values of its placeholders.
      * @throws ValidationException
      */
-    private static function fail(string $message): never
+    private static function fail(string $message, array $values = []): never
     {
-        throw ValidationException::withMessages([self::PARAM => [$message]]);
+        throw ValidationException::withMessages([self::PARAM => [__($message, $values)]]);
     }
 }

@@ -225,7 +225,7 @@ class CoreRoleController extends Controller
 
         if ($usersCount > 0) {
             return response()->json([
-                'message' => "Role cannot be deleted - it is assigned to {$usersCount} user account(s). Please assign a different role to these users first.",
+                'message' => __('Role cannot be deleted - it is assigned to :count user account(s). Please assign a different role to these users first.', ['count' => $usersCount]),
             ], 403);
         }
 

@@ -101,7 +101,7 @@ class SiteConfigurationController extends Controller
             $data[$column] = $texts;
             $data[$field] = $texts[MissingTranslations::PRIMARY] ?? null;
             if (!in_array($field, $hidden, true) && !isset($texts[MissingTranslations::PRIMARY])) {
-                throw ValidationException::withMessages([$field => __('validation.required', ['attribute' => str_replace('_', ' ', $field)])]);
+                throw new ValidationException(Validator::make([], [$field => 'required']));
             }
         }
 

@@ -41,7 +41,7 @@ class PasswordResetRequested extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: $this->sentByAdministrator ? 'Set a new password for your account' : 'Password reset request',
+            subject: $this->sentByAdministrator ? __('Set a new password for your account') : __('Password reset request'),
         );
     }
 

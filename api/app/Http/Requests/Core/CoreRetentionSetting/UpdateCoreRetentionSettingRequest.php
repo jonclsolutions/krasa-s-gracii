@@ -51,7 +51,7 @@ class UpdateCoreRetentionSettingRequest extends FormRequest
                 if (!is_int($days) && !(is_string($days) && ctype_digit($days))) {
                     $validator->errors()->add("settings.{$index}.retention_days", 'The audit logs cannot be kept without a period.');
                 } elseif ((int) $days < CoreRetentionSetting::AUDIT_LOGS_MIN_DAYS) {
-                    $validator->errors()->add("settings.{$index}.retention_days", 'The audit logs are kept at least ' . CoreRetentionSetting::AUDIT_LOGS_MIN_DAYS . ' days.');
+                    $validator->errors()->add("settings.{$index}.retention_days", __('The audit logs are kept at least :days days.', ['days' => CoreRetentionSetting::AUDIT_LOGS_MIN_DAYS]));
                 }
             }
         });

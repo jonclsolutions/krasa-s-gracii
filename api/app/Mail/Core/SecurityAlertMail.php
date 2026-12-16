@@ -50,8 +50,9 @@ class SecurityAlertMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ($this->kind === self::KIND_PROBING ? 'Repeated attack attempt: ' : 'Security alert: ')
-                . self::typeLabel($this->event->event_type),
+            subject: __($this->kind === self::KIND_PROBING ? 'Repeated attack attempt: :type' : 'Security alert: :type', [
+                'type' => self::typeLabel($this->event->event_type),
+            ]),
         );
     }
 
@@ -67,12 +68,13 @@ class SecurityAlertMail extends Mailable
     }
 
     /**
-     * @description Readable name of an event type ("login_brute_force_suspected" → "Login brute force suspected").
+     * @description Readable name of an event type ("login_brute_force_suspected" → "Login brute force
+     *   suspected", translated by lang/<locale>.json).
      * @param string $type Event type.
      * @return string
      */
     public static function typeLabel(string $type): string
     {
-        return ucfirst(str_replace('_', ' ', $type));
+        return __(ucfirst(str_replace('_', ' ', $type)));
     }
 }

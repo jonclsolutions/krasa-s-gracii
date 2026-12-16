@@ -1164,10 +1164,10 @@ class UserController extends Controller
 
         // The domain is the caller's own input and the caller is an administrator, so
         // naming it here does not reveal the policy to an outsider.
-        $purpose = $action === 'create' ? 'for creating new accounts' : 'as a login e-mail';
-
         return response()->json([
-            'message' => "The e-mail domain \"{$domain}\" is not allowed {$purpose}. Contact sysadmin to add an exception.",
+            'message' => __($action === 'create'
+                ? 'The e-mail domain ":domain" is not allowed for creating new accounts. Contact sysadmin to add an exception.'
+                : 'The e-mail domain ":domain" is not allowed as a login e-mail. Contact sysadmin to add an exception.', ['domain' => $domain]),
         ], 422);
     }
 

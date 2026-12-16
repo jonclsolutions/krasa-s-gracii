@@ -33,7 +33,7 @@ class TwoFactorCodeMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Login verification code',
+            subject: __('Login verification code'),
         );
     }
 

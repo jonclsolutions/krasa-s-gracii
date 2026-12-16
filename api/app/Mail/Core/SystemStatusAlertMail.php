@@ -49,8 +49,8 @@ class SystemStatusAlertMail extends Mailable
     public function envelope(): Envelope
     {
         $subject = $this->kind === self::PROBLEM
-            ? 'System status: ' . count($this->keys) . ' new problem' . (count($this->keys) === 1 ? '' : 's')
-            : 'System status: resolved';
+            ? trans_choice('System status: :count new problem|System status: :count new problems', count($this->keys))
+            : __('System status: resolved');
 
         return new Envelope(subject: '[' . self::installation() . '] ' . $subject);
     }
@@ -63,7 +63,7 @@ class SystemStatusAlertMail extends Mailable
             return [
                 'label' => SystemStatusTexts::label($key),
                 // a resolved check the run no longer has (removed from the configuration)
-                'text'  => $check === null ? 'Not part of the checks any more.' : SystemStatusTexts::describe($check),
+                'text'  => $check === null ? __('Not part of the checks any more.') : SystemStatusTexts::describe($check),
             ];
         };
         $failing = $this->run->keysWith('fail');

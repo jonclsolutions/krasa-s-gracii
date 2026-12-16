@@ -31,7 +31,7 @@ class PasswordChangedNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your password has been changed',
+            subject: __('Your password has been changed'),
         );
     }
 

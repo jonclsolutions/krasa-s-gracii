@@ -66,7 +66,7 @@ class CoreAgendaController extends Controller
         $from = Carbon::createFromFormat('!Y-m-d', $validated['from'], AppTime::zone());
         $to = Carbon::createFromFormat('!Y-m-d', $validated['to'], AppTime::zone())->endOfDay();
         if ($from->diffInDays($to) > self::MAX_RANGE_DAYS) {
-            return response()->json(['message' => 'The range may have at most ' . self::MAX_RANGE_DAYS . ' days.', 'errors' => ['to' => ['The range is too long.']]], 422);
+            return response()->json(['message' => __('The range may have at most :days days.', ['days' => self::MAX_RANGE_DAYS]), 'errors' => ['to' => ['The range is too long.']]], 422);
         }
 
         $user = $request->user();

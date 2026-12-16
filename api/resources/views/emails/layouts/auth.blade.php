@@ -11,7 +11,8 @@
     @usage @extends('emails.layouts.auth') with the sections `title`, `preheader` (inbox preview
     text, hidden in the body) and `content` (table rows `<tr>` of the body). The child defines
     $brand / $accent (also used in its body); missing ones fall back to the company name and
-    #18181b here.
+    #18181b here. The texts are English sentences translated by lang/<locale>.json
+    (`__()`, EmailText::rich() for a sentence with highlighted values).
     @note The logo (PNG - SVG is not supported by Gmail / Outlook) lives in private storage and is
     embedded as an inline CID attachment; without the file the header shows the name only.
 --}}
@@ -22,7 +23,7 @@
     $logoPath = is_readable($logoPath) ? $logoPath : null;
 @endphp
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

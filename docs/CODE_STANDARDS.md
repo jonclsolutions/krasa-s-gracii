@@ -424,6 +424,18 @@ hodnotou), pokryj ji testem a použij ji – kopie se nikdy nepřijímá.
 - Každý použitý klíč, i složený (`'type_' + hodnota`), musí existovat – ověř to skriptem nebo
   specem, který JSON importuje.
 
+**Texty (odpovědi API a e-maily)**
+
+- V kódu jsou věty **anglicky**, český překlad je v `api/lang/cs.json` (klíč = anglická věta) a texty
+  validátoru v `api/lang/cs/validation.php`. Jazyk instalace určuje `app.locale`
+  (`api/config/app.php`, proměnná `APP_LOCALE`).
+- Pevné věty (`'message' => 'Record not found.'`) přeloží middleware `TranslateApiMessages`, nic dalšího
+  není potřeba. Věta s hodnotou se **neskládá**, použije se zástupný text:
+  `__('The e-mail domain ":domain" is not allowed…', ['domain' => $domain])`.
+- V e-mailu `{{ __('…') }}`, s tučnou hodnotou `{{ EmailText::rich('Time: :value', ['value' => $time]) }}`,
+  s počtem `trans_choice(':count minutes', $n)`.
+- Chybějící překlad i složenou větu najde test `CzechTextsTest`.
+
 **Texty (veřejné stránky)**
 
 - Veřejné texty jsou runtime překlady: nové klíče přidej do

@@ -178,7 +178,7 @@ class CoreLanguageTest extends TestCase
      *   replaces and deletes the old file, no file removes the icon; the extension of the content;
      *   unknown code 404; without core-languages-update 403.
      * @input catalog cz, en (icon old.png); PUT en 'English (UK)'; POST en/icon WebP named flag.js;
-     *   POST en/icon without a file; PUT xx; account with view only.
+     *   POST en/icon without a file; PUT xx; POST xx/icon; account with view only.
      * @output name in GET languages/web; icon .webp, old.png deleted; then no icon, file deleted;
      *   404; 403.
      */
@@ -201,6 +201,7 @@ class CoreLanguageTest extends TestCase
         Storage::disk('public')->assertMissing($icon);
 
         $this->putJson('/api/core/languages/xx', ['name' => 'X'])->assertStatus(404);
+        $this->postJson('/api/core/languages/xx/icon', [])->assertStatus(404)->assertJsonPath('message', "Language 'xx' not found.");
         $this->signIn($this->userWith(['core-languages-view']));
         $this->putJson('/api/core/languages/en', ['name' => 'X'])->assertStatus(403);
         $this->postJson('/api/core/languages/en/icon', [])->assertStatus(403);
