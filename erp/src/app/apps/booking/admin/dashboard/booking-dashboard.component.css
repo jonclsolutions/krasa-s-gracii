@@ -1,0 +1,17 @@
+/*
+    @file: booking-dashboard.component.css
+    @path: src/app/apps/booking/admin/dashboard/booking-dashboard.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Host of the dashboard of the reservations - the layout and the look are those of
+        the shared module dashboard and its list card (admin/components/dashboard).
+    @dependencies: none
+*/
+
+/*
+    @module: Reservations dashboard
+    @description: The host takes the full width of the page.
+    @usage: app-booking-dashboard
+*/
+:host { display: block; }

@@ -1,0 +1,127 @@
+/**
+ * @file email-access-policy-modal.css
+ * @path src/app/admin/core-pages/administrators/email-access-policy-modal.css
+ * @project JS web-platform
+ * @author JS
+ * @created 2026
+ * @description Styles of the content of the "E-mail domains" popup (primary domain, exceptions,
+ * allowed domains / e-mails); the frame is AdminModalComponent, the footer button
+ * admin/shared-styles/modal.css.
+ */
+
+.email-policy-loading {
+  color: var(--color-zinc-500);
+  font-size: 0.9rem;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.email-policy-section {
+  margin-bottom: 22px;
+}
+.email-policy-section:last-child { margin-bottom: 0; }
+
+.email-policy-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  margin-bottom: 4px;
+}
+
+.email-policy-hint {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  color: var(--color-zinc-500);
+  line-height: 1.5;
+}
+
+.email-policy-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.email-policy-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: var(--color-zinc-900);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.email-policy-input:focus { border-color: var(--color-zinc-900); }
+.email-policy-input:disabled { background: var(--color-zinc-100); cursor: not-allowed; }
+
+.email-policy-select {
+  padding: 9px 10px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--color-zinc-900);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.email-policy-btn-save,
+.email-policy-btn-add {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.email-policy-btn-save:hover:not(:disabled),
+.email-policy-btn-add:hover { background: var(--color-zinc-700); }
+.email-policy-btn-save:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.email-policy-empty {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-zinc-400);
+  font-style: italic;
+}
+
+.email-policy-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+}
+
+.email-policy-rule-value {
+  color: var(--color-zinc-900);
+  word-break: break-all;
+}
+
+.email-policy-btn-remove {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  color: var(--color-zinc-400);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.email-policy-btn-remove:hover { background: var(--color-rose-50); color: var(--color-rose-700); }
+

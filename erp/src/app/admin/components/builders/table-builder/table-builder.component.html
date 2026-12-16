@@ -1,0 +1,336 @@
+<!--
+    @file: table-builder.component.html
+    @path: /src/app/admin/components/builders/table-builder/table-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description Template of the generic admin table (toolbar, active / trash table, row
+    actions, bulk actions, pagination, export / import / graph popups); with `openOnRowClick`
+    the rows open the record popup (no row button columns, main column underlined on hover).
+-->
+
+<!-- The dropdown of the bulk actions - in the bar above the table and, on a phone, in the one
+     row of the selection mode of the cards. -->
+<ng-template #bulkDropdown>
+    <div class="bulk-actions-dropdown" (click)="$event.stopPropagation()">
+      <button type="button" class="bulk-actions-btn" [disabled]="bulkDeleting" (click)="toggleBulkMenu()">
+        {{ bulkDeleting ? strings.bulk_deleting_label : strings.bulk_actions_label }}
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" [class.bulk-actions-chevron-open]="showBulkMenu" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+
+      @if (showBulkMenu) {
+        <div class="bulk-actions-menu">
+          <button type="button" class="bulk-actions-menu-item" (click)="onBulkExportClick()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            {{ strings.bulk_export_selected }}
+          </button>
+          @if (canBulkDelete) {
+            <button type="button" class="bulk-actions-menu-item bulk-actions-menu-item-danger" (click)="onBulkDeleteClick()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              {{ strings.bulk_delete_selected }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+</ng-template>
+
+<!-- Filter of a link (e.g. "waiting for you" of the calendar): what the list shows and the way back. -->
+@if (linkFilterLabel) {
+  <div class="link-filter-bar" role="status">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+    <span class="link-filter-text">{{ strings.link_filter_shown }} <strong>{{ linkFilterLabel }}</strong></span>
+    <button type="button" class="link-filter-clear" (click)="linkFilterCleared.emit()">{{ strings.link_filter_clear }}</button>
+  </div>
+}
+
+@if (selectedIds.size > 0 && !showCards) {
+  <div class="bulk-actions-bar">
+    <span class="bulk-actions-count">{{ bulkCountLabel }}</span>
+
+    <ng-container [ngTemplateOutlet]="bulkDropdown"></ng-container>
+
+    <button type="button" class="bulk-actions-clear" (click)="clearSelection()">{{ strings.clear_selection }}</button>
+  </div>
+}
+
+<!-- Phone (`mobileCards`, ≤ 640px): compact cards instead of the table - title and date, the
+     coloured labels and up to 2 short values; a tap opens the record. "Vybrat" above the cards
+     switches the selection mode (a tap then selects for the bulk actions). -->
+@if (showCards) {
+  @if (canBulkSelect && data && data.length > 0) {
+    <div class="table-cards-bar">
+      <!-- Selection mode in ONE row: all on the page + the count, the bulk actions, Hotovo. -->
+      @if (selectMode) {
+        <label class="table-cards-all">
+          <input type="checkbox" [checked]="isAllOnPageSelected" [indeterminate]="isSomeOnPageSelected"
+                 (change)="toggleSelectAllOnPage($event)" [attr.aria-label]="strings.cards_select_all">
+          <span aria-live="polite">{{ selectedIds.size > 0 ? bulkCountLabel : strings.cards_select_all }}</span>
+        </label>
+        @if (selectedIds.size > 0) {
+          <ng-container [ngTemplateOutlet]="bulkDropdown"></ng-container>
+        }
+      }
+      <button type="button" class="table-cards-select-btn" [class.is-on]="selectMode" [attr.aria-pressed]="selectMode"
+              [attr.title]="selectMode ? null : strings.cards_select_hint" (click)="toggleSelectMode()">
+        {{ selectMode ? strings.cards_select_done : strings.cards_select }}
+      </button>
+    </div>
+  }
+  @if (data && data.length > 0) {
+    <ul class="table-cards" [attr.aria-label]="tableCaption || null">
+      @for (item of data; track item) {
+        <li>
+          <div class="table-card" tabindex="0"
+               [attr.role]="selectMode ? 'checkbox' : 'button'"
+               [attr.aria-checked]="selectMode ? isSelected(item.id) : null"
+               [attr.aria-disabled]="selectMode && isSelectionDisabled(item) ? true : null"
+               [class.is-selecting]="selectMode" [class.is-selected]="isSelected(item.id)"
+               (click)="onCardClick(item)" (keydown)="onCardKeydown($event, item)">
+            @if (selectMode) {
+              <span class="table-card-check" aria-hidden="true"></span>
+            }
+            @if (cardLayout.thumb; as thumb) {
+              <span class="table-card-thumb">
+                @if (thumb.type === 'avatar') {
+                  <app-user-avatar [src]="getCellValue(item, thumb)" [size]="32"></app-user-avatar>
+                } @else if (getCellValue(item, thumb)) {
+                  <img [src]="getCellValue(item, thumb)" alt="" loading="lazy">
+                }
+              </span>
+            }
+            <span class="table-card-body">
+              <span class="table-card-head">
+                <span class="table-card-title">{{ cardTitle(item) }}</span>
+                @if (cardLayout.date; as dateCol) {
+                  <span class="table-card-date">{{ getCellValue(item, dateCol) }}</span>
+                }
+              </span>
+              <span class="table-card-line">
+                @for (col of cardLayout.badges; track col.key) {
+                  @if (badgeTone(item, col); as tone) {
+                    <span class="table-badge" [attr.data-tone]="tone">{{ getCellValue(item, col) }}</span>
+                  }
+                }
+                @for (col of cardLayout.meta; track col.key) {
+                  @if (getCellValue(item, col) !== '' && getCellValue(item, col) !== null && getCellValue(item, col) !== undefined) {
+                    <span class="table-card-meta">
+                      @if (cardMetaNeedsLabel(col)) {
+                        <span class="table-card-meta-label">{{ col.header }}:</span>
+                      }
+                      {{ getCellValue(item, col) }}
+                    </span>
+                  }
+                }
+              </span>
+            </span>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="table-cards-empty">{{ strings.no_data }}</p>
+  }
+} @else {
+<div class="table-responsive">
+<!-- `auto-widths`: short columns fitted to their content (.col-fit), texts share the rest (.col-flex). -->
+<table [class.fit-content-table]="!isFullWidth" [class.auto-widths]="autoColumnWidths" [class.auto-widths--all-fit]="autoColumnWidths && !hasFlexColumn">
+@if (tableCaption) {
+<caption>
+<div class="caption-content-wrapper">
+<div class="caption-text">
+            {{ tableCaption }}
+</div>
+</div>
+</caption>
+    }
+<thead>
+<tr>
+@if (canBulkSelect) {
+<th class="checkbox-header">
+<input type="checkbox"
+[checked]="isAllOnPageSelected"
+[indeterminate]="isSomeOnPageSelected"
+(change)="toggleSelectAllOnPage($event)"
+[attr.aria-label]="strings.select_all_page_aria">
+</th>
+        }
+@for (col of columnDefinitions; track col.key) {
+<!-- a hidden column has no header either (its cells are left out below) -->
+@if (!col.hidden) {
+<th [class.col-fit]="columnFits(col)" [class.col-flex]="!columnFits(col)">
+<ng-container>
+<span class="header-content">
+                {{ col.header }}
+</span>
+</ng-container>
+</th>
+}
+        }
+@for (button of buttons; track button.action) {
+@if (button.isActive && isButtonColumnVisible(button)) {
+<th class="button-header">
+              {{ button.header_name }}
+</th>
+          }
+        }
+</tr>
+</thead>
+<tbody>
+@if (data && data.length > 0) {
+@for (item of data; track item) {
+<tr [class.row-selected]="isSelected(item.id)" [class.row-clickable]="openOnRowClick"
+    [attr.tabindex]="openOnRowClick ? 0 : null" (click)="onRowClick($event, item)" (keydown)="onRowKeydown($event, item)">
+@if (canBulkSelect) {
+<td class="checkbox-cell">
+<input type="checkbox"
+[checked]="isSelected(item.id)"
+[disabled]="isSelectionDisabled(item)"
+(change)="toggleSelection(item.id, $event)"
+[attr.aria-label]="rowSelectAriaLabel(item.id)">
+</td>
+              }
+@for (col of columnDefinitions; track col.key) {
+@if (!col.hidden) {
+<td [class.table-cell-avatar]="col.type === 'avatar'" [class.table-cell-primary]="openOnRowClick && col.key === primaryColumnKey"
+    [class.col-fit]="columnFits(col)" [class.col-flex]="!columnFits(col)">
+@switch (col.type) {
+@case ('image') {
+@if (getCellValue(item, col)) {
+<img [src]="getCellValue(item, col)" [alt]="strings.image_alt" class="table-cell-image">
+                      }
+@if (!getCellValue(item, col)) {
+<span>{{ strings.no_image }}</span>
+                      }
+                    }
+@case ('avatar') {
+<app-user-avatar [src]="getCellValue(item, col)" [size]="28"></app-user-avatar>
+                    }
+@case ('count') {
+@if (+getCellValue(item, col) > 0) {
+<span class="table-cell-count">{{ getCellValue(item, col) }}</span>
+                      }
+                    }
+@case ('link') {
+@if (getCellValue(item, col)) {
+<a [href]="getCellValue(item, col)" target="_blank" rel="noopener noreferrer">{{ getCellValue(item, col) }}</a>
+                      } @else {
+                        {{ getCellValue(item, col) }}
+                      }
+                    }
+@default {
+                      <!-- A status / priority / severity column: its text in a soft coloured label. -->
+                      @if (badgeTone(item, col); as tone) {
+                        <span class="table-badge" [attr.data-tone]="tone">{{ getCellValue(item, col) }}</span>
+                      } @else {
+                        {{ getCellValue(item, col) }}
+                      }
+                    }
+                  }
+</td>
+              }
+            }
+@for (button of buttons; track button.action) {
+@if (button.isActive && isButtonColumnVisible(button)) {
+<td class="action-button-cell">
+@if (isButtonVisibleForItem(button, item)) {
+<button
+[class]="button.type"
+[attr.title]="button.display_name"
+[attr.aria-label]="button.display_name"
+[disabled]="button.type === 'delete_button' && item.id == authService.getUserId() && isAdminTable == true"
+(click)="handleAction(item, button.action)">
+@if (button.icon) {
+<app-icon [name]="button.icon"></app-icon>
+} @else {
+                    {{ button.display_name }}
+                  }
+</button>
+                  }
+</td>
+              }
+            }
+</tr>
+        }
+      } @else {
+<tr>
+<td [attr.colspan]="colspanValue" class="no-data-msg">
+            {{ strings.no_data }}
+</td>
+</tr>
+      }
+</tbody>
+</table>
+</div>
+}
+
+<!-- Footer in one row: data freshness and the width of the view on the left, the count of the
+     records and the paging (the page's `footer` template) on the right. -->
+<div class="table-footer">
+<div class="table-footer-meta">
+  <button type="button" class="table-refresh-icon-btn" (click)="onRefreshClick()"
+          [attr.title]="strings.refresh_title" [attr.aria-label]="strings.refresh_aria">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="23 4 23 10 17 10"/>
+      <polyline points="1 20 1 14 7 14"/>
+      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+    </svg>
+  </button>
+
+@if (lastUpdatedAt) {
+<span class="table-last-updated">
+    {{ strings.last_updated_prefix }} {{ lastUpdatedAt | date:'HH:mm' }}
+</span>
+  }
+
+  <!-- Full page width: an icon toggle (a desktop matter - hidden on a phone). -->
+  <button type="button" class="table-width-toggle" [class.is-on]="isFullWidth" (click)="isFullWidth = !isFullWidth"
+          [attr.aria-pressed]="isFullWidth" [attr.title]="strings.fullwidth_toggle_label" [attr.aria-label]="strings.fullwidth_toggle_label">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="7 8 3 12 7 16"/>
+      <polyline points="17 8 21 12 17 16"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+    </svg>
+  </button>
+</div>
+
+@if (footer) {
+<div class="table-footer-pager">
+  <ng-container [ngTemplateOutlet]="footer"></ng-container>
+</div>
+  }
+</div>
+
+@if (showExportPopup) {
+<app-export-popup-builder
+[itemCount]="exportSelectedOnly ? selectedIds.size : (exportTotal ?? 0)"
+[limit]="exportSelectedOnly ? null : exportLimit"
+[progressText]="exportProgressText"
+[isExporting]="isExporting"
+[columns]="exportableColumnOptions"
+[importableColumns]="importableColumnOptions"
+[showRawFormatOption]="hasImportableColumns"
+(formatSelected)="handleExportFormatSelected($event)"
+(closed)="closeExportPopup()">
+</app-export-popup-builder>
+  }
+
+@if (showImportPopup) {
+<app-import-popup-builder
+[resource]="apiEndpoint"
+[enumHints]="importEnumHints"
+(imported)="onImportCompleted()"
+(closed)="closeImportPopup()">
+</app-import-popup-builder>
+  }

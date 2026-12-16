@@ -1,0 +1,23 @@
+<!--
+    @file: web-layout.component.html
+    @path: /src/app/apps/web/public/web-layout/web-layout.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Template of the web layout component (header, page, the parts of other
+      applications placed at its end - Texty webu → Vložené prvky, footer, cookie bar, language offer).
+-->
+
+<app-public-header></app-public-header>
+
+<main>
+  <router-outlet></router-outlet>
+  <!-- Parts of other applications placed at the end of this page (e.g. the reservation form) -->
+  <app-page-embeds class="wl-embeds" module="web" [page]="pageKey()" />
+</main>
+
+<app-public-footer></app-public-footer>
+
+<app-cookie-consent policyRoute="/cookies-policy"></app-cookie-consent>
+<!-- Offer of the visitor's own language (e.g. a shared /en/ link in a Czech browser) -->
+<app-language-suggestion theme="dark" />

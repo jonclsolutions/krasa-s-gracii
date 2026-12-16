@@ -1,0 +1,169 @@
+{
+  "pages": [
+    {
+      "id": "introductions",
+      "group": "general",
+      "order": 1,
+      "permission": null
+    },
+    {
+      "id": "security",
+      "group": "general",
+      "order": 2,
+      "permission": null,
+      "devNote": "Popisuje obecná bezpečnostní pravidla (2FA, hesla) - viz PersonalInfoComponent a User::FORCED_2FA_ROLE_NAMES pro skutečnou implementaci vynucení."
+    },
+    {
+      "id": "contacts",
+      "group": "general",
+      "order": 3,
+      "permission": null
+    },
+    {
+      "id": "record-history",
+      "group": "general",
+      "order": 4,
+      "permission": null,
+      "devNote": "Issue #82: RecordAuthorshipComponent + RecordHistoryComponent (admin/components/record-history), shown by the details builder, the record popup and the details of products, orders, categories, roles and JS servers; API core/record-history/{type}/{id} (RecordHistory, AppManifest::historyModels()). Parts of records and their field names in the i18n section record-history of each application."
+    },
+    {
+      "id": "core-dashboard",
+      "group": "core",
+      "order": 15,
+      "permission": "view-core",
+      "devNote": "CoreDashboardComponent (parts DashboardAttentionComponent, DashboardTrendsComponent, DashboardActivityComponent; API core/dashboard/trends + attention, CoreDashboardSource), route 'core/dashboard', permission 'view-core'."
+    },
+    {
+      "id": "calendar",
+      "group": "core",
+      "order": 16,
+      "permission": null,
+      "devNote": "CalendarComponent, route 'core/calendar' (bez oprávnění stránky), API GET core/agenda (CoreAgendaController) - termíny a nevyřízená práce ze zdrojů AgendaSource (CoreAgendaSource + zdroje registrovaných aplikací, AppManifest::agendaSources(), config/apps.php) podle oprávnění uživatele - oprávnění stránky zdroje + oprávnění záložky modulu view-web / view-eshop / view-core (jen pro čtení) + osobní události uživatele (POST/PUT/DELETE core/calendar-events, CoreCalendarEventController, tabulka core_calendar_events; vidí je jen vlastník, texty se nelogují)."
+    },
+    {
+      "id": "welcome-page",
+      "group": "core",
+      "order": 17,
+      "permission": "core-view-welcome-page",
+      "devNote": "WelcomePageComponent, route 'core/welcome-page' (výchozí route pod core/), permission 'core-view-welcome-page'."
+    },
+    {
+      "id": "edit-legal",
+      "group": "core",
+      "order": 18,
+      "permission": "core-legal-documents-view|core-legal-config-view",
+      "devNote": "EditLegalComponent, route 'core/edit-legal', permission 'core-legal-documents-view|core-legal-config-view'. Vícejazyčný obsah, typy dokumentů se načítají dynamicky z legal/document-types. Jazyky = jazyky všech aplikací dohromady (GET languages); stránky obchodních podmínek a ochrany OÚ (public/legal) ukazuje web i e-shop (/shop/tos, /shop/privacy-policy). Poslední záložka Retence dat (RetentionSettingsComponent, core-legal-config-view / -update; ?tab=retention).",
+      "sections": {
+        "edit": "core-legal-documents-update",
+        "create": "core-legal-documents-create",
+        "delete": "core-legal-documents-delete"
+      }
+    },
+    {
+      "id": "personal-info",
+      "group": "core",
+      "order": 19,
+      "permission": null,
+      "devNote": "PersonalInfoComponent, route 'core/personal-info' (label Můj účet), no permission (every signed-in user; ACCOUNT_PAGES at the bottom of every sidebar + the account panel of the header). Tabs Profil / Zabezpečení / Předvolby (?tab=security|preferences): photo + own name/e-mail, self-service 2FA + změna hesla, jazyk administrace (prohlížeč) + vyskakovací upozornění + e-maily o kritických bezpečnostních událostech (notify_security_alerts, jen sysadmin / core-security-view) + e-mail o chybě stavu systému (notify_system_status, jen sysadmin - sekce system-status-alerts) + vzhled světlý / tmavý (users.ui_theme, PUT user/preferences, UiThemeService).",
+      "sections": {
+        "edit-profile": "core-administrators-update",
+        "security-alerts": "core-security-view",
+        "system-status-alerts": "sysadmin"
+      }
+    },
+    {
+      "id": "settings",
+      "group": "core",
+      "order": 20,
+      "permission": "core-legal-config-view",
+      "devNote": "SettingsComponent, route 'core/settings' (label Firemní profil), permission 'core-legal-config-view'. Firemní údaje, logo, sociální sítě, názvy stránek administrace. Jazyky = jazyky všech aplikací dohromady (GET languages). Retence dat je od 2026-11 záložka stránky edit-legal."
+    },
+    {
+      "id": "external-links",
+      "group": "core",
+      "order": 21,
+      "permission": "core-external-links-view",
+      "devNote": "ExternalLinksComponent + CoreExternalLinkController, route 'core/external-links', permission 'core-external-links-view' (create/update/delete zvlášť). Odkazy jsou SOUKROMÉ per-uživatel (scoped na user_id na backendu).",
+      "sections": {
+        "create": "core-external-links-create",
+        "manage": "core-external-links-update|core-external-links-delete"
+      }
+    },
+    {
+      "id": "edit-roles",
+      "group": "core",
+      "order": 22,
+      "permission": "sysadmin",
+      "devNote": "EditRolesComponent, route 'core/edit-roles'. Přístup NEZÁVISLE na permission systému natvrdo omezen na roli 'sysadmin' (sysadminGuard) - nemá klasický permission klíč."
+    },
+    {
+      "id": "administrators",
+      "group": "core",
+      "order": 23,
+      "permission": "core-administrators-view",
+      "sections": {
+        "chapter-04": "core-administrators-create",
+        "chapter-05": "core-administrators-create",
+        "chapter-06": "core-administrators-update",
+        "chapter-07": "core-administrators-create|core-administrators-update",
+        "chapter-08": "core-administrators-create|core-administrators-update",
+        "chapter-09": "core-administrators-update",
+        "chapter-10": "sysadmin",
+        "chapter-15": "core-administrators-delete|view-deleted",
+        "chapter-16": "sysadmin"
+      },
+      "devNote": "AdministratorsComponent, route 'core/administrators', permission 'core-administrators-view'. Akce: vytvoření 'core-administrators-create'; úprava, změna hesla a znovuodeslání aktivace 'core-administrators-update'; smazání a trvalé smazání z koše 'core-administrators-delete'; koš 'view-deleted'; reporty 'core-administrators-view'; e-mailové domény jen role sysadmin (bez permission klíče, viz isSysadmin). Text popisuje i navazující veřejné stránky: LoginComponent (2FA krok, zapomenuté heslo), ResetPasswordComponent, ActivateAccountComponent (oba se společným formulářem hesla SetPasswordFormComponent) - při změně jejich chování aktualizuj kapitoly 05, 08 a 11. Názvy tlačítek jsou v textu záměrně POPISNÉ (ne doslovné), texty aktivační/reset stránky jsou v admin překladech (sekce reset-password / activate-account), anglické popisky v uvozovkách zůstávají jen v e-mailech. Limit hesla 8-64 znaků vychází z password-policy konstant - při změně politiky uprav kapitoly 05 a 11."
+    },
+    {
+      "id": "languages",
+      "group": "core",
+      "order": 24,
+      "permission": "core-languages-view",
+      "sections": {
+        "create": "core-languages-create",
+        "update": "core-languages-update",
+        "delete": "core-languages-delete"
+      },
+      "devNote": "LanguagesComponent, route 'core/languages' (permission core-languages-view), API core/languages (CoreLanguageController, LanguageCatalog - storage/app/public/translations/languages.json). The applications choose from the catalog in their window Jazyky (TranslationController::saveLanguages, AppManifest::choosesLanguages(), frontend manifest languagesPage, ?languages=open)."
+    },
+    {
+      "id": "core-logs",
+      "group": "core",
+      "order": 25,
+      "permission": "core-logs-view",
+      "devNote": "AuditLogPageComponent with CORE_AUDIT_LOG (core-pages/logs/logs.config.ts), route 'core/logs', permission 'core-logs-view'. Labels of every written type (+ the common log_*/export_*/attachment_* of audit-log), date filters, readable detail, export by pages (50 000 / all). A failed sign-in names only the e-mail of an existing account, any other typed value is a keyed hash (unknown-…)."
+    },
+    {
+      "id": "security-events",
+      "group": "core",
+      "order": 26,
+      "permission": "core-security-view",
+      "devNote": "SecurityEventsComponent, route 'core/security-events', permission 'core-security-view'. Záložky Události (tabulka, detail s vysvětlením, triage vč. podobných událostí) a Přehled (graf 7/14/30 dní, retenční politika GDPR - kratší jen s core-security-delete + heslo, ruční purge) - ?tab=overview, přehled se načte až při otevření. Typy událostí aplikací z AppManifest.securityEventTypes.",
+      "sections": {
+        "triage": "core-security-update",
+        "purge": "core-security-update|core-security-delete"
+      }
+    },
+    {
+      "id": "apps",
+      "group": "core",
+      "order": 27,
+      "permission": null,
+      "devNote": "AppsComponent, route 'core/apps' (bez oprávnění - řádky jen aplikací, které uživatel smí otevřít: oprávnění záložky + aspoň jedna stránka, AdminModulesService). Stav a diagnostika: GET core/apps/status (CoreAppStatusController - AppManifest::availability(), log aplikace za 24 h, zdraví ok/warning/offline/error), sdílí AppStatusService s hlavičkami dashboardů; stránka se tiše obnovuje každých 10 s (AppStatusService.poll() a load() přes DataHandler.getInBackground - bez dialogu chyby i bez globálního překryvu načítání, chybu ukáže stránka (failed), jen při viditelné záložce, starší odpověď než poslední požadavek / přepnutí se zahodí). Endpoint má throttle 60/min. Přepínač AppStatusControlComponent volá endpoint z manifestu aplikace (AppManifest.maintenance: web/settings, shop/settings, project-portal/maintenance) s heslem. Aplikace = manifesty v erp/src/app/apps/apps.registry.ts (frontend) a api/config/apps.php (API). Přepínač Aplikace v hlavičce AdminLayoutComponent ukazuje stejné aplikace a vždy název aplikace, ve které uživatel je."
+    },
+    {
+      "id": "releases",
+      "group": "core",
+      "order": 28,
+      "permission": null,
+      "devNote": "ReleasesComponent, route 'core/releases' (bez oprávnění). Zdroj: api/resources/changelog/changelog.json (App\\Support\\Changelog\\Changelog) - změny se zapisují do 'unreleased' spolu s každou změnou kódu, deploy/release.sh (./dev.sh release <tag>) je přesune pod tag; release.yml odmítne tag bez sekce (changelog:check --release) a vytvoří GitHub Release (changelog:notes). GET core/releases (CoreReleaseController) - vydání do běžící verze (config app.version), jen jádro + aplikace dle oprávnění záložky. ReleaseNotesService sdílí verzi v sidebaru a ReleaseNoticeComponent (upozornění per modul, viděná verze v localStorage jsw_release_seen_<modul>). Veřejný changelog aplikace volitelně: AppManifest::publicChangelog() + GET public/releases/{app} (vypnuto pro web, shop i portál)."
+    },
+    {
+      "id": "system-status",
+      "group": "core",
+      "order": 29,
+      "permission": "sysadmin",
+      "devNote": "SystemStatusComponent, route 'core/system-status' (sysadminGuard, menu sysadminOnly - jen role sysadmin, žádné oprávnění). API core/system-status (CoreSystemStatusController, middleware 'sysadmin' = EnsureSysadmin: odmítnutí = 403 + bezpečnostní událost permission_denied). Kontroly: config/system_status.php (App\\Support\\SystemStatus\\Checks\\*), běh SystemStatus::run() - plánovač každých 10 min (system:check, routes/console.php) nebo tlačítko (1× za minutu, z DB); tabulky core_system_checks (7 dní) a core_system_heartbeats (queue = event JobPopping - queue:work i queue:listen, scheduler = Schedule::call každou minutu). E-maily SystemStatusAlerts (jen FAIL, users.notify_system_status - jen sysadmin, PUT core/system-status/notifications; hned, ne přes frontu, SMTP timeout MAIL_TIMEOUT 15 s; open_alerts = komu byl e-mail DORUČEN - nedoručený se posílá znovu každým během, počet čekajících hlásí MailCheck; cooldown 60 min). Záloha plánovače: SystemStatusWatchdog z JobPopping workeru - nejnovější běh starší než 30 min (a ještě 5 min poté, lhůta proti falešnému poplachu po restartu) = běh s trigger watchdog. Řádky modulu CoreSystemStatus a exporty api/core/system-status v Core → Logy jen pro sysadmina (CoreLogController::scope). Záznamy changelogu s \"audience\": \"sysadmin\" (Core → Verze) jen pro sysadmina. Uložení běhu + e-maily serializované zámkem system-status:run. Hlášení na centrálu JS Servery: StatusReporter (STATUS_REPORT_URL/ID/KEY, HMAC sha256 přes timestamp\\n nonce\\n tělo, jen HTTPS, bez přesměrování) po každém běhu; kontrola report (RecheckedAfterRun - po odeslání znovu, stejně jako MailCheck po e-mailech). Hodina mřížky (runs?hour=) se převádí do časové zóny aplikace (DB drží místní čas). Tečka Core: CoreNotificationSource kind core_system_status (jen sysadmin). Log serveru jen mimo Core → Logy (SystemStatus::log). Dokumentace docs/deploy/system_status.md."
+    }
+  ]
+}

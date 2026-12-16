@@ -1,0 +1,73 @@
+/*
+    @file: page.css
+    @path: /src/app/admin/shared-styles/page.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Standard admin list page: toolbar, action buttons, table header, banners and spacing helpers. Shared by every table page of the core and the applications.
+    @dependencies: none
+*/
+
+/*
+    @module: Admin list page
+    @description: Standard admin list page: layout with the filter side panel and the table, error banner. Shared by every table page of the core and the applications. The toolbar and its buttons are styled by ButtonBuilderComponent itself.
+    @usage: .error-banner, .main-content-layout, .filter-side-panel, .filter-side-panel.active, .table-and-pagination-container
+*/
+
+.error-banner {
+  background: rgba(255, 77, 77, 0.1);
+  border: 1px solid rgba(255, 77, 77, 0.4);
+  color: #d32f2f;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.main-content-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+}
+
+.filter-side-panel {
+  /* Filter builder (filter audit 2026-11-30): an inline panel ABOVE the table on every screen -
+     no side panel and no max-height (a long list of conditions is never cut off). */
+  display: none;
+  width: 100%;
+}
+
+.filter-side-panel.active {
+  display: block;
+}
+
+.table-and-pagination-container {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  overflow-x: auto;
+  /* No side padding: the table lines up with the page title (the page area has the space). */
+}
+
+/*
+    @module: Info banner
+    @description: Hint above a table (e.g. where the rows come from) and the notice after an account is created.
+    @usage: <div class="info-banner"><strong>Tip:</strong> text</div>
+*/
+.info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  background: #e3f2fd;
+  border: 1px solid #bbdefb;
+  border-radius: 8px;
+  color: #1a1d23;
+  font-size: small;
+}
+:host-context(html[data-theme='dark']) .error-banner { color: #f87171; } /* dark mode */
+:host-context(html[data-theme='dark']) .info-banner { background: #14213d; border-color: #1e3a8a; color: #e4e4e7; } /* dark mode */
+

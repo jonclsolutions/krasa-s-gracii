@@ -1,0 +1,211 @@
+<!--
+    @file: trash-table-builder.component.html
+    @path: /src/app/admin/components/builders/trash-table-builder/trash-table-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Template of the trash table builder component.
+-->
+
+<!-- Phone (`mobileCards`, ≤ 640px): the same compact cards as the active table; a tap opens the
+     window of the deleted record with its values and the actions Restore / Delete permanently. -->
+@if (showCards) {
+  @if (data && data.length > 0) {
+    <ul class="table-cards" [attr.aria-label]="tableCaption || null">
+      @for (item of data; track item) {
+        <li>
+          <div class="table-card" tabindex="0" role="button" (click)="openCard(item)" (keydown)="onCardKeydown($event, item)">
+            @if (cardLayout.thumb; as thumb) {
+              <span class="table-card-thumb">
+                @if (getCellValue(item, thumb)) {
+                  <img [src]="getCellValue(item, thumb)" alt="" loading="lazy">
+                }
+              </span>
+            }
+            <span class="table-card-body">
+              <span class="table-card-head">
+                <span class="table-card-title">{{ cardTitle(item) }}</span>
+                @if (cardLayout.date; as dateCol) {
+                  <span class="table-card-date">{{ getCellValue(item, dateCol) }}</span>
+                }
+              </span>
+              <span class="table-card-line">
+                @for (col of cardLayout.badges; track col.key) {
+                  @if (badgeTone(item, col); as tone) {
+                    <span class="table-badge" [attr.data-tone]="tone">{{ getCellValue(item, col) }}</span>
+                  }
+                }
+                @for (col of cardLayout.meta; track col.key) {
+                  @if (getCellValue(item, col) !== '' && getCellValue(item, col) !== null && getCellValue(item, col) !== undefined) {
+                    <span class="table-card-meta">
+                      @if (cardMetaNeedsLabel(col)) {
+                        <span class="table-card-meta-label">{{ col.header }}:</span>
+                      }
+                      {{ getCellValue(item, col) }}
+                    </span>
+                  }
+                }
+              </span>
+            </span>
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="table-cards-empty">{{ t('no_data') }}</p>
+  }
+} @else {
+<div class="table-responsive">
+<!-- `auto-widths`: short columns fitted to their content (.col-fit), texts share the rest (.col-flex). -->
+<table [class.fit-content-table]="!isFullWidth" [class.auto-widths]="autoColumnWidths" [class.auto-widths--all-fit]="autoColumnWidths && !hasFlexColumn">
+@if (tableCaption) {
+<caption>
+<div class="caption-content-wrapper">
+<div class="caption-text">
+            {{ tableCaption }}
+</div>
+</div>
+</caption>
+    }
+<thead>
+<tr>
+@for (col of columnDefinitions; track col) {
+<th [class.col-fit]="columnFits(col)" [class.col-flex]="!columnFits(col)">
+<ng-container>
+<span class="header-content">
+                {{ col.header }}
+</span>
+</ng-container>
+</th>
+        }
+@for (button of buttons; track button) {
+@if (button.isActive && canManageTrash) {
+<th class="button-header">
+              {{ button.header_name }}
+</th>
+          }
+        }
+</tr>
+</thead>
+<tbody>
+@if (data && data.length > 0) {
+@for (item of data; track item) {
+<tr>
+@for (col of columnDefinitions; track col) {
+@if (!col.hidden) {
+<td [class.col-fit]="columnFits(col)" [class.col-flex]="!columnFits(col)">
+@switch (col.type) {
+@case ('image') {
+@if (getCellValue(item, col)) {
+<img [src]="getCellValue(item, col)" [alt]="t('image_alt')" class="table-cell-image">
+                      }
+@if (!getCellValue(item, col)) {
+<span>{{ t('no_image') }}</span>
+                      }
+                    }
+@case ('link') {
+<a [href]="getCellValue(item, col)" target="_blank" rel="noopener noreferrer">{{ getCellValue(item, col) }}</a>
+                    }
+@default {
+                      <!-- A status / priority / severity column: its text in a soft coloured label. -->
+                      @if (badgeTone(item, col); as tone) {
+                        <span class="table-badge" [attr.data-tone]="tone">{{ getCellValue(item, col) }}</span>
+                      } @else {
+                        {{ getCellValue(item, col) }}
+                      }
+                    }
+                  }
+</td>
+              }
+            }
+@for (button of buttons; track button) {
+@if (button.isActive && canManageTrash) {
+<td class="action-button-cell">
+<button
+[class]="button.type"
+[attr.title]="button.display_name"
+[attr.aria-label]="button.display_name"
+(click)="handleAction(item, button.action)">
+@if (button.icon) {
+<app-icon [name]="button.icon"></app-icon>
+} @else {
+                    {{ button.display_name }}
+                  }
+</button>
+</td>
+              }
+            }
+</tr>
+        }
+      } @else {
+<tr>
+<td [attr.colspan]="colspanValue" class="no-data-msg">
+            {{ t('no_data') }}
+</td>
+</tr>
+      }
+</tbody>
+</table>
+</div>
+}
+
+<!-- Footer in one row: Delete all and the width of the view on the left, the count of the
+     records and the paging (the page's `footer` template) on the right. -->
+<div class="table-footer">
+<div class="table-footer-meta">
+<app-button-builder
+[configs]="deleteAllButtonConfig"
+(actionTriggered)="handleToolbarAction($event)">
+</app-button-builder>
+
+  <!-- Full page width: an icon toggle (a desktop matter - hidden on a phone). -->
+  <button type="button" class="table-width-toggle" [class.is-on]="isFullWidth" (click)="isFullWidth = !isFullWidth"
+          [attr.aria-pressed]="isFullWidth" [attr.title]="t('fullwidth_toggle_label')" [attr.aria-label]="t('fullwidth_toggle_label')">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="7 8 3 12 7 16"/>
+      <polyline points="17 8 21 12 17 16"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+    </svg>
+  </button>
+</div>
+
+@if (footer) {
+<div class="table-footer-pager">
+  <ng-container [ngTemplateOutlet]="footer"></ng-container>
+</div>
+  }
+</div>
+
+<!-- Window of a deleted record opened from its card: all its values; Restore / Delete
+     permanently on the left of the footer (only with the trash permission), Close on the right. -->
+@if (openedItem; as record) {
+  <app-admin-modal size="sm" [heading]="cardTitle(record)" (dismissed)="closeCard()">
+    <dl class="trash-record">
+      @for (col of recordColumns; track col.key) {
+        <div class="trash-record-row">
+          <dt>{{ col.header }}</dt>
+          <dd>
+            @if (col.type === 'image') {
+              @if (getCellValue(record, col)) {
+                <img [src]="getCellValue(record, col)" [alt]="t('image_alt')" class="table-cell-image">
+              } @else {
+                {{ t('no_image') }}
+              }
+            } @else if (badgeTone(record, col); as tone) {
+              <span class="table-badge" [attr.data-tone]="tone">{{ getCellValue(record, col) }}</span>
+            } @else {
+              {{ getCellValue(record, col) || '–' }}
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+    <ng-container modal-footer>
+      @if (cardActions.length) {
+        <app-record-actions [actions]="cardActions" (action)="onCardAction($event)" />
+      }
+      <button type="button" class="am-btn am-btn--secondary" (click)="closeCard()">{{ i18n.getValue('shared.close') }}</button>
+    </ng-container>
+  </app-admin-modal>
+}

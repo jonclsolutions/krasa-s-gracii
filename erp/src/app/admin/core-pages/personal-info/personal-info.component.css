@@ -1,0 +1,340 @@
+/*
+    @file: personal-info.component.css
+    @path: /src/app/admin/core-pages/personal-info/personal-info.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of My account (route core/personal-info): tabs, cards, profile, security
+        and preferences.
+*/
+
+/* The page header and the tabs take whole rows of the wrapping card layout. */
+.personal-info-container > app-page-header,
+.personal-info-container > .pi-tabs { flex: 1 1 100%; }
+
+.personal-info-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  background-color: transparent;
+  align-items: flex-start;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  max-width: 1400px;
+  width: 100%;
+}
+
+.cd-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 18px;
+  overflow: hidden;
+  padding: 22px;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+}
+
+.info-card {
+  flex: 2;
+  min-width: 500px;
+}
+
+/* Help button ("?") of the page in the top right corner of the card. */
+
+.info-group {
+  margin-bottom: 24px;
+}
+
+.info-group:last-child {
+  margin-bottom: 0;
+}
+
+.group-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-zinc-400);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+}
+
+.info-item label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-zinc-500);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.info-item .value {
+  font-size: 0.88rem;
+  color: var(--color-zinc-900);
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.value.muted {
+  color: var(--color-zinc-500);
+}
+
+.cd-value-mono {
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  color: var(--color-zinc-900);
+  font-weight: 600;
+}
+
+.minimal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-field-minimal label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-zinc-700);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.form-field-minimal input {
+  width: 100%;
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-zinc-50);
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--color-zinc-900);
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.form-field-minimal input:focus {
+  outline: none;
+  border-color: var(--color-zinc-900);
+  background: var(--color-white);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.action_button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  border: 1px solid var(--color-zinc-900);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.action_button:hover:not(:disabled) {
+  background: var(--color-black);
+  border-color: var(--color-black);
+  transform: translateY(-1px);
+}
+
+.action_button:disabled {
+  background: var(--color-zinc-200);
+  border-color: var(--color-zinc-200);
+  color: var(--color-zinc-400);
+  cursor: not-allowed;
+}
+
+.cd-mini-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-banner {
+  background: var(--color-rose-50);
+  color: var(--color-rose-800);
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-left: 3px solid var(--color-rose-600);
+}
+
+@media (max-width: 900px) {
+  /* One column: the header (with its "?"), the tabs and the card take the full width. */
+  .personal-info-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .personal-info-container > app-page-header,
+  .personal-info-container > .pi-tabs { flex: 0 0 auto; }
+  .info-card {
+    min-width: 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .full-width {
+    grid-column: span 1;
+  }
+}
+/* ── Security / 2FA ─────────────────────────────────────────────────── */
+
+.security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.security-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Two choices in one group (pop-up notices, security e-mails) - space between them. */
+.security-row-text + .security-row-text {
+  margin-top: 14px;
+}
+
+.security-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-zinc-900);
+  cursor: pointer;
+  user-select: none;
+}
+
+.security-toggle-label.disabled {
+  cursor: not-allowed;
+  color: var(--color-zinc-500);
+}
+
+.security-toggle-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-zinc-900);
+  cursor: pointer;
+}
+
+.security-toggle-label.disabled input[type="checkbox"] {
+  cursor: not-allowed;
+}
+
+/* Explanation under a setting (notifications). */
+.setting-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-zinc-500);
+  line-height: 1.45;
+}
+
+.action_button--secondary {
+  background: var(--color-white);
+  color: var(--color-zinc-900);
+  border: 1px solid var(--color-zinc-200);
+}
+
+.action_button--secondary:hover:not(:disabled) {
+  background: var(--color-zinc-100);
+  border-color: var(--color-zinc-300);
+  transform: translateY(-1px);
+}
+
+.error-text {
+  color: var(--color-rose-700);
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/*
+    @module: Profile values
+    @description: Own name / login e-mail with the "change" pictogram button; while editing an
+        input with the save / cancel pictogram buttons (same round look as the photo buttons).
+    @usage: .profile-value, .profile-edit, .profile-edit-input, .profile-edit-btn
+*/
+.profile-value,
+.profile-edit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.profile-edit-input {
+  flex: 1;
+  min-width: 0;
+  max-width: 340px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-zinc-200, #e4e4e7);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--color-zinc-900);
+  background: var(--color-white);
+}
+
+.profile-edit-input:focus {
+  outline: none;
+  border-color: var(--color-zinc-900);
+}
+
+.profile-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--color-zinc-200, #e4e4e7);
+  border-radius: 999px;
+  background: var(--color-white, #fff);
+  color: var(--color-zinc-900);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-edit-btn:hover:not(:disabled) {
+  background: var(--color-zinc-100, #f4f4f5);
+  border-color: var(--color-zinc-300, #d4d4d8);
+}
+
+.profile-edit-btn:focus-visible {
+  outline: 2px solid var(--color-zinc-900, #18181b);
+  outline-offset: 2px;
+}
+
+.profile-edit-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

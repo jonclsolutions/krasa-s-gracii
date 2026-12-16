@@ -1,0 +1,298 @@
+<!--
+    @file: visual-text-editor-view.component.html
+    @path: /src/app/admin/components/translation-editor/visual-text-editor/visual-text-editor-view.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Visual text editor (full screen): top bar (EDITOR, page, language, Zahodit změny /
+        Uložit, close), the page of the website in a frame and the side panel of the selected
+        text / content; on a phone a notice instead. Logic: visual-text-editor-view.component.ts.
+-->
+
+@if (isPhone) {
+  <div class="te-phone">
+    <div class="te-phone-card" role="status">
+      <h1 class="te-phone-title">{{ e.t('editor_phone_title') }}</h1>
+      <p class="te-phone-text">{{ e.t('editor_phone_text') }}</p>
+      <button type="button" class="te-btn te-btn--primary" (click)="close()">{{ e.t('editor_back') }}</button>
+    </div>
+  </div>
+} @else {
+  <div class="te-root">
+    <header class="te-bar">
+      <span class="te-badge">{{ e.t('editor_badge') }}</span>
+
+      <label class="te-page">
+        <span class="te-sr">{{ e.t('editor_page_label') }}</span>
+        <select class="te-page-select" [ngModel]="framePath" (ngModelChange)="goToPage($event)">
+          @if (!knownPage) {
+            <option [ngValue]="framePath" disabled>{{ otherPageLabel }}</option>
+          }
+          @for (page of pages; track page.path) {
+            <option [ngValue]="page.path">{{ pageLabel(page) }}</option>
+          }
+        </select>
+      </label>
+
+      @if (e.hasLanguages) {
+      <div class="te-langs" role="group" [attr.aria-label]="e.t('editor_languages_label')">
+        @for (lang of e.languages; track lang.code) {
+          <!-- A switched off language: dashed (visitors do not see it); the number of its missing
+               texts grey, of an active language orange - like every other language tab. -->
+          <button type="button" class="te-lang" [class.te-lang--on]="lang.code === e.currentLang" [class.te-lang--off]="!lang.active"
+                  [attr.aria-pressed]="lang.code === e.currentLang"
+                  [title]="lang.active ? lang.name : lang.name + ' – ' + e.t('inactive_label')" (click)="switchLang(lang.code)">
+            @if (lang.iconUrl) {
+              <img [src]="lang.iconUrl" class="te-lang-flag" alt="">
+            }
+            {{ lang.code.toUpperCase() }}
+            @if (e.langTabMissing(lang); as missing) {
+              <span class="te-lang-count" [class.te-lang-count--attention]="missing.tone === 'attention'">{{ missing.count }}</span>
+            }
+            @if (!lang.active) {
+              <span class="te-sr">({{ e.t('inactive_label') }})</span>
+            }
+          </button>
+        }
+      </div>
+      <button type="button" class="te-btn te-btn--ghost te-langs-btn" (click)="openLanguages()">{{ e.t('manage_languages_button') }}</button>
+      }
+
+      <!-- Preview: desktop / phone (the same page and texts, the mobile layout of the website). -->
+      <div class="te-device" role="group" [attr.aria-label]="e.t('editor_device_label')">
+        <button type="button" class="te-device-btn" [class.te-device-btn--on]="device === 'desktop'" [attr.aria-pressed]="device === 'desktop'"
+                [title]="e.t('editor_device_desktop')" (click)="setDevice('desktop')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span class="te-device-text">{{ e.t('editor_device_desktop') }}</span>
+        </button>
+        <button type="button" class="te-device-btn" [class.te-device-btn--on]="device === 'mobile'" [attr.aria-pressed]="device === 'mobile'"
+                [title]="e.t('editor_device_mobile')" (click)="setDevice('mobile')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <span class="te-device-text">{{ e.t('editor_device_mobile') }}</span>
+        </button>
+      </div>
+
+      <span class="te-spacer"></span>
+
+      <!-- After a save: a quiet "Uloženo" by the button (a window would cover the bar). -->
+      @if (savedNotice) {
+        <span class="te-saved" role="status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          {{ e.t('editor_saved_notice') }}
+        </span>
+      }
+      @if (e.canEditTexts) {
+        @if (e.isDirty) {
+          <button type="button" class="te-btn te-btn--ghost" [disabled]="e.saving" (click)="askDiscard()">{{ e.t('discard_changes_button') }}</button>
+        }
+        <!-- One save at a time: edits made while it runs stay unsaved changes. -->
+        <button type="button" class="te-btn te-btn--primary" [disabled]="!e.isDirty || e.saving" (click)="save()"
+                [title]="e.isDirty ? e.t('editor_changed_tooltip') : ''">{{ e.saving ? e.t('saving_label') : saveLabel }}</button>
+      }
+      <button type="button" class="te-close" (click)="close()" [attr.aria-label]="e.t('editor_close')" [title]="e.t('editor_close')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </header>
+
+    <!-- The open language is switched off: visitors do not see it - switch it on in place. -->
+    @if (inactiveLang; as lang) {
+      <div class="te-inactive" role="status">
+        <span>{{ e.t('editor_inactive_message').replace('{lang}', lang.name) }}</span>
+        @if (e.canUpdate) {
+          <!-- Switched on only complete: until then the notice says what is missing - every part a
+               link to where it is filled in (the texts are listed in the panel beside). -->
+          @if (e.missingSummary(lang.code)) {
+            @let note = activateNote;
+            <span class="te-inactive-missing">{{ note[0] }}@for (item of e.missingPartsOf(lang.code); track item.part; let last = $last) {@if (e.canOpenMissingPart(item.part)) {<button type="button" class="te-missing-part" [title]="e.t('missing_part_open_title')" (click)="e.openMissingPart(lang.code, item.part)">{{ item.label }} {{ item.count }}</button>} @else {<span>{{ item.label }} {{ item.count }}</span>}@if (!last) {<span aria-hidden="true"> · </span>}}{{ note[1] }}</span>
+          }
+          <button type="button" class="te-btn te-btn--ghost te-inactive-btn" (click)="activateLang()"
+                  [disabled]="!e.canActivate(lang)">{{ e.t('editor_activate_button') }}</button>
+        }
+      </div>
+    }
+
+    <div class="te-main">
+      <div class="te-stage" [class.te-stage--mobile]="device === 'mobile'" [style.--te-mobile-width.px]="mobileWidth">
+        <!-- The own website in editor mode. The sandbox (no forms, pop-ups or navigation of the admin)
+             guards against mistakes - no security boundary for a page of the same origin; the frame
+             runs only the own code (see the header of the component). -->
+        <iframe #frame class="te-frame" name="jsw-text-editor-frame" sandbox="allow-scripts allow-same-origin"
+                [title]="e.t('editor_frame_title')"></iframe>
+        @if (frameLoading) {
+          <div class="te-loading" role="status">{{ e.t('editor_loading') }}</div>
+        }
+      </div>
+
+      <aside class="te-panel" [attr.aria-label]="e.t('editor_panel_label')">
+        @if (selectedKey; as key) {
+          <!-- Readable path for people, the exact key under it (debugging, the list of the texts). -->
+          @if (e.hasKeyLabels) {
+            <div class="te-path">{{ e.keyLabel(key) }}</div>
+          }
+          <div class="te-key" [title]="e.t('editor_key_exact')">{{ key }}</div>
+          <!-- A text of a shared part (menu, footer…): an edit changes every page. -->
+          @if (isShared(key)) {
+            <p class="te-shared" role="note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              {{ e.t('editor_shared_note') }}
+            </p>
+          }
+          @if (e.currentLang !== 'cz') {
+            <div class="te-label">{{ e.t('editor_reference_label') }}</div>
+            <div class="te-ref">{{ czValue(key) || '—' }}</div>
+          }
+          <div class="te-label">{{ e.t('editor_saved_label').replace('{lang}', langName) }}</div>
+          <div class="te-ref">{{ savedValue(key) || '—' }}</div>
+          <label class="te-label" for="te-value">{{ e.t('editor_edit_label').replace('{lang}', langName) }}</label>
+          <!-- Without the edit permission / when the texts of the language failed to load: the
+               text can be read, not changed - say why. -->
+          @if (!e.canUpdate) {
+            <p class="te-readonly" role="note">{{ e.t('editor_readonly_note') }}</p>
+          } @else if (e.loadFailed) {
+            <p class="te-readonly" role="note">{{ e.t('editor_load_failed_note') }}</p>
+          }
+          <textarea #valueField id="te-value" class="te-value" rows="3"
+                    [class.te-value--missing]="!currentValue(key).trim() && !e.loadFailed"
+                    [ngModel]="currentValue(key)" (ngModelChange)="edit(key, $event)"
+                    [readonly]="!e.canEditTexts"></textarea>
+          @if (!currentValue(key).trim() && !e.loadFailed) {
+            <p class="te-missing">{{ e.t('editor_missing') }}</p>
+          }
+          <!-- A changed text: back to its saved version (no confirmation - one text). -->
+          @if (e.canEditTexts && e.changedPaths.has(key)) {
+            <button type="button" class="te-revert" (click)="revert(key)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+              {{ e.t('editor_revert_button') }}
+            </button>
+          }
+          <p class="te-hint">{{ e.t('editor_preview_hint') }}</p>
+        } @else if (selectedMedia) {
+          <!-- An image / a video of the page: the upload is saved at once (not with Uložit). -->
+          @if (mediaState === 'error') {
+            <p class="te-note">{{ adminText('media-slots.load_error') }}</p>
+            <button type="button" class="te-btn" (click)="retryMedia()">{{ adminText('media-slots.retry') }}</button>
+          } @else if (mediaState !== 'ready') {
+            <p class="te-note" role="status">{{ adminText('media-slots.loading') }}</p>
+          } @else if (mediaSlot; as slot) {
+            <p class="te-note">{{ adminText(mediaCanUpdate ? 'media-slots.editor_panel_hint' : 'media-slots.editor_panel_read_only') }}</p>
+            <app-media-slot-card [compact]="true" [module]="mediaModule" [labelSection]="mediaLabelSection" [slot]="slot"
+                                 [canUpdate]="mediaCanUpdate" (changed)="onMediaChanged($event)" />
+          } @else {
+            <p class="te-note">{{ adminText('media-slots.editor_unknown') }}</p>
+          }
+          <button type="button" class="te-btn te-btn--ghost" (click)="selectMedia(null)">{{ adminText('media-slots.editor_close') }}</button>
+        } @else if (contentSection; as section) {
+          <p class="te-note">{{ e.t('editor_content_note').replace('{part}', partLabel(section)) }}</p>
+          <button type="button" class="te-btn te-btn--ghost" (click)="openTab(section)">
+            {{ e.t('editor_content_open').replace('{part}', partLabel(section)) }}
+          </button>
+        } @else {
+          <p class="te-empty">{{ e.t('editor_empty_hint') }}</p>
+          <p class="te-count">{{ e.t('editor_texts_count').replace('{count}', '' + visibleKeys.length) }}</p>
+        }
+
+        <!-- Unsaved edits of the language, the last edited first: select (on this page it is
+             shown and outlined, elsewhere only opened here) or ↺ back to the saved version. -->
+        @if (e.changedPaths.size) {
+          <div class="te-section">
+            <div class="te-label">{{ e.t('editor_changed_label').replace('{count}', '' + e.changedPaths.size) }}</div>
+            <ul class="te-hidden te-changed">
+              @for (text of changedShown; track text.path) {
+                <li class="te-changed-row">
+                  <button type="button" class="te-hidden-item te-changed-item" [class.te-hidden-item--on]="text.path === selectedKey" (click)="selectKey(text.path)">
+                    <span class="te-hidden-key">{{ text.path }}
+                      @if (!onThisPage(text.path)) {
+                        <span class="te-changed-other">{{ e.t('editor_changed_other_page') }}</span>
+                      }
+                    </span>
+                    <span class="te-changed-value">{{ text.value || '—' }}</span>
+                  </button>
+                  @if (e.canEditTexts) {
+                    <button type="button" class="te-changed-revert" (click)="revert(text.path)"
+                            [title]="e.t('editor_revert_button')" [attr.aria-label]="e.t('editor_revert_button') + ': ' + text.path">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                    </button>
+                  }
+                </li>
+              }
+            </ul>
+            @if (e.changedPaths.size > changedShown.length || changedExpanded) {
+              <button type="button" class="te-link" (click)="changedExpanded = !changedExpanded">
+                {{ changedExpanded ? e.t('editor_changed_less') : e.t('editor_changed_all').replace('{count}', '' + e.changedPaths.size) }}
+              </button>
+            }
+          </div>
+        }
+
+        <div class="te-section">
+          <div class="te-label">{{ e.t('editor_page_title_label') }}</div>
+          <!-- "Loading" is the title of a page until its own title is set (on purpose - nothing
+               wrong is shown meanwhile); when it stays, the page has no title of its own. -->
+          @if (!titlePending) {
+            <!-- 'Cannot load text': the page has no title in this language (no other language shown) -->
+            <div class="te-ref" [class.te-ref--missing]="pageTitle === missingText">{{ pageTitle }}</div>
+          } @else if (titleMissing) {
+            <div class="te-ref te-ref--missing">{{ e.t('editor_page_title_missing') }}</div>
+          } @else {
+            <div class="te-ref te-ref--pending">{{ e.t('editor_page_title_loading') }}</div>
+          }
+          <button type="button" class="te-link" (click)="openTab('page_titles')">{{ e.t('editor_page_title_link') }}</button>
+        </div>
+
+        <!-- Texts missing in the language on this page (their Czech reference is shown in orange). -->
+        @if (missingKeys.length) {
+          <div class="te-section">
+            <div class="te-label te-label--missing">{{ e.t('editor_missing_list_label').replace('{count}', '' + missingKeys.length) }}</div>
+            <ul class="te-hidden">
+              @for (key of missingKeys; track key) {
+                <li>
+                  <button type="button" class="te-hidden-item te-missing-item" [class.te-hidden-item--on]="key === selectedKey" (click)="selectKey(key)">
+                    <span class="te-hidden-key">{{ key }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
+        @if (hiddenTexts.length) {
+          <div class="te-section">
+            <div class="te-label">{{ e.t('editor_hidden_label') }} ({{ hiddenTexts.length }})</div>
+            <!-- Grouped by where they are; long lists show the first ones and "zobrazit všechny". -->
+            @for (group of hiddenGroups; track group.where) {
+              <div class="te-hidden-group">{{ group.label }} <span class="te-hidden-count">{{ hiddenCount(group.where) }}</span></div>
+              <ul class="te-hidden">
+                @for (key of group.keys; track key) {
+                  <li>
+                    <button type="button" class="te-hidden-item" [class.te-hidden-item--on]="key === selectedKey" (click)="selectKey(key)">
+                      <span class="te-hidden-key">{{ key }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+            @if (hiddenTexts.length > 6) {
+              <button type="button" class="te-link" (click)="hiddenExpanded = !hiddenExpanded">
+                {{ hiddenExpanded ? e.t('editor_changed_less') : e.t('editor_changed_all').replace('{count}', '' + hiddenTexts.length) }}
+              </button>
+            }
+          </div>
+        }
+      </aside>
+    </div>
+  </div>
+}
+
+<!-- The window "Jazyky" and its windows (new language, JSON upload, delete) - as on the list of the texts. -->
+<app-translation-languages [e]="e" [open]="languagesOpen" (closed)="closeLanguages()" />
+
+<!-- Unsaved edits would be lost (discard, another language; leaving the editor - `pendingLeave`). -->
+@if (pendingAction) {
+  <app-admin-modal size="sm" level="prompt" [heading]="e.t(pendingLeave ? 'leave_confirm_heading' : 'discard_confirm_heading')" (dismissed)="cancelPending()">
+    <p class="te-modal-text">{{ pendingMessage }}</p>
+    <ng-container modal-footer>
+      <button type="button" class="am-btn am-btn--secondary" (click)="cancelPending()">{{ e.t(pendingLeave ? 'leave_stay_button' : 'discard_keep_button') }}</button>
+      <button type="button" class="am-btn am-btn--danger" (click)="confirmPending()">{{ e.t(pendingLeave ? 'leave_confirm_button' : 'discard_changes_button') }}</button>
+    </ng-container>
+  </app-admin-modal>
+}

@@ -1,0 +1,449 @@
+/*
+    @file: customers.component.css
+    @path: /src/app/apps/shop/admin/customers/customers.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Styles of the customers component - the list and the content of the order history
+        popup (stats in its header, orders, pagination in its footer); the frame is AdminModalComponent.
+*/
+
+/* The filter panel is the shared inline one above the table (page.css, filter builder 2026-11-30). */
+
+.table-and-pagination-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.error-banner {
+  background: var(--color-red-50);
+  border: 1px solid var(--color-red-200);
+  color: var(--color-red-800);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.orders-stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orders-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 2px;
+}
+
+.orders-stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--color-gray-200);
+}
+
+.orders-stat-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-slate-900);
+  white-space: nowrap;
+}
+
+.orders-stat-label {
+  font-size: 0.7rem;
+  color: var(--color-slate-400);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.orders-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  color: var(--color-slate-400);
+  font-size: 0.9rem;
+}
+
+.orders-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-gray-200);
+  border-top-color: var(--color-indigo-600);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.orders-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: var(--color-red-50);
+  border: 1px solid var(--color-red-200);
+  border-radius: 8px;
+  color: var(--color-red-800);
+  font-size: 0.88rem;
+  margin: 24px 0;
+}
+
+.orders-error-icon { font-size: 1.1rem; }
+
+.orders-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 56px 0;
+  color: var(--color-slate-400);
+}
+
+.orders-empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.orders-empty-title {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.order-card {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 8px;
+  background: var(--color-white);
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.order-card:hover {
+  border-color: var(--color-indigo-200);
+  box-shadow: 0 1px 6px rgba(79, 70, 229, 0.07);
+}
+
+.order-card-expanded {
+  border-color: var(--color-indigo-300);
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.1);
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  cursor: pointer;
+  gap: 12px;
+  user-select: none;
+}
+
+.order-row:hover { background: var(--color-slate-50); }
+
+.order-row-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.order-number-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+}
+
+.order-number {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-slate-800);
+  font-family: 'Courier New', monospace;
+}
+
+.order-date {
+  font-size: 0.75rem;
+  color: var(--color-slate-400);
+  margin-top: 1px;
+}
+
+.order-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.order-amounts {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.order-items-count {
+  font-size: 0.78rem;
+  color: var(--color-slate-400);
+  white-space: nowrap;
+}
+
+.order-final-amount {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-slate-900);
+  white-space: nowrap;
+}
+
+.order-expand-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: var(--color-slate-100);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--color-slate-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.12s, color 0.12s, transform 0.2s;
+  padding: 0;
+  line-height: 1;
+}
+
+.order-expand-btn-open {
+  background: var(--color-indigo-100);
+  color: var(--color-indigo-600);
+  transform: rotate(90deg);
+}
+
+.order-status-badge,
+.order-pay-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-pending    { background: var(--color-amber-50); color: var(--color-amber-800); border-color: var(--color-amber-200); }
+.status-confirmed  { background: var(--color-blue-50); color: var(--color-blue-700); border-color: var(--color-blue-200); }
+.status-processing { background: var(--color-green-50); color: var(--color-green-800); border-color: var(--color-green-200); }
+.status-shipped    { background: var(--color-violet-50); color: var(--color-violet-800); border-color: var(--color-violet-200); }
+.status-delivered  { background: var(--color-emerald-50); color: var(--color-emerald-800); border-color: var(--color-emerald-300); }
+.status-returned   { background: var(--color-red-50); color: var(--color-red-800); border-color: var(--color-red-200); }
+.status-canceled   { background: #f8f9fa; color: var(--color-gray-500); border-color: var(--color-gray-200); }
+
+.pay-pending  { background: var(--color-amber-50); color: var(--color-amber-800); border-color: var(--color-amber-200); }
+.pay-paid     { background: var(--color-emerald-50); color: var(--color-emerald-800); border-color: var(--color-emerald-300); }
+.pay-failed   { background: var(--color-red-50); color: var(--color-red-800); border-color: var(--color-red-200); }
+.pay-refunded { background: var(--color-violet-50); color: var(--color-violet-800); border-color: var(--color-violet-200); }
+.pay-cod      { background: var(--color-blue-50); color: var(--color-blue-700); border-color: var(--color-blue-200); }
+
+.order-detail {
+  border-top: 1px solid var(--color-slate-100);
+  padding: 14px;
+  background: #fafbff;
+  animation: detailSlideIn 0.18s ease;
+}
+
+@keyframes detailSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.order-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.order-detail-section-title {
+  margin: 0 0 8px 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-indigo-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.order-detail-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--color-slate-700);
+  margin: 0 0 4px 0;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--color-slate-100);
+}
+
+.order-detail-line:last-child { border-bottom: none; }
+
+.odl-label {
+  color: var(--color-slate-400);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.order-detail-line-discount { color: var(--color-green-600); }
+.order-detail-line-discount .odl-label { color: var(--color-green-600); }
+
+.order-detail-line-total {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 2px solid var(--color-gray-200) !important;
+  border-bottom: none !important;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--color-slate-900);
+}
+
+.order-detail-line-total .odl-label { color: var(--color-slate-900); }
+
+.order-items-section { margin-top: 4px; }
+
+.order-items-table {
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.order-items-header {
+  display: grid;
+  grid-template-columns: 1fr 60px 110px 110px;
+  gap: 0;
+  padding: 7px 12px;
+  background: var(--color-slate-100);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.order-item-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 110px 110px;
+  gap: 0;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: var(--color-slate-700);
+  border-top: 1px solid var(--color-slate-100);
+}
+
+.order-item-row:nth-child(even) { background: var(--color-slate-50); }
+
+.oi-name { min-width: 0; }
+.oi-variant { color: var(--color-slate-400); font-size: 0.78rem; }
+
+.oi-qty,
+.oi-price,
+.oi-total {
+  text-align: right;
+}
+
+.oi-total { font-weight: 600; color: var(--color-slate-900); }
+
+/* Pagination in the footer of the popup frame: range on the left, pages on the right. */
+.orders-pager {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.orders-pagination-info {
+  font-size: 0.78rem;
+  color: var(--color-slate-500);
+  white-space: nowrap;
+}
+
+.orders-pagination {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.opag-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+  color: var(--color-gray-700);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.opag-btn:hover:not(:disabled) {
+  background: var(--color-blue-50);
+  border-color: var(--color-blue-200);
+  color: var(--color-blue-700);
+}
+
+.opag-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.opag-btn-active {
+  background: var(--color-indigo-600);
+  border-color: var(--color-indigo-600);
+  color: var(--color-white);
+}
+
+.opag-btn-active:hover:not(:disabled) {
+  background: var(--color-indigo-700);
+  border-color: var(--color-indigo-700);
+  color: var(--color-white);
+}
+
+.opag-ellipsis {
+  font-size: 0.82rem;
+  color: var(--color-slate-400);
+  padding: 0 4px;
+}
+
+@media (max-width: 640px) {
+  .order-detail-grid { grid-template-columns: 1fr; }
+  .order-row-main { gap: 8px; }
+  .order-number-block { min-width: 100px; }
+  .order-items-header,
+  .order-item-row { grid-template-columns: 1fr 40px 90px 90px; font-size: 0.75rem; }
+  .orders-pager { flex-direction: column; gap: 8px; }
+}
+
+/* Dark mode (2026-11-30): this file keeps its own light colours - their dark values. */
+:host-context(html[data-theme='dark']) .status-canceled { background: #232327; }
+:host-context(html[data-theme='dark']) .order-detail { background: #202329; }

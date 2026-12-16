@@ -1,0 +1,205 @@
+/*
+    @file: multi-file-upload.component.css
+    @path: /src/app/shared/components/multi-file-upload/multi-file-upload.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Shared drag&drop multi-file upload component.
+*/
+
+:host {
+  display: block;
+  font-family: var(--mfu-ff-body, 'Segoe UI', system-ui, sans-serif);
+}
+
+/*
+    @module: Light look
+    @description: Colours of the uploader on a light page (administration forms, project portal);
+        the dark look of the public web is the default.
+    @usage: <app-multi-file-upload class="mfu--light">
+*/
+:host(.mfu--light) {
+  --mfu-surface-2: var(--color-zinc-100);
+  --mfu-border-mid: var(--color-zinc-300);
+  --mfu-accent: var(--color-zinc-900);
+  --mfu-accent-dim: var(--color-zinc-100);
+  --mfu-accent-ring: rgba(24, 24, 27, 0.08);
+  --mfu-text: var(--color-zinc-900);
+  --mfu-text-muted: var(--color-zinc-500);
+  --mfu-text-dim: var(--color-zinc-400);
+  --mfu-error: var(--color-rose-700);
+  --mfu-error-dim: var(--color-rose-50);
+  --mfu-error-border: var(--color-rose-200);
+  --mfu-radius: 10px;
+}
+
+*, *::before, *::as { box-sizing: border-box; }
+
+.mfu-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mfu-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mfu-accent, #a67dff);
+}
+
+.mfu-hint {
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--mfu-text-dim, #555566);
+  font-size: 0.72rem;
+  margin-left: 4px;
+}
+
+/* Allowed file types under the label */
+.mfu-error-types {
+  display: block;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+/* ── Dropzone ────────────────────────────────────────────────────────── */
+.mfu-dropzone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 80px;
+  padding: 20px;
+  border: 1px dashed var(--mfu-border-mid, rgba(166, 125, 255, 0.22));
+  border-radius: var(--mfu-radius, 12px);
+  background: var(--mfu-surface-2, #18183a);
+  margin-top: 6px;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mfu-dropzone:hover,
+.mfu-dropzone.dragging {
+  border-color: var(--mfu-accent, #a67dff);
+  background: var(--mfu-accent-dim, rgba(166, 125, 255, 0.07));
+  box-shadow: 0 0 0 3px var(--mfu-accent-ring, rgba(166, 125, 255, 0.08));
+}
+
+.mfu-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mfu-dropzone-label {
+  cursor: pointer;
+  color: var(--mfu-text-muted, #888899);
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.mfu-dropzone:hover .mfu-dropzone-label {
+  color: var(--mfu-text, #e0e0f0);
+}
+
+/* ── Chyba ───────────────────────────────────────────────────────────── */
+.mfu-error {
+  color: var(--mfu-error, #ff5566);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 4px;
+  padding: 10px 14px;
+  background: var(--mfu-error-dim, rgba(255, 85, 102, 0.07));
+  border: 1px solid var(--mfu-error-border, rgba(255, 85, 102, 0.2));
+  border-radius: var(--mfu-radius, 12px);
+}
+
+/* ── List of the chosen files ────────────────────────────────────────── */
+.mfu-file-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mfu-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--mfu-surface-2, #18183a);
+  border: 1px solid var(--mfu-border-mid, rgba(166, 125, 255, 0.22));
+  border-radius: var(--mfu-radius, 12px);
+  font-size: 0.85rem;
+}
+
+.mfu-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mfu-text, #e0e0f0);
+  font-weight: 500;
+}
+
+.mfu-file-size {
+  color: var(--mfu-text-dim, #555566);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mfu-remove-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--mfu-text-dim, #555566);
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.mfu-remove-btn:hover {
+  color: var(--mfu-error, #ff5566);
+  background: var(--mfu-error-dim, rgba(255, 85, 102, 0.1));
+}
+
+.mfu-total {
+  font-size: 0.76rem;
+  color: var(--mfu-text-dim, #555566);
+  text-align: right;
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .mfu-dropzone {
+    padding: 16px;
+  }
+
+  .mfu-file-name {
+    max-width: 50vw;
+  }
+}

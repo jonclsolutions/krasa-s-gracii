@@ -1,0 +1,317 @@
+/*
+    @file: kb-article.component.css
+    @path: /src/app/admin/intranet/knowledge-base/kb-article/kb-article.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Styles for the generic Knowledge Base article renderer (every static
+        manual page from KB_PAGES). Document-style layout in the spirit of a wiki page:
+        one readable text column, content stacked top to bottom, no card grids. Only the
+        alert and note panels keep a boxed look. Black-and-white admin palette.
+    @dependencies: kb-article.component.html, kb-article.component.ts; palette shared
+        with knowledge-base.component.css.
+*/
+
+/*
+    @module: Article container
+    @description: Single readable text column with a fade-in on page change.
+    @usage: .kb-article-container
+    @note: max-width keeps line length comfortable on wide screens; remove it to let
+        the article span the full content area.
+*/
+.kb-article-container {
+  max-width: 860px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/*
+    @module: Breadcrumb
+    @description: Small muted path shown above the page title.
+    @usage: .breadcrumb
+*/
+.breadcrumb {
+  font-size: 0.75rem;
+  color: var(--color-zinc-400);
+  margin-bottom: 8px;
+}
+
+/*
+    @module: Headings
+    @description: Page title (h1), section heading (h2) and entry title (h3).
+    @usage: h1, h2, h3 inside the article
+    @note: h3 is the title of a former "card" (.info-card) - now a plain sub-heading.
+*/
+h1 {
+  color: var(--color-zinc-900);
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+h2 {
+  color: var(--color-zinc-900);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+h3 {
+  color: var(--color-zinc-900);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+/*
+    @module: Section divider
+    @description: Thin rule between the page header and the article body.
+    @usage: .section-divider
+*/
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--color-sand-200);
+  margin: 20px 0 30px;
+}
+
+/*
+    @module: Section
+    @description: One manual section (optional heading + its blocks) with body copy.
+    @usage: .kb-section, .kb-section p
+*/
+.kb-section {
+  margin-bottom: 40px;
+  scroll-margin-top: 16px; /* a chapter opened from the side menu keeps a gap above its heading */
+}
+
+.kb-section p {
+  line-height: 1.7;
+  color: var(--color-zinc-700);
+  font-size: 0.95rem;
+  margin: 0 0 14px;
+}
+
+/*
+    @module: Lead paragraph
+    @description: Slightly larger intro paragraph at the top of a page.
+    @usage: .lead-text
+    @note: The second selector outranks `.kb-section p`, which would otherwise reset
+        the lead paragraph to the regular body size.
+*/
+.lead-text,
+.kb-section .lead-text {
+  font-size: 1.1rem;
+  color: var(--color-zinc-500);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+/*
+    @module: Alert panel
+    @description: Boxed callout for information the reader must not miss. Kept as a
+        panel on purpose - the only boxed element besides the note panel.
+    @usage: .alert-box + one of .alert-info / .alert-warning / .alert-success / .alert-danger
+*/
+.alert-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border: 1px solid var(--color-sand-200);
+  background: var(--color-zinc-50);
+  color: var(--color-zinc-700);
+  margin: 14px 0;
+}
+
+/*
+    @module: Note panel
+    @description: Quieter boxed side note (tips); the highlighted variant is used for
+        closing remarks.
+    @usage: .note-box, .note-box.highlight-note
+*/
+.note-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-zinc-500);
+  border: 1px dashed var(--color-sand-300);
+  background: var(--color-zinc-50);
+  margin: 14px 0;
+}
+
+.note-box.highlight-note {
+  border: 1px solid var(--color-zinc-900);
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-900);
+  font-weight: 500;
+}
+
+/*
+    @module: Entry list (former card grid)
+    @description: Group of "title + paragraph" entries stacked one under another as
+        ordinary document text - no columns, no boxes.
+    @usage: .grid-layout > .info-card (h3 + .small-text)
+    @note: display/border/background/shadow are reset explicitly so shared or global
+        card styles cannot bring the grid or the boxes back.
+*/
+.grid-layout {
+  display: block;
+  margin: 16px 0;
+}
+
+.info-card {
+  display: block;
+  padding: 0;
+  margin: 0 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.info-card:last-child {
+  margin-bottom: 0;
+}
+
+.info-card .small-text {
+  font-size: 0.95rem;
+  color: var(--color-zinc-700);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/*
+    @module: Step list (former process flow)
+    @description: Ordered steps stacked vertically along a thin guide line on the left,
+        each with a bold label and a paragraph. The highlighted step gets a dark line.
+    @usage: .process-flow > .flow-item (.step + p), .flow-item.active
+    @note: Layout resets are explicit for the same reason as in the entry list above.
+*/
+.process-flow {
+  display: block;
+  margin: 16px 0;
+}
+
+.flow-item {
+  display: block;
+  padding: 2px 0 14px 16px;
+  margin: 0;
+  border: 0;
+  border-left: 2px solid var(--color-sand-200);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.flow-item:last-child {
+  padding-bottom: 2px;
+}
+
+.flow-item.active {
+  border-left-color: var(--color-zinc-900);
+  background: transparent;
+}
+
+.flow-item .step {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: var(--color-zinc-900);
+  margin-bottom: 2px;
+}
+
+.flow-item p {
+  font-size: 0.95rem;
+  color: var(--color-zinc-700);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/*
+    @module: Bullet list
+    @description: Regular document list inside a section.
+    @usage: .kb-list
+*/
+.kb-list {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  color: var(--color-zinc-700);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/*
+    @module: Inline link
+    @description: Underlined link inside article text.
+    @usage: .kb-link
+*/
+.kb-link {
+  color: var(--color-zinc-900);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kb-link:hover { color: var(--color-black); }
+
+/*
+    @module: Figure
+    @description: Screenshot or illustration with an optional caption.
+    @usage: .kb-figure (img + figcaption)
+*/
+.kb-figure {
+  margin: 16px 0;
+}
+
+.kb-figure img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--color-sand-200);
+  display: block;
+}
+
+.kb-figure figcaption {
+  font-size: 0.78rem;
+  color: var(--color-zinc-400);
+  margin-top: 6px;
+}
+
+/*
+    @module: Fade-in animation
+    @description: Short entrance animation used by the article container.
+    @usage: animation: fadeIn ...
+*/
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* "Otevřít stránku v administraci" - the admin page of the topic, under the title. */
+.kb-admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-zinc-900);
+  background: var(--color-white);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.kb-admin-link:hover {
+  border-color: var(--color-zinc-400);
+}
+
+.kb-admin-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

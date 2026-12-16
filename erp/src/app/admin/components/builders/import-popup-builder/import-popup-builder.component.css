@@ -1,0 +1,230 @@
+/*
+    @file: import-popup-builder.component.css
+    @path: src/app/admin/components/builders/import-popup-builder/import-popup-builder.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description Content of the import popup (formats, upload, summary, result) - the same visual
+    language as export-popup-builder.component.css; the frame is AdminModalComponent, the footer
+    buttons admin/shared-styles/modal.css.
+*/
+
+.import-format-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.import-format-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.import-format-card:hover {
+  background: var(--color-zinc-100);
+  border-color: var(--color-zinc-300);
+  transform: translateY(-1px);
+}
+.import-format-label { font-size: 0.88rem; font-weight: 700; color: var(--color-zinc-900); }
+.import-format-desc { font-size: 0.72rem; color: var(--color-zinc-500); margin-top: 1px; }
+.import-format-ext { font-size: 0.68rem; font-weight: 600; color: var(--color-zinc-400); flex-shrink: 0; }
+
+.import-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.import-template-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-zinc-900);
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.import-template-btn:hover:not(:disabled) { background: var(--color-zinc-100); }
+.import-template-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.import-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-zinc-500);
+  line-height: 1.5;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.import-file-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  border: 1.5px dashed var(--color-zinc-300);
+  border-radius: 14px;
+  cursor: pointer;
+  background: var(--color-zinc-50);
+  transition: border-color 0.15s ease, background 0.15s ease;
+  text-align: center;
+  padding: 10px;
+}
+.import-file-drop:hover { border-color: var(--color-zinc-900); background: var(--color-zinc-100); }
+.import-file-input { display: none; }
+.import-file-drop-text { font-size: 0.85rem; color: var(--color-zinc-500); font-weight: 600; }
+.import-file-drop-selected { color: var(--color-zinc-900); }
+
+.import-clear-file-btn {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: var(--color-rose-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.import-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.import-summary-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+}
+.import-summary-number { font-size: 1.3rem; font-weight: 800; color: var(--color-zinc-900); }
+.import-summary-label { font-size: 0.68rem; font-weight: 600; color: var(--color-zinc-500); text-transform: uppercase; letter-spacing: 0.03em; }
+.import-summary-stat-ok { background: var(--color-emerald-50); border-color: var(--color-emerald-200); }
+.import-summary-stat-ok .import-summary-number { color: var(--color-emerald-700); }
+.import-summary-stat-error { background: var(--color-rose-50); border-color: var(--color-rose-200); }
+.import-summary-stat-error .import-summary-number { color: var(--color-rose-700); }
+
+.import-errors-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--color-rose-200);
+  border-radius: 10px;
+  background: var(--color-rose-50);
+}
+.import-errors-title {
+  position: sticky;
+  top: 0;
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-rose-800);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-rose-100);
+}
+.import-error-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--color-rose-200);
+  font-size: 0.76rem;
+}
+.import-error-row-num { font-weight: 700; color: var(--color-rose-800); }
+.import-error-row-text { color: var(--color-red-900); display: flex; flex-direction: column; gap: 1px; }
+
+.import-fatal-warning {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-rose-800);
+  background: var(--color-rose-50);
+  border: 1px solid var(--color-rose-200);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.import-done-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-zinc-900);
+  line-height: 1.5;
+}
+
+.import-mini-spin {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  display: inline-block;
+  animation: import-spin 0.7s linear infinite;
+}
+@keyframes import-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 480px) {
+  .import-format-grid { grid-template-columns: 1fr; }
+  .import-summary-grid { grid-template-columns: 1fr; }
+}
+.import-enum-hints {
+  margin: 4px 0 2px;
+  padding: 10px 12px;
+  background: var(--surface-2, var(--color-zinc-50));
+  border: 1px solid var(--border, var(--color-sand-200));
+  border-radius: var(--radius, 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.import-enum-hints-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim, var(--color-zinc-400));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.import-enum-hint-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.import-enum-hint-key {
+  font-weight: 700;
+  color: var(--text, var(--color-zinc-900));
+  flex-shrink: 0;
+}
+
+.import-enum-hint-values {
+  color: var(--text-muted, var(--color-zinc-500));
+}
+
+.import-enum-hint-values code {
+  font-family: ui-monospace, monospace;
+  background: var(--accent-dim, var(--color-zinc-100));
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+}

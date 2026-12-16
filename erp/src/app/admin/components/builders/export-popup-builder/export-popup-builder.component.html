@@ -1,0 +1,101 @@
+<!--
+    @file: export-popup-builder.component.html
+    @path: /src/app/admin/components/builders/export-popup-builder/export-popup-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Format-picker popup shown when the admin clicks "Export" on any table - in the
+        shared popup frame (AdminModalComponent, size md): size choice (the newest N / all) of a
+        large export, raw-format toggle, columns, formats, progress; cancel in the footer.
+-->
+
+<app-admin-modal size="md" [heading]="strings.title" [subheading]="subtitleText" [closeDisabled]="isExporting" (dismissed)="onClose()">
+
+    <!-- A large export: the newest `limit` records (default) or all of them. -->
+    @if (hasLimitChoice) {
+      <fieldset class="export-limit">
+        <legend class="export-columns-title">{{ strings.limit_title }}</legend>
+        <label class="export-limit-option">
+          <input type="radio" name="export_limit" [checked]="limitToNewest" [disabled]="isExporting" (change)="limitToNewest = true">
+          <span>{{ limitNewestLabel }}</span>
+        </label>
+        <label class="export-limit-option">
+          <input type="radio" name="export_limit" [checked]="!limitToNewest" [disabled]="isExporting" (change)="limitToNewest = false">
+          <span>{{ limitAllLabel }}</span>
+        </label>
+      </fieldset>
+    }
+
+    @if (showRawFormatOption) {
+      <label class="export-raw-toggle">
+        <input type="checkbox" [checked]="rawFormat" [disabled]="isExporting" (change)="toggleRawFormat()">
+        <span class="export-raw-toggle-text">
+          <strong>{{ strings.raw_toggle_label }}</strong>
+          <small>{{ strings.raw_toggle_hint }}</small>
+        </span>
+      </label>
+    }
+
+    @if (activeColumnSource.length > 0) {
+      <div class="export-columns-section">
+        <div class="export-columns-header">
+          <span class="export-columns-title">{{ rawFormat ? strings.columns_title_raw : strings.columns_title_standard }}</span>
+          <button
+            type="button"
+            class="export-columns-toggle-all"
+            [disabled]="isExporting"
+            (click)="toggleSelectAllColumns()">
+            {{ isAllColumnsSelected ? strings.deselect_all : strings.select_all }}
+          </button>
+        </div>
+
+        <div class="export-columns-list">
+          @for (col of activeColumnSource; track col.key) {
+            <label class="export-column-item">
+              <input
+                type="checkbox"
+                [checked]="isColumnSelected(col.key)"
+                [disabled]="isExporting"
+                (change)="toggleColumn(col.key, $event)">
+              <span>{{ col.label }}</span>
+            </label>
+          }
+        </div>
+
+        @if (selectedColumnKeys.size === 0) {
+          <p class="export-columns-warning">{{ strings.columns_warning }}</p>
+        }
+      </div>
+    }
+
+    <div class="export-format-grid" [class.disabled]="formatGridDisabled">
+      @for (option of visibleFormatOptions; track option.value) {
+        <button
+          type="button"
+          class="export-format-card"
+          [disabled]="formatGridDisabled"
+          (click)="onSelect(option.value)">
+          <div class="export-format-icon"><app-admin-icon [name]="option.icon" [size]="24" /></div>
+          <div class="export-format-body">
+            <div class="export-format-label">{{ option.label }}</div>
+            <div class="export-format-desc">{{ option.description }}</div>
+          </div>
+          <div class="export-format-ext">{{ option.extension }}</div>
+        </button>
+      }
+    </div>
+
+    @if (isExporting) {
+      <div class="export-popup-loading">
+        <div class="export-popup-spinner"></div>
+        <span>{{ strings.preparing_file }}</span>
+        @if (progressText) {
+          <span class="export-popup-progress" aria-live="polite">{{ progressText }}</span>
+        }
+      </div>
+    }
+
+    <ng-container modal-footer>
+      <button type="button" class="am-btn am-btn--secondary" (click)="onClose()" [disabled]="isExporting">{{ strings.cancel }}</button>
+    </ng-container>
+</app-admin-modal>

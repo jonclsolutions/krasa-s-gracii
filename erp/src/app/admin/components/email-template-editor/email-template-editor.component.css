@@ -1,0 +1,248 @@
+/*
+    @file: email-template-editor.component.css
+    @path: /src/app/admin/components/email-template-editor/email-template-editor.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description Styles of the content of the "Edit confirmation e-mail" modal
+    (EmailTemplateEditorComponent) - the frame is AdminModalComponent, the footer buttons
+    admin/shared-styles/modal.css; used by the inquiry and the order templates.
+    @dependencies: none
+*/
+
+.email-tpl-loading {
+  color: var(--color-zinc-500);
+  font-size: 13px;
+}
+
+/* Language tabs (shared row button builder) - only placed here. */
+.email-tpl-lang-tabs {
+  margin-bottom: 20px;
+}
+
+.email-tpl-field {
+  margin-bottom: 16px;
+}
+
+.email-tpl-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-zinc-700);
+  margin-bottom: 6px;
+}
+
+.email-tpl-input,
+.email-tpl-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--color-zinc-900);
+  font-family: inherit;
+  /* Explicit safeguard against any global rule that could unintentionally switch off the
+     interactivity. */
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+  background: var(--color-white);
+}
+
+.email-tpl-textarea {
+  resize: vertical;
+}
+
+/*
+    @module: Empty fields
+    @description: A field empty in the shown language (the e-mail would use the Czech text or the
+        default wording) - orange frame and background - and the hint above the fields.
+    @usage: .email-tpl-input--missing on an input / textarea; p.email-tpl-missing-hint;
+        div.email-tpl-primary-error (+ button.email-tpl-primary-btn) - incomplete Czech
+*/
+.email-tpl-input.email-tpl-input--missing,
+.email-tpl-textarea.email-tpl-input--missing {
+  border-color: var(--color-amber-400, #fbbf24);
+  background: var(--color-amber-50, #fffbeb);
+}
+.email-tpl-input--missing:focus { border-color: var(--color-amber-500, #f59e0b); }
+
+/* Czech (the default language) is incomplete - the template cannot be saved. */
+.email-tpl-primary-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-red-200, #fecaca);
+  background: var(--color-red-50, #fef2f2);
+  color: var(--color-red-800, #991b1b);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.email-tpl-primary-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-red-300, #fca5a5);
+  background: var(--color-white, #fff);
+  color: var(--color-red-800, #991b1b);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.email-tpl-primary-btn:hover { background: var(--color-red-100, #fee2e2); }
+.email-tpl-primary-btn:focus-visible { outline: 2px solid var(--color-red-700, #b91c1c); outline-offset: 2px; }
+
+.email-tpl-missing-hint {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-amber-200, #fde68a);
+  background: var(--color-amber-50, #fffbeb);
+  color: var(--color-amber-800, #92400e);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.email-tpl-hint {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--color-zinc-400);
+}
+
+.email-tpl-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-zinc-400);
+  margin: 24px 0 12px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--color-sand-200);
+}
+
+.email-tpl-labels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+.email-tpl-labels-grid .email-tpl-field {
+  margin-bottom: 12px;
+}
+/* A longer label text (EmailTemplateRow.multiline, e.g. the right of withdrawal) - full width. */
+.email-tpl-labels-grid .email-tpl-field--wide {
+  grid-column: 1 / -1;
+}
+/* Heading of a group of rows (EmailTemplateRow.section) - full width, less space above. */
+.email-tpl-labels-grid .email-tpl-labels-grid-heading {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+
+.email-tpl-label-hint {
+  font-weight: 400;
+  color: var(--color-zinc-400);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 11px;
+}
+
+.email-tpl-preview-subject-row {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  font-size: 12px;
+}
+.email-tpl-preview-subject-label {
+  font-weight: 700;
+  color: var(--color-zinc-500);
+  flex-shrink: 0;
+}
+.email-tpl-preview-subject-value {
+  color: var(--color-zinc-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email-tpl-preview-frame {
+  border: 1px solid var(--color-sand-200);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  background: var(--color-zinc-100);
+  margin-bottom: 16px;
+}
+
+.email-tpl-preview-header {
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 12px 18px;
+}
+
+.email-tpl-preview-body {
+  background: var(--color-white);
+  padding: 18px;
+}
+
+.email-tpl-preview-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+}
+
+.email-tpl-preview-text {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--color-zinc-700);
+  white-space: pre-line;
+}
+
+.email-tpl-preview-outro {
+  margin-top: 14px;
+  color: var(--color-zinc-500);
+}
+
+.email-tpl-preview-summary-label {
+  margin: 14px 0 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-zinc-500);
+}
+
+.email-tpl-preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-sand-200);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+}
+.email-tpl-preview-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-sand-200);
+}
+.email-tpl-preview-table tr:last-child td {
+  border-bottom: none;
+}
+.email-tpl-preview-td-label {
+  background: var(--color-zinc-50);
+  font-weight: 600;
+  color: var(--color-zinc-600);
+  width: 38%;
+}
+.email-tpl-preview-td-value {
+  color: var(--color-zinc-900);
+}

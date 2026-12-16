@@ -1,0 +1,163 @@
+<!--
+    @file: knowledge-base.component.html
+    @path: /src/app/admin/intranet/knowledge-base/knowledge-base.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the knowledge base component: own header (home, language),
+        search of the manual (results with the matched words instead of the menu while typing),
+        side menu of the pages the user may open (from the API) with their expandable
+        chapters (a chapter link opens the page at that chapter), routed content.
+-->
+
+<div class="kb-fullscreen-wrapper" [class.menu-open]="isMenuOpen">
+  <header class="kb-top-bar">
+    <div class="kb-brand">
+      <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-label]="strings.menu_toggle_label">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <!-- Logo of the website (site settings); without one a neutral square -->
+      @if (logoUrl) {
+        <img [src]="logoUrl" class="kb-logo" alt="">
+      } @else {
+        <span class="logo-square" aria-hidden="true"></span>
+      }
+      <span class="brand-text">{{ strings.brand_text }}</span>
+    </div>
+    <div class="kb-header-actions">
+      <!-- Back to the administration (its start page) -->
+      <a routerLink="/admin" class="kb-home-link" [title]="strings.home_title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span class="kb-home-label">{{ strings.home_label }}</span>
+      </a>
+
+      <!-- Language switcher - the same languages as the admin header (only when there is a choice) -->
+      @if (languages.length > 1) {
+      <div class="kb-lang-switcher">
+        <button type="button" class="kb-lang-button" [title]="strings.language_switcher_title"
+                [attr.aria-expanded]="isLangMenuOpen" (click)="toggleLangMenu()">
+          @if (currentLanguageMeta?.icon) {
+            <img [src]="currentLanguageMeta!.icon" [alt]="currentLanguageMeta!.code" class="kb-lang-flag">
+          }
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        @if (isLangMenuOpen) {
+          <div class="kb-lang-backdrop" (click)="closeLangMenu()"></div>
+          <div class="kb-lang-menu">
+            @for (lang of languages; track lang.code) {
+              <button type="button" class="kb-lang-option" [class.active]="lang.code === currentLanguageCode" (click)="selectLanguage(lang.code)">
+                <img [src]="lang.icon" [alt]="lang.code" class="kb-lang-flag">
+                <span>{{ lang.name }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+      }
+    </div>
+  </header>
+
+  <div class="kb-container">
+    <aside class="kb-sidebar" [class.open]="isMenuOpen">
+      <!-- Search of the manual: "/" focuses it; the results replace the menu while typing. -->
+      <div class="kb-search" role="search">
+        <svg class="kb-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input #searchInput type="search" class="kb-search-input" [value]="query" (input)="onSearchInput($event)" (keydown)="onSearchKey($event)"
+               [placeholder]="t('search_placeholder')" [attr.aria-label]="t('search_label')" autocomplete="off" spellcheck="false"
+               aria-controls="kb-search-results" [attr.aria-expanded]="showResults"
+               [attr.aria-activedescendant]="showResults && activeResult >= 0 ? 'kb-result-' + activeResult : null">
+        @if (query) {
+          <button type="button" class="kb-search-clear" (click)="clearSearch()" [attr.aria-label]="t('search_clear')" [title]="t('search_clear')">×</button>
+        } @else {
+          <kbd class="kb-search-kbd" [title]="t('search_hint')">/</kbd>
+        }
+      </div>
+
+      @if (showResults) {
+        <div class="kb-search-results" id="kb-search-results" role="listbox" [attr.aria-label]="t('search_results_label')" aria-live="polite">
+          @if (searching && !results.length) {
+            <p class="kb-search-note">{{ t('search_searching') }}</p>
+          } @else if (!results.length) {
+            <p class="kb-search-note">{{ t('search_no_results') }}</p>
+          } @else {
+            @for (result of results; track $index) {
+              <a class="kb-search-result" [id]="'kb-result-' + $index" [class.active]="$index === activeResult" role="option"
+                 [attr.aria-selected]="$index === activeResult" [routerLink]="resultUrl(result)" [fragment]="resultFragment(result)"
+                 (click)="openResult(result)" (mouseenter)="activeResult = $index">
+                <span class="kb-sr-title">{{ result.page_label }}@if (result.heading) {<span class="kb-sr-chapter"> › {{ result.heading }}</span>}</span>
+                <span class="kb-sr-snippet">@for (part of snippetParts(result); track $index) {@if (part.hit) {<mark>{{ part.text }}</mark>} @else {<ng-container>{{ part.text }}</ng-container>}}</span>
+              </a>
+            }
+          }
+        </div>
+      }
+
+      <nav class="kb-nav" [hidden]="showResults">
+        @for (group of navGroups; track group.key) {
+          <div class="nav-group">
+            <span class="group-title">{{ group.label }}</span>
+            <ul>
+              @for (page of group.pages; track page.id) {
+                <li>
+                  <div class="nav-page">
+                    <a [routerLink]="page.id" (click)="closeMenu()" routerLinkActive="active-kb">
+                      <span class="num">{{ group.start + $index }}.</span> <span class="nav-label">{{ page.label }}</span>
+                    </a>
+                    @if (page.sections?.length) {
+                      <button type="button" class="chapter-toggle" [class.open]="isExpanded(page.id)"
+                              [attr.aria-expanded]="isExpanded(page.id)" [attr.aria-label]="strings.chapters_toggle_label"
+                              [title]="strings.chapters_toggle_label" (click)="toggleChapters(page.id)">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="9 6 15 12 9 18"/>
+                        </svg>
+                      </button>
+                    }
+                  </div>
+                  @if (page.sections?.length && isExpanded(page.id)) {
+                    <ul class="kb-chapters">
+                      @for (chapter of page.sections; track chapter.anchor) {
+                        <li>
+                          <a class="kb-chapter" [routerLink]="page.id" [fragment]="'kb-s-' + chapter.anchor"
+                             [class.active-chapter]="page.id === activePageId && activeFragment === 'kb-s-' + chapter.anchor"
+                             (click)="openChapter(page.id, chapter.anchor)">{{ chapter.heading }}</a>
+                        </li>
+                      }
+                    </ul>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </nav>
+    </aside>
+
+    @if (isMenuOpen) {
+      <div class="kb-overlay" (click)="closeMenu()"></div>
+    }
+
+    <main class="kb-main-content">
+      <div class="content-wrapper">
+        <router-outlet></router-outlet>
+
+        @if (isRootPath()) {
+          <div class="welcome-view">
+            <span class="doc-code">{{ strings.welcome_code }}</span>
+            <h1>{{ strings.welcome_title }}</h1>
+            <p>{{ strings.welcome_text }}</p>
+          </div>
+        }
+
+        <app-kb-footer></app-kb-footer>
+      </div>
+    </main>
+  </div>
+</div>

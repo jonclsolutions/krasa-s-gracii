@@ -1,0 +1,1308 @@
+{
+  "pages": {
+    "web-welcome-page": {
+      "navLabel": "Uvítací stránka webu",
+      "header": "Uvítací stránka aplikace Web",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Rozcestník aplikace Web. Otevře se, když v hlavičce přepnete na aplikaci Web, a v kartách ukazuje, co v této části administrace najdete."
+            }
+          ]
+        },
+        {
+          "heading": "01. Karty stránek",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Texty webu",
+                  "text": "Úprava textů a obsahu veřejných stránek webu - překlady, názvy stránek, FAQ, pracovní pozice, reference a znalostní báze."
+                },
+                {
+                  "title": "Poptávky",
+                  "text": "Poptávky, které návštěvníci odeslali přes kontaktní formulář webu."
+                },
+                {
+                  "title": "Uchazeči",
+                  "text": "Žádosti o práci odeslané z formuláře u pracovní pozice."
+                },
+                {
+                  "title": "Logy webu",
+                  "text": "Historie všech akcí provedených v aplikaci Web."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Kliknutím na kartu stránku otevřete. Karta stránky, ke které nemáte oprávnění, se nezobrazí. Stejné stránky najdete i v levém menu."
+            }
+          ]
+        },
+        {
+          "heading": "02. Kdo stránku vidí",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Stránka vyžaduje oprávnění Zobrazit uvítací stránku webové sekce (web-welcome-page-view). Do aplikace Web se navíc dostanete jen s oprávněním záložky Web (view-web)."
+            }
+          ]
+        }
+      ]
+    },
+    "web-dashboard": {
+      "navLabel": "Nástěnka webu",
+      "header": "Nástěnka webu",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Nástěnka webu (nadpis Přehled webu) ukáže hned po otevření to nejdůležitější: co na webu čeká na vyřízení, jak se za poslední 1, 3 nebo 6 měsíců či za celé období vyvíjejí poptávky, přihlášky uchazečů a provoz webu a jaké akce proběhly naposledy. S oprávněním odsud web také vypnete do režimu údržby."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Nástěnku vidí účty s oprávněním Nástěnka webu (web-view-dashboard). Každá položka, metrika i výpis se zobrazí jen tomu, kdo má oprávnění k příslušné stránce - každý tedy může vidět jinou nástěnku (oddíl Kdo co vidí)."
+            }
+          ]
+        },
+        {
+          "heading": "01. Záhlaví, stav a aktualizace",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Vedle nadpisu je stav veřejného webu: Zapnuto, Zapnuto · chyby (chyba v logu za poslední hodinu), Údržba nebo Stav nelze zjistit. S oprávněním Přepnout web do režimu údržby (web-set-maintenance-mode) funguje stav jako tlačítko – kliknutím zapnete nebo ukončíte údržbu; změnu potvrdíte svým heslem (postup v kapitole Aplikace)."
+            },
+            {
+              "type": "text",
+              "content": "Vpravo je čas poslední aktualizace, tlačítko Aktualizovat (na telefonu jen ikona se šipkami) a nápověda. Nástěnka se sama načte znovu každou minutu, dokud je záložka prohlížeče otevřená a viditelná; tlačítkem ji načtete hned, i se stavem aplikace. Když se data nepodaří obnovit, zůstanou zobrazené poslední údaje s větou „Data se nepodařilo obnovit – údaje mohou být starší.“"
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Vypnutý web nevidí žádný návštěvník - místo něj se ukáže stránka údržby s kontakty. Kontaktní formulář ani přihlášky během údržby nefungují."
+            }
+          ]
+        },
+        {
+          "heading": "02. Vyžaduje pozornost",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Vpravo na řádku Vývoj v čase je tlačítko Vyžaduje pozornost s počtem věcí, které je potřeba vyřešit; jeho barva odpovídá té nejvážnější (červená vážný problém, oranžová varování, šedá informace). Otevře okno se seznamem: každá položka ukazuje počet a vede přímo na seznam těch záznamů, nejvážnější jsou první. Když nic nečeká, je místo tlačítka zelené Vše v pořádku."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nové poptávky - poptávky z kontaktního formuláře ve stavu Nová (stránka [Poptávky](/admin/web/user-request) s předvolbou Nové poptávky).",
+                "Nové přihlášky na pozice - přihlášky uchazečů ve stavu Nový (stránka [Uchazeči](/admin/web/job-applications)).",
+                "Texty chybí v některém jazyce - texty webu, titulky stránek a obsah (FAQ, pozice, reference, znalostní báze) chybějící v zapnutém jazyce (stránka [Texty webu](/admin/web/edit-website); jen s oprávněním upravovat texty webu).",
+                "Chyby v logu za posledních 24 hodin - chyby zapsané do logu aplikace; odkaz otevře Logy webu jen s chybami."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Vývoj v čase",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Vedle nadpisu Vývoj v čase je období, které uzly počítají (např. 8. 9. – 7. 12.). Uzly jsou rozdělené do skupin; kliknutím na uzel (nebo šipkami a klávesami Home / End) ho zobrazíte ve velkém grafu pod nimi. Každý uzel ukazuje číslo za období, změnu proti předchozímu stejně dlouhému období (↑ / ↓ a procenta, nové = předtím nic, beze změny) a malý graf průběhu."
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Poptávky a přihlášky",
+                  "text": "Poptávky - nové poptávky z kontaktního formuláře i zadané v administraci; Přihlášky na pozice - nové přihlášky uchazečů. U obou je nárůst dobrý (zelený)."
+                },
+                {
+                  "title": "Provoz",
+                  "text": "Změny dat - vytvoření, úpravy, smazání a obnovení záznamů; Záznamy v logu - všechny řádky logu webu; Chyby - chyby zapsané do logu. U všech tří je filtr Oblast logu."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Barva změny říká, jestli je dobrá: u metrik, kde je víc lepší (např. nové poptávky), je nárůst zelený a pokles červený; u chyb, zrušení a podobných je to naopak; u ostatních je změna šedá."
+            },
+            {
+              "type": "text",
+              "content": "Velký graf: plná čára je toto období, přerušovaná předchozí. Za 1 měsíc se počítá po dnech, za 3 a 6 měsíců po týdnech, za celé období po měsících od prvního měsíce se záznamem (bez srovnání s předchozím obdobím); po najetí myší (na telefonu klepnutím) se ukážou hodnoty obou období. Dny se počítají podle vašeho časového pásma. Všechny filtry jsou v hlavičce grafu: období 1 měsíc / 3 měsíce / 6 měsíců (mění uzly i graf) a u metrik, které ho mají, filtr (např. Oblast logu) - ten zúží jen graf a v hlavičce ukáže vybranou část proti celku („Poptávky: 12 z 40“); uzly ukazují dál celková čísla. Vybraný uzel, období i filtr zůstanou v adrese stránky."
+            }
+          ]
+        },
+        {
+          "heading": "04. Poslední akce",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Posledních 15 záznamů z logu webu, seskupených po dnech (Dnes, Včera, datum). U každého je typ akce, popis, kdo ji provedl, oblast a čas; chyby mají oranžový název. Kliknutím otevřete detail záznamu v logu, odkaz Zobrazit vše otevře celý log. Filtry: Vše, Změny, Chyby (přihlášení do administrace jsou v logu systému, ne webu)."
+            },
+            {
+              "type": "text",
+              "content": "Popis je technický text záznamu logu (anglicky), stejně jako na stránce logu. Akce návštěvníků veřejných stránek mají jako autora „system“."
+            }
+          ]
+        },
+        {
+          "heading": "05. Kdo co vidí",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Poptávky - oprávnění ke stránce Poptávky; Přihlášky na pozice - ke stránce Uchazeči.",
+                "Texty chybí v některém jazyce - oprávnění upravovat Texty webu.",
+                "Metriky Provozu, chyby v logu a Poslední akce - oprávnění k Logům webu.",
+                "Bez oprávnění Nástěnka webu (web-view-dashboard) nevrátí nástěnka nic, ani když máte oprávnění ke stránkám."
+              ]
+            },
+            {
+              "type": "note",
+              "highlight": "K čemu je to dobré",
+              "content": "Na první pohled vidíte, jestli na někoho nečeká poptávka nebo uchazeč a jestli web běží bez chyb. Podrobnosti najdete na stránkách Poptávky, Uchazeči a Logy webu."
+            }
+          ]
+        }
+      ]
+    },
+    "user-request": {
+      "navLabel": "Poptávky",
+      "header": "Poptávky z webu",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Na této stránce zpracováváte poptávky, které návštěvníci odeslali přes kontaktní formulář webu. Každá poptávka má téma, kontakt, popis, stav zpracování a prioritu, u ručně zadaných i přílohy. Odsud také upravíte text potvrzovacího e-mailu, který zákazník dostane po odeslání poptávky."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Nové poptávky se ukazují i v kalendáři v panelu Čeká na vyřízení. Neprochází-li je nikdo pravidelně, zákazník čeká - nastavte si, kdo je má na starosti."
+            }
+          ]
+        },
+        {
+          "heading": "01. Jak poptávka vznikne",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Formulář na webu",
+                  "text": "Návštěvník na stránce Kontakt vybere téma, vyplní kontaktní e-mail, telefon a popis požadavku a potvrdí souhlas se zpracováním osobních údajů – bez souhlasu server poptávku nepřijme. Formulář je chráněný proti robotům a proti zahlcení; pole, které server odmítne (třeba telefon v neplatném tvaru), formulář označí přímo pod ním.",
+                  "active": true
+                },
+                {
+                  "label": "Uložení",
+                  "text": "Poptávka se uloží se stavem Nově zadané a objeví se v tabulce.",
+                  "active": false
+                },
+                {
+                  "label": "Potvrzení zákazníkovi",
+                  "text": "Zákazník automaticky dostane potvrzovací e-mail v jazyce, ve kterém byl na webu ([kapitola 06](#email)).",
+                  "active": false
+                },
+                {
+                  "label": "Zpracování",
+                  "text": "Vy poptávku převezmete, měníte stav a zapisujete interní poznámky.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "highlight": "Když je web vypnutý",
+              "content": "V režimu údržby formulář poptávky nepřijímá."
+            }
+          ]
+        },
+        {
+          "heading": "02. Tabulka poptávek",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "ID",
+                  "text": "Číslo poptávky."
+                },
+                {
+                  "title": "Téma",
+                  "text": "Předmět poptávky - Nový projekt / poptávka, Podpora stávajícího projektu, Spolupráce / kariéra, Jiné, případně vlastní text."
+                },
+                {
+                  "title": "Email",
+                  "text": "Kontaktní e-mail zákazníka."
+                },
+                {
+                  "title": "Stav",
+                  "text": "Nově zadané, Zpracovává se, Dokončeno, Zrušeno."
+                },
+                {
+                  "title": "Priorita",
+                  "text": "Nízká, Normální, Vysoká."
+                },
+                {
+                  "title": "Vytvořeno",
+                  "text": "Kdy poptávka přišla."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Filtrovat můžete podle ID, tématu, e-mailu, stavu a priority. Poptávku otevřete kliknutím na její řádek (při najetí myší se podtrhne téma; klávesnicí Tab a Enter). Otevře se jedno okno s celou poptávkou - nahoře údaje, které se nemění (ID, kdy přišla, poslední změna), pod nimi formulář s telefonem, celým popisem, interní poznámkou a přílohami (Zobrazit / Stáhnout). Okno ukazuje i doklad souhlasu: kdy návštěvník souhlasil a s jakou verzí zásad ochrany osobních údajů (u starších poptávek „nezaznamenáno“, u poptávek přidaných v administraci „nepožaduje se (vytvořeno v administraci)“)."
+            },
+            {
+              "type": "text",
+              "content": "Otevřená poptávka má vlastní adresu (například …/user-request?record=12) - můžete ji poslat kolegovi nebo si ji uložit, po obnovení stránky zůstane otevřená. Tlačítko Zpět v prohlížeči okno zavře."
+            }
+          ]
+        },
+        {
+          "key": "process",
+          "heading": "03. Zpracování poptávky",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Otevřete poptávku",
+                  "text": "Klikněte na její řádek v tabulce. Okno je zároveň detail i formulář úprav.",
+                  "active": true
+                },
+                {
+                  "label": "Bez oprávnění k úpravám",
+                  "text": "Kdo poptávky jen prohlíží, vidí v okně pouze údaje bez možnosti změny.",
+                  "active": false
+                },
+                {
+                  "label": "Stav zpracování",
+                  "text": "Nastavte Zpracovává se, jakmile poptávku převezmete; Dokončeno po vyřízení; Zrušeno, pokud se nebude realizovat.",
+                  "active": false
+                },
+                {
+                  "label": "Priorita",
+                  "text": "Označte důležitost - pomáhá při řazení a filtrování.",
+                  "active": false
+                },
+                {
+                  "label": "Interní poznámka",
+                  "text": "Poznámka pro kolegy (nevidí ji zákazník) - například s kým se jednalo a co bylo dohodnuto.",
+                  "active": false
+                },
+                {
+                  "label": "Uložit změny",
+                  "text": "Tlačítko vpravo dole uloží změny a zapíše je do logu webu. Když okno zavřete s neuloženými změnami, systém se nejdřív zeptá, jestli je chcete zahodit.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Zákazníkovi se při změně stavu nic neposílá. Odpovídejte mu ze svého e-mailu na adresu z poptávky."
+            }
+          ]
+        },
+        {
+          "key": "create",
+          "heading": "04. Ruční přidání poptávky",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Poptávku, která přišla jinou cestou (telefon, osobní jednání), přidáte v nabídce Akce položkou Přidat záznam. Vyplníte Téma / Předmět (3-255 znaků), Kontaktní e-mail, Telefon, Stav zpracování, Prioritu, Popis požadavku (povinný), Interní poznámku a můžete přiložit soubory (nejvýš 10 souborů, každý do 20 MB, celkem do 50 MB)."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "I ručně přidaná poptávka odešle na zadaný e-mail potvrzovací e-mail zákazníkovi. Zadávejte jen skutečnou adresu zákazníka."
+            }
+          ]
+        },
+        {
+          "key": "import",
+          "heading": "05. Import poptávek",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Více poptávek najednou (například převod z jiného systému) přidáte v nabídce Akce položkou Importovat data. Postup - šablona, kontrola souboru, potvrzení - je v úvodní kapitole. Importované poptávky potvrzovací e-mail neodesílají."
+            }
+          ]
+        },
+        {
+          "key": "email",
+          "heading": "06. Potvrzovací e-mail zákazníkovi",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "V nabídce Akce zvolte Editovat potvrzovací e-mail. Otevře se editor textu, který zákazník dostane po odeslání poptávky:"
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Předmět e-mailu",
+                  "text": "Zobrazí se ve schránce; systém k němu doplní „ – téma poptávky“."
+                },
+                {
+                  "title": "Nadpis e-mailu a Pozdrav",
+                  "text": "Například „Vaše poptávka byla přijata“ a „Dobrý den,“."
+                },
+                {
+                  "title": "Úvodní zpráva",
+                  "text": "Hlavní sdělení - poděkování a co bude následovat."
+                },
+                {
+                  "title": "Rekapitulace",
+                  "text": "Nadpis sekce a popisky tabulky, ve které zákazník uvidí své téma, e-mail, telefon, popis, přílohy a datum přijetí."
+                },
+                {
+                  "title": "Závěrečná zpráva",
+                  "text": "Například „V případě dotazů nás neváhejte kontaktovat.“"
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Text vyplňujete pro každý jazyk webu zvlášť. Čeština je výchozí jazyk: musí být vyplněná celá, jinak e-mail nejde uložit (okno to napíše a nabídne Doplnit češtinu). Prázdné pole jiného jazyka použije český text. Nevyplněná pole jsou oranžově označená, u každého jazyka je jejich počet a dokud něco chybí, svítí tečka u nabídky Akce i v menu - oranžová, šedá, když chybí jen vypnutému jazyku.",
+                "Živý náhled dole ukazuje, jak e-mail vypadá; rekapitulace v náhledu je vyplněná ukázkovými daty.",
+                "Tlačítkem Uložit šablonu uložíte, Zrušit zavře editor bez uložení."
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Úprava šablony vyžaduje oprávnění upravit poptávky (web-user-requests-update)."
+            }
+          ]
+        },
+        {
+          "heading": "07. Mazání, koš a export",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Tlačítko Smazat vlevo dole v okně otevřené poptávky ji přesune do koše; v koši ji obnovíte nebo trvale smažete (i s přílohami).",
+                "Poptávky lze mazat i hromadně - vyberte je zaškrtávacími políčky a v liště zvolte Smazat vybrané.",
+                "Export poptávek (Akce → Exportovat data) obsahuje osobní údaje - zacházejte s ním opatrně.",
+                "Staré poptávky se automaticky mažou podle retence nastavené v Právní dokumenty → Retence dat (řádek Poptávky z webu)."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "08. Kdo smí co",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazení",
+                  "text": "web-user-requests-view"
+                },
+                {
+                  "title": "Ruční přidání a import",
+                  "text": "web-user-requests-create"
+                },
+                {
+                  "title": "Úprava poptávky a potvrzovacího e-mailu",
+                  "text": "web-user-requests-update"
+                },
+                {
+                  "title": "Smazání a obnova z koše",
+                  "text": "web-user-requests-delete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "09. V kalendáři",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Čeká na vyřízení: Nové poptávky - poptávky ve stavu Nová. Kliknutím otevřete seznam poptávek vyfiltrovaný jen na ně."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "web-logs": {
+      "navLabel": "Logy webu",
+      "header": "Logy webu",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Log webu je historie všech akcí v aplikaci Web: kdo vytvořil, upravil nebo smazal poptávku či uchazeče, kdo měnil texty webu a překlady, kdo co exportoval, kdy se web vypnul nebo zapnul a které chyby nastaly."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Záznamy nejde upravit ani smazat. Staré záznamy maže noční úklid podle retence auditních logů (Právní dokumenty → Retence dat)."
+            }
+          ]
+        },
+        {
+          "heading": "01. Co v logu najdete",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Akce",
+                  "text": "Vytvoření, Úprava, Smazání (do koše), Trvalé smazání, Obnova, Vyprázdnění koše, Hromadné smazání, Export, Chyba, Změna režimu údržby, Neautorizovaný pokus o změnu údržby."
+                },
+                {
+                  "title": "Modul",
+                  "text": "Poptávky, Žádosti o zaměstnání, Překlady webu, Web (obecné)."
+                },
+                {
+                  "title": "Ostatní sloupce",
+                  "text": "Čas, Uživatel, Popis události a IP adresa."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Chyba u poptávky často znamená, že se nepodařilo odeslat potvrzovací e-mail zákazníkovi - v popisu je důvod. Pokud se chyby opakují, kontaktujte technickou podporu."
+            }
+          ]
+        },
+        {
+          "heading": "02. Práce s logem",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Filtry, detail záznamu s technickými daty, export a grafy fungují stejně jako v Logy systému - viz tamní kapitola a úvodní kapitola. Typické dotazy: kdo změnil stav poptávky (modul Poptávky, akce Úprava), kdo vypnul web (akce Změna režimu údržby)."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Log obsahuje e-maily a IP adresy - exporty chraňte a po použití smažte."
+            }
+          ]
+        },
+        {
+          "heading": "03. Kdo stránku vidí",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Oprávnění Zobrazit historii logů webové sekce (web-view-web-logs)."
+            }
+          ]
+        }
+      ]
+    },
+    "edit-website": {
+      "navLabel": "Texty webu",
+      "header": "Texty a obsah webu",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek ve všech jazycích, jazyky webu, názvy stránek v prohlížeči, časté dotazy (FAQ), pracovní pozice, reference, veřejnou znalostní bázi, média stránek a části jiných aplikací vložené na konec stránek. Každá část je samostatná záložka nahoře."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Změny se na webu projeví hned po uložení. S oprávněním jen ke čtení (web-edit-website-view) je stránka pouze pro čtení; ukládat smí účet s oprávněním web-edit-website-update."
+            }
+          ]
+        },
+        {
+          "heading": "01. Záložky stránky",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Překlady",
+                  "text": "Všechny texty webu (nadpisy, odstavce, tlačítka, popisky formulářů) a jazyky webu."
+                },
+                {
+                  "title": "Názvy stránek",
+                  "text": "Text v záložce prohlížeče a ve výsledcích vyhledávání pro každou stránku webu."
+                },
+                {
+                  "title": "FAQ",
+                  "text": "Časté dotazy rozdělené do kategorií."
+                },
+                {
+                  "title": "Pracovní pozice",
+                  "text": "Nabídky práce na stránce Kariéra."
+                },
+                {
+                  "title": "Reference",
+                  "text": "Realizované projekty."
+                },
+                {
+                  "title": "Znalostní báze",
+                  "text": "Veřejná stránka nápovědy (/knowledge-base)."
+                },
+                {
+                  "title": "Média",
+                  "text": "Vybrané obrázky a videa veřejných stránek (úvodní stránka, Služby)."
+                },
+                {
+                  "title": "Vložené prvky",
+                  "text": "Části jiných aplikací na konci stránek webu – např. rezervace."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Záložka, ve které máte neuložené změny, má oranžovou tečku; oranžové číslo u záložky je počet chybějících textů. Každá záložka se ukládá samostatně tlačítkem Uložit v hlavičce své části. Na telefonu, a také na užší obrazovce, kde se všechny záložky nevejdou, jsou záložky rozbalovací výběr: nahoře je otevřená část, klepnutím zobrazíte všechny části s jejich čísly a tečkami. Údaj „+1“ vedle šipky znamená, že jiná část má chybějící texty nebo neuložené změny."
+            }
+          ]
+        },
+        {
+          "key": "tab-translations",
+          "heading": "02. Překlady - jazyky webu",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Pod záložkou Překlady je řada jazyků webu (vlajka, nebo jen kód). Kliknutím na jazyk zobrazíte jeho texty; na telefonu řadu posunete prstem. Čeština je výchozí jazyk - slouží jako vzor všech textů a nejde vypnout ani smazat. Vše ostatní kolem jazyků najdete v okně Jazyky (tlačítko vpravo nahoře, na telefonu ikona glóbu)."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Přidat jazyk",
+                  "text": "V okně Jazyky tlačítkem + Přidat jazyk otevřete výběr. Okno Jazyky pod ním zůstane otevřené a jazyk se v něm hned objeví.",
+                  "active": true
+                },
+                {
+                  "label": "Výběr z centrálních jazyků",
+                  "text": "Nabízejí se centrální jazyky instalace, které web ještě nenabízí. Nový jazyk (kód, název, vlajka) se přidává v [Core → Jazyky](/admin/core/languages) - okno na tuto stránku odkazuje.",
+                  "active": false
+                },
+                {
+                  "label": "Přidaný jazyk vypnutý",
+                  "text": "Jazyk se přidá vypnutý - zatím nemá texty. Zapnete ho v okně Jazyky, až bude kompletní.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "V okně Jazyky jazyk tlačítkem Deaktivovat nebo Aktivovat vypnete či zapnete - vypnutý jazyk návštěvníci nevidí, texty zůstanou. Zapnout jde jen kompletní jazyk: dokud mu něco chybí (texty, názvy stránek, FAQ, pozice, reference, nápověda, potvrzovací e-mail poptávky a objednávky portálu, slogan firemního profilu), je Aktivovat neaktivní a pod jazykem je napsáno, co chybí. Každá položka (např. FAQ 32) je odkaz - otevře přesně to místo v tom jazyce, e-mail otevře rovnou v jeho editoru. Když po aktualizaci aplikace chybí něco v zapnutém jazyce, okno to u něj také ukáže. Vypnutý jazyk nabízejí k úpravě i ostatní záložky (Názvy stránek, FAQ, Pracovní pozice, Reference, Centrum nápovědy) - jeho záložka je čárkovaná a šedší, takže ho celý doplníte dřív, než ho zapnete. Co vypnutému jazyku ještě chybí, ukazuje šedá tečka (v menu, u aplikace ve výběru) a šedé číslo na záložce; oranžová znamená, že něco chybí v zapnutém jazyce a návštěvníci to vidí.",
+                "Tlačítkem Odebrat jazyk z webu odeberete (po potvrzení; když dáte Zrušit, zůstanete v okně Jazyky). Smažou se všechny texty webu v tomto jazyce - překlady, obsah stránek, názvy stránek a texty e-mailů. Jazyk zůstane v centrálních jazycích ([Core → Jazyky](/admin/core/languages)), kde se i přejmenovává, mění se jeho vlajka a maže z celé instalace. Pokud jazyk chcete jen dočasně skrýt, deaktivujte ho.",
+                "Stáhnout JSON a Nahrát JSON jsou u každého jazyka v okně Jazyky (viz [kapitola 06](#chapter-06)).",
+                "Když má otevřený jazyk neuložené úpravy, přidání nového jazyka je nezahodí - otevřený jazyk zůstane otevřený a nový jazyk najdete v řadě jazyků."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chapter-03",
+          "heading": "03. Jazyk v adrese webu",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Každý jazyk webu má v adrese stránky svou zkratku. Podle ní návštěvník i vyhledávač (Google, Seznam) poznají, v jakém jazyce stránka je. Názvy stránek v adrese jsou pro všechny jazyky stejné, mění se jen zkratka jazyka."
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "jonclsolutions.com/cs/services",
+                  "text": "Stránka Služby česky. Čeština má v adrese zkratku cs (mezinárodní kód češtiny), i když se v administraci jmenuje cz."
+                },
+                {
+                  "title": "jonclsolutions.com/en/services",
+                  "text": "Stejná stránka anglicky."
+                },
+                {
+                  "title": "jonclsolutions.com/fr/services",
+                  "text": "Stejná stránka francouzsky - jakmile přidáte jazyk s kódem fr a aktivujete ho."
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nový jazyk nic dalšího nepotřebuje: po aktivaci má web jeho adresy sám a vyhledávače se o nich dozvědí automaticky.",
+                "Kdo otevře jen jonclsolutions.com, dostane web v jazyce svého prohlížeče. Když ho web nemá, v angličtině.",
+                "Návštěvník si jazyk změní přepínačem v patičce webu a web si jeho volbu zapamatuje.",
+                "Adresa jazyka, který web nemá nebo je vypnutý, otevře stránku v jazyce, který návštěvník používá.",
+                "Stejně funguje e-shop (/cs/shop/...) a projektový portál (/cs/projects/...). Administrace zkratku jazyka v adrese nemá."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Chcete někomu poslat stránku v jeho jazyce? Pošlete odkaz se zkratkou jeho jazyka, například jonclsolutions.com/en/contact."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Jazyk aktivujte až s přeloženými texty - po aktivaci ho vyhledávače začnou zobrazovat ve výsledcích hledání."
+            }
+          ]
+        },
+        {
+          "heading": "04. Překlady - úprava textů",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Vyberte jazyk",
+                  "text": "Kliknutím na jazyk v řadě jazyků.",
+                  "active": true
+                },
+                {
+                  "label": "Najděte text",
+                  "text": "Na počítači má tabulka sloupce Klíč (JSON cesta) - kde se text na webu používá, například navigation.home - a Hodnota v daném jazyce; dlouhý klíč se zalomí u tečky. Na telefonu je každý text jeden řádek: malý klíč nad polem s textem přes celou šířku. Dlouhý klíč je zleva zkrácený (…), celý se ukáže, když text upravujete. Pole Vyhledat klíč nebo text… hledá v klíčích i textech.",
+                  "active": false
+                },
+                {
+                  "label": "Upravte",
+                  "text": "Přepište text v poli Hodnota. Pole se zvětšuje podle délky textu.",
+                  "active": false
+                },
+                {
+                  "label": "Uložit",
+                  "text": "Tlačítko Uložit vpravo v hlavičce Překladů uloží texty aktuálního jazyka; v závorce ukazuje počet upravených textů. Při posouvání zůstává přilepené nahoře, na telefonu se objeví dole, jakmile něco upravíte.",
+                  "active": false
+                },
+                {
+                  "label": "Zahodit změny",
+                  "text": "Vedle tlačítka Uložit je Zahodit změny (jen když máte něco neuloženého). Po potvrzení zahodí všechny neuložené úpravy jazyka a vrátí texty na poslední uloženou verzi. Krok nejde vrátit.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "klíčů · vyplněno · chybí",
+                  "text": "Jeden řádek vedle jazyků (na telefonu pod nimi): kolik textů má celý jazyk, kolik je vyplněných a kolik chybí. Čísla se vyhledáváním nemění."
+                },
+                {
+                  "title": "Chybějící překlady",
+                  "text": "Text, který v jazyce chybí, má vykřičník. Oranžové tlačítko Chybí s počtem vedle vyhledávání zobrazí jen chybějící texty; jde kombinovat s vyhledáváním. Dalším kliknutím se zobrazí zase všechny texty. Doplněný text zůstane v seznamu, dokud filtr nezměníte."
+                },
+                {
+                  "title": "Co uvidí návštěvník",
+                  "text": "Místo chybějícího textu se na webu zobrazí „Cannot load text“ - nikdy text jiného jazyka (návštěvník pozná, že je něco špatně, a nečte češtinu). Proto jde jazyk zapnout až kompletní."
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Klíč neměňte - text pod ním web hledá. Měňte jen hodnotu. Neuložené změny se ztratí, když přepnete jazyk nebo odejdete ze stránky bez uložení."
+            },
+            {
+              "type": "text",
+              "content": "Uložení zapíše jen texty, které jste změnili - texty, které mezitím uložil někdo jiný (nebo vy v jiné záložce prohlížeče), zůstanou. Během ukládání je tlačítko Uložit neaktivní; co mezitím napíšete, zůstane jako neuložená změna. Když se texty jazyka nepodaří načíst (výpadek serveru nebo připojení), nejde je upravovat ani ukládat - zkuste to znovu za chvíli."
+            },
+            {
+              "type": "text",
+              "content": "Když stejný text mezitím uložil někdo jiný (nebo vy v jiné záložce), Uložit se nejdřív zeptá: Přepsat uloží vaše úpravy, Neukládat nic neuloží - jeho verzi uvidíte jako uloženou a vaše úpravy zůstanou neuložené."
+            },
+            {
+              "type": "note",
+              "highlight": "Copyright v patičce",
+              "content": "Řádek s copyrightem v patičce webu je text footer.copyright_text ({year} se nahradí aktuálním rokem) - upravíte ho tu jako ostatní texty, v každém jazyce. Volba Zobrazovat copyright v patičce nad seznamem textů ho skryje ve všech jazycích (uloží se hned). Skrytý text zůstává mezi texty, ale nepočítá se jako chybějící."
+            }
+          ]
+        },
+        {
+          "heading": "05. Editor textů přímo na stránkách",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Tlačítko Otevřít editor v hlavičce stránky (vedle Jazyky) otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ, pracovní pozice, reference, znalostní báze) modře. Seznam klíčů na záložce Překlady zůstává - editor je druhá cesta ke stejným textům."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Vyberte stránku a jazyk",
+                  "text": "V horní liště vyberte stránku webu a jazyk. Stránka vypadá přesně tak, jak ji uvidí návštěvník. Přepínač Počítač / Mobil ukáže stránku v šířce telefonu (mobilní menu, uspořádání) - texty upravíte stejně; volba se pamatuje.",
+                  "active": true
+                },
+                {
+                  "label": "Klikněte na text",
+                  "text": "Po najetí myší se nad textem ukáže jeho klíč. U textů menu, patičky, lišty cookies a nabídky jazyka panel upozorní, že jsou společné pro všechny stránky. Kliknutím text vyberete - odkazy se v editoru neotevírají, ostatní tlačítka (například rozbalení otázky) fungují jako na webu, takže upravíte i skrytou odpověď. Vpravo se ukáže panel s čitelnou cestou textu (například Hlavní stránka › Úvod › Nadpis), přesným klíčem, českou předlohou, uloženou verzí a polem pro úpravu.",
+                  "active": false
+                },
+                {
+                  "label": "Upravte",
+                  "text": "Co píšete do pole, se hned ukazuje na stránce jako náhled. Na webu se změna objeví až po uložení. Web otevřený v jiné záložce tohoto prohlížeče ukáže uložené texty hned, bez obnovení. Texty jsou čistý text: nový řádek vložíte klávesou Enter, prázdný řádek oddělí odstavce; HTML značky (například <br>) se neukládají.",
+                  "active": false
+                },
+                {
+                  "label": "Uložit",
+                  "text": "Uložit v horní liště uloží upravené texty jazyka (v závorce jejich počet); Zahodit změny je po potvrzení vrátí. Ukládat jde i zkratkou Ctrl+S (na Macu Cmd+S), Esc zruší výběr textu; uložení potvrdí krátké „Uloženo“ u tlačítka. Ukládat jde i zkratkou Ctrl+S (na Macu Cmd+S), Esc zruší výběr textu; uložení potvrdí krátké „Uloženo“ u tlačítka. Jeden text vrátíte bez potvrzení odkazem Vrátit uloženou verzi pod polem nebo ikonou ↺; panel vypisuje Upravené texty (naposledy upravený nahoře, text z jiné stránky je označený) a stejnou ikonu ↺ mají upravené řádky na záložce Překlady. Při přepnutí jazyka a při odchodu z editoru s neuloženými změnami (zavřením, tlačítkem Zpět v prohlížeči nebo odkazem do jiné části) se editor nejdřív zeptá; stejně tak stránka Texty webu, například před otevřením editoru.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Modrý rámeček",
+                  "text": "Obsah z administrace. Kliknutí ho otevře jako na webu (například odpověď na otázku) a panel nabídne odkaz do části, kde se upravuje."
+                },
+                {
+                  "title": "Oranžový rámeček",
+                  "text": "Text, který v jazyce chybí. Na jeho místě je „Cannot load text“ - přesně to, co by viděl návštěvník - a nad ním Chybí a klíč; česká předloha je v panelu jako vzor pro překlad. V panelu je seznam Chybějící texty této stránky. Obsah z administrace, který v jazyce chybí, ukazuje také Cannot load text - oranžově, s odkazem do své části."
+                },
+                {
+                  "title": "Vypnutý jazyk",
+                  "text": "V horní liště jsou všechny jazyky, vypnutý je čárkovaný a šedší; číslo u jazyka je počet chybějících textů - šedé u vypnutého jazyka, oranžové u zapnutého. Po jeho otevření lišta upozorní, že ho návštěvníci nevidí; tlačítko Zapnout jazyk ho zapne, jen když je kompletní - jinak lišta napíše, co chybí. Spravovat jazyky otevře stejné okno jako na záložce Překlady (přidání, nahrání a stažení JSON, smazání)."
+                },
+                {
+                  "title": "Další texty stránky",
+                  "text": "Texty, na které nejde kliknout: popisek obrázku, popis pro vyhledávače nebo text skrytý na této velikosti obrazovky. V panelu je vyberete ze seznamu. Text v prázdném poli formuláře (například vas@email.cz) vyberete kliknutím do pole; po prokliku na detail pozice ukáže seznam stránek její název."
+                },
+                {
+                  "title": "Lišta cookies a nabídka jazyka",
+                  "text": "Na webu se ukazují jen novým návštěvníkům, proto mají v seznamu stránek editoru vlastní položku (poslední). Ukáže hlavní stránku s lištou cookies i nabídkou jazyka; texty upravíte kliknutím, Nastavení přepne na panel kategorií. Ostatní tlačítka tu nic neuloží."
+                },
+                {
+                  "title": "Titulek v prohlížeči",
+                  "text": "Panel ukazuje název stránky v záložce prohlížeče; upravíte ho v části Názvy stránek."
+                },
+                {
+                  "title": "Telefon",
+                  "text": "Na telefonu se editor neotevře - zobrazí se upozornění. Texty upravíte v seznamu na záložce Překlady."
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "V editoru se nezobrazuje lišta cookies (kromě její položky v seznamu stránek, kde nic neukládá), nespouští se analytika a formuláře se neodesílají - práce v editoru se nepočítá jako návštěva webu."
+            },
+            {
+              "type": "text",
+              "content": "Tlačítko Zpět prohlížeče editor vždy zavře (s dotazem na neuložené úpravy) - stránky a jazyky otevřené v náhledu do historie prohlížeče nepřibývají. Přepínač jazyka v patičce náhledu přepne jazyk celého editoru (při neuložených úpravách se nejdřív zeptá); vaše vlastní volba jazyka pro návštěvy webu se tím nemění."
+            },
+            {
+              "type": "text",
+              "content": "Obrázky a videa, která jde vyměnit (záložka Média), jsou v editoru orámované zeleně a popsané svým názvem (např. Ukázkové video). Kliknutím je vyberete a v panelu vpravo nahrajete nový soubor nebo vrátíte výchozí; stránka v editoru změnu ukáže hned. Soubor se ukládá samostatně ihned po nahrání - tlačítko Uložit se ho netýká. Kdo smí texty jen prohlížet, vidí v panelu jen náhled."
+            }
+          ]
+        },
+        {
+          "key": "chapter-06",
+          "heading": "06. Překlady - stažení a nahrání JSON",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Stáhnout JSON (v okně Jazyky u daného jazyka) stáhne uložené texty jazyka do souboru - se všemi klíči hlavního jazyka (CZ), chybějící texty jako prázdné. Hodí se jako záloha nebo pro překladatele. Neuložené úpravy v souboru nejsou - okno na ně u otevřeného jazyka upozorní.",
+                "Nahrát JSON (v okně Jazyky u daného jazyka) nahraje soubor, který musí mít přesně stejné klíče jako hlavní jazyk (CZ). Když nějaké klíče chybějí nebo přebývají, soubor se nenahraje, nic se nezmění a okno vypíše, které klíče nesedí. Prázdný text v souboru je v pořádku - označí se jako chybějící.",
+                "Postup s překladatelem: stáhněte český JSON, nechte přeložit jen hodnoty (ne klíče), nahrajte soubor k novému jazyku, zkontrolujte chybějící texty a uložte.",
+                "Po aktualizaci aplikace se nové texty české verze doplní samy a texty, které jste neupravovali, se aktualizují. Texty upravené zde zůstanou beze změny. V ostatních jazycích se nové texty ukážou jako chybějící (filtr chybějících) a texty, které aplikace už nepoužívá, se odeberou. Že v zapnutých jazycích chybí texty, ukazuje oranžová tečka u položky Texty webu v menu a pruh nad jazyky na záložce Překlady (kolik textů chybí v kterém jazyce a tlačítko, které jazyk otevře jen s chybějícími texty); počty ukazují záložky stránky - Překlady, FAQ, Kariéra, Reference a Znalostní báze (u nich počet položek, kterým v některém zapnutém jazyce chybí text; počítají se jen položky zobrazené na webu). Tečka, pruh i čísla zmizí po doplnění textů.",
+                "Nahrání JSON pro otevřený jazyk s neuloženými úpravami je nezahodí - zůstanou jako neuložené změny nad nahranými texty (uložíte je, nebo zahodíte)."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Nahrání JSON přepíše texty jazyka obsahem souboru. Před nahráním si stáhněte zálohu."
+            }
+          ]
+        },
+        {
+          "key": "tab-page_titles",
+          "heading": "07. Názvy stránek",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Záložka Názvy stránek nastavuje text v záložce prohlížeče a nadpis ve výsledcích vyhledávání Google pro každou stránku webu: Hlavní stránka, Služby, Realizované projekty, O nás, Kontakt, Často kladené otázky, Centrum nápovědy, Kariéra (seznam i detail pozice), právní stránky, Údržba webu a Stránka nenalezena (404)."
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Přepínačem Jazyk názvů zvolte jazyk.",
+                "Upravte názvy - náhled záložky ukazuje výsledek. Google zobrazí zhruba prvních 60 znaků.",
+                "Uložit v hlavičce uloží změny, Zahodit změny je vrátí."
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Prázdné pole = návštěvník uvidí v záložce prohlížeče „Cannot load text“ (nikdy název v jiném jazyce). Proto jsou prázdná pole oranžová, u jazyka svítí oranžové číslo (kolik názvů chybí) a nad seznamem je upozornění. Stejné číslo je na záložce Názvy stránek a oranžová tečka v menu. Dobrý název stránky obsahuje, o čem stránka je, a název firmy, například „Služby | Firma s.r.o.“."
+            }
+          ]
+        },
+        {
+          "key": "tab-faq",
+          "heading": "08. FAQ - časté dotazy",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Kategorie se na stránce FAQ zobrazí jako záložky, otázky v daném pořadí. Odpověď je obyčejný text - řádky se zachovají."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Přidat kategorii vytvoří kategorii; vyplňte Název kategorie ve všech jazycích.",
+                "Přidat otázku přidá do kategorie otázku a odpověď.",
+                "Šipkami Posunout výš / Posunout níž měníte pořadí kategorií i otázek; nabídkou Přesunout do… přesunete otázku do jiné kategorie.",
+                "Odebrat otázku, případně Odebrat kategorii i s otázkami.",
+                "Vše uložíte najednou tlačítkem Uložit; Zahodit změny vrátí poslední uložený stav."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "tab-jobs",
+          "heading": "09. Pracovní pozice",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Pozice se zobrazují na stránce Kariéra. Náhled (název a krátký popis) je v seznamu pozic, typ úvazku, místo a bloky textu v detailu pozice, kde je i formulář pro přihlášku."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Přidat pozici",
+                  "text": "Vytvoří novou pozici (zatím Skryto).",
+                  "active": true
+                },
+                {
+                  "label": "Adresa (URL)",
+                  "text": "Část adresy detailu pozice, například ui-designer. Jen malá písmena bez diakritiky, číslice a pomlčky; každá pozice musí mít vlastní adresu. Změna adresy změní odkaz na pozici.",
+                  "active": false
+                },
+                {
+                  "label": "Náhled v seznamu",
+                  "text": "Název a Krátký popis v každém jazyce.",
+                  "active": false
+                },
+                {
+                  "label": "Detail pozice",
+                  "text": "Typ úvazku, Místo a libovolný počet bloků textu (Nadpis bloku + Text), například Co budete dělat, Co nabízíme. Řádky a odrážky (•) se zachovají.",
+                  "active": false
+                },
+                {
+                  "label": "Zobrazit na webu",
+                  "text": "Zaškrtnutím pozici zveřejníte (stav Zobrazeno). Odškrtnutím ji skryjete, aniž byste ji mazali.",
+                  "active": false
+                },
+                {
+                  "label": "Uložit",
+                  "text": "Uloží všechny pozice najednou.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Pořadí pozic měníte šipkami, Odebrat pozici ji smaže (po uložení). Přihlášky z formuláře pozice najdete na stránce Uchazeči."
+            }
+          ]
+        },
+        {
+          "key": "tab-references",
+          "heading": "10. Reference",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Projekty se na stránce Realizované projekty zobrazí v pořadí podle editoru. Řádek seznamu ukazuje název, rok a klienta, detail ostatní údaje."
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Oblast",
+                  "text": "Například Webový vývoj, Audit."
+                },
+                {
+                  "title": "Rok / období a Klient",
+                  "text": "Jsou stejné ve všech jazycích."
+                },
+                {
+                  "title": "Projekt",
+                  "text": "Název projektu, Rozsah, Naše role, Popis a Výsledek - v každém jazyce."
+                },
+                {
+                  "title": "Klíčové funkce",
+                  "text": "Seznam funkcí (Přidat funkci / Odebrat funkci)."
+                },
+                {
+                  "title": "Technologický stack",
+                  "text": "Řádky Vrstva (např. Frontend) + Technologie (např. Angular)."
+                },
+                {
+                  "title": "Obrázek",
+                  "text": "JPG, PNG nebo WebP do 5 MB; na webu je vpravo vedle klíčových funkcí."
+                },
+                {
+                  "title": "Zobrazit na webu",
+                  "text": "Zveřejní nebo skryje referenci."
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Obrázek se uloží hned po nahrání (nezávisle na tlačítku Uložit). U nové reference ho nahrajete až po jejím uložení."
+            }
+          ]
+        },
+        {
+          "key": "tab-knowledge_base",
+          "heading": "11. Znalostní báze (veřejná nápověda)",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Záložka upravuje veřejnou stránku Centrum nápovědy (/knowledge-base), na které se návštěvníci dozvědí, co systém obsahuje a jak funguje."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Úvod stránky",
+                  "text": "Hlavní nadpis a úvodní text stránky.",
+                  "active": true
+                },
+                {
+                  "label": "Bloky",
+                  "text": "Pod úvodem jsou bloky v pořadí, v jakém se zobrazí na webu. Každý má Nadpis bloku a Text bloku.",
+                  "active": false
+                },
+                {
+                  "label": "Podbloky",
+                  "text": "Volitelně libovolný počet podbloků (menší nadpis + text) - tlačítko Přidat podblok.",
+                  "active": false
+                },
+                {
+                  "label": "Obrázek na konci bloku",
+                  "text": "Jeden volitelný obrázek JPG, PNG nebo WebP do 5 MB. Video ani jiné soubory nahrát nejde.",
+                  "active": false
+                },
+                {
+                  "label": "Zobrazit na webu",
+                  "text": "Skryje nebo zobrazí blok bez mazání.",
+                  "active": false
+                },
+                {
+                  "label": "Uložit",
+                  "text": "Uloží celý obsah najednou.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Bloky i podbloky přidáváte, přesouváte šipkami a odebíráte.",
+                "Obrázek se uloží hned a server ho zmenší, převede do formátu WebP a odstraní z něj metadata (například polohu). Nový blok je nutné nejdřív uložit, teprve pak jde nahrát obrázek.",
+                "Text je obyčejný - řádky se zachovají."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "tab-media",
+          "heading": "12. Média (obrázky a videa stránek)",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Záložka Média vymění vybrané obrázky a videa veřejných stránek (úvodní stránka a Služby) bez zásahu do vzhledu: rozložení, ořez, stíny a animace stránky zůstávají, mění se jen soubor. Karty jsou seřazené podle stránek; každá ukazuje náhled, stav Výchozí (soubor dodaný s webem), Vlastní (nahraný) nebo Bez videa a doporučený rozměr. Náhled má tvar místa na stránce a obrázek ořízne stejně jako web - obrázek jiného tvaru se na stránce ořízne (u úvodního snímku zůstává horní část), nikdy se neroztáhne ani nezmění rozložení."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Nahrát obrázek",
+                  "text": "JPG, PNG nebo WebP do 64 MB a 64 Mpx - projde i fotka z fotoaparátu nebo 4K / 8K tapeta; SVG ani animované obrázky nejdou. Větší obrázek administrace před nahráním sama zmenší na velikost, kterou stránka potřebuje (nejširší varianta místa), takže se nahraje rychle a ve vysoké kvalitě. Když je obrázek menší než zhruba tři čtvrtiny doporučeného rozměru nebo má jiný tvar, administrace se před nahráním zeptá. Server fotku z mobilu otočí správně, převede ji do WebP v několika šířkách pro různé obrazovky a odstraní z ní metadata (například polohu).",
+                  "active": true
+                },
+                {
+                  "label": "Nahrát video",
+                  "text": "MP4 nebo WebM do 20 MB (video z iPhonu uložte jako MP4). Z videa se před uložením odstraní metadata - poloha, zařízení, název a datum natáčení. K nahranému videu můžete přidat náhledový obrázek (JPG, PNG nebo WebP do 5 MB) - na webu se ukáže s tlačítkem přehrát; po kliknutí video jednou přehraje se zvukem a ovládáním. Nové video bez náhledu smaže náhled předchozího videa.",
+                  "active": false
+                },
+                {
+                  "label": "Projeví se hned",
+                  "text": "Soubor se uloží ihned po nahrání (žádné tlačítko Uložit) a web ho ukáže při dalším načtení stránky. Během nahrávání tlačítko ukazuje průběh v procentech; odchod ze stránky nebo zavření okna se nejdřív zeptá (odchodem se nahrávání zruší). Předchozí nahraný soubor se smaže.",
+                  "active": false
+                },
+                {
+                  "label": "Vrátit výchozí",
+                  "text": "Po potvrzení smaže nahraný soubor a stránka znovu ukáže výchozí.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Úvodní video zatím nemá výchozí soubor - dokud ho nenahrajete, stránka ukazuje zástupný rámeček jako dosud. Nahrané soubory jsou veřejné (vidí je každý návštěvník webu): nenahrávejte snímky s osobními údaji bez souhlasu dotčených osob."
+            },
+            {
+              "type": "text",
+              "content": "Nahrání i vrácení výchozího souboru se zapisuje do logu webu."
+            }
+          ]
+        },
+        {
+          "key": "tab-embeds",
+          "heading": "13. Vložené prvky (části jiných aplikací)",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Záložka Vložené prvky přidá na konec vybraných stránek webu část jiné aplikace - zatím rezervace (aplikace JS Rezervace): přehled všech veřejných akcí, nebo rovnou formulář jedné akce. Návštěvník si tak rezervuje přímo na stránce webu, bez odchodu na samostatnou stránku rezervací; ta přitom funguje dál jako dosud (/booking)."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Vyberte stránku",
+                  "text": "Každá dlaždice je jedna stránka webu (Úvod, Služby, Reference, O nás, Kontakt, FAQ, Znalostní báze, Kariéra) s tím, co je na ní vloženo.",
+                  "active": true
+                },
+                {
+                  "label": "Přidat prvek",
+                  "text": "Ve výběru zvolte, co vložit (např. Rezervace – přehled akcí, nebo Rezervace – název akce), a klikněte na Přidat. Na jednu stránku jde vložit nejvýše 10 prvků, každý jen jednou.",
+                  "active": false
+                },
+                {
+                  "label": "Pořadí a odebrání",
+                  "text": "Šipkami posunete prvek výš či níž, tlačítkem Odebrat ho ze stránky odstraníte (rezervace ani akce se tím nemažou).",
+                  "active": false
+                },
+                {
+                  "label": "Projeví se hned",
+                  "text": "Každá změna se uloží ihned (žádné tlačítko Uložit); když se uložení nepovede, editor se vrátí na poslední uložený stav.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Vložený prvek je na stránce v rámečku, který se sám přizpůsobí výšce obsahu - bez posuvníku. Z přehledu akcí se návštěvník proklikne na akci a tlačítkem zpět se vrátí na přehled, vše uvnitř stránky webu. Jazyk prvku je jazyk stránky.",
+                "Když akce přestane být veřejná nebo aktivní (archivace, jen s odkazem) nebo jsou rezervace vypnuté, prvek se na webu nezobrazí a v editoru je označen „Už není k dispozici“ - můžete ho odebrat. Pozastavené rezervace ukážou v rámečku oznámení o pozastavení.",
+                "Vkládat jde jen na vlastní web (stejná doména); cizí weby rezervace vložit nemohou. Vložená verze rezervací se neindexuje ve vyhledávačích - indexuje se samostatná stránka /booking."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Každé uložení se zapisuje do logu webu (počet vložených prvků)."
+            }
+          ]
+        },
+        {
+          "heading": "14. Jazyky a chybějící texty v obsahových záložkách",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Záložky FAQ, Pracovní pozice, Reference a Znalostní báze mají vlastní přepínač jazyka. U jazyka je počet chybějících překladů a chybějící pole je zvýrazněné s upozorněním, že se na webu zobrazí „Cannot load text“. Nepovinné pole, které je prázdné ve všech jazycích, se na webu vůbec nezobrazí. Značka Neuložené změny upozorňuje na neuložené úpravy."
+            }
+          ]
+        },
+        {
+          "heading": "15. Kdo smí co",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazení",
+                  "text": "web-edit-website-view - vše jen pro čtení."
+                },
+                {
+                  "title": "Úpravy",
+                  "text": "web-edit-website-update - texty, jazyky, JSON, názvy stránek, FAQ, pozice, reference, znalostní báze, obrázky a média stránek, vložené prvky."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Všechny změny se zapisují do logu webu."
+            }
+          ]
+        }
+      ]
+    },
+    "job-applications": {
+      "navLabel": "Uchazeči",
+      "header": "Uchazeči o práci",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Na této stránce spravujete žádosti o práci, které uchazeči odeslali z formuláře u pracovní pozice na webu. Změnou stavu informujete kolegy o postupu náboru a do interní poznámky zapisujete výsledky pohovorů."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Žádosti obsahují osobní údaje a životopisy. Pracujte s nimi jen v rámci náboru, nesdílejte je mimo firmu a nepotřebné žádosti mažte. Bez souhlasu uchazeče s delší evidencí se žádosti obvykle uchovávají 6 měsíců (Právní dokumenty → Retence dat)."
+            }
+          ]
+        },
+        {
+          "heading": "01. Jak žádost vznikne",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Uchazeč na detailu pracovní pozice vyplní jméno, příjmení, e-mail, telefon, průvodní zprávu (nejvýš 5 000 znaků), přiloží životopis (jeden soubor do 20 MB - PDF, Word, ODT, Pages, RTF, TXT, obrázek nebo archiv) a potvrdí souhlas se zpracováním osobních údajů. Žádost se uloží se stavem Nový uchazeč a pozicí, na kterou reagoval – server ji bere z pozice na webu, takže na skrytou nebo smazanou pozici žádost neprojde (uchazeč dostane vysvětlení). Uchazeči se automaticky nic neposílá. Formulář je chráněný proti robotům; v režimu údržby webu nefunguje."
+            }
+          ]
+        },
+        {
+          "heading": "02. Tabulka uchazečů",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "ID",
+                  "text": "Číslo žádosti."
+                },
+                {
+                  "title": "Uchazeč",
+                  "text": "Jméno a příjmení."
+                },
+                {
+                  "title": "Pozice",
+                  "text": "Na jakou pozici reagoval."
+                },
+                {
+                  "title": "Stav",
+                  "text": "Nový uchazeč, Pozván na pohovor, Vybrán / Nabídka, Zamítnut, V databázi (do budoucna)."
+                },
+                {
+                  "title": "Doručeno",
+                  "text": "Kdy žádost přišla."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Filtrovat můžete podle ID, příjmení, názvu pozice a stavu. Kliknutím na řádek otevřete přihlášku: celé jméno, pozici, e-mail, telefon, stav, průvodní dopis, interní poznámku HR, doklad souhlasu (kdy a s jakou verzí zásad ochrany osobních údajů; u starších žádostí „nezaznamenáno“, u žádostí přidaných v administraci „nepožaduje se (vytvořeno v administraci)“), životopis (Zobrazit / Stáhnout) a datum doručení."
+            }
+          ]
+        },
+        {
+          "key": "process",
+          "heading": "03. Zpracování žádosti",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Přečtěte žádost",
+                  "text": "Klikněte na řádek přihlášky - nahoře uvidíte průvodní dopis a životopis.",
+                  "active": true
+                },
+                {
+                  "label": "Stav / Poznámka",
+                  "text": "Pod nimi jsou dvě pole k úpravě: Stav uchazeče a Interní poznámka.",
+                  "active": false
+                },
+                {
+                  "label": "Stav uchazeče",
+                  "text": "Pozván na pohovor → Vybrán / Nabídka nebo Zamítnut. Stav V databázi (do budoucna) použijte jen se souhlasem uchazeče s delší evidencí.",
+                  "active": false
+                },
+                {
+                  "label": "Interní poznámka",
+                  "text": "Výsledek pohovoru, dojem, platové očekávání … Uchazeč ji nevidí.",
+                  "active": false
+                },
+                {
+                  "label": "Potvrdit",
+                  "text": "Změna se uloží a zapíše do logu webu.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Údaje, které uchazeč zadal (jméno, kontakt, zpráva, životopis), měnit nejde. Uchazeči odpovídejte ze svého e-mailu."
+            }
+          ]
+        },
+        {
+          "heading": "04. Mazání, koš a export",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Smazat přesune žádost do koše; v koši ji obnovíte nebo trvale smažete i se životopisem.",
+                "Žádosti lze mazat i hromadně (zaškrtávací políčka → Smazat vybrané).",
+                "Nové žádosti se ukazují v kalendáři v panelu Čeká na vyřízení.",
+                "Export obsahuje osobní údaje - zacházejte s ním opatrně."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "05. Kdo smí co",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazení",
+                  "text": "web-job-applications-view"
+                },
+                {
+                  "title": "Změna stavu a poznámky",
+                  "text": "web-job-applications-update"
+                },
+                {
+                  "title": "Smazání a obnova z koše",
+                  "text": "web-job-applications-delete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "06. V kalendáři",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Čeká na vyřízení: Nové přihlášky uchazečů - přihlášky ve stavu Nová. Kliknutím otevřete seznam vyfiltrovaný jen na ně."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

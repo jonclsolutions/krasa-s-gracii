@@ -1,0 +1,21 @@
+/*
+    @file: confirm-dialog.component.css
+    @path: /src/app/admin/components/confirm-dialog/confirm-dialog.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of the confirm dialog - only its question; the frame is AdminModalComponent,
+        the buttons admin/shared-styles/modal.css.
+*/
+
+/*
+    @module: Confirm question
+    @description: The question of the dialog in the body of the popup.
+    @usage: <p class="confirm-message">
+*/
+.confirm-message {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-zinc-600);
+}

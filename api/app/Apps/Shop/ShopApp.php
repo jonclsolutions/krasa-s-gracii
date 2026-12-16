@@ -1,0 +1,243 @@
+<?php
+/**
+ * @file ShopApp.php
+ * @path app/Apps/Shop/ShopApp.php
+ * @project JS web-platform
+ * @author JS
+ * @created 2026
+ * @description Manifest of the e-shop application (catalogue, cart, checkout, orders, customers)
+ * - everything the core needs to know about it. Registered in config/apps.php.
+ * @dependencies AppManifest; ShopBaseDataSeeder, ShopRetentionSource, ShopAgendaSource, ShopLog,
+ *   ShopOrderEmailTemplate, ShopProduct (sitemap).
+ */
+
+namespace App\Apps\Shop;
+
+use App\Apps\Shop\Console\DemoShopDataCommand;
+use App\Apps\Shop\Services\ShopDashboardSource;
+use App\Apps\Shop\Services\ShopAgendaSource;
+use App\Apps\Shop\Services\ShopNotificationSource;
+use App\Apps\Shop\Services\ShopRetentionSource;
+use App\Apps\Shop\Http\Middleware\CheckShopActive;
+use App\Apps\Shop\Models\ShopLog;
+use App\Apps\Shop\Models\ShopProduct;
+use App\Apps\Shop\Models\ShopSiteSetting;
+use App\Support\Apps\AppAvailability;
+use App\Support\Apps\AppManifest;
+use App\Apps\Shop\Support\ShopOrderEmailTemplate;
+use App\Apps\Shop\Database\Seeders\ShopBaseDataSeeder;
+use App\Apps\Shop\Console\UnpaidOrdersCommand;
+use Illuminate\Console\Scheduling\Schedule;
+use App\Support\History\HistoryType;
+use App\Apps\Shop\Models\ShopCategory;
+use App\Apps\Shop\Models\ShopCoupon;
+use App\Apps\Shop\Models\ShopCustomer;
+use App\Apps\Shop\Models\ShopOrder;
+use App\Apps\Shop\Models\ShopOrderItem;
+use App\Apps\Shop\Models\ShopPaymentMethod;
+use App\Apps\Shop\Models\ShopProductImage;
+use App\Apps\Shop\Models\ShopProductPrice;
+use App\Apps\Shop\Models\ShopProductVariant;
+use App\Apps\Shop\Models\ShopShippingMethod;
+use App\Apps\Shop\Models\ShopSupplier;
+
+final class ShopApp extends AppManifest
+{
+    /** @description See AppManifest::id(). */
+    public function id(): string
+    {
+        return 'shop';
+    }
+
+    /** @description See AppManifest::tabPermission(). */
+    public function tabPermission(): string
+    {
+        return 'view-eshop';
+    }
+
+    /** @description See AppManifest::logModel(). */
+    public function logModel(): string
+    {
+        return ShopLog::class;
+    }
+
+    /**
+     * @description See AppManifest::middlewareAliases(). `shop.active` = the public catalogue and
+     *   the checkout answer 503 while the e-shop is in maintenance mode.
+     */
+    public function middlewareAliases(): array
+    {
+        return ['shop.active' => CheckShopActive::class];
+    }
+
+    /** @description See AppManifest::commands(). */
+    public function commands(): array
+    {
+        return [UnpaidOrdersCommand::class, DemoShopDataCommand::class];
+    }
+
+    /**
+     * @description See AppManifest::schedule() - unpaid bank-transfer orders every hour (reminder
+     *   and cancellation on time, audit B-04).
+     */
+    public function schedule(Schedule $schedule): void
+    {
+        $schedule->command(UnpaidOrdersCommand::class)
+            ->hourlyAt(20)
+            ->withoutOverlapping()
+            ->runInBackground();
+    }
+
+    /** @description See AppManifest::baseDataSeeders(). */
+    public function baseDataSeeders(): array
+    {
+        return [ShopBaseDataSeeder::class];
+    }
+
+    /**
+     * @description See AppManifest::historyModels() - products (with their variants, prices and
+     *   images), orders (with their items), customers, categories, suppliers, coupons, shipping and
+     *   payment methods (issue #82).
+     * @return array<string, HistoryType>
+     */
+    public function historyModels(): array
+    {
+        return [
+            'shop_product'         => HistoryType::record(ShopProduct::class, 'shop-products-view'),
+            'shop_product_variant' => HistoryType::part(ShopProductVariant::class),
+            'shop_product_price'   => HistoryType::part(ShopProductPrice::class),
+            'shop_product_image'   => HistoryType::part(ShopProductImage::class),
+            'shop_order'           => HistoryType::record(ShopOrder::class, 'shop-orders-view'),
+            'shop_order_item'      => HistoryType::part(ShopOrderItem::class),
+            'shop_customer'        => HistoryType::record(ShopCustomer::class, 'shop-customers-view'),
+            'shop_category'        => HistoryType::record(ShopCategory::class, 'shop-categories-view'),
+            'shop_supplier'        => HistoryType::record(ShopSupplier::class, 'shop-suppliers-view'),
+            'shop_coupon'          => HistoryType::record(ShopCoupon::class, 'shop-coupons-view'),
+            'shop_shipping_method' => HistoryType::record(ShopShippingMethod::class, 'shop-shipping-methods-view'),
+            'shop_payment_method'  => HistoryType::record(ShopPaymentMethod::class, 'shop-payment-methods-view'),
+        ];
+    }
+
+    /** @description See AppManifest::retentionSources(). */
+    public function retentionSources(): array
+    {
+        return [ShopRetentionSource::class];
+    }
+
+    /** @description See AppManifest::agendaSources(). */
+    public function agendaSources(): array
+    {
+        return [ShopAgendaSource::class];
+    }
+
+    /** @description See AppManifest::dashboardSources() - the metrics and the attention of the dashboard. */
+    public function dashboardSources(): array
+    {
+        return [ShopDashboardSource::class];
+    }
+
+    /** @description See AppManifest::dashboardPermission(). */
+    public function dashboardPermission(): ?string
+    {
+        return 'shop-view-dashboard';
+    }
+
+    /** @description See AppManifest::notificationSources(). */
+    public function notificationSources(): array
+    {
+        return [ShopNotificationSource::class];
+    }
+
+    /**
+     * @description See AppManifest::notificationModels() - new / changed records of the kinds of
+     *   the menu (instant updates).
+     */
+    public function notificationModels(): array
+    {
+        return [ShopOrder::class, ShopProduct::class, ShopProductVariant::class];
+    }
+
+    /** @description See AppManifest::availabilityModels() - the maintenance switch of the application. */
+    public function availabilityModels(): array
+    {
+        return [ShopSiteSetting::class];
+    }
+
+    /** @description See AppManifest::translationPermission(). */
+    public function translationPermission(): ?string
+    {
+        return 'shop-edit-eshop-update';
+    }
+
+    /**
+     * @description See AppManifest::mediaPermissions() - the e-shop has the Media tab ready (the
+     *   permissions of the Texts of the e-shop) and no media yet: a slot is added to mediaSlots()
+     *   when a page of the e-shop gets an image the admin should change.
+     */
+    public function mediaPermissions(): ?array
+    {
+        return ['view' => 'shop-edit-eshop-view', 'update' => 'shop-edit-eshop-update'];
+    }
+
+    /** @description See AppManifest::languageDeleted() - texts of the order confirmation e-mail. */
+    public function languageDeleted(string $code): void
+    {
+        ShopOrderEmailTemplate::forget(strtolower($code));
+    }
+
+    /**
+     * @description See AppManifest::hiddenTextKeys() - the copyright line of the footer switched
+     *   off on the texts page (ShopSiteSetting.show_footer_copyright) is not counted as missing.
+     * @return array<int, string>
+     */
+    public function hiddenTextKeys(): array
+    {
+        $settings = ShopSiteSetting::query()->first();
+
+        return $settings && !$settings->show_footer_copyright ? ['footer.copyright_text'] : [];
+    }
+
+    /**
+     * @description See AppManifest::contentMissing() - the empty texts of the order e-mails
+     *   (`order_email` - confirmation, payment reminder, cancellation; the customer would get
+     *   Czech in their place).
+     */
+    public function contentMissing(string $code): array
+    {
+        $count = count(ShopOrderEmailTemplate::missingIn(ShopSiteSetting::query()->first() ?? new \stdClass(), strtolower($code)));
+
+        return $count > 0 ? ['order_email' => $count] : [];
+    }
+
+    /**
+     * @description See AppManifest::sitemapPaths() - the catalogue, every product on sale and the
+     *   legal pages of the storefront (routes of erp/src/app/apps/shop/public/shop-public.routes.ts).
+     *   The cart and the checkout are no content for search engines.
+     * @return array<int, string>
+     */
+    public function sitemapPaths(): array
+    {
+        $products = ShopProduct::active()->orderBy('id')->get(['id', 'slug'])
+            ->map(fn (ShopProduct $product) => '/shop/products/' . rawurlencode((string) ($product->slug ?: $product->id)));
+
+        return array_values(array_merge(['/shop/catalog', '/shop/privacy-policy', '/shop/tos', '/shop/cookies-policy'], $products->all()));
+    }
+
+    /** @description See AppManifest::availability() - the switch of the storefront (shop/settings). */
+    public function availability(): AppAvailability
+    {
+        $settings = ShopSiteSetting::query()->first();
+
+        return new AppAvailability((bool) ($settings->is_shop_active ?? true), $settings?->maintenance_message);
+    }
+
+    /**
+     * @description See AppManifest::sensitivePermissions() - logs (IP addresses) and records with
+     *   personal data of visitors / customers.
+     * @return array<int, string>
+     */
+    public function sensitivePermissions(): array
+    {
+        return ['shop-view-logs', 'shop-customers-view', 'shop-orders-view'];
+    }
+}

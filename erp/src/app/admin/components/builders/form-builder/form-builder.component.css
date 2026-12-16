@@ -1,0 +1,177 @@
+/*
+    @file: form-builder.component.css
+    @path: /src/app/admin/components/builders/form-builder/form-builder.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of the form builder component - the fields; the frame is AdminModalComponent,
+        the footer buttons admin/shared-styles/modal.css.
+*/
+
+.field-hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted, #6b7280);
+}
+
+/* Multiselect: a heading above each group of options (module of a permission) and the technical
+   detail of an option (its key) as a small second line. */
+.multiselect-group {
+  margin: 12px 0 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted, #6b7280);
+}
+
+.multiselect-group:first-child {
+  margin-top: 0;
+}
+
+.multiselect-option-detail {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted, #6b7280);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+}
+
+.form-grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-row-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* A hidden field (type 'hidden') keeps its value without an empty cell in the grid. */
+.form-row-item--hidden { display: none; }
+
+.full-width {
+  grid-column: span 2;
+}
+
+.field-label {
+  font-weight: 600;
+  color: var(--color-zinc-700);
+  font-size: 0.85rem;
+}
+
+.sub-label {
+  color: var(--color-zinc-500);
+  font-size: 0.8rem;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background: var(--color-white);
+  color: var(--color-zinc-900);
+  box-sizing: border-box;
+}
+
+.custom-input:focus {
+  outline: none;
+  border-color: var(--color-zinc-900);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.custom-input:disabled {
+  background-color: var(--color-zinc-50);
+  cursor: not-allowed;
+  color: var(--color-zinc-400);
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-zinc-900);
+  cursor: pointer;
+}
+
+.checkbox-wrapper label {
+  font-size: 0.86rem;
+  color: var(--color-zinc-700);
+  cursor: pointer;
+}
+
+.confirm-password-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.error-text {
+  color: var(--color-rose-600);
+  font-size: 0.76rem;
+  margin-top: 2px;
+}
+
+.required-star { color: var(--color-rose-600); }
+
+@media (max-width: 768px) {
+  .form-grid-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width { grid-column: span 1; }
+}
+
+input[type="file"].custom-input {
+  padding: 8px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+input[type="file"]::file-selector-button {
+  background: var(--color-zinc-100);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 999px;
+  padding: 5px 14px;
+  margin-right: 10px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--color-sand-200);
+}
+
+input[type="file"].custom-input:not(:placeholder-shown) {
+  background-color: var(--color-emerald-50);
+  border-color: var(--color-emerald-200);
+}
+
+.form-row-item:has(input[type="file"]) {
+  grid-column: span 2;
+}
+
+@media (max-width: 768px) {
+  .form-row-item:has(input[type="file"]) {
+    grid-column: span 1;
+  }
+}

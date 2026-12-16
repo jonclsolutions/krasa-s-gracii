@@ -1,0 +1,216 @@
+<!--
+    @file: administrators.component.html
+    @path: src/app/admin/core-pages/administrators/administrators.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Template of the administrators component. `isAdminTable`: the own row cannot be
+    deleted or selected; the record popup and the detail have the name of the account as heading.
+-->
+<div class="user-request-container container mx-auto p-4">
+@if (errorMessage) {
+<div class="error-banner">
+      ⚠️ {{ errorMessage }}
+</div>
+  }
+@if (!errorMessage) {
+<div>
+<app-page-header [title]="showTrashTable ? strings.table_header_trash : strings.table_header_accounts">
+  <app-action-menu-builder
+    [filterCount]="activeFilterCount" [filtersOpen]="isFilterVisible"
+    [configs]="toolbarButtons"
+    [triggerLabel]="strings.action_menu_trigger"
+    (actionTriggered)="handleToolbarAction($event)">
+  </app-action-menu-builder>
+</app-page-header>
+<div class="main-content-layout">
+<div class="filter-side-panel" [class.active]="isFilterVisible">
+<app-filter-form-builder
+[filterColumns]="filterColumns"
+[initialFilters]="filters"
+(filtersApplied)="applyFilters($event)"
+(closed)="toggleFilters()"
+(filtersCleared)="clearFilters()">
+</app-filter-form-builder>
+</div>
+<div class="table-and-pagination-container">
+@if (!showTrashTable) {
+<app-table-builder [footer]="tablePager" #activeTable
+  [isAdminTable]="true"
+  [openOnRowClick]="true"
+  (rowOpened)="openRecord($event)"
+  [buttons]="buttons"
+  [data]="data"
+  [tableCaption]="tableCaption"
+  [columns]="tableColumns"
+  [inputDefinitions]="visibleFormFields"
+  [detailsColumns]="detailsColumns"
+  [isFullWidth]="isTableFullWidth"
+  [lastUpdatedAt]="(activeLastUpdatedAt$ | async)"
+  [excludeFromExport]="['roles', 'user_permissions', 'permissions', 'avatar_url']"
+  (refreshRequested)="forceFullRefresh(filters)"
+  [apiEndpoint]="apiEndpoint"
+  (itemDeleted)="handleItemDeleted()"
+  (editFormOpened)="handleEditFormOpened($event)"
+  (viewDetailsOpened)="handleViewDetails($event)"
+  (resetPasswordFormOpened)="handleResetPasswordFormOpened($event)"
+  (resendActivationOpened)="handleResendActivation($event)"
+  (passwordLinkRequested)="handlePasswordLink($event)">
+</app-table-builder>
+          }
+@if (showTrashTable) {
+<app-trash-table-builder [footer]="tablePager" [inputDefinitions]="visibleFormFields"
+[data]="trashData"
+[columns]="trashTableColumns"
+[apiEndpoint]="apiEndpoint"
+[deletePermission]="'core-administrators-delete'"
+(itemRestored)="handleItemRestored()">
+</app-trash-table-builder>
+          }
+<!-- Paging in the one-row footer of the table (and of the trash). -->
+<ng-template #tablePager>
+<app-pagination-buttons-builder layout="inline"
+[currentPage]="showTrashTable ? trashCurrentPage : currentPage"
+[totalPages]="showTrashTable ? trashTotalPages : totalPages"
+[totalItems]="showTrashTable ? trashTotalItems : totalItems"
+[itemsPerPage]="showTrashTable ? trashItemsPerPage : itemsPerPage"
+(pageChange)="handlePageChange($event)"
+(itemsPerPageChange)="handleItemsPerPageChange($event)">
+</app-pagination-buttons-builder>
+</ng-template>
+</div>
+</div>
+</div>
+  }
+</div>
+
+@if (showCreateForm) {
+@if (!selectedItemForEdit) {
+<div class="info-banner">
+    ℹ️ {{ strings.info_banner_prefix }}<strong>{{ strings.info_banner_bold }}</strong>{{ strings.info_banner_suffix }}
+</div>
+  }
+<app-form-builder #recordForm
+[headerText]="selectedItemForEdit ? recordHeading : ''"
+[recordMode]="!!recordItem"
+[detailColumns]="detailsColumns"
+[recordActions]="recordActions"
+(recordAction)="onRecordAction($event)"
+[inputDefinitions]="visibleFormFields"
+[formDataToEdit]="selectedItemForEdit"
+[fieldOverrides]="formFieldOverrides"
+(fieldChanged)="handleFieldChanged($event)"
+(avatarChanged)="refreshData()"
+(formSubmitted)="handleFormSubmitted($event)"
+(formCanceled)="showCreateForm = false">
+</app-form-builder>
+}
+
+@if (showResetPasswordForm) {
+<app-form-builder
+[headerText]="resetPasswordTitle"
+[inputDefinitions]="resetPasswordFormFields"
+[formDataToEdit]="selectedItemForEdit"
+(formSubmitted)="handleResetPasswordFormSubmitted($event)"
+(formCanceled)="showResetPasswordForm = false"
+></app-form-builder>
+}
+
+@if (showDetails) {
+<app-details-builder
+[heading]="recordHeading"
+[recordActions]="recordActions"
+(recordAction)="onRecordAction($event)"
+[itemDetailColumns]="detailsColumns"
+[itemData]="selectedItemForDetails"
+(closeDetails)="showDetails = false">
+</app-details-builder>
+}
+
+@if (showEmailAccessPolicyModal) {
+<app-admin-modal size="md" [heading]="strings.email_policy_title" [subheading]="strings.email_policy_subtitle"
+                 [closeDisabled]="emailAccessPolicySaving" (dismissed)="closeEmailAccessPolicyModal()">
+
+@if (emailAccessPolicyLoading) {
+<p class="email-policy-loading">{{ strings.email_policy_loading }}</p>
+} @else {
+
+<div class="email-policy-section">
+<label class="email-policy-label">{{ strings.primary_domain_label }}</label>
+<p class="email-policy-hint">
+ⓘ {{ strings.primary_domain_hint }}
+</p>
+<div class="email-policy-input-row">
+<input type="text" class="email-policy-input"
+       [(ngModel)]="primaryEmailDomain"
+       [placeholder]="strings.primary_domain_placeholder"
+       [disabled]="emailAccessPolicySaving">
+<button type="button" class="email-policy-btn-save" (click)="savePrimaryDomain()" [disabled]="emailAccessPolicySaving">
+{{ emailAccessPolicySaving ? strings.btn_saving : strings.btn_save }}
+</button>
+</div>
+</div>
+
+<div class="email-policy-section">
+<label class="email-policy-label">{{ strings.add_exception_label }}</label>
+<p class="email-policy-hint">
+ⓘ {{ strings.add_exception_hint }}
+</p>
+<div class="email-policy-input-row">
+<select class="email-policy-select" [(ngModel)]="newRuleType">
+<option value="domain">{{ strings.rule_type_domain }}</option>
+<option value="email">{{ strings.rule_type_email }}</option>
+</select>
+<input type="text" class="email-policy-input"
+       [(ngModel)]="newRuleValue"
+       (keyup.enter)="addEmailAccessRule()"
+       [placeholder]="newRuleType === 'domain' ? strings.domain_placeholder : strings.email_placeholder">
+<button type="button" class="email-policy-btn-add" (click)="addEmailAccessRule()">
+    {{ strings.btn_add }}
+</button>
+</div>
+</div>
+
+<div class="email-policy-section">
+<label class="email-policy-label">{{ strings.allowed_domains_label }}</label>
+@if (domainRules.length === 0) {
+<p class="email-policy-empty">{{ strings.allowed_domains_empty }}</p>
+}
+@for (rule of domainRules; track rule.id) {
+<div class="email-policy-rule-row">
+<span class="email-policy-rule-value">{{ rule.value }}</span>
+<button type="button" class="email-policy-btn-remove" (click)="removeEmailAccessRule(rule.id)" [attr.aria-label]="strings.remove_aria">✕</button>
+</div>
+  }
+</div>
+
+<div class="email-policy-section">
+<label class="email-policy-label">{{ strings.allowed_emails_label }}</label>
+@if (emailRules.length === 0) {
+<p class="email-policy-empty">{{ strings.allowed_emails_empty }}</p>
+}
+@for (rule of emailRules; track rule.id) {
+<div class="email-policy-rule-row">
+<span class="email-policy-rule-value">{{ rule.value }}</span>
+<button type="button" class="email-policy-btn-remove" (click)="removeEmailAccessRule(rule.id)" [attr.aria-label]="strings.remove_aria">✕</button>
+</div>
+  }
+</div>
+
+    }
+
+<ng-container modal-footer>
+<button type="button" class="am-btn am-btn--secondary" (click)="closeEmailAccessPolicyModal()" [disabled]="emailAccessPolicySaving">{{ strings.btn_close }}</button>
+</ng-container>
+</app-admin-modal>
+}
+@if (showGraphBuilder) {
+<app-graph-builder
+[apiEndpoint]="apiEndpoint"
+[tableCaption]="tableCaption"
+[columns]="graphColumns"
+[dateField]="'created_at'"
+[dateFieldLabel]="strings.graph_date_field_label"
+(closed)="closeGraphBuilder()">
+</app-graph-builder>
+}

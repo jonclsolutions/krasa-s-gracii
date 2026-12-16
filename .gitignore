@@ -1,0 +1,31 @@
+# Local runtime data of dev.sh / init-workspace (logs, PID files, Windows marker, Docker settings)
+/dev/logs/
+/dev/pids/
+/dev/wsl-workspace
+/dev/.env
+# Former location of the logs (before 2026-10-31) - the folder can be deleted
+/.dev/
+/build/
+# Former production settings of the classic hosting (secrets) - never commit a leftover copy;
+# production settings now live only in /srv/app/.env on the VPS
+/deploy/production.env
+/app_build/
+.~lock.*#
+tests/unit_tests/**/report/
+# Secrets - never commit private keys / certificates (open finding #51)
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.pem
+*.key
+*.p12
+*.pfx
+# Local dev certificate of ng serve - generated per developer by init-workspace.sh (finding #54)
+/erp/ssl/
+temp.txt
+# Local scratch files of development (images, media, notes) - created by init-workspace.sh
+/temp/
+# Former name of the scratch folder (before 2026-10-31) - renamed to temp/ by init-workspace.sh
+/.temp/
+# Temporary copies of tests/module_removal/check.sh (deleted after each run unless --keep)
+/tests/module_removal/.work/

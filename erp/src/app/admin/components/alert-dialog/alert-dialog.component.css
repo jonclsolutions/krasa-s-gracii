@@ -1,0 +1,167 @@
+/*
+    @file: alert-dialog.component.css
+    @path: /src/app/admin/components/alert-dialog/alert-dialog.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of the alert dialog component.
+*/
+
+.toast-wrapper {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 40000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+/* Main container of one toast */
+.dialog-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 420px;
+  max-width: 90vw;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  pointer-events: auto;
+  cursor: pointer;
+  /* Important: smooth shift when another toast disappears */
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.25s, box-shadow 0.2s;
+
+  /* No 'forwards' here, so the animation does not lock the transform */
+  animation: slideInRight 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Hover efekt */
+.dialog-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Toast fade-out */
+.dialog-container.leaving {
+  animation: slideOutRight 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+.dialog-container.leaving:hover {
+  transform: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Left block with the icon - centered */
+.dialog-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  min-width: 32px;
+  height: 32px;
+}
+
+/* Middle text block - stretches to fill the center */
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dialog-message {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+/* Close cross on the right */
+.close-x-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s, transform 0.2s;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.close-x-btn:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* ==========================================================================
+   COLOR VARIANTS
+   ========================================================================== */
+
+.success-dialog {
+  background-color: #c2f0d5;
+  color: #0f5132;
+}
+
+.info-dialog {
+  background-color: #cbebf6;
+  color: #084298;
+}
+
+.warning-dialog {
+  background-color: #fcecd6;
+  color: #664d03;
+}
+
+.danger-dialog {
+  background-color: #fccbc7;
+  color: #842029;
+}
+
+/* Dark mode (2026-11-30): this file keeps its own light colours - their dark values. */
+:host-context(html[data-theme='dark']) .success-dialog { background-color: #12372a; color: #a7f3d0; }
+:host-context(html[data-theme='dark']) .info-dialog { background-color: #0c2a3a; color: #93c5fd; }
+:host-context(html[data-theme='dark']) .warning-dialog { background-color: #3a2c10; color: #fcd34d; }
+:host-context(html[data-theme='dark']) .danger-dialog { background-color: #3a1719; color: #fecaca; }
+
+/* Slide-in animation from the right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide-out animation back to the right (fade-out) */
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}

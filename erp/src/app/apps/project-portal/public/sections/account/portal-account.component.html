@@ -1,0 +1,117 @@
+<!--
+    @file: portal-account.component.html
+    @path: src/app/apps/project-portal/public/sections/account/portal-account.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: My account: read-only account data, a new e-mail waiting for its confirmation
+        (code, send again, cancel - VP-09) and the e-mail notifications form (e-mail, language, one
+        switch per kind - disabled without an e-mail); at the end the colour mode of the portal
+        (light / dark, saved at once - 2026-11-30).
+-->
+@if (session.project(); as project) {
+  <section class="pp-tab-panel">
+    <div class="pp-card">
+      <div class="pp-card-title">{{ t('account_title') }}</div>
+      <div class="pp-contacts-row"><span class="pp-contacts-label">{{ t('account_name') }}</span><span class="pp-contacts-value">{{ project.account?.display_name }}</span></div>
+      <div class="pp-contacts-row"><span class="pp-contacts-label">{{ t('login_username_label') }}</span><span class="pp-contacts-value">{{ project.account?.username }}</span></div>
+      <div class="pp-contacts-row"><span class="pp-contacts-label">{{ t('account_signin') }}</span><span class="pp-contacts-value">{{ project.account?.has_password ? t('account_signin_password_code') : t('account_signin_code') }}</span></div>
+      @if (project.account?.email) {
+        <div class="pp-contacts-row"><span class="pp-contacts-label">{{ t('notifications_email_label') }}</span>
+          <span class="pp-contacts-value">{{ project.account?.email }} · {{ project.account?.email_verified ? t('account_email_verified') : t('account_email_unverified') }}</span></div>
+      }
+      <p class="pp-account-note">{{ t('account_managed_by_supplier') }}</p>
+    </div>
+
+    <!-- A new e-mail waits for its confirmation (VP-09): code from the e-mail, send again, cancel. -->
+    @if (pendingEmail) {
+      <form class="pp-card pp-account-pending" (ngSubmit)="confirmEmail()" autocomplete="off">
+        <div class="pp-card-title">{{ t('account_email_pending_title') }}</div>
+        <p class="pp-section-lead">{{ t(project.account?.email ? 'account_email_pending_text' : 'account_email_pending_text_first').replace('{email}', pendingEmail).replace('{current}', project.account?.email ?? '') }}</p>
+        <label class="pp-login-field">
+          <span>{{ t('account_email_code_label') }}</span>
+          <input type="text" class="pp-input pp-code-input" name="emailCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7"
+                 placeholder="000000" [(ngModel)]="emailCode" [disabled]="emailBusy">
+        </label>
+        @if (resultInPendingCard) {
+          @if (resultIsError) {
+            <p class="pp-file-error" role="alert">{{ resultText }}</p>
+          } @else {
+            <p class="pp-account-saved" role="status">{{ resultText }}</p>
+          }
+        }
+        <div class="pp-form-actions">
+          <button type="button" class="pp-btn-small" [disabled]="emailBusy" (click)="cancelEmailChange()">{{ t('account_email_cancel') }}</button>
+          <button type="button" class="pp-btn-small" [disabled]="emailBusy" (click)="resendEmail()">{{ t('account_email_resend') }}</button>
+          <button type="submit" class="pp-btn-primary-small" [disabled]="emailBusy || !emailCodeReady">{{ t('account_email_confirm') }}</button>
+        </div>
+      </form>
+    }
+
+    <form class="pp-card pp-account-form" (ngSubmit)="saveAccountSettings()" autocomplete="on">
+      <div class="pp-card-title">{{ t('notifications_title') }}</div>
+      <p class="pp-section-lead">{{ t('notifications_lead') }}</p>
+
+      <label class="pp-login-field">
+        <span>{{ t('notifications_email_label') }}</span>
+        <input type="email" class="pp-input" name="email" autocomplete="email" maxlength="255"
+               [(ngModel)]="accountSettings.email" (ngModelChange)="onAccountEmailChange()">
+        <small class="pp-account-note">{{ t('account_email_change_hint') }}</small>
+      </label>
+      <label class="pp-login-field">
+        <span>{{ t('notifications_language_label') }}</span>
+        <select class="pp-input" name="language" [(ngModel)]="accountSettings.language">
+          <option value="cz">{{ t('language_cz') }}</option>
+          <option value="en">{{ t('language_en') }}</option>
+        </select>
+      </label>
+
+      <fieldset class="pp-switches" [disabled]="!accountSettings.email.trim() && !pendingEmail">
+        <legend class="pp-switches-legend">{{ t('notifications_kinds_label') }}</legend>
+        @for (kind of notificationKinds; track kind) {
+          <label class="pp-switch">
+            <input type="checkbox" [name]="kind" [(ngModel)]="accountSettings[kind]" (ngModelChange)="accountSaveResult = null">
+            <span class="pp-switch-text">
+              <span class="pp-switch-title">{{ t(kind + '_title') }}</span>
+              <span class="pp-switch-hint">{{ t(kind + '_hint') }}</span>
+            </span>
+          </label>
+        }
+        @if (!accountSettings.email.trim() && !pendingEmail) {
+          <p class="pp-account-note">{{ t('notifications_need_email') }}</p>
+        }
+      </fieldset>
+
+      @if (accountSaveResult && !resultInPendingCard) {
+        @if (resultIsError) {
+          <p class="pp-file-error" role="alert">{{ resultText }}</p>
+        } @else {
+          <p class="pp-account-saved" role="status">{{ resultText }}</p>
+        }
+      }
+
+      <div class="pp-form-actions">
+        <button type="button" class="pp-btn-small" [disabled]="!accountSettingsDirty || accountSaving" (click)="resetAccountSettings()">{{ t('cancel') }}</button>
+        <button type="submit" class="pp-btn-primary-small" [disabled]="!accountSettingsDirty || accountSaving">
+          {{ accountSaving ? t('saving') : t('save') }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Colour mode of the portal (only the colours change) - applied and saved at once. -->
+    <div class="pp-card pp-account-theme">
+      <div class="pp-card-title" id="ppThemeTitle">{{ t('appearance_title') }}</div>
+      <div class="pp-theme-switch" role="radiogroup" aria-labelledby="ppThemeTitle">
+        @for (mode of themes; track mode) {
+          <button type="button" class="pp-theme-option" role="radio" [class.active]="theme === mode"
+                  [attr.aria-checked]="theme === mode" [disabled]="themeSaving" (click)="setTheme(mode)">
+            {{ t('appearance_' + mode) }}
+          </button>
+        }
+      </div>
+      @if (themeError) {
+        <p class="pp-file-error" role="alert">{{ t('appearance_error') }}</p>
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,1035 @@
+/*
+    @file: admin-layout.component.css
+    @path: /src/app/admin/components/admin-layout/admin-layout.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of the admin layout component. The layout fills the window: the header
+      and the sidebar stay in place, only the page content and (independently) a long sidebar
+      menu scroll. The space around every page is set only here (.admin-content, 2026-11) - pages
+      add no outer padding of their own, so all titles and tables line up.
+*/
+
+/*
+    @module: Shell
+    @description: The whole admin is a fixed column of the window size - header on top, sidebar +
+      content below it. Fixed (not in the page flow), so the window itself never scrolls.
+    @usage: :host
+*/
+
+:host {
+  --bg:           var(--color-sand-50);
+  --accent-dark:  var(--color-black);
+  --accent-dim:   var(--color-zinc-100);
+  --accent-dim-2: var(--color-zinc-200);
+  --error:        var(--color-rose-600);
+  --error-dim:    var(--color-rose-50);
+  --warning:      var(--color-amber-600);
+  --warning-dim:  var(--color-amber-50);
+  --sidebar-w:    220px;
+  --header-h:     60px;
+  --radius:       10px;
+  --radius-md:    16px;
+  --radius-lg:    20px;
+  --ease:         0.18s ease;
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════════════════════════════ */
+.admin-header {
+  height: auto;
+  min-height: var(--header-h);
+  width: 100%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;              /* Allows wrapping to a second line */
+  row-gap: 4px;                 /* Gap between the lines after wrapping */
+  align-items: center;
+  z-index: 1100;
+  padding: 0 20px 0 0;
+  gap: 0;
+  font-family: var(--ff);
+  flex-shrink: 0;
+}
+/* ── Left group ────────────────────────────────────────────── */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  height: var(--header-h);      /* Fixed height instead of the implicit stretch(100%) - needed once the header no longer
+                                    has a fixed height because of the wrap */
+  overflow: hidden;
+}
+.menu-toggle-btn {
+  height: 100%;
+  width: 52px;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background var(--ease), color var(--ease);
+}
+
+.menu-toggle-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  height: 100%;
+}
+
+/* Decorative "logo" square - pure CSS (::before), no change to the HTML / bindings. */
+.header-brand-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--accent);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.header-brand-dot::before {
+  content: 'R';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.header-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+  flex-shrink: 0;
+  display: none;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px 0 16px;
+  height: 100%;
+  border: none;
+  border-left: 1px solid var(--border);
+  background: none;
+  font-family: var(--ff);
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--ease);
+}
+
+/* Own account as the button of the account panel. */
+.header-user:hover,
+.header-user[aria-expanded="true"] { background: var(--surface-2); }
+.header-user:focus-visible { outline: 2px solid var(--text-muted); outline-offset: -2px; }
+
+.header-user-chevron { color: var(--text-dim); flex-shrink: 0; }
+
+.header-user-avatar {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.header-user-name {
+  font-size: 0.86rem;
+  color: var(--text);
+  font-weight: 500;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.header-clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+  height: 100%;
+}
+
+/* ── Module switcher ─────────────────────────────────────────── */
+.module-switcher {
+  display: flex;
+  align-items: center;
+  height: var(--header-h);      /* Fixed value instead of 100% - same reason */
+  margin-left: 8px;
+  gap: 4px;
+}
+
+/*
+    @module: Module switcher
+    @description: ONE button of the header that names the module the user is in (Core or an
+        application) and its menu: the core, a separator, the applications the user may open and
+        a link to the page of all applications. With a single module only its name (pill).
+    @usage: .apps-switcher, .apps-switcher-btn(.active) > .apps-switcher-name, .apps-menu-backdrop, .apps-menu, .apps-menu-item(.active), .apps-menu-separator, .apps-menu-all, .module-current-pill
+*/
+.apps-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.module-switcher .apps-switcher-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px 0 16px;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  font-family: var(--ff);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color var(--ease), background var(--ease);
+  white-space: nowrap;
+}
+
+.module-switcher .apps-switcher-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.module-switcher .apps-switcher-btn.active {
+  color: var(--color-white);
+  background: var(--accent);
+}
+
+.apps-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.apps-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 41;
+  min-width: 210px;
+  padding: 6px;
+  background: var(--surface, var(--color-white));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(24, 24, 27, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apps-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font-size: 0.83rem;
+  font-weight: 600;
+  font-family: var(--ff);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.apps-menu-item:hover,
+.apps-menu-item:focus-visible { background: var(--surface-2); outline: none; }
+
+/* Between the core and the applications. */
+.apps-menu-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border);
+}
+
+/* Only one module to open - its name without a menu (same look as the button). */
+.module-current-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-white);
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.apps-menu-item.active {
+  background: var(--accent);
+  color: var(--color-white);
+}
+
+.apps-menu-all {
+  margin-top: 4px;
+  padding: 8px 10px 4px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.apps-menu-all:hover,
+.apps-menu-all:focus-visible { color: var(--text); outline: none; text-decoration: underline; }
+
+/* ── Header right group ─────────────────────────────────────── */
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: var(--header-h);      /* Consistent height even after wrapping */
+  gap: 8px;
+  padding-left: 12px;
+  flex-shrink: 0;
+}
+
+/* Own avatar opening the account panel - hidden on desktop, shown by the media query below. */
+.account-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color var(--ease);
+  flex-shrink: 0;
+}
+
+.account-toggle:hover,
+.account-toggle[aria-expanded="true"] { border-color: var(--text-muted); }
+
+/* ── Account panel ──────────────────────────────────────────────
+   Desktop: a dropdown under the own account in the header (no dimming). Mobile (media query
+   below): under the avatar on the right with a dimmed page behind it. */
+.account-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  z-index: 1250;
+}
+
+.account-panel {
+  position: fixed;
+  top: calc(var(--header-h) + 6px);
+  left: 60px;
+  width: 264px;
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(24, 24, 27, 0.2);
+  z-index: 1260;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInModal 0.15s ease-out both;
+  font-family: var(--ff);
+}
+
+.ap-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ap-user-icon { flex-shrink: 0; }
+
+.ap-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ap-user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Under the name: the e-mail smaller and muted; without a name it is the main line. */
+.ap-user-email {
+  font-size: 0.8rem;
+  color: var(--text-muted, var(--color-zinc-500));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ap-user-email.is-primary {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ap-role-badge {
+  align-self: flex-start;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--accent-dim);
+  color: var(--text);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-dim-2);
+}
+
+.ap-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ap-links a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 6px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: background var(--ease), color var(--ease);
+}
+
+.ap-links a:hover { background: var(--surface-2); color: var(--text); }
+
+/* Title above the languages of the account panel. */
+.ap-lang-label {
+  padding: 4px 6px 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Languages of the administration - flag + name, the current one highlighted. */
+.ap-lang {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: -6px;
+}
+
+.ap-lang-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 6px;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-muted);
+  font-family: var(--ff);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+
+.ap-lang-item:hover { background: var(--surface-2); color: var(--text); }
+.ap-lang-item.active { background: var(--surface-2); color: var(--text); font-weight: 600; }
+
+.ap-lang-flag {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/*
+ * Sign-out at the end of the account panel (also at the bottom of the menu). Rounded like the
+ * other items of the panel; the separating line above it is a pseudo-element, so the rounded
+ * hover background does not bend it.
+ */
+.ap-logout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 9px;
+  padding: 9px 6px;
+  border: none;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--error);
+  font-family: var(--ff);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ap-logout::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 1px;
+  background: var(--border);
+}
+
+.ap-logout:hover { background: var(--error-dim); }
+
+/* ═══════════════════════════════════════════════════════════════
+   WRAPPER
+   ═══════════════════════════════════════════════════════════════ */
+.admin-dashboard-wrapper {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;                /* lets the sidebar and the content scroll inside the window height */
+  background: var(--bg);
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════════════════════════ */
+.admin-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  flex-shrink: 0;
+  transition: width 0.2s ease;
+  z-index: 1050;
+  overflow: hidden;
+  min-height: 0;
+  /* The side margins are in the scrolling menu (.admin-nav), so its scrollbar sits at the very
+     edge of the panel - not between the items and an empty margin. */
+  padding: 8px 0 0;
+}
+
+@media (min-width: 769px) {
+  .collapsed .admin-sidebar { width: 56px !important; padding: 8px 0 0; }
+  .collapsed .admin-nav     { padding: 4px 6px 0; scrollbar-gutter: auto; }
+  .collapsed .nav-text      { display: none; }
+  .collapsed .nav-group-label { display: none; }
+  .collapsed .nav-group     { padding-top: 4px; }
+  .collapsed .nav-icon      { margin-right: 0; }
+}
+
+/* Resizer */
+.resizer-handle {
+  position: absolute;
+  top: 0; right: -3px;
+  width: 6px; height: 100%;
+  cursor: col-resize;
+  z-index: 10;
+  transition: background var(--ease);
+}
+
+.resizer-handle:hover { background: rgba(24, 24, 27, 0.12); }
+
+/* Navigation - scrolls on its own when the menu is longer than the window. */
+.admin-nav {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  /*
+   * Balanced sides: the strip of the scrollbar (8px) is reserved on BOTH sides, so the items have
+   * the same 12px (8px strip + 4px) left and right - with the scrollbar or without it; when it
+   * shows, its thin thumb sits in the right strip, 6px off the items.
+   */
+  scrollbar-gutter: stable both-edges;
+  padding: 4px 4px 0;
+  min-height: 0;
+}
+
+/*
+ * A thin, quiet scrollbar (only when the menu is taller than the window) instead of the default
+ * one of the system with its arrows. Chromium / Safari: the ::-webkit-scrollbar parts (they draw
+ * no arrows - the standard `scrollbar-width` would override them and keep the arrows there);
+ * Firefox: the standard properties.
+ */
+@supports not selector(::-webkit-scrollbar) {
+  .admin-nav {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-mid, var(--color-sand-300)) transparent;
+  }
+}
+
+.admin-nav::-webkit-scrollbar { width: 8px; }
+.admin-nav::-webkit-scrollbar-track { background: transparent; }
+/* A 4px thumb in the middle of the 8px strip: off the items and off the edge of the panel. */
+.admin-nav::-webkit-scrollbar-thumb {
+  background: var(--border-mid, var(--color-sand-300));
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+.admin-nav::-webkit-scrollbar-thumb:hover { background-color: var(--text-dim, var(--color-zinc-400)); }
+.admin-nav::-webkit-scrollbar-button { display: none; }
+
+/* Skupiny */
+.nav-group {
+  padding: 0 0 12px;
+}
+
+.nav-group + .nav-group {
+  border-top: none;
+  padding-top: 12px;
+}
+
+/* Flat list of a small module (no section titles): the sections follow without gaps. */
+.admin-nav--flat .nav-group:not(.nav-group--bottom) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.admin-nav--flat .nav-group:not(.nav-group--bottom) + .nav-group:not(.nav-group--bottom) {
+  margin-top: 1px;
+}
+
+.admin-nav--flat .nav-group--bottom {
+  margin-top: auto;
+}
+
+/*
+    @module: Collapsible section title
+    @description: The section title is a button with a chevron - it hides / shows the items of
+      the section (AdminLayoutComponent.toggleGroup) with a slide animation; the chevron points
+      right while collapsed.
+    @usage: <button class="nav-group-label" [attr.aria-expanded]> + <div class="nav-group-items" [class.nav-group-items--collapsed]><ul>
+*/
+.nav-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--ff);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 4px 10px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity var(--ease), color var(--ease);
+}
+
+.nav-group-label:hover { color: var(--text); }
+.nav-group-label:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.nav-group-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-group-chevron {
+  flex-shrink: 0;
+  transition: transform var(--ease);
+}
+
+.nav-group-label[aria-expanded="false"] .nav-group-chevron { transform: rotate(-90deg); }
+
+.nav-group-label.hidden { opacity: 0; height: 0; padding: 0; }
+
+/* Items of a section: the grid row animates between the full height (1fr) and 0, so the
+   section slides open / shut without knowing its height. Collapsed = also invisible, which takes
+   its links out of the keyboard order (after the closing animation). */
+.nav-group-items {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.22s ease, opacity 0.18s ease, visibility 0s linear 0s;
+}
+
+.nav-group-items > ul {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.nav-group-items.nav-group-items--collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.22s ease, opacity 0.18s ease, visibility 0s linear 0.22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-group-items,
+  .nav-group-items.nav-group-items--collapsed,
+  .nav-group-chevron { transition: none; }
+}
+
+.nav-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.admin-nav li a {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--ff);
+  white-space: nowrap;
+  border-left: none;
+  border-radius: var(--radius);
+  transition: background var(--ease), color var(--ease);
+  gap: 0;
+}
+
+.admin-nav li a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.admin-nav li a.active {
+  background: var(--accent);
+  color: var(--color-white);
+  font-weight: 600;
+  border-left-color: transparent;
+}
+
+.admin-nav li a.logout-nav-item {
+  color: var(--error);
+}
+
+.admin-nav li a.logout-nav-item:hover {
+  background: var(--error-dim);
+  border-left-color: transparent;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 24px;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  opacity: 0.65;
+  transition: opacity var(--ease);
+}
+
+.admin-nav li a:hover .nav-icon,
+.admin-nav li a.active .nav-icon { opacity: 1; }
+
+/*
+ * Name of a page: wraps to at most 2 lines instead of being cut ("Bezpečnostní monitoring");
+ * only a name too long even for 2 lines ends with "…". The size of the text and the icon stays
+ * the same at every width of the panel - a narrower panel only wraps sooner.
+ */
+.nav-text {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: break-word;
+  /* The line height of the item as before - a one-line item keeps exactly its former height. */
+  line-height: normal;
+}
+
+/* Bottom group (logout) */
+.nav-group--bottom {
+  margin-top: auto;
+  border-top: 1px solid var(--border) !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px;
+}
+
+/*
+    @module: Unread badges
+    @description: Placement of the navigation badges (NavBadgeComponent: red number of unread
+      records, orange dot of things needing attention, the label as tooltip) - at a page of the
+      sidebar (right edge; in the collapsed desktop sidebar on the corner of the icon), at the
+      title of a collapsed menu section, at the modules of the switcher and on its button. The
+      dot of the menu button tells on mobile that the closed menu hides some (red when unread,
+      orange when only something needs attention, grey when only a switched off language being
+      prepared lacks something).
+    @usage: <app-nav-badge class="nav-badge--item | nav-badge--end | nav-badge--group" [badge]>,
+      <span class="unread-dot [unread-dot--attention | unread-dot--preparing]" aria-hidden="true"></span> inside .menu-toggle-btn
+*/
+.nav-badge--item,
+.nav-badge--end,
+.nav-badge--group { margin-left: auto; }
+/* Room between a wrapped name and its badge. */
+.nav-badge--item { padding-left: 6px; }
+
+.unread-dot {
+  position: absolute;
+  top: calc(50% - 12px);
+  right: calc(50% - 13px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--error);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+/* Only things needing attention (no unread records): orange - after the base colour above. */
+.unread-dot.unread-dot--attention { background: var(--warning); }
+/* Only a switched off language being prepared lacks something: grey. */
+.unread-dot.unread-dot--preparing { background: var(--color-zinc-400, #a1a1aa); }
+
+.menu-toggle-btn { position: relative; }
+
+.menu-toggle-btn .unread-dot { display: none; }
+
+@media (min-width: 769px) {
+  .collapsed .admin-nav li a { position: relative; }
+  .collapsed .nav-badge--item {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    --nb-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle-btn .unread-dot { display: block; }
+}
+
+/* Overlay */
+.sidebar-overlay { display: none; }
+
+/* ═══════════════════════════════════════════════════════════════
+   MAIN CONTENT
+   ═══════════════════════════════════════════════════════════════ */
+/*
+    @module: Page area
+    @description: The one place of the space around every admin page (standard table pages and
+      custom pages alike) - kept small to save room: 12 px above the page title, 16 px from the
+      sidebar and the right edge, 16 px under the last content (phone 8 / 8 / 12 px). Pages must not add an outer padding / margin of their own
+      (only a max-width for narrow forms). The values are variables, so a full-height page (the
+      JS Creator template editor) can subtract them.
+    @usage: main.admin-content (--content-pad-top | --content-pad-x | --content-pad-bottom)
+*/
+.admin-content {
+  --content-pad-top:    12px;
+  --content-pad-x:      16px;
+  --content-pad-bottom: 16px;
+  /* Base font of the pages - elements that inherit it (buttons with font: inherit, plain text
+     outside p / span) used the browser default serif before. */
+  font-family: 'Source Sans Pro', sans-serif;
+  flex-grow: 1;
+  overflow-y: auto;
+  background: var(--bg);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--content-pad-top) var(--content-pad-x) var(--content-pad-bottom);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOBAL LOADING
+   ═══════════════════════════════════════════════════════════════ */
+.global-loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-white) 75%, transparent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(2px);
+}
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.loader-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+.loader-text {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--ff);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMACE
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInModal {
+  from { transform: scale(0.97) translateY(-8px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes pulse-green {
+  0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70%  { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes pulse-red {
+  0%   { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+  70%  { box-shadow: 0 0 0 5px rgba(244, 63, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+/* ═══════════════════════════════════════════════════════════════
+   RESPONZIVITA
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .time-hide-mobile { display: none !important; }
+
+  /* Mobile header row: menu button (left) - module switcher (centred on the whole header, a
+     long name ends with an ellipsis before the buttons) - own avatar (right, account panel).
+     The user and the clock are not in the row (the account panel / the phone has them). */
+  .header-user { display: none; }
+  .admin-header { position: relative; }
+  .module-switcher {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: max-content;
+    max-width: calc(100% - 132px);
+    margin: 0 auto;
+    justify-content: center;
+  }
+  .apps-switcher,
+  .module-switcher .apps-switcher-btn,
+  .module-current-pill { min-width: 0; max-width: 100%; }
+  .apps-switcher-name,
+  .module-current-pill > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* The menu opens centred under the button (no transform on an ancestor of its backdrop). */
+  .apps-menu { left: 50%; transform: translateX(-50%); }
+  .account-toggle { display: flex; }
+
+  /* The account panel opens under the avatar on the right, the page behind it is dimmed. */
+  .account-panel-backdrop { background: rgba(24, 24, 27, 0.35); }
+  .account-panel { left: auto; right: 12px; }
+
+  .admin-dashboard-wrapper { display: block; }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 24, 27, 0.35);
+    z-index: 1200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 260px !important;
+    transform: translateX(-100%);
+    z-index: 1300;
+    height: 100vh;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .mobile-open .sidebar-overlay  { opacity: 1; pointer-events: auto; }
+  .mobile-open .admin-sidebar    { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.12); }
+  .mobile-open .nav-text         { display: -webkit-box !important; }
+  .mobile-open .nav-icon         { margin-right: 8px !important; }
+  .mobile-open .nav-group-label  { display: flex !important; opacity: 1 !important; height: auto !important; padding: 4px 10px 8px !important; }
+
+  .resizer-handle { display: none; }
+
+  .admin-content {
+    --content-pad-top:    8px;
+    --content-pad-x:      8px;
+    --content-pad-bottom: 12px;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-brand { display: none; }
+}
+
+/* Dark mode (0344): the selected item is a dark grey pill with light text - no large bright area. */
+:host-context(html[data-theme='dark']) .module-switcher .apps-switcher-btn.active,
+:host-context(html[data-theme='dark']) .module-current-pill,
+:host-context(html[data-theme='dark']) .apps-menu-item.active,
+:host-context(html[data-theme='dark']) .admin-nav li a.active {
+  background: var(--color-zinc-200);
+  color: var(--color-zinc-900);
+}

@@ -1,0 +1,84 @@
+# =============================================================================
+# @file dependabot.yml
+# @path .github/dependabot.yml
+# @project JS web-platform
+# @author JS
+# @created 2026
+# @description Dependabot: once a week it checks the actions of the workflows and the PHP / npm
+#   packages and opens a pull request for each update (grouped). Nothing
+#   is merged or deployed by itself - the pull request runs ci.yml (all unit tests) and waits for
+#   a review; an update reaches production only through the normal release (tag).
+# @note Major versions of packages are ignored here (Angular, Laravel, PHPUnit … are upgraded as a
+#   planned task); security fixes come as Dependabot security updates (repository settings →
+#   Code security), also for major versions.
+# @note Docker: the base images of deploy/docker/*.Dockerfile and MariaDB of compose.prod.yaml
+#   are pinned by digest - Dependabot proposes a new digest of the same tag (security fixes of
+#   Debian / PHP / Node.js / Caddy / MariaDB). A new PHP, Node.js or MariaDB version (8.6, 26,
+#   11.x) is a planned change, not a Dependabot update. The development image (dev/) is not
+#   pinned: its versions come from dev/.env of each workspace (equal to the hosting).
+# @note npm: Angular (@angular/*, @angular-devkit/*) has its own group - its packages are always
+#   updated together to the same version (they require each other's exact version).
+# @note The xlsx package comes from the SheetJS CDN (tarball URL) - Dependabot cannot update it,
+#   check https://cdn.sheetjs.com when the SheetJS release notes announce a fix.
+# =============================================================================
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: composer
+    directory: "/api"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      composer-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: npm
+    directory: "/erp"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Angular as one whole: its packages require the exact same version of each other
+      # (peer "21.2.27"), so a group that updates only some of them breaks `npm ci` (ERESOLVE,
+      # pull request #95). Listed first - Dependabot puts a package into the first matching group.
+      angular:
+        patterns: ["@angular/*", "@angular-devkit/*"]
+        update-types: ["minor", "patch"]
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: docker
+    directory: "/deploy/docker"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      docker-images:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: "/deploy"
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

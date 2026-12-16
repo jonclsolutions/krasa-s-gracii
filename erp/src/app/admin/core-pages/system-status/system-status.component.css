@@ -1,0 +1,11 @@
+/*
+    @file: system-status.component.css
+    @path: /src/app/admin/core-pages/system-status/system-status.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Page "Stav systému" - its whole look is the shared status look
+        (admin/shared-styles/status.css: header actions, card of the run, notices, results, history
+        grid, lists of runs); only what is the page's own stays here.
+    @dependencies: admin/shared-styles/welcome-links.css, admin/shared-styles/status.css
+*/

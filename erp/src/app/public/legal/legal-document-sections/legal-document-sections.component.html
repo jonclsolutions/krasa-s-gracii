@@ -1,0 +1,34 @@
+<!--
+    @file: legal-document-sections.component.html
+    @path: src/app/public/legal/legal-document-sections/legal-document-sections.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Sections of a legal document (numbered when the version asks for it) - their
+        text with paragraphs, bullet lists and links (LegalTextComponent) - with their
+        subsections and bullet lists.
+-->
+<div class="legal-sections">
+  @for (section of sections; track section.id; let i = $index) {
+    <section class="legal-section">
+      <h2>@if (numbered) {<span class="legal-num">{{ i + 1 }}. </span>}{{ section.heading }}</h2>
+      <!-- plain text with light formatting (paragraphs, bullet lists, links) - never HTML -->
+      <div class="legal-section-text"><app-legal-text [content]="section.content" /></div>
+      @for (sub of section.subsections ?? []; track sub.id) {
+        <div class="legal-subsection">
+          <h3>{{ sub.heading }}</h3>
+          @if (sub.text) {
+            <p>{{ sub.text }}</p>
+          }
+          @if (sub.list?.length) {
+            <ul>
+              @for (bullet of sub.list; track bullet) {
+                <li>{{ bullet }}</li>
+              }
+            </ul>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

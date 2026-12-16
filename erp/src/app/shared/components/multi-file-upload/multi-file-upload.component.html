@@ -1,0 +1,71 @@
+<!--
+    @file: multi-file-upload.component.html
+    @path: src/app/shared/components/multi-file-upload/multi-file-upload.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Upload of several files: the files already stored (open / remove), the chosen
+        new files with their size and type errors, the picker with the limits of the upload profile.
+    @dependencies: MultiFileUploadComponent (texts, limits, events).
+-->
+<div class="mfu-container">
+<label class="mfu-label">{{ label }} <span class="mfu-hint">{{ limitsHintText }}</span></label>
+
+@if (visibleExistingFiles.length > 0) {
+<div class="mfu-existing-section">
+<div class="mfu-existing-title">{{ existingSectionTitleText }}</div>
+<ul class="mfu-file-list mfu-existing-list">
+@for (attachment of visibleExistingFiles; track attachment.id) {
+<li class="mfu-file-item mfu-existing-item">
+@if (attachment.view_url || attachment.download_url) {
+<a class="mfu-file-name mfu-existing-link"
+[href]="attachment.view_url || attachment.download_url"
+target="_blank"
+rel="noopener noreferrer">{{ attachment.original_filename }}</a>
+              } @else {
+<span class="mfu-file-name">{{ attachment.original_filename }}</span>
+              }
+<span class="mfu-file-size">{{ formatSize(attachment.size_bytes) }}</span>
+<button type="button" class="mfu-remove-btn" [title]="t.removeExistingTitle" (click)="removeExistingFile(attachment.id)">✕</button>
+</li>
+        }
+</ul>
+</div>
+  }
+
+<div class="mfu-dropzone"
+[class.dragging]="isDragging"
+(drop)="onDrop($event)"
+(dragover)="onDragOver($event)"
+(dragleave)="onDragLeave()">
+<input type="file" multiple (change)="onFileInputChange($event)" id="mfu-input" class="mfu-input">
+<label for="mfu-input" class="mfu-dropzone-label">
+<span>{{ t.dropzoneLabel }}</span>
+</label>
+</div>
+
+@if (errorMessage) {
+<div class="mfu-error" role="alert">
+{{ errorMessage }}
+@if (errorTypesHint) {
+<span class="mfu-error-types">{{ errorTypesHint }}</span>
+}
+</div>
+  }
+
+@if (files.length > 0) {
+<ul class="mfu-file-list">
+@for (file of files; track file.name + file.size; let i = $index) {
+<li class="mfu-file-item">
+<span class="mfu-file-name">{{ file.name }}</span>
+<span class="mfu-file-size">{{ formatSize(file.size) }}</span>
+<button type="button" class="mfu-remove-btn" (click)="removeFile(i)">✕</button>
+</li>
+      }
+</ul>
+  }
+
+@if (combinedCount > 0) {
+<div class="mfu-total">{{ totalLabelText }}</div>
+  }
+</div>

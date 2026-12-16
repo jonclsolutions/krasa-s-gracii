@@ -1,0 +1,152 @@
+<!--
+    @file: import-popup-builder.component.html
+    @path: src/app/admin/components/builders/import-popup-builder/import-popup-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description Import in the shared popup frame (AdminModalComponent, size md), the same visual
+    language as export-popup-builder - card choice of the format, then upload, then the dry-run
+    summary with confirm / cancel; the buttons of every step are in the frame's footer.
+-->
+
+<app-admin-modal size="md" [heading]="strings.title" [subheading]="strings.subtitle"
+                 [closeDisabled]="isValidating || isCommitting" (dismissed)="onClose()">
+
+    <!-- ── Step 1: format ─────────────────────────────────────────────── -->
+    @if (step === 'format') {
+      <div class="import-format-grid">
+        @for (option of formatOptions; track option.value) {
+          <button type="button" class="import-format-card" (click)="selectFormat(option.value)">
+            <div class="import-format-body">
+              <div class="import-format-label">{{ option.label }}</div>
+              <div class="import-format-desc">{{ option.description }}</div>
+            </div>
+            <div class="import-format-ext">{{ option.extension }}</div>
+          </button>
+        }
+      </div>
+    }
+
+    <!-- ── Step 2: template + upload ───────────────────────────────────── -->
+        @if (step === 'upload') {
+      <div class="import-body">
+        <button type="button" class="import-template-btn" (click)="downloadTemplate()" [disabled]="isDownloadingTemplate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          {{ strings.download_template_button.replace('{format}', selectedFormat) }}
+        </button>
+
+        <p class="import-hint">
+          {{ strings.upload_hint }}
+        </p>
+
+        @if (enumHints.length > 0) {
+          <div class="import-enum-hints">
+            <div class="import-enum-hints-title">{{ strings.enum_hints_title }}</div>
+            @for (hint of enumHints; track hint.key) {
+              <div class="import-enum-hint-row">
+                <span class="import-enum-hint-key">{{ hint.key }}</span>
+                <span class="import-enum-hint-values">
+                  @for (opt of hint.options; track opt.value; let last = $last) {
+                    <code>{{ opt.value }}</code>@if (!last) {, }
+                  }
+                </span>
+              </div>
+            }
+          </div>
+        }
+
+        <label class="import-file-drop">
+          <input type="file" (change)="onFileSelected($event)" class="import-file-input">
+          @if (!selectedFile) {
+            <span class="import-file-drop-text">{{ strings.file_drop_placeholder }}</span>
+          } @else {
+            <span class="import-file-drop-text import-file-drop-selected">📄 {{ selectedFile.name }}</span>
+          }
+        </label>
+
+        @if (selectedFile) {
+          <button type="button" class="import-clear-file-btn" (click)="clearSelectedFile()">{{ strings.clear_file_button }}</button>
+        }
+      </div>
+    }
+
+    <!-- ── Step 3: dry-run summary ─────────────────────────────────────── -->
+    @if (step === 'summary' && validation) {
+      <div class="import-body">
+        <div class="import-summary-grid">
+          <div class="import-summary-stat">
+            <span class="import-summary-number">{{ validation.total_rows }}</span>
+            <span class="import-summary-label">{{ strings.stat_total_rows }}</span>
+          </div>
+          <div class="import-summary-stat import-summary-stat-ok">
+            <span class="import-summary-number">{{ validation.valid_rows }}</span>
+            <span class="import-summary-label">{{ strings.stat_valid_rows }}</span>
+          </div>
+          <div class="import-summary-stat import-summary-stat-error">
+            <span class="import-summary-number">{{ validation.invalid_rows }}</span>
+            <span class="import-summary-label">{{ strings.stat_invalid_rows }}</span>
+          </div>
+        </div>
+
+        @if (hasErrors) {
+          <div class="import-errors-list">
+            <div class="import-errors-title">{{ strings.errors_title }}</div>
+            @for (err of validation.errors; track err.row) {
+              <div class="import-error-row">
+                <span class="import-error-row-num">{{ strings.error_row_label.replace('{row}', err.row) }}</span>
+                <span class="import-error-row-text">
+                  @for (fieldErrors of err.errors | keyvalue; track fieldErrors.key) {
+                    <span>{{ fieldErrors.key }}: {{ fieldErrors.value.join(', ') }}</span>
+                  }
+                </span>
+              </div>
+            }
+          </div>
+        }
+
+        @if (validation.valid_rows === 0) {
+          <p class="import-fatal-warning">{{ strings.fatal_warning }}</p>
+        }
+      </div>
+    }
+
+    <!-- ── Step 4: done ───────────────────────────────────────────────── -->
+    @if (step === 'done' && commitResult) {
+      <div class="import-body">
+        @if (commitResult.queued) {
+          <p class="import-done-text">{{ strings.queued_text }}</p>
+        } @else {
+          <!-- the counts in bold, the text around them as text (never HTML) -->
+          <p class="import-done-text">
+            @for (part of doneParts; track $index) {
+              @if (part.count) { <strong>{{ part.text }}</strong> } @else { {{ part.text }} }
+            }
+          </p>
+        }
+      </div>
+    }
+
+    <!-- ── Buttons of the step (the format step has none) ──────────────────── -->
+    <ng-container modal-footer>
+      @if (step === 'upload') {
+        <button type="button" class="am-btn am-btn--secondary" (click)="backToFormat()" [disabled]="isValidating">{{ strings.back_button }}</button>
+        <button type="button" class="am-btn am-btn--primary" (click)="runValidation()" [disabled]="!selectedFile || isValidating">
+          @if (isValidating) { <span class="import-mini-spin"></span> }
+          {{ strings.check_file_button }}
+        </button>
+      }
+      @if (step === 'summary' && validation) {
+        <button type="button" class="am-btn am-btn--secondary" (click)="backToFormat()" [disabled]="isCommitting">{{ strings.cancel_button }}</button>
+        <button type="button" class="am-btn am-btn--primary" (click)="confirmCommit()" [disabled]="!validation.can_commit || isCommitting">
+          @if (isCommitting) { <span class="import-mini-spin"></span> }
+          {{ strings.confirm_commit_button.replace('{count}', validation.valid_rows) }}
+        </button>
+      }
+      @if (step === 'done' && commitResult) {
+        <button type="button" class="am-btn am-btn--primary" (click)="onClose()">{{ strings.close_button }}</button>
+      }
+    </ng-container>
+</app-admin-modal>

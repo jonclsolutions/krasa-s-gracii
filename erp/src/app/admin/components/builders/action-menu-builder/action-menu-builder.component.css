@@ -1,0 +1,213 @@
+/*
+    @file: action-menu-builder.component.css
+    @path: /src/app/admin/components/builders/action-menu-builder/action-menu-builder.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the action menu of a page (button, arrow, list below).
+    @note: Visually derived 1:1 from `.bulk-actions-dropdown` / `.bulk-actions-menu` in
+        table-style.css - the same look (rounding, muted colors, #18181b as the accent of
+        the active state), so the user recognizes the same behaviour (button -> arrow ->
+        list below) in both places of the application.
+*/
+
+.action-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.action-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-700);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.action-menu-trigger:hover { background: var(--color-zinc-200); }
+
+/* Compact: a round "⋯" only (the menu of a card). */
+.action-menu-trigger--compact {
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+  background: transparent;
+  border-color: transparent;
+}
+.action-menu-trigger--compact:hover,
+.action-menu-trigger--compact.active { background: var(--color-zinc-100); border-color: var(--color-zinc-200); }
+
+/* The main action of the page ("+ Přidat") - the one dark button of the header. */
+.action-menu-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-900);
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.action-menu-primary:hover { background: var(--color-zinc-700); border-color: var(--color-zinc-700); }
+.action-menu-primary:focus-visible,
+.action-menu-trigger:focus-visible { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
+
+/* "Filtry" (filter audit 2026-11-30, F-03): outlined, black while the panel is open, with the
+   number of active filters. */
+.action-menu-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-white);
+  color: var(--color-zinc-900);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.action-menu-filter:hover { background: var(--color-zinc-100); }
+.action-menu-filter.active { background: var(--color-zinc-900); border-color: var(--color-zinc-900); color: var(--color-white); }
+.action-menu-filter:focus-visible { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
+.action-menu-filter-count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--color-indigo-600);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phone: a round green "+" - recognisable at once and short next to the title. */
+@media (max-width: 640px) {
+  /* "Filtry" as the funnel with the number (the name stays for screen readers / the tooltip). */
+  .action-menu-filter { min-height: 36px; padding: 0 10px; }
+  .action-menu-filter-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .action-menu-primary {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-color: #3d8a5a;
+    background: #3d8a5a;
+    color: #fff; /* white on the green in both colour modes */
+  }
+  .action-menu-primary:hover { background: #33744b; border-color: #33744b; }
+  .action-menu-primary svg { width: 18px; height: 18px; }
+  .action-menu-primary-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.action-menu-trigger.active {
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  border-color: var(--color-zinc-900);
+}
+
+.action-menu-trigger svg { transition: transform 0.15s ease; flex-shrink: 0; }
+.action-menu-trigger svg.action-menu-chevron-open { transform: rotate(180deg); }
+
+.action-menu-list {
+  /* top / left are set by JS (positionMenu()) - see action-menu-builder.component.ts. */
+  position: fixed;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(280px, calc(100vw - 16px));
+  background: var(--color-white);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(24, 24, 27, 0.12);
+  padding: 6px;
+  z-index: 1000;
+}
+
+.action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-zinc-900);
+  cursor: pointer;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+  transition: background-color 0.12s ease;
+}
+.action-menu-item:hover { background: var(--color-zinc-100); }
+
+/* Toggle actions (filters on, trash shown...) - same convention as
+   .small-btn.active in buttons-builder.component.css, only inside a list. */
+.action-menu-item.active {
+  background: var(--color-zinc-100);
+  box-shadow: inset 2px 0 0 var(--color-zinc-900);
+}
+
+.btn-icon { flex-shrink: 0; }
+
+/* Attention dot (an item needs attention, e.g. the e-mail lacks texts) - the orange of the
+   dots of the tabs (.rbb-dot); on the trigger too, so it is seen with the menu closed. */
+.action-menu-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-amber-600);
+  flex-shrink: 0;
+}
+.action-menu-item .action-menu-dot { margin-left: auto; }
+/* Only a switched off language being prepared lacks something - grey (like the menu). */
+.action-menu-dot.action-menu-dot--preparing { background: var(--color-zinc-400, #a1a1aa); }
+
+/* Text of the dot for screen readers only. */
+.action-menu-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,64 @@
+{
+    "languages": [
+        {
+            "code": "cz",
+            "name": "Čeština",
+            "isBuiltIn": true,
+            "icon_path": "translation_images/core/czech-republic-default.png"
+        },
+        {
+            "code": "en",
+            "name": "English",
+            "isBuiltIn": false,
+            "icon_path": null
+        },
+        {
+            "code": "pl",
+            "name": "Polski",
+            "isBuiltIn": false,
+            "icon_path": null
+        },
+        {
+            "code": "fr",
+            "name": "Français",
+            "isBuiltIn": false,
+            "icon_path": null
+        },
+        {
+            "code": "de",
+            "name": "Deutsch",
+            "isBuiltIn": false,
+            "icon_path": null
+        }
+    ],
+    "modules": {
+        "shop": [
+            {
+                "code": "cz",
+                "active": true
+            }
+        ],
+        "web": [
+            {
+                "code": "cz",
+                "active": true
+            },
+            {
+                "code": "en",
+                "active": true
+            },
+            {
+                "code": "pl",
+                "active": true
+            },
+            {
+                "code": "fr",
+                "active": true
+            },
+            {
+                "code": "de",
+                "active": true
+            }
+        ]
+    }
+}

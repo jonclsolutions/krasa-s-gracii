@@ -1,0 +1,196 @@
+<!--
+    @file: form-builder.component.html
+    @path: /src/app/admin/components/builders/form-builder/form-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Template of the form builder component: the fields of the record in the shared
+        popup frame (AdminModalComponent, size lg); cancel / save in the footer of the frame - the
+        save button submits the form by its id. Record popup (`recordMode`): the actions of the
+        record on the left of the footer (Delete last in red, more than two others under "⋯ More"),
+        who created / changed it last with its history and the read-only values above the form,
+        `readOnly` = only the values.
+
+
+
+
+
+
+-->
+
+<app-admin-modal size="lg" [heading]="displayHeader" (dismissed)="onCancel()">
+      <form #genericForm="ngForm" [id]="formId" (ngSubmit)="onSubmit(genericForm, $event)" novalidate>
+        @if (readOnly) {
+          <!-- No edit permission: the values of the record only. -->
+          <app-details-builder [embedded]="true" [itemData]="formDataToEdit" [itemDetailColumns]="detailColumns" [inputDefinitions]="inputDefinitions" />
+        } @else {
+        @if (recordMode) {
+          <!-- Who created / changed the record last and its history (issue #82; only a record with an author). -->
+          <app-record-authorship [item]="formDataToEdit" [fieldLabels]="historyLabels" [fieldOptions]="historyOptions" />
+        }
+        @if (infoColumns.length) {
+          <!-- Values that cannot be edited (ID, created, updated) - plain text, readable and copyable;
+               from the form's own copy of the record, so another popup of the page reusing the
+               edited record (e.g. Reset password) does not empty them. -->
+          <app-details-builder [embedded]="true" [compact]="true" [itemData]="formData" [itemDetailColumns]="infoColumns" [inputDefinitions]="inputDefinitions" />
+        }
+        <div class="form-grid-layout">
+          @for (input of visibleInputDefinitions; track input) {
+            <!-- A 'hidden' field keeps its value but takes no place in the grid (no empty cell). -->
+            <div class="form-row-item" [class.full-width]="input.type === 'textarea' || input.type === 'files' || input.type === 'multiselect' || input.type === 'avatar'"
+                 [class.form-row-item--hidden]="input.type === 'hidden'">
+              <!-- A files field has the heading of its upload box (with the limits) - no second label. -->
+              @if (input.type !== 'files') {
+                <label [for]="input.column_name" class="field-label">
+                  {{ input.label }}
+                  @if (input.required) {
+                    <span class="required-star">*</span>
+                  }
+                </label>
+              }
+              <div class="field-value">
+                @switch (input.type) {
+                  @case ('password') {
+                    <input [type]="input.type" [id]="input.column_name" [placeholder]="input.placeholder ?? ''"
+                      [required]="!!input.required" [pattern]="input.pattern || ''" [name]="input.column_name"
+                      [(ngModel)]="formData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                  }
+                  @case ('file') {
+                    <input type="file" [id]="input.column_name" (change)="onFileChange($event, input.column_name)" class="custom-input" [disabled]="input.editable === false" />
+                  }
+                  @case ('files') {
+                    <app-multi-file-upload class="mfu--light"
+                      [label]="input.label || i18n.getValue('file-upload.attachments_label')"
+                      [maxFiles]="rulesFor(input)?.max_files ?? 10"
+                      [maxFileSizeMb]="rulesFor(input)?.max_file_size_mb ?? 20"
+                      [maxTotalSizeMb]="rulesFor(input)?.max_total_size_mb ?? 50"
+                      [allowedExtensions]="rulesFor(input)?.extensions ?? []"
+                      [textOverrides]="fileUploadTexts"
+                      [existingFiles]="formDataToEdit ? (formDataToEdit[input.column_name] || []) : []"
+                      (filesChanged)="onFilesChange($event, input.column_name)"
+                      (existingFileRemoved)="onExistingFilesRemoved($event, input.column_name)">
+                    </app-multi-file-upload>
+                  }
+                  @case ('multiselect') {
+                    <div class="multiselect-wrapper">
+                      @for (option of input.options; track option.value; let i = $index) {
+                        @if (option.group && option.group !== input.options![i - 1]?.group) {
+                          <div class="multiselect-group" role="presentation">{{ option.group }}</div>
+                        }
+                        <div class="checkbox-wrapper multiselect-option">
+                          <input type="checkbox"
+                            [id]="input.column_name + '_' + option.value"
+                            [checked]="isMultiselectChecked(input.column_name, option.value)"
+                            [disabled]="input.editable === false || isOptionDisabled(input, option.value)"
+                            (change)="onMultiselectToggle(input.column_name, option.value, $event)" />
+                          <label [for]="input.column_name + '_' + option.value">
+                            {{ option.label }}
+                            @if (option.detail) {
+                              <span class="multiselect-option-detail">{{ option.detail }}</span>
+                            }
+                            @if (isOptionDisabled(input, option.value)) {
+                              <span class="multiselect-role-badge"> {{ strings.multiselect_role_badge }}</span>
+                            }
+                          </label>
+                        </div>
+                      }
+                      @if (!input.options || input.options.length === 0) {
+                        <div class="multiselect-empty">{{ strings.multiselect_empty }}</div>
+                      }
+                    </div>
+                  }
+                  @case ('avatar') {
+                    <app-avatar-editor [userId]="formData['id']" [avatarUrl]="formData[input.column_name] ?? null"
+                                       [editable]="input.editable !== false" [label]="formData['full_name'] ?? ''"
+                                       (avatarChange)="onAvatarChange(input.column_name, $event)"></app-avatar-editor>
+                  }
+                  @case ('text') {
+                    <input type="text" [id]="input.column_name" [placeholder]="input.placeholder ?? ''"
+                      [required]="!!input.required" [pattern]="input.pattern || '.*'" [name]="input.column_name"
+                      [(ngModel)]="formData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                  }
+                  @case ('email') {
+                    <input type="email" email [id]="input.column_name" [placeholder]="input.placeholder ?? ''"
+                      [required]="!!input.required" [pattern]="input.pattern || '.*'" [name]="input.column_name"
+                      [(ngModel)]="formData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                  }
+                  @case ('tel') {
+                    <input type="tel" [id]="input.column_name" [placeholder]="input.placeholder ?? ''"
+                      [required]="!!input.required" [pattern]="input.pattern || '.*'" [name]="input.column_name"
+                      [(ngModel)]="formData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                  }
+                  @case ('select') {
+                    <select [id]="input.column_name" [required]="!!input.required" [name]="input.column_name"
+                      [(ngModel)]="formData[input.column_name]"
+                      (ngModelChange)="onFieldChange(input.column_name, $event)"
+                      class="custom-input" [disabled]="input.editable === false">
+                      <option value="" disabled selected>{{ strings.select_placeholder }}</option>
+                      @for (option of input.options; track option) {
+                        <!-- disabledOptionValues: shown but not selectable (e.g. an order that already has a project). -->
+                        <option [value]="option.value" [disabled]="isOptionDisabled(input, option.value)">{{ option.label }}</option>
+                      }
+                    </select>
+                  }
+                  @case ('textarea') {
+                    <textarea [id]="input.column_name" [placeholder]="input.placeholder ?? ''" [required]="!!input.required"
+                      [pattern]="input.pattern || ''" [name]="input.column_name" [(ngModel)]="formData[input.column_name]"
+                      [attr.maxlength]="input.max || null"
+                      class="custom-input textarea" [disabled]="input.editable === false"></textarea>
+                  }
+                  @case ('checkbox') {
+                    <div class="checkbox-wrapper">
+                      <input type="checkbox" [id]="input.column_name" [required]="!!input.required" [name]="input.column_name" [(ngModel)]="formData[input.column_name]" [disabled]="input.editable === false" />
+                      <label [for]="input.column_name">{{ strings.checkbox_default_label }}</label>
+                    </div>
+                  }
+                  @case ('confirm-password') {
+                    <div class="confirm-password-container">
+                      <input type="password" [id]="input.column_name" [placeholder]="input.placeholder || strings.password_placeholder_default"
+                        [required]="!!input.required" [pattern]="input.pattern || ''" [appPasswordPolicy]="!!input.passwordPolicy" [maxlength]="input.max || passwordMaxLength" [name]="input.column_name"
+                        [(ngModel)]="formData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                      <app-password-requirements-checklist [password]="formData[input.column_name] || ''"></app-password-requirements-checklist>
+                      <label [for]="input.column_name + '_confirm'" class="field-label sub-label" style="margin-top: 10px; display: block;">{{ strings.confirm_password_label }} @if (input.required) {
+                        <span class="required-star">*</span>
+                      }</label>
+                      <input type="password" [id]="input.column_name + '_confirm'" [placeholder]="strings.confirm_password_placeholder" [required]="!!input.required" [maxlength]="input.max || passwordMaxLength" [name]="input.column_name + '_confirm'" [(ngModel)]="confirmPasswordData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                    </div>
+                    @if (passwordMismatch(input.column_name)) {
+                      <div class="error-text">{{ strings.password_mismatch_inline }}</div>
+                    }
+                  }
+                  @default {
+                    <input [type]="input.type" [id]="input.column_name" [required]="!!input.required"
+                      [pattern]="input.pattern || '.*'" [name]="input.column_name"
+                      [(ngModel)]="formData[input.column_name]" class="custom-input" [disabled]="input.editable === false" />
+                  }
+                }
+                @if (input.hint) {
+                  <div class="field-hint">{{ input.hint }}</div>
+                }
+                @if (getControl(input.column_name)?.invalid && (getControl(input.column_name)?.dirty || getControl(input.column_name)?.touched)) {
+                  <div class="error-text">
+                    {{ getValidationErrorMessage(getControl(input.column_name), input) }}
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+        }
+
+      </form>
+  <ng-container modal-footer>
+    <!-- Actions of the record (record popup) on the left, away from Cancel / Save on the right. -->
+    @if (recordActions.length) {
+      <app-record-actions [actions]="recordActions" (action)="onRecordAction($event)" />
+    }
+    @if (readOnly) {
+      <button type="button" class="am-btn am-btn--secondary" (click)="onCancel()">{{ strings.close_button }}</button>
+    } @else {
+      <!-- Beside actions of the record (e.g. "Zrušit rezervaci") the popup closes with "Zavřít" - two
+           "Zrušit" buttons would be ambiguous (booking audit C1). -->
+      <button type="button" class="am-btn am-btn--secondary" (click)="onCancel()">{{ recordActions.length ? strings.close_button : strings.cancel_button }}</button>
+      <button type="submit" class="am-btn am-btn--primary" [attr.form]="formId" [disabled]="isSubmitting || genericForm.invalid || hasPasswordMismatch">{{ recordMode ? strings.save_button : (submitLabel || strings.submit_button) }}</button>
+    }
+  </ng-container>
+</app-admin-modal>

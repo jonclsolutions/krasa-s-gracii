@@ -1,0 +1,17 @@
+/*
+    @file: dashboard.component.css
+    @path: /src/app/admin/core-pages/dashboard/dashboard.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Host of the core dashboard - the layout and the look are those of the shared
+        module dashboard (admin/components/dashboard/module-dashboard.component.css).
+    @dependencies: none
+*/
+
+/*
+    @module: Core dashboard
+    @description: The host takes the full width of the page.
+    @usage: app-core-dashboard
+*/
+:host { display: block; }

@@ -1,0 +1,170 @@
+/*
+    @file: not-found.component.css
+    @path: /src/app/public/not-found/not-found.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Public 404 page. Own palette on purpose (like the maintenance pages - the page is
+        shared by every public application and must not depend on the theme of one): two looks the
+        public area chooses (`theme` of PublicArea) - `.not-found--dark` (dark violet, with the
+        illustration) and `.not-found--light`.
+*/
+
+.main-content {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 200px);
+    padding: 48px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    /* page grid of the public web: 60px cells, violet 0.03 */
+    background: radial-gradient(ellipse at center, rgba(166, 125, 255, 0.06) 15%, rgba(166, 125, 255, 0.02) 30%, rgba(13, 13, 27, 0) 50%),
+                linear-gradient(rgba(166, 125, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(166, 125, 255, 0.03) 1px, transparent 1px);
+    background-size: auto, 60px 60px, 60px 60px;
+    background-color: #0d0d1b;
+    overflow: hidden;
+}
+
+.main-content::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(13, 13, 27, 0.98) 80%);
+    z-index: 1;
+}
+
+.not-found-container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+}
+
+.svg-placeholder {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    justify-content: center;
+    color: #a67dff; /* the strokes use currentColor - black on the dark page before 2026-10-27 */
+}
+
+.svg-placeholder svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 15px rgba(166, 125, 255, 0.4));
+}
+
+.header-0-2-t {
+    font-family: 'Source Sans Pro', 'Segoe UI', sans-serif; /* = web --ff-display */
+    font-size: 1.8rem;
+    color: #eeeef7;
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.text-1 {
+    font-family: 'Segoe UI', system-ui, sans-serif; /* = web --ff-body */
+    color: #a0a0b5;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+
+.main-content.not-found--dark {
+    padding-top: 140px; /* clears the floating web navbar (the web pages use 180px above a title) */
+}
+
+/* Fonts of the public web look: Poppins headings, Source Sans Pro text (web design rules, docs/apps/web/design.md) */
+.not-found--dark .header-0-2-t { font-family: 'Poppins', sans-serif; font-weight: 600; }
+.not-found--dark .text-1 { font-family: 'Source Sans Pro', 'Segoe UI', sans-serif; }
+
+.not-found-illustration {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto 1.5rem;
+}
+
+/* Same as the accent call-to-action of the web pages (.cta-btn.cta-btn--accent, about / services). */
+.home-btn-404 {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border: 1px solid #a67dff;
+    border-radius: 999px;
+    background: #6b2e91;
+    color: var(--color-white);
+    font-family: 'Segoe UI', system-ui, sans-serif; /* = web --ff-body */
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.home-btn-404:hover {
+    background: #7d35ae; /* = web --accent-hover */
+    transform: translateY(-2px);
+}
+
+.home-btn-404:focus-visible {
+    outline: 2px solid #a67dff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .header-0-2-t { font-size: 1.4rem; }
+    .svg-placeholder { max-width: 200px; }
+    .not-found-illustration { max-width: 280px; }
+    .main-content.not-found--dark { padding-top: 110px; }
+}
+
+/* ── E-shop look (light, black accent - same colours as the e-shop pages) ───────────────── */
+
+.main-content.not-found--light {
+    background: var(--color-white);
+}
+
+.main-content.not-found--light::before {
+    content: none;
+}
+
+.not-found--light .svg-placeholder {
+    color: var(--color-zinc-900);
+}
+
+.not-found--light .svg-placeholder svg {
+    filter: none;
+}
+
+.not-found--light .header-0-2-t {
+    color: var(--color-zinc-900);
+}
+
+.not-found--light .text-1 {
+    color: var(--color-zinc-500);
+}
+
+.not-found--light .home-btn-404 {
+    padding: 12px 35px;
+    border: none;
+    background: var(--color-zinc-900);
+    border-radius: 6px;
+    /* the font of the e-shop pages (catalog, cart, checkout, product detail) */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.not-found--light .home-btn-404:hover {
+    background: var(--color-zinc-900);
+    filter: brightness(1.2);
+    transform: none;
+}

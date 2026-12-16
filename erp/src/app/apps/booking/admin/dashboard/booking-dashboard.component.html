@@ -1,0 +1,18 @@
+<!--
+    @file: booking-dashboard.component.html
+    @path: src/app/apps/booking/admin/dashboard/booking-dashboard.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Dashboard of the reservations: the shared module dashboard for the module booking
+        with today's reservations right after what needs attention (a row opens the reservation);
+        every reload of the dashboard loads the list again.
+-->
+<app-module-dashboard module="booking" [section]="section" appId="booking" [log]="log" logsRoute="/admin/booking/logs"
+                      logsPermission="booking-view-logs" [activityFilters]="activityFilters" (reloaded)="loadToday()">
+  @if (canSeeToday) {
+    <app-dashboard-list dashboardTop [title]="t('today_title')" [rows]="todayRows" [emptyText]="t('today_empty')"
+                        [failed]="todayFailed" [errorText]="t('today_error')" [allLabel]="todayAllLabel"
+                        allLink="/admin/booking/reservations" [allQuery]="{ preset: 'today' }"></app-dashboard-list>
+  }
+</app-module-dashboard>

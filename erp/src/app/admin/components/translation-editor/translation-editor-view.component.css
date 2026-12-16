@@ -1,0 +1,529 @@
+/*
+    @file: translation-editor-view.component.css
+    @path: /src/app/admin/components/translation-editor/translation-editor-view.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Language tabs, the statistics line, the "Chybí" toggle, the "Jazyky" window and
+        the phone save bar of the translation editor page; the rest of the page is
+        admin/shared-styles/settings-page.css (.ew-*).
+    @dependencies: admin/shared-styles/theme.css, shared/styles/base.css, admin/shared-styles/settings-page.css
+*/
+
+/*
+    @module: Language tabs
+    @description: Hover of a language tab and a focus ring in the application colour instead of the
+        native outline of the browser.
+    @usage: .ew-lang-tab
+*/
+.ew-lang-tab:hover {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--text-dim);
+}
+
+.ew-lang-tab:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.18);
+}
+
+/*
+    @module: Missing texts banner
+    @description: Orange banner of the texts tab when an active language lacks texts (the
+        attention kind of the notifications): the total and one button per language that opens it
+        with only its missing texts. Wraps under the text on a narrow screen.
+    @usage: .ew-missing-banner > .ew-missing-banner-icon + .ew-missing-banner-text + .ew-missing-banner-actions > .ew-btn
+*/
+.ew-missing-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-amber-200);
+  border-radius: 10px;
+  background: var(--color-amber-50);
+  color: var(--color-amber-800);
+  font-size: 0.85rem;
+}
+
+.ew-missing-banner-icon { flex-shrink: 0; }
+
+.ew-missing-banner-text { flex: 1 1 220px; }
+
+.ew-missing-banner-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/*
+ * @module Calmer actions (`compactActions`, 2026-11)
+ * @description The bottom save bar of a phone (only with unsaved changes). On a phone nothing
+ *   sticks at the top - the top bar scrolls away, the save button is the bar at the bottom.
+ */
+.ew-savebar {
+  display: none;
+}
+
+/* The edited language in the sticky bar only while it floats - at its place it repeats the
+   active language tab right under it. */
+.ew-root--compact .ew-topbar:not(.is-stuck) .ew-current-lang {
+  display: none;
+}
+
+/* "Jazyky" button of the page header (light, like the "Akce" trigger of the list pages). */
+.ew-langs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-700);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.ew-langs-btn:hover { background: var(--color-zinc-200); }
+.ew-langs-btn:focus-visible { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
+
+/* Readable path of a text above its exact key (Hlavní stránka › Úvod › Nadpis). */
+.ew-key-path {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text);
+  font-family: var(--ff);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* ↺ of a changed row: back to the saved version of the text. */
+.ew-revert-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-dim);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ew-revert-btn:hover { color: var(--text); background: var(--surface-2); }
+.ew-revert-btn:focus-visible { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
+
+/*
+ * @module Statistics line and the "Chybí" toggle (`compactActions`, 2026-11)
+ * @description The statistics of the whole language as one quiet line next to the language tabs
+ *   (on a phone under them); the search and the missing filter share one row - the toggle is a
+ *   pill with the count, orange while texts are missing, filled while the filter is on.
+ * @usage .ew-stats-line > span (> strong) + .ew-stats-line-sep; .ew-controls--compact .ew-missing-toggle(.is-on) > .ew-missing-toggle-count
+ */
+.ew-stats-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  padding-left: 16px;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.ew-stats-line strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ew-stats-line-ok strong { color: var(--success); }
+
+.ew-stats-line-warn,
+.ew-stats-line-warn strong { color: var(--warn); }
+
+.ew-controls--compact .ew-search-group {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.ew-controls--compact .ew-input-wrap {
+  min-width: 0;
+}
+
+.ew-missing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 34px; /* the height of the search field next to it */
+  padding: 0 8px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--warn-mid);
+  background: var(--warn-dim);
+  color: var(--color-amber-800);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+
+.ew-missing-toggle:hover { background: var(--warn-mid); }
+
+.ew-missing-toggle:focus-visible {
+  outline: 2px solid var(--color-amber-800);
+  outline-offset: 2px;
+}
+
+.ew-missing-toggle-count {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ew-missing-toggle.is-on {
+  background: var(--color-amber-800);
+  border-color: var(--color-amber-800);
+  color: var(--color-white);
+}
+
+.ew-missing-toggle.is-on .ew-missing-toggle-count {
+  background: color-mix(in srgb, var(--color-white) 22%, transparent);
+  color: var(--color-white);
+}
+
+@media (max-width: 640px) {
+  /*
+   * Phone (`compactActions`): the language tabs get the whole width as one scrolling row of
+   * chips (flag / code, nothing cut off; the edge fades where more chips follow) and the
+   * statistics go below them.
+   */
+  .ew-lang-panel--compact {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    overflow-x: visible;
+  }
+
+  .ew-lang-panel--compact .ew-lang-tabs {
+    flex: 1 1 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: 24px;
+    -webkit-mask-image: linear-gradient(to right, var(--color-black) calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, var(--color-black) calc(100% - 24px), transparent);
+  }
+
+  .ew-lang-panel--compact .ew-lang-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ew-lang-panel--compact .ew-lang-tab {
+    flex-shrink: 0;
+  }
+
+  .ew-lang-panel--compact .ew-stats-line {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 2px;
+  }
+
+  /* Phone: nothing at the top - the save button is the bar at the bottom. */
+  .ew-root--compact .ew-topbar {
+    display: none;
+  }
+
+  /* Phone: the "Jazyky" button as a round icon next to the help. */
+  .ew-langs-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .ew-langs-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .ew-savebar {
+    display: flex;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    padding: 8px;
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--border-mid), 0 10px 28px rgba(24, 24, 27, 0.18);
+  }
+
+  .ew-savebar {
+    gap: 8px;
+  }
+
+  .ew-savebar-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    justify-content: center;
+  }
+
+  /* "Zrušit změny" next to the save button - lighter and only as wide as its text. */
+  .ew-savebar-discard {
+    flex: 0 0 auto;
+    height: 44px;
+    padding: 0 16px;
+    justify-content: center;
+  }
+
+  /* Room for the bar - the last text is never hidden under it. */
+  .ew-root--has-savebar {
+    padding-bottom: 76px;
+  }
+}
+
+/*
+ * @module List of texts (`compactActions`, 2026-11)
+ * @description Desktop: a narrower key column (the text gets the room), the key wraps only at its
+ *   dots. Phone: every text is a compact row - the key as one small line above the text field over
+ *   the whole width (cut at its start, the end of a key tells most; whole while its text is
+ *   edited), no column header (the language is the active tab), the field keeps a light frame
+ *   so it reads as editable.
+ * @usage .ew-root--compact .ew-table > tbody > tr.ew-row(.ew-row--missing) > td.ew-td-key > .ew-key-text > .ew-key-inner
+ */
+/* A fixed table takes a plain share (a clamp() width is ignored there): about 270 px of a
+   1000 px list, the text gets the rest. */
+.ew-root--compact .ew-th-key {
+  width: 26%;
+}
+
+.ew-root--compact .ew-key-text {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+/* The parts of the key keep its monospace font (a global span font would win otherwise). */
+.ew-root--compact .ew-key-inner {
+  font: inherit;
+}
+
+@media (max-width: 640px) {
+  .ew-root--compact .ew-table,
+  .ew-root--compact .ew-table tbody {
+    display: block;
+  }
+
+  .ew-root--compact .ew-table thead {
+    display: none;
+  }
+
+  .ew-root--compact .ew-row {
+    display: block;
+    padding: 7px 10px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ew-root--compact .ew-row:last-child {
+    border-bottom: none;
+  }
+
+  .ew-root--compact .ew-row--missing {
+    background: var(--warn-dim);
+  }
+
+  .ew-root--compact .ew-row .ew-td-key,
+  .ew-root--compact .ew-row .ew-td-val {
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .ew-root--compact .ew-row .ew-td-key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 6px;
+    min-width: 0;
+    margin: 0 2px 3px;
+  }
+
+  /* Phone: the readable path on its own line (cut at its end), the key under it as before. */
+  .ew-root--compact .ew-row .ew-key-path {
+    flex-basis: 100%;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 0.75rem;
+  }
+
+  /* One line cut at its start: the right-to-left box puts the ellipsis on the left, the
+     isolated inner span keeps the key in its own order. */
+  .ew-root--compact .ew-row .ew-key-text {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    direction: rtl;
+    text-align: left;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .ew-root--compact .ew-key-inner {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* One line really: the break chances after the dots count only while the text is edited
+     (a browser may break at <wbr> even without wrapping). */
+  .ew-root--compact .ew-row:not(:focus-within) .ew-key-text wbr {
+    display: none;
+  }
+
+  /* Editing a text shows its whole key (it wraps at the dots). */
+  .ew-root--compact .ew-row:focus-within .ew-key-text {
+    white-space: normal;
+    direction: ltr;
+  }
+
+  .ew-root--compact .ew-row .ew-missing-badge {
+    margin-left: 0;
+    width: 14px;
+    height: 14px;
+    font-size: 0.6rem;
+  }
+
+  .ew-root--compact .ew-row .ew-edit-input {
+    min-height: 34px;
+    padding: 6px 10px;
+    border-color: var(--border);
+    background: var(--surface);
+    font-size: 0.88rem;
+  }
+
+  .ew-root--compact .ew-row .ew-edit-input--missing {
+    border-color: var(--warn-mid);
+  }
+
+  .ew-root--compact .ew-row .ew-edit-input:focus {
+    border-color: var(--accent);
+  }
+
+  .ew-root--compact .ew-row--missing .ew-edit-input:focus {
+    border-color: var(--warn);
+  }
+
+  /* The "no results" row: one block, its cell keeps its own centred layout. */
+  .ew-root--compact .ew-table tbody > tr:not(.ew-row) {
+    display: block;
+  }
+}
+
+/*
+ * @module Translations as a card (`compactActions`, wider than a phone, 2026-11)
+ * @description The texts look like the other parts of the page: one card, its header with the
+ *   heading "Překlady" on the left and Zahodit změny / Uložit on the right (the edited language
+ *   joins the heading while the header floats); the language tabs scroll without a scrollbar,
+ *   the edge fades where more follow. A phone keeps its own layout (bottom save bar).
+ * @usage .ew-root--compact > .ew-topbar > .ew-topbar-left > .ew-topbar-title (+ .ew-current-lang)
+ */
+.ew-topbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@media (min-width: 641px) {
+  .ew-root--compact {
+    min-height: 0;
+    background: var(--surface);
+    border: 1px solid var(--color-sand-200);
+    border-radius: 18px;
+    overflow: clip;
+    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+  }
+
+  .ew-root--compact .ew-topbar {
+    flex-wrap: nowrap;
+    min-height: 52px;
+    padding: 8px 14px 8px 18px;
+    background: var(--color-zinc-50);
+    border-bottom: 1px solid var(--color-zinc-100);
+  }
+
+  .ew-root--compact .ew-topbar.is-stuck {
+    background: var(--surface);
+    border-radius: 14px;
+  }
+
+  .ew-root--compact .ew-topbar-left {
+    min-width: 0;
+  }
+
+  .ew-root--compact .ew-topbar-right {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ew-root--compact .ew-table-wrap {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+  }
+
+  /* Inside the card the missing banner is a band under its header, not a box of its own. */
+  .ew-root--compact .ew-missing-banner {
+    margin-bottom: 0;
+    padding: 10px 18px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  .ew-lang-panel--compact {
+    overflow-x: visible;
+  }
+
+  .ew-lang-panel--compact .ew-lang-tabs {
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-right: 24px;
+    -webkit-mask-image: linear-gradient(to right, var(--color-black) calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to right, var(--color-black) calc(100% - 24px), transparent);
+  }
+
+  .ew-lang-panel--compact .ew-lang-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ew-lang-panel--compact .ew-lang-tab {
+    flex-shrink: 0;
+  }
+}

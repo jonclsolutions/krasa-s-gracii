@@ -1,0 +1,234 @@
+<!--
+    @file: personal-info.component.html
+    @path: /src/app/admin/core-pages/personal-info/personal-info.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Template of My account (route core/personal-info) in three tabs: Profile (photo,
+        basic information with the own name and login e-mail editable for administrators),
+        Security (2FA and password), Preferences (language of the administration, pop-up notices,
+        the e-mails about critical security events, the colour mode light / dark - 2026-11-30).
+-->
+
+<div class="personal-info-container">
+
+  <app-page-header [title]="strings.title" [subtitle]="activeTab === 'profile' && !canEditProfile ? strings.title_note : null"></app-page-header>
+
+  <!-- Page tabs: Profile / Security / Preferences (the tab is in the address, ?tab=...). -->
+  <app-row-button-builder class="pi-tabs" kind="tabs" [stretch]="true" [items]="tabItems" [active]="activeTab"
+                          [ariaLabel]="strings.tabs_label" (selected)="switchTab($any($event))" />
+
+  <div class="cd-card info-card">
+    <div class="card-content-minimal">
+
+    @if (activeTab === 'profile') {
+      @if (userData && ownUserId) {
+        <div class="info-group">
+          <h3 class="group-title">{{ strings.photo_heading }}</h3>
+          <app-avatar-editor [userId]="ownUserId" [avatarUrl]="userData.avatar_url ?? null" [label]="userData.full_name ?? ''"
+                             (avatarChange)="userData.avatar_url = $event"></app-avatar-editor>
+        </div>
+      }
+
+      @if (userData) {
+        <div class="info-group">
+          <h3 class="group-title">{{ strings.basic_info_heading }}</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <label>{{ strings.field_full_name }}</label>
+              <ng-container *ngTemplateOutlet="editableValue; context: { field: 'full_name', value: userData.full_name, mono: false, label: strings.field_full_name, editLabel: strings.name_edit_button }"></ng-container>
+            </div>
+            <div class="info-item">
+              <label>{{ strings.field_email }}</label>
+              <ng-container *ngTemplateOutlet="editableValue; context: { field: 'user_email', value: userData.user_email, mono: true, label: strings.field_email, editLabel: strings.email_edit_button }"></ng-container>
+            </div>
+            <div class="info-item">
+              <label>{{ strings.field_role }}</label>
+              <div class="value">{{ userRoleName || strings.empty_value }}</div>
+            </div>
+          </div>
+        </div>
+      }
+    }
+
+    @if (activeTab === 'security') {
+      <div class="info-group">
+        <h3 class="group-title">{{ strings.security_heading }}</h3>
+
+        <div class="security-status-banner" [class]="'security-status-banner--' + security2faStatusType">
+          {{ security2faStatusMessage }}
+        </div>
+
+        <div class="security-row">
+          <div class="security-row-text">
+            <label class="security-toggle-label" [class.disabled]="isForced2fa">
+              <input
+                type="checkbox"
+                [checked]="effective2faChecked"
+                [disabled]="isForced2fa || isSaving2fa"
+                (change)="onToggle2fa()">
+              {{ strings.toggle_2fa_label }}
+            </label>
+          </div>
+          <button type="button" class="action_button action_button--secondary" (click)="openPasswordPopup()">
+            {{ strings.change_password_button }}
+          </button>
+        </div>
+      </div>
+
+    }
+
+    @if (activeTab === 'preferences') {
+      <!-- Language of the administration: kept in this browser (also in the account panel of the
+           header); no hint under it - the choice explains itself. Hidden with a single language. -->
+      @if (languageItems.length > 1) {
+      <div class="info-group">
+        <h3 class="group-title">{{ strings.language_heading }}</h3>
+        <app-row-button-builder size="sm" [items]="languageItems" [active]="currentLanguageCode"
+                                [ariaLabel]="strings.language_heading" (selected)="selectLanguage($event)" />
+      </div>
+      }
+
+      <!-- Notifications: the pop-up notices of new records are a choice of this browser; the red
+           numbers in the menu are always shown. -->
+      <div class="info-group">
+        <h3 class="group-title">{{ strings.notifications_heading }}</h3>
+        <div class="security-row-text">
+          <label class="security-toggle-label">
+            <input
+              type="checkbox"
+              [checked]="notifications.toastsEnabled()"
+              (change)="onToggleToasts($event)">
+            {{ strings.notifications_toasts_label }}
+          </label>
+          <p class="setting-hint">{{ strings.notifications_toasts_hint }}</p>
+        </div>
+        <!-- E-mails about critical security events - only an account that sees the monitoring;
+             off until the account switches them on (stored on the server). -->
+        @if (canReceiveSecurityAlerts) {
+          <div class="security-row-text">
+            <label class="security-toggle-label">
+              <input
+                type="checkbox"
+                [checked]="securityAlertsValue"
+                [disabled]="isSavingSecurityAlerts"
+                (change)="onToggleSecurityAlerts($event)">
+              {{ strings.notifications_security_label }}
+            </label>
+            <p class="setting-hint">{{ strings.notifications_security_hint }}</p>
+          </div>
+          <!-- Repeated attempts of one IP to inject attack code (issue #84) - the same rules. -->
+          <div class="security-row-text">
+            <label class="security-toggle-label">
+              <input
+                type="checkbox"
+                [checked]="securityProbingValue"
+                [disabled]="isSavingSecurityProbing"
+                (change)="onToggleSecurityProbing($event)">
+              {{ strings.notifications_probing_label }}
+            </label>
+            <p class="setting-hint">{{ strings.notifications_probing_hint }}</p>
+          </div>
+        }
+        <!-- E-mail when a system check fails (Core → Stav systému) - the sysadmin only; shown once
+             the stored choice was read from the API. -->
+        @if (isSysadmin && systemStatusEmailValue !== null) {
+          <div class="security-row-text">
+            <label class="security-toggle-label">
+              <input
+                type="checkbox"
+                [checked]="systemStatusEmailValue"
+                [disabled]="isSavingSystemStatusEmail"
+                (change)="onToggleSystemStatusEmail($event)">
+              {{ strings.notifications_system_status_label }}
+            </label>
+            <p class="setting-hint">{{ strings.notifications_system_status_hint }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- Appearance: the colour mode of the administration - the account's choice (saved for it,
+           every browser), only the colours change. -->
+      <div class="info-group">
+        <h3 class="group-title">{{ strings.appearance_heading }}</h3>
+        <app-row-button-builder size="sm" [items]="themeItems" [active]="currentTheme"
+                                [ariaLabel]="strings.appearance_heading" (selected)="selectTheme($event)" />
+      </div>
+    }
+
+    </div>
+  </div>
+</div>
+
+@if (showPasswordPopup) {
+  <app-admin-modal size="sm" [heading]="strings.password_popup_title" (dismissed)="closePasswordPopup()">
+    <form id="personal-password-form" [formGroup]="passwordForm" (ngSubmit)="onSubmit()" class="minimal-form">
+      @if (errorMessage) {
+        <div class="error-banner">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <div class="form-field-minimal">
+        <label for="old_password">{{ strings.password_field_old }}</label>
+        <input id="old_password" type="password" formControlName="old_password" data-autofocus [placeholder]="strings.password_placeholder_old">
+      </div>
+
+      <div class="form-field-minimal">
+        <label for="new_password">{{ strings.password_field_new }}</label>
+        <input id="new_password" type="password" formControlName="new_password" [placeholder]="passwordPlaceholder" [attr.maxlength]="passwordMaxLength">
+        <app-password-requirements-checklist [password]="passwordForm.get('new_password')?.value || ''"></app-password-requirements-checklist>
+      </div>
+
+      <div class="form-field-minimal">
+        <label for="new_password_confirmation">{{ strings.password_field_confirm }}</label>
+        <input id="new_password_confirmation" type="password" formControlName="new_password_confirmation" [placeholder]="strings.password_placeholder_confirm" [attr.maxlength]="passwordMaxLength">
+        @if (passwordMismatch) {
+          <div class="error-text">{{ strings.password_mismatch }}</div>
+        }
+      </div>
+    </form>
+    <ng-container modal-footer>
+      <button type="button" class="am-btn am-btn--secondary" (click)="closePasswordPopup()">{{ i18n.getValue('shared.cancel') }}</button>
+      <button type="submit" form="personal-password-form" class="am-btn am-btn--primary"
+              [disabled]="passwordForm.invalid || (loadingService.isLoading$ | async)">
+        @if ((loadingService.isLoading$ | async)) {
+          <span class="cd-mini-spinner"></span> {{ strings.password_submit_saving }}
+        } @else {
+          {{ strings.password_submit_button }}
+        }
+      </button>
+    </ng-container>
+  </app-admin-modal>
+}
+
+<!-- Profile value (name / login e-mail): the value with the "change" pictogram button, or - while
+     editing - the input with the save / cancel pictogram buttons. -->
+<ng-template #editableValue let-field="field" let-value="value" let-mono="mono" let-label="label" let-editLabel="editLabel">
+  @if (editingField === field) {
+    <form class="profile-edit" (submit)="$event.preventDefault(); saveEdit()">
+      <input [type]="field === 'user_email' ? 'email' : 'text'" class="profile-edit-input" [formControl]="editControl" maxlength="255"
+             [attr.autocomplete]="field === 'user_email' ? 'email' : 'name'" [attr.aria-label]="label" [attr.aria-invalid]="editControl.invalid">
+      <button type="submit" class="profile-edit-btn" [disabled]="editControl.invalid || isSavingField"
+              [title]="strings.edit_save_button" [attr.aria-label]="strings.edit_save_button">
+        <app-icon name="check" [size]="16"></app-icon>
+      </button>
+      <button type="button" class="profile-edit-btn" [disabled]="isSavingField" (click)="cancelEdit()"
+              [title]="strings.edit_cancel_button" [attr.aria-label]="strings.edit_cancel_button">
+        <app-icon name="x" [size]="16"></app-icon>
+      </button>
+    </form>
+    @if (editControl.invalid && editControl.dirty) {
+      <div class="error-text">{{ field === 'user_email' ? strings.email_invalid : strings.name_invalid }}</div>
+    }
+  } @else {
+    <div class="profile-value">
+      <div class="value" [class.muted]="mono" [class.cd-value-mono]="mono">{{ value || strings.empty_value }}</div>
+      @if (canEditProfile) {
+        <button type="button" class="profile-edit-btn" (click)="startEdit(field)" [title]="editLabel" [attr.aria-label]="editLabel">
+          <app-icon name="edit" [size]="16"></app-icon>
+        </button>
+      }
+    </div>
+  }
+</ng-template>

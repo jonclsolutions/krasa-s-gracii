@@ -1,0 +1,960 @@
+{
+  "pages": {
+    "js-creator-templates": {
+      "navLabel": "Šablony",
+      "header": "JS Creator – Šablony",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Šablona je váš návrh příspěvku v jedné velikosti: rozložení textů, obrázků, tvarů a ikon, barvy a písma. Pole šablony vyplníte při generování – šablonu si navrhnete jednou a použijete mnohokrát."
+            },
+            {
+              "type": "alert",
+              "content": "Šablony vidíte jen vy. Nikdo jiný – ani jiný administrátor, ani správce systému – je nevidí ani neupraví.",
+              "variant": "info"
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "01. Nová šablona a kopie",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Nová šablona: zadejte název a formát (předvolby Instagram, Story / Reels, Facebook / LinkedIn, X, YouTube, Pinterest nebo vlastní velikost 100–3000 px). Šablona se vytvoří prázdná a otevře se v editoru."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Duplikovat – kopie ve stejném formátu (i s miniaturou).",
+                "Duplikovat do jiného formátu – kopie v jiné velikosti; prvky si ponechají kotvu a odsazení, takže logo ukotvené vpravo nahoře zůstane vpravo nahoře. V editoru pak jen dolaďte.",
+                "Generovat (tlačítko na kartě nebo kliknutí na náhled) otevře generování příspěvku ze šablony; tužka otevře šablonu v editoru."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "02. Seznam",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Karty ukazují miniaturu (vznikne při uložení v editoru), název, formát a datum poslední úpravy. Hledat můžete podle názvu, filtrovat podle formátu (nabídnou se formáty, které máte) a řadit podle data úpravy, vytvoření nebo názvu."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Hvězdička v rohu karty označí šablonu jako oblíbenou (jen pro vás – šablona se tím nemění). Nad seznamem jsou pruhy Oblíbené a Naposledy použité (šablony, ze kterých jste naposledy generovali); kliknutím rovnou otevřete generování."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Výběr, export a import",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Zaškrtávací políčko v rohu karty (nebo Vybrat vše) vybere šablony. Lišta výběru ukáže jejich počet a akce: Exportovat (vybrané šablony do jednoho souboru JSON), Smazat (do koše) a Zrušit výběr; v koši Obnovit a Smazat trvale. Jednu šablonu exportujete i ikonou šipky na její kartě."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Export obsahuje vše, co šablony potřebují: použité bloky, obrázky a vlastní ikony z knihovny a vlastní fonty. Neobsahuje nic o vašem účtu – jméno, e-mail, složky ani vygenerované výstupy.",
+                "Importovat (tlačítko vedle Nové šablony) přijme jen soubor .json z exportu JS Creatoru do 20 MB. Soubor se celý zkontroluje: když v něm cokoli nesedí, nic se neuloží a aplikace vypíše, co je špatně.",
+                "Šablona, blok, sada nebo obrázek se stejným názvem, jaký už máte (i v koši), dostane na konec „(2)“, případně další volné číslo. Font, který už v knihovně máte, se znovu nenahraje; jiný soubor se stejným názvem rodiny dostane „Rodina 2“.",
+                "Miniatury importovaných šablon a bloků vykreslí prohlížeč po otevření seznamu. Import se počítá do místa v prostoru."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Soubor exportu předávejte jen lidem, kteří smí jeho obsah použít – obsahuje i vaše obrázky a fonty (licence fontu musí předání dovolovat)."
+            }
+          ]
+        },
+        {
+          "key": "trash",
+          "heading": "04. Koš",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Smazaná šablona jde do koše: Obnovit, Smazat trvale, Vysypat koš. Šablona v koši dál drží obrázky a fonty knihovny, které používá – ty nejde smazat, dokud šablonu nesmažete trvale."
+            },
+            {
+              "type": "alert",
+              "content": "Šablony v koši se automaticky smažou natrvalo po uplynutí lhůty retence (výchozí 30 dní, Core → Právní dokumenty → Retence dat, „JS Creator – koš“).",
+              "variant": "warning"
+            }
+          ]
+        },
+        {
+          "heading": "05. Oprávnění",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazit",
+                  "text": "js-creator-images-view – seznam a editor jen pro čtení."
+                },
+                {
+                  "title": "Vytvořit",
+                  "text": "js-creator-images-create – nové šablony a kopie."
+                },
+                {
+                  "title": "Upravit",
+                  "text": "js-creator-images-update – ukládání v editoru."
+                },
+                {
+                  "title": "Smazat",
+                  "text": "js-creator-images-delete – koš, obnovení, trvalé smazání."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-generate": {
+      "navLabel": "Generování",
+      "header": "JS Creator – Generování příspěvku",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Generování vyplní šablonu skutečnými texty a fotkami a uloží hotový příspěvek do vybrané složky. Vlevo je živý náhled – je to přesně to, co vznikne; vpravo formulář s poli šablony."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Fotky z počítače se zpracují jen ve vašem prohlížeči a na server se vůbec nenahrávají. Uloží se jen hotový obrázek a text příspěvku. Fotky osob a cizí díla používejte jen se souhlasem nebo licencí."
+            }
+          ]
+        },
+        {
+          "heading": "01. Texty",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Šedý text v políčku je ukázka ze šablony – do výstupu se nedostane, pole musíte vyplnit.",
+                "Zvýraznit: označte část textu a klikněte na Zvýraznit – v náhledu se ukáže stylem zvýraznění šablony (barva, tučně, podklad). Opakovaným kliknutím zvýraznění zrušíte. V textu se zvýraznění zapisuje **takto**.",
+                "Počítadlo ukazuje délku a limit pole.",
+                "Když se text nevejde, šablona ho podle svého nastavení zmenší, zkrátí „…“, nebo generování odmítne – pod polem uvidíte, co se stalo.",
+                "Pole vložených bloků jsou ve formuláři spolu s poli šablony; když se klíč střetne s jiným polem, má popisek doplněný o název instance. Sada šablon má vlastní generování – viz Sady."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "02. Fotky a výřez",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Fotka z počítače: JPG, PNG, WebP (HEIC jen v Safari), nejvýše 40 MB. Orientace fotky z telefonu se použije automaticky.",
+                "Z knihovny: obrázek, který máte v Knihovně.",
+                "Výřez posunete tažením fotky přímo v náhledu (myší i prstem), přiblížení nastavíte posuvníkem u pole. Výchozí výřez vrátí nastavení šablony.",
+                "Když je fotka pro své místo malá, formulář upozorní, že výstup může být neostrý."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Text příspěvku",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Text, který k obrázku vložíte na sociální síť. Předvyplní se ze vzoru šablony – místo {{klíč}} se dosadí text pole (bez značek zvýraznění). Můžete ho upravit; Vyplnit ze šablony ho vrátí podle aktuálních polí. U hotového výstupu ho zkopírujete tlačítkem Kopírovat text."
+            }
+          ]
+        },
+        {
+          "key": "generate",
+          "heading": "04. Uložení a Generovat",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Vyberte složku (nabídne se naposledy použitá) a případně název – prázdný název = název šablony s datem a časem.",
+                "Generovat nejdřív ukáže, co ještě chybí (povinná pole, příliš dlouhé texty, texty, které se nevejdou).",
+                "Pak počká na všechny fonty a obrázky – pokud se některý nenačte, výstup nevznikne (nikdy ne s náhradním písmem). Stejně tak neprojde text se znakem, který písmo šablony nemá (např. šipka nebo emoji) – formulář ty znaky vypíše. Nepovinné obrázkové pole můžete nechat prázdné, jeho místo ve výstupu zůstane prázdné.",
+                "Šablona se vykreslí v přesné velikosti, server obrázek ověří, převede do formátu šablony (PNG / JPG) a uloží.",
+                "Hotový výstup otevřete ve Výstupech, stáhnete nebo zkopírujete jeho text. Formulář zůstane vyplněný – změnou polí a novým Generovat vytvoříte další variantu."
+              ]
+            },
+            {
+              "type": "note",
+              "highlight": "Místo",
+              "content": "Výstup se počítá do kvóty vašeho prostoru. Když je prostor plný, generování se odmítne – uvolněte místo (smazat a vysypat koš) nebo požádejte správce o větší kvótu."
+            }
+          ]
+        },
+        {
+          "heading": "05. Karusel a bezpečné zóny",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "U karuselu má náhled záložky Slide 1, 2 … – vyplněná pole se projeví na všech slidech a kontrola (texty, které se nevejdou, chybějící obrázky) projde všechny slidy.",
+                "Generovat vykreslí každý slide zvlášť a nahraje ho na server. Výstup vznikne až po nahrání všech slidů – jeden výstup s obrázkem každého slidu. Nedokončené nahrávání server sám uklidí.",
+                "Hotový karusel stáhnete jako ZIP (soubory Název 01, Název 02 …).",
+                "Výběr sítě nad náhledem vyznačí bezpečné zóny a vypíše prvky, které do nich zasahují (u karuselu i s číslem slidu). Je to jen upozornění."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "06. Předvolby",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Předvolba uloží vyplnění formuláře pod názvem, abyste ho příště nemuseli psát znovu – třeba pravidelnou akci s cenou a logem partnera. Předvolby patří k šabloně (u sady k sadě) a vidíte je jen vy."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Uložit předvolbu: zadejte název. Stejný název (bez ohledu na velká a malá písmena) přepíše existující předvolbu – aplikace se nejdřív zeptá.",
+                "Uloží se texty polí, obrázky z knihovny s jejich výřezem a text příspěvku, pokud jste ho upravili ručně. Fotky z počítače se do předvolby nikdy neukládají (na server se nenahrávají).",
+                "Výběr předvolby vyplní formulář: texty polí, obrázky z knihovny a výřez. Fotky z počítače, které už ve formuláři máte, zůstanou. Obrázek, který mezitím z knihovny zmizel, aplikace vypíše a pole nechá beze změny.",
+                "Smazat předvolbu: smaže vybranou předvolbu natrvalo (po potvrzení). Šablona nebo sada má nejvýš 50 předvoleb; smazáním šablony nebo sady natrvalo zmizí i její předvolby."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "07. Hromadně z tabulky",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Tlačítko Hromadně z tabulky… pod Generovat vytvoří výstup z každého řádku tabulky CSV nebo XLSX (u sady jeden za každou šablonu) – všechny do složky zvolené ve formuláři."
+            },
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Vyberte tabulku: první řádek jsou názvy sloupců, každý další řádek je jeden výstup (nejvýš 200 řádků, 5 MB). Vzor s poli šablony stáhnete tlačítkem Stáhnout vzor CSV.",
+                "Sloupce se přiřadí k polím podle klíče nebo popisku pole (velikost písmen a diakritika nevadí) – přiřazení můžete změnit. Zvláštní sloupce: název výstupu (prázdný = název šablony s datem a číslem řádku) a text příspěvku (prázdný = podle vzoru šablony).",
+                "Obrázková pole: do buňky napište název souboru fotky (s příponou i bez ní) a fotky vyberte v poli Fotky k tabulce, nebo název obrázku z knihovny.",
+                "Aplikace zkontroluje každý řádek stejně jako formulář (povinná pole, délka, texty, které se nevejdou, znaky, které písmo nemá, nenalezené obrázky) a u řádku vypíše, co chybí. Generují se jen řádky bez problémů.",
+                "Generovat vytvoří výstupy řádek po řádku; Zastavit skončí po dokončeném řádku. Plná kvóta nebo smazaná složka zastaví zbytek, chyba jednoho řádku (např. poškozená fotka) se jen vypíše u řádku."
+              ]
+            },
+            {
+              "type": "note",
+              "highlight": "Soukromí",
+              "content": "Tabulka i fotky se čtou jen ve vašem prohlížeči – na server se nenahrávají. Uloží se jen hotové výstupy a jejich texty."
+            }
+          ]
+        },
+        {
+          "heading": "08. Další pomocníci",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Pod textem příspěvku je délka textu proti limitům sítí (Instagram 2 200, TikTok 4 000, LinkedIn 3 000, X 280 znaků; emoji = jeden znak). Překročený limit se zvýrazní – limity jsou orientační.",
+                "Hashtagy: uložené sady hashtagů se jedním klikem přidají na konec textu příspěvku. Sady spravujete tlačítkem Spravovat (nejvýš 30 sad); platí pro všechny šablony.",
+                "Výchozí složka: zaškrtnutím „Ukládat výstupy této šablony vždy do této složky“ si šablona vybranou složku zapamatuje a příště ji nabídne místo naposledy použité.",
+                "Rozpracované vyplnění (texty, ručně upravený text příspěvku, název – bez fotek) se drží v této kartě prohlížeče; po obnovení stránky se samo vrátí a tlačítkem Zahodit ho vymažete. Zavřením karty zmizí."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "09. Oprávnění",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazit",
+                  "text": "js-creator-images-view – stránka, náhled, výběr předvolby, sady hashtagů."
+                },
+                {
+                  "title": "Vytvořit",
+                  "text": "js-creator-images-create – Generovat, hromadně z tabulky, uložení předvolby."
+                },
+                {
+                  "title": "Smazat",
+                  "text": "js-creator-images-delete – smazání předvolby."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-editor": {
+      "navLabel": "Editor šablon",
+      "header": "JS Creator – Editor šablon",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "V editoru navrhnete rozložení šablony. Co vidíte na plátně, to bude ve výstupu – náhled i výstup kreslí stejný kód."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nahoře: zpět na šablony, název, zpět / znovu, přiblížení, mřížka, vodítka, bezpečná zóna a Uložit.",
+                "Vlevo: přidání prvku (Text, Obrázek, Mřížka, Tvar, Ikona) a vrstvy – horní vrstva je nahoře.",
+                "Vpravo: Vlastnosti vybraného prvku, Pole k vyplnění a Šablona (formát, pozadí, výstup, text příspěvku)."
+              ]
+            },
+            {
+              "type": "note",
+              "content": "Editor je pro obrazovky široké alespoň 1024 px. Seznam šablon funguje i na mobilu.",
+              "highlight": "Obrazovka"
+            }
+          ]
+        },
+        {
+          "heading": "01. Výběr a posun",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Klik vybere prvek, Shift + klik přidá další; tažením po prázdném místě vyberete více prvků obdélníkem.",
+                "Tažením prvek posunete. Přichytí se k okrajům a středům plátna i ostatních prvků (růžová vodítka), s mřížkou k mřížce. Alt = bez přichytávání.",
+                "Úchyty mění velikost (Shift = zachovat poměr stran), kulatý úchyt nahoře prvek otáčí (Shift = po 15°).",
+                "Zamčený prvek nejde na plátně vybrat ani posunout – vyberete ho ve vrstvách. Skrytý prvek se nekreslí ani do výstupu.",
+                "Ctrl + kolečko přibližuje, mezerník + tažení posouvá pohled."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "02. Kotvy a umístění",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Každý prvek je připnutý ke kotvě – jednomu z 9 bodů plátna (rohy, středy hran, střed). X a Y jsou odsazení od kotvy. Když šablonu zkopírujete do jiného formátu nebo změníte velikost, prvek zůstane u svého rohu či hrany."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Kotva – změní bod, ke kterému je prvek připnutý, prvek se přitom nepohne.",
+                "Přesunout k okraji – přesune prvek k vybranému rohu, hraně nebo do středu s odsazením (např. logo vpravo nahoře 40 px od okrajů).",
+                "Zarovnání a rozmístění: jeden prvek se zarovná k plátnu, více prvků k sobě; tři a více prvků jde rozmístit rovnoměrně."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Text",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Obsah: pevný text, nebo pole k vyplnění – u pole píšete ukázkový text, který se ukazuje v editoru.",
+                "Zvýraznění: označte část textu a klikněte Zvýraznit výběr – část se uzavře do dvou hvězdiček na každé straně a vykreslí se stylem zvýraznění (jiná barva, tučně, podklad).",
+                "Písmo: font ze sady nebo vlastní font z knihovny, řez, velikost, výška řádku, prostrkání, zarovnání, velká písmena, barva nebo přechod.",
+                "Když se text nevejde: nejdřív se zmenší až na minimální velikost, potom se zkrátí „…“, nebo se generování nepovolí (podle nastavení). Pod plátnem se ukáže upozornění.",
+                "Efekty: obrys, stín a podklad (štítek) podle textu nebo celého prvku."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "04. Obrázky, mřížky, tvary a ikony",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Obrázek: pole k vyplnění (vyberete až při generování, v editoru je šedý zástupce), nebo pevný obrázek z knihovny (logo, pozadí). Vyplnění oříznout / celý, ohnisko, zaoblení, kruh, rámeček, stín, překryv barvou či přechodem, zrcadlení.",
+                "Mřížka: rozložení (2 vedle sebe, 2 × 2, 1 velký + 2 …), mezera a zaoblení; každá buňka má svůj zdroj – tlačítko Všechny buňky jako pole vytvoří pole pro každou buňku.",
+                "Tvar: obdélník se zaoblením, elipsa / kruh nebo čára; výplň barvou či přechodem, obrys (i přerušovaný), stín.",
+                "Ikona: ze sady ikon, barva a tloušťka čar."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "05. Pole a šablona",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Karta Pole ukazuje pole k vyplnění v pořadí formuláře generování: popisek, klíč (změna klíče se propíše všude), nápovědu, povinnost, u textu ukázku, max. délku a více řádků, u obrázku doporučené minimální rozlišení. Pole zmizí s posledním prvkem, který ho používá."
+            },
+            {
+              "type": "text",
+              "content": "Karta Šablona: formát (předvolba nebo vlastní velikost), pozadí (barva, přechod, obrázek s překryvem), formát výstupu (PNG, nebo JPG s kvalitou) a text příspěvku – tlačítka vloží pole, při generování se nahradí jejich hodnotou."
+            },
+            {
+              "type": "text",
+              "content": "Barvy značky: pod každým výběrem barvy jsou vaše barvy značky – kliknutím barvu použijete (průhlednost zůstane), tlačítkem + uložíte aktuální barvu. Seznam barev s odebráním je na kartě Šablona. Barvy platí pro všechny šablony a bloky (nejvýš 16)."
+            }
+          ]
+        },
+        {
+          "heading": "06. Karusel a bezpečné zóny",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Šablona může mít až 20 slidů – karusel pro Instagram, LinkedIn nebo Facebook. Lišta Slidy nad plátnem ukazuje náhled každého slidu, kliknutím slide otevřete. Tlačítka lišty přidají nový prázdný slide (převezme pozadí), kopii slidu, posunou slide dřív nebo později a smažou ho (s potvrzením). Prvky, výběr i pozadí se vždy týkají zobrazeného slidu."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Pole jsou společná pro celý karusel – pole použité na více slidech se při generování vyplní jednou. Pole zmizí až s posledním prvkem, který ho používá na kterémkoli slidu.",
+                "Blok má vždy jen jeden slide.",
+                "Bezpečné zóny: v horní liště vyberte síť – TikTok, Instagram Reels, Instagram Story, YouTube Shorts a Facebook Reels u formátu 9:16, mřížka profilu Instagramu u čtvercových a výškových formátů. Plátno vyznačí místa, která zakryje rozhraní sítě (horní lišta, popisek a tlačítka dole, ikony u boku) nebo ořízne mřížka profilu, a editor vypíše prvky, které do zóny zasahují.",
+                "Zóny jsou jen upozornění, uložení nebrání. Zvolená síť se pamatuje v tomto prohlížeči."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "07. Bloky",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Blok vložíte tlačítkem Blok vlevo – vyberete z bloků, které máte na stránce Bloky. Instance se chová jako prvek: má kotvu, odsazení, otočení a průhlednost.",
+                "Velikost instance je měřítko bloku – úchyty i pole Šířka / Výška drží poměr stran bloku, v panelu Vlastnosti ho zadáte i v procentech.",
+                "Obsah instance se v šabloně nemění – Upravit blok otevře editor bloku a změna se projeví ve všech šablonách.",
+                "Rozpojit nahradí instanci samostatnými prvky šablony (i s poli); další změny bloku se jí už netýkají.",
+                "Vytvořit blok z výběru: označte prvky (bez instancí bloků), zvolte název – prvky se přesunou do nového bloku a v šabloně je nahradí jeho instance. Krok jde vrátit (Ctrl+Z), blok zůstane na stránce Bloky.",
+                "Pole vložených bloků najdete v panelu Pole pod poli šablony (jen pro čtení) – i s klíčem pro vzor textu příspěvku."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "save",
+          "heading": "08. Uložení",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Uložit (Ctrl + S) uloží šablonu a vytvoří její miniaturu pro seznam.",
+                "Pokud byla šablona mezitím uložena v jiné kartě či okně, editor uložení odmítne a nabídne načíst aktuální stav.",
+                "Při odchodu s neuloženými změnami se editor zeptá.",
+                "Bez oprávnění js-creator-images-update je editor jen pro čtení."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "09. Klávesové zkratky",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Ctrl + Z / Ctrl + Shift + Z",
+                  "text": "Zpět / znovu (i Ctrl + Y)."
+                },
+                {
+                  "title": "Ctrl + C / X / V / D",
+                  "text": "Kopírovat, vyjmout, vložit (i do jiné šablony), duplikovat."
+                },
+                {
+                  "title": "Delete, Escape",
+                  "text": "Smazat vybrané, zrušit výběr; Ctrl + A vybere vše."
+                },
+                {
+                  "title": "Šipky",
+                  "text": "Posun o 1 px, se Shiftem o 10 px."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-outputs": {
+      "navLabel": "Výstupy",
+      "header": "JS Creator – Výstupy",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "JS Creator vyrábí grafiku příspěvků na sociální sítě podle šablon, které si navrhnete sami – bez AI. Stránka Výstupy je místo, kam se vygenerované příspěvky ukládají do vašich složek a odkud je stáhnete i s textem příspěvku."
+            },
+            {
+              "type": "alert",
+              "content": "Každý účet má vlastní soukromý pracovní prostor (složky, výstupy, knihovnu, fonty). Nikdo jiný ho nevidí – ani jiný administrátor, ani správce systému.",
+              "variant": "info"
+            }
+          ]
+        },
+        {
+          "heading": "01. Složky",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Vlevo je strom složek. Všechny výstupy je nejvyšší úroveň; složky lze vnořovat až do 10 úrovní. Strom je společný pro všechny druhy výstupů (obrázky teď, videa a GIFy později)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nová složka – tlačítko nad stromem (vytvoří ji ve vybrané složce) nebo + u řádku složky.",
+                "Přejmenovat, Přesunout, Smazat – ikony u řádku (na počítači se ukážou po najetí myší).",
+                "Přesunout jde i přetažením složky na jinou složku nebo na Všechny výstupy.",
+                "Názvy ve stejné složce musí být různé (velikost písmen se nerozlišuje)."
+              ]
+            },
+            {
+              "type": "note",
+              "content": "Složku nejde přesunout do ní samotné ani do její podsložky a strom nesmí být hlubší než 10 úrovní.",
+              "highlight": "Pravidla"
+            }
+          ]
+        },
+        {
+          "heading": "02. Výstupy ve složce",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Vpravo je cesta k vybrané složce, její podsložky a výstupy jako miniatury s názvem, datem, rozměry, formátem a velikostí. Hledání prochází názvy ve všech složkách (u výsledků je vidět složka), dále můžete filtrovat podle typu a řadit od nejnovějších, nejstarších, podle názvu nebo velikosti."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Kliknutím na miniaturu otevřete detail: obrázek, složka, šablona, rozměry, velikost, datum a text příspěvku s tlačítkem Kopírovat text.",
+                "Karusel má na kartě počet slidů. Detail přepíná slidy šipkami, stáhne zobrazený slide nebo všechny slidy jako ZIP (Název 01.png, Název 02.png …).",
+                "Akce: Stáhnout (soubor s názvem výstupu), Přejmenovat, Přesunout, Smazat, Generovat znovu (otevře generování z téže šablony).",
+                "Hotový výstup se nedá upravit – novou variantu rychle vygenerujete ze šablony.",
+                "Filtry Šablona a Období (dnes, 7 dní, 30 dní) hledají ve všech složkách – u výstupu je vidět jeho složka."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Více výstupů najednou",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Zaškrtněte výstupy (nebo Vybrat vše) – v liště výběru je Stáhnout ZIP, Přesunout a Smazat. ZIP obsahuje nejvýše 200 výstupů a 500 MB; výstupy se stejným názvem dostanou „(2)“."
+            }
+          ]
+        },
+        {
+          "key": "trash",
+          "heading": "04. Koš",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Smazaná složka se přesune do koše i se všemi podsložkami a výstupy jako jedna položka; smazaný výstup je v koši samostatně. Obnovit vrátí složku i s obsahem (pokud nadřazená složka už neexistuje, na nejvyšší úroveň; obsazený název dostane „(2)“) a výstup do jeho složky (pokud chybí, do Všech výstupů). Smazat trvale a Vysypat koš smažou natrvalo i soubory."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Položky v koši se automaticky smažou natrvalo po uplynutí lhůty retence (výchozí 30 dní, Core → Právní dokumenty → Retence dat, „JS Creator – koš“). Koš se počítá do místa v prostoru."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "05. Oprávnění",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazit",
+                  "text": "js-creator-images-view – stránka, výstupy, detail, stažení i ZIP."
+                },
+                {
+                  "title": "Vytvořit",
+                  "text": "js-creator-images-create – nové složky (výstupy vznikají generováním)."
+                },
+                {
+                  "title": "Upravit",
+                  "text": "js-creator-images-update – přejmenování a přesun složek i výstupů."
+                },
+                {
+                  "title": "Smazat",
+                  "text": "js-creator-images-delete – koš, obnovení, trvalé smazání."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-library": {
+      "navLabel": "Knihovna",
+      "header": "JS Creator – Knihovna",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Knihovna obsahuje obrázky, fonty a ikony, které používáte v šablonách. Je jen vaše – nikdo jiný ji nevidí."
+            },
+            {
+              "type": "text",
+              "content": "Nahoře je ukazatel místa: kolik z vaší kvóty zabírají soubory (včetně koše). Od 80 % se zbarví oranžově, při 100 % nejde nic nahrát ani vygenerovat, dokud nesmažete soubory a nevysypete koš."
+            }
+          ]
+        },
+        {
+          "key": "upload",
+          "heading": "01. Obrázky",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Loga, pozadí a fotky pro pevné prvky šablon. Nahrát obrázky otevře výběr souborů (i více najednou); obrázky můžete také přetáhnout do mřížky. Povolené jsou JPG, PNG a WebP do 15 MB (SVG z bezpečnostních důvodů ne)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Každý obrázek server přeuloží: odstraní metadata (EXIF, GPS – kde a čím byla fotka pořízena), otočí fotku podle telefonu a zmenší ji na nejvýše 4000 px. Průhlednost PNG / WebP zůstane.",
+                "Kliknutím na náhled otevřete obrázek v plné velikosti; obrázek jde přejmenovat a smazat do koše.",
+                "Nahrávejte jen obrázky, které smíte použít – fotky osob s jejich souhlasem a cizí díla s licencí.",
+                "Obrázek, který používá nějaká šablona (i šablona v koši), nejde smazat – aplikace vypíše, které šablony ho používají. Nejdřív ho v šablonách nahraďte, nebo šablony smažte natrvalo."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "02. Fonty",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Sada fontů aplikace: 25 rodin s českými znaky (licence SIL Open Font License), uložených na našem serveru – nic se nenačítá z Google ani jiné cizí služby. Ukázková věta ukazuje, jak font vypadá."
+            },
+            {
+              "type": "text",
+              "content": "Moje fonty: firemní nebo vlastní font nahrajete tlačítkem Nahrát font – soubor TTF, OTF, WOFF nebo WOFF2 do 5 MB, název rodiny, váhu (100–900) a styl (normální / kurzíva). Každý řez (např. Bold, Italic) se nahrává zvlášť; stejnou kombinaci rodiny, váhy a stylu lze mít jen jednou."
+            },
+            {
+              "type": "text",
+              "content": "Font, který používá nějaká šablona, nejde smazat – aplikace vypíše, které šablony ho používají."
+            },
+            {
+              "type": "alert",
+              "content": "Nahrávejte jen fonty, které smíte používat – licence fontu musí povolovat jeho použití v grafice.",
+              "variant": "warning"
+            }
+          ]
+        },
+        {
+          "heading": "03. Ikony",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Sada ikon (Lucide, licence ISC) pro šablony – barvu a velikost ikony nastavíte v šabloně. Hledá se podle anglického názvu. Loga značek (sociální sítě) sada neobsahuje; pokud je smíte použít, nahrajte je do Mých ikon."
+            },
+            {
+              "type": "text",
+              "content": "Moje ikony (nahoře v záložce Ikony): vlastní ikony a loga – jen PNG nebo JPG do 5 MB. Server je přeuloží bez metadat a delší stranu zmenší na nejvýše 1024 px; průhlednost PNG zůstane. V šabloně je vložíte jako obrázek: zdroj „Obrázek z knihovny“ → záložka Moje ikony. Ikonu, kterou šablona používá, nejde smazat; smazané ikony mají vlastní koš."
+            }
+          ]
+        },
+        {
+          "heading": "04. Výběr a stažení",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Obrázky, vlastní ikony i vlastní fonty mají zaškrtávací políčko (u karty / řádku) a Vybrat vše. Lišta výběru ukáže počet a akce: Stáhnout, Smazat (do koše) a Zrušit výběr; v koši Obnovit a Smazat trvale."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Jeden vybraný soubor se stáhne pod svým názvem (font jako Rodina-váha.woff2), víc souborů najednou jako jeden ZIP (nejvýš 200 souborů a 500 MB). Jeden soubor stáhnete i ikonou šipky na kartě.",
+                "Soubor, který používá šablona nebo blok, se hromadně nesmaže – aplikace vypíše, kde se používá. Font se neobnoví, pokud už máte jiný font se stejnou rodinou, váhou a stylem.",
+                "Stahují se soubory tak, jak jsou uložené na serveru – uložené znovu bez metadat (obrázky a ikony) nebo beze změny (fonty)."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "trash",
+          "heading": "05. Koš",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Smazané obrázky, vlastní ikony a fonty jsou v zobrazení Koš své záložky: Obnovit, Smazat trvale, Vysypat koš. Soubory v koši se počítají do vaší kvóty, dokud koš nevysypete; po uplynutí lhůty retence (výchozí 30 dní) se smažou samy."
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-settings": {
+      "navLabel": "Nastavení",
+      "header": "JS Creator – Nastavení",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Nastavení určuje, kolik místa mají pracovní prostory. Obsah pracovních prostorů tu nevidíte – jen čísla."
+            }
+          ]
+        },
+        {
+          "heading": "01. Výchozí kvóta",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Místo pro soubory jednoho účtu (výstupy, obrázky, fonty – včetně koše), pokud účet nemá vlastní kvótu. Výchozí hodnota je 1024 MB; zadává se v MB (1 až 102 400)."
+            },
+            {
+              "type": "note",
+              "content": "Všechny instalace sdílejí disk serveru s databází, zálohami a ostatními aplikacemi – kvóty nastavujte s rezervou.",
+              "highlight": "Tip"
+            }
+          ]
+        },
+        {
+          "key": "quota",
+          "heading": "02. Účty",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Tabulka ukazuje účty s přístupem k aplikaci (oprávnění Zobrazit aplikaci JS Creator nebo role sysadmin) a účty, které v ní ještě mají data („bez přístupu“): počet složek, obrázků a fontů, obsazené místo a kvótu. Tužkou nastavíte účtu vlastní kvótu, nebo ho vrátíte na výchozí."
+            },
+            {
+              "type": "alert",
+              "content": "Při trvalém smazání účtu se smaže i celý jeho pracovní prostor se všemi soubory. Účet v koši účtů svá data zatím drží (pro případné obnovení).",
+              "variant": "warning"
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-logs": {
+      "navLabel": "Logy – JS Creator",
+      "header": "JS Creator – logy",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Auditní log aplikace JS Creator: kdo a kdy vytvořil, změnil, smazal nebo obnovil složku, obrázek či font, vysypal koš nebo změnil kvótu."
+            },
+            {
+              "type": "text",
+              "content": "Záznamy obsahují jen druh a číslo položky – nikdy názvy ani obsah pracovního prostoru, aby log neprozradil, na čem kdo pracuje. Záznamy jde filtrovat podle uživatele, události, modulu a IP adresy, exportovat a vykreslit do grafů."
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-sets": {
+      "navLabel": "Sady",
+      "header": "JS Creator – Sady šablon",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Sada spojuje šablony různých formátů (např. příspěvek 1080 × 1350 a story 1080 × 1920), které mají stejná pole. Jedním vyplněním pak vygenerujete výstup do všech formátů naráz."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "01. Nová sada a úpravy",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nová sada: zadejte název a přidejte šablony – vyhledáte je podle názvu, šipkami určíte pořadí (v tomto pořadí vzniknou výstupy). Sada může mít nejvýše 10 šablon.",
+                "Vzor textu příspěvku je volitelný – když ho necháte prázdný, použije se vzor první šablony.",
+                "Pole se stejným klíčem (např. nadpis) se vyplní jednou pro všechny šablony. Musí mít ve všech šablonách stejný druh – když je v jedné text a v jiné obrázek, sada se neuloží a hláška řekne, které pole a které šablony to jsou. Pak stačí v jedné šabloně změnit klíč pole.",
+                "Počítají se i pole vložených bloků (s klíčem, který mají ve formuláři šablony)."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "02. Generování sady",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Generovat na kartě sady otevře jeden formulář se sjednocenými poli. Pole je povinné, když je povinné v kterékoli šabloně; u textu platí nejkratší limit délky.",
+                "Náhled má záložky – jedna za každý formát. Výřez a přiblížení fotky nastavíte zvlášť pro každý formát (přepněte záložku a fotku posuňte tažením).",
+                "Generovat postupně vykreslí a uloží jeden výstup za každou šablonu do zvolené složky. Název výstupu = zadaný název (nebo název sady s datem) a formát, např. „Akce – 1080×1350“.",
+                "Šablona sady, která je v koši, se při generování přeskočí. Šablona smazaná natrvalo ze sady zmizí."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Výběr, export a import",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Zaškrtávací políčko na kartě (nebo Vybrat vše) vybere sady; lišta výběru nabídne Exportovat, Smazat (do koše) a Zrušit výběr, v koši Obnovit a Smazat trvale. Jednu sadu exportujete i ikonou šipky na její kartě."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Export sady obsahuje sadu s jejími šablonami (bez šablon v koši) a vším, co šablony potřebují – bloky, obrázky, vlastní ikony a fonty.",
+                "Jiný uživatel na stránce Sady klikne na Importovat, vybere soubor .json a dostane celou sadu i se šablonami. Shodné názvy dostanou „(2)“.",
+                "Soubor se před uložením celý zkontroluje; nesprávný soubor se odmítne a nic se neuloží."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "trash",
+          "heading": "04. Koš",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Smazaná sada jde do koše – šablony zůstanou beze změny. Z koše ji obnovíte, smažete natrvalo nebo koš vysypete; po uplynutí lhůty retence (výchozí 30 dní) se smaže sama."
+            }
+          ]
+        },
+        {
+          "heading": "05. Oprávnění",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazit",
+                  "text": "js-creator-images-view – seznam sad a náhled generování."
+                },
+                {
+                  "title": "Vytvořit",
+                  "text": "js-creator-images-create – nové sady a generování."
+                },
+                {
+                  "title": "Upravit",
+                  "text": "js-creator-images-update – úpravy sady."
+                },
+                {
+                  "title": "Smazat",
+                  "text": "js-creator-images-delete – koš, obnovení, trvalé smazání."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-creator-blocks": {
+      "navLabel": "Bloky",
+      "header": "JS Creator – Bloky",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Blok je znovupoužitelná skupina prvků – logo v rohu, patička s kontakty, štítek s cenou. Do šablon se vkládá jako instance; když blok upravíte, změna se projeví ve všech šablonách, které ho používají. Hotové výstupy se nemění."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Blok má vlastní plátno (velikost bloku) a průhledné pozadí, aby pod ním byla vidět šablona. Může obsahovat stejné prvky a pole jako šablona – jen ne další blok (bloky se nevnořují)."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "01. Nový blok a editor bloku",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nový blok: název a velikost (100–3000 px na stranu) – otevře se editor bloku. Funguje stejně jako editor šablony, jen bez výstupu a textu příspěvku.",
+                "Blok vznikne i přímo v editoru šablony: označte prvky a zvolte Vytvořit blok z výběru (viz Editor šablon).",
+                "Duplikovat / Duplikovat v jiné velikosti vytvoří kopii bloku; prvky si ponechají kotvu a odsazení.",
+                "Po uložení bloku se miniatury šablon, které ho používají, překreslí samy."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "02. Pole v blocích",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Blok může mít pole (např. cena na štítku). Ve formuláři generování se objeví spolu s poli šablony.",
+                "Když se klíč pole bloku střetne s jiným polem (stejný klíč v šabloně nebo druhá instance téhož bloku), dostane číslo (cena_2) a popisek název instance. Tento klíč použijete i ve vzoru textu příspěvku {{cena_2}}."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Výběr, export a import",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Zaškrtávací políčko na kartě (nebo Vybrat vše) vybere bloky; lišta výběru nabídne Exportovat, Smazat (do koše) a Zrušit výběr, v koši Obnovit a Smazat trvale. Blok, který používá šablona, se hromadně nesmaže – aplikace vypíše, které šablony ho používají."
+            },
+            {
+              "type": "text",
+              "content": "Export bloků obsahuje i obrázky, vlastní ikony a fonty, které bloky používají. Importovat přijme jen soubor .json z exportu JS Creatoru; shodné názvy dostanou „(2)“."
+            }
+          ]
+        },
+        {
+          "key": "trash",
+          "heading": "04. Koš",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Blok, který používá nějaká šablona (i šablona v koši), nejde smazat – hláška vyjmenuje šablony. Nejdřív ho v nich rozpojte nebo odeberte, případně šablony smažte natrvalo. Blok v koši obnovíte, smažete natrvalo nebo koš vysypete; po lhůtě retence (výchozí 30 dní) se smaže sám."
+            }
+          ]
+        },
+        {
+          "heading": "05. Oprávnění",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Zobrazit",
+                  "text": "js-creator-images-view – seznam bloků a editor jen pro čtení."
+                },
+                {
+                  "title": "Vytvořit",
+                  "text": "js-creator-images-create – nové bloky, kopie a blok z výběru."
+                },
+                {
+                  "title": "Upravit",
+                  "text": "js-creator-images-update – ukládání v editoru bloku."
+                },
+                {
+                  "title": "Smazat",
+                  "text": "js-creator-images-delete – koš, obnovení, trvalé smazání."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

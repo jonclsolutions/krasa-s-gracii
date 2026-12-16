@@ -1,0 +1,133 @@
+/*
+    @file: welcome-page.component.css
+    @path: /src/app/admin/core-pages/welcome-page/welcome-page.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Styles of the welcome page component.
+*/
+
+.wp-page {
+  width: 100%;
+  max-width: 900px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--color-zinc-900);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wp-error-banner {
+  background: var(--color-rose-50);
+  border: 1px solid var(--color-rose-200);
+  color: var(--color-rose-800);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.wp-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+}
+
+.wp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-zinc-100);
+}
+
+.wp-card-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  letter-spacing: -0.01em;
+}
+
+.wp-card-body {
+  padding: 20px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wp-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.wp-profile-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  line-height: 1.2;
+}
+
+.wp-profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--color-zinc-100);
+  gap: 8px;
+}
+
+.wp-profile-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.wp-label {
+  font-size: 0.76rem;
+  color: var(--color-zinc-400);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.wp-value {
+  font-size: 0.85rem;
+  color: var(--color-zinc-700);
+  font-weight: 500;
+  text-align: right;
+  word-break: break-all;
+}
+
+.wp-value-mono {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: var(--color-zinc-900);
+  font-weight: 600;
+}
+
+.wp-profile-skeleton {
+  width: 100%;
+  min-height: 60px;
+  background: linear-gradient(90deg, var(--color-zinc-100) 25%, var(--color-zinc-200) 50%, var(--color-zinc-100) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 12px;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+.wp-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-sand-200);
+  font-size: 0.8rem;
+  color: var(--color-zinc-400);
+}
+
+@media (max-width: 640px) {
+  .wp-card-body { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,404 @@
+<!--
+    @file: translation-editor-view.component.html
+    @path: /src/app/admin/components/translation-editor/translation-editor-view.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Page of a translation editor (`e` = the editor, BaseTranslationEditorComponent):
+        the page header, tabs, the texts of the module against the CZ reference (languages, search, missing
+        texts, the "Chybí" filter, JSON upload / download, saving / discarding, the "Otevřít editor"
+        button), the browser page titles of the module, the panels
+        of the extra tabs (projected) and the language / upload / delete modals.
+-->
+
+<app-page-header [title]="e.t('page_title')" [helpChapter]="'tab-' + e.activeTab">
+  <!-- `editorRoute`: the visual text editor (the texts right on the pages); a notice on a phone. -->
+  @if (editorRoute) {
+    <button type="button" class="ew-langs-btn ew-editor-btn" (click)="openEditor()"
+            [attr.aria-label]="e.t('editor_open_button')" [title]="e.t('editor_open_title')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+      </svg>
+      <span class="ew-langs-btn-label">{{ e.t('editor_open_button') }}</span>
+    </button>
+  }
+  <!-- `compactActions`: everything about the languages (JSON per language included) in one window;
+       not in a repository without other languages (core-pages.ts) - neither the row of languages. -->
+  @if (compactActions && e.hasLanguages) {
+    <button type="button" class="ew-langs-btn" (click)="openManage()"
+            [attr.aria-label]="e.t('manage_languages_button')" [title]="e.t('manage_languages_button')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+      <span class="ew-langs-btn-label">{{ e.t('languages_button') }}</span>
+    </button>
+  }
+</app-page-header>
+
+<!-- Page tabs: the texts, the browser page titles and the extra tabs of the application -->
+<div class="ew-page-head">
+  <!-- `compactActions`: on a phone the parts are a drop-down (one row instead of a long scrolling one). -->
+  <app-row-button-builder class="ew-page-tabs" kind="tabs" [stretch]="true" [items]="e.tabItems" [active]="e.activeTab"
+                          [ariaLabel]="e.t('tabs_label')" [phoneSelect]="compactActions"
+                          [othersHint]="e.t('tabs_others_waiting')" (selected)="e.switchTab($event)" />
+</div>
+
+<!-- Every tab stays created once opened and is only hidden - unsaved edits survive a tab switch. -->
+<div class="ew-root" [style.display]="e.activeTab === 'translations' ? null : 'none'"
+     [class.ew-root--compact]="compactActions" [class.ew-root--has-savebar]="compactActions && e.isDirty">
+  <div class="ew-topbar" appStickyBar>
+    <div class="ew-topbar-left">
+      <!-- `compactActions`: the heading of the part, like the headers of the other parts. -->
+      @if (compactActions) {
+        <span class="ew-topbar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>
+          </svg>
+          {{ e.t('tab_translations') }}
+        </span>
+      }
+      @if (e.getCurrentLangMeta(); as meta) {
+        <div class="ew-current-lang">
+          @if (meta.iconUrl) {
+            <img [src]="meta.iconUrl" class="ew-lang-icon-sm" alt="">
+          }
+          <span class="ew-lang-badge">{{ meta.code | uppercase }}</span>
+          <span class="ew-lang-name">{{ meta.name }}</span>
+        </div>
+      }
+    </div>
+    <div class="ew-topbar-right">
+      @if (!compactActions) {
+      <button class="ew-btn ew-btn--ghost" (click)="e.downloadJson()" [title]="e.t('download_json_title')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {{ e.t('download_json_button') }}
+      </button>
+      }
+      @if (e.canUpdate) {
+        @if (!compactActions) {
+        <button class="ew-btn ew-btn--ghost" (click)="e.openUploadModal(e.currentLang)" [title]="e.t('upload_json_title_topbar')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          {{ e.t('upload_json_button') }}
+        </button>
+        }
+        <!-- `compactActions`: back to the saved texts - only with unsaved changes, after a confirmation. -->
+        @if (compactActions && e.isDirty) {
+          <button type="button" class="ew-btn ew-btn--ghost ew-discard-btn" (click)="askDiscard()"
+                  [disabled]="e.loadingService.isLoading$ | async" [title]="e.t('discard_changes_title')">
+            {{ e.t('discard_changes_button') }}
+          </button>
+        }
+        <button
+          class="ew-btn ew-btn--primary"
+          (click)="e.onSubmit()"
+          [disabled]="!e.isDirty || e.saving || (e.loadingService.isLoading$ | async)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          {{ (e.loadingService.isLoading$ | async) ? e.t('saving_label') : (compactActions ? saveLabel : e.t('save_changes_button')) }}
+          @if (e.isDirty) {
+            <span class="ew-dirty-dot" [title]="e.t('unsaved_changes_title')"></span>
+          }
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Phone (`compactActions`): the save button as a bar at the bottom, only with unsaved changes. -->
+  @if (compactActions && e.canUpdate && e.isDirty) {
+    <div class="ew-savebar" role="region" [attr.aria-label]="e.t('unsaved_changes_title')">
+      <button type="button" class="ew-btn ew-btn--ghost ew-savebar-discard" (click)="askDiscard()"
+              [disabled]="e.loadingService.isLoading$ | async" [title]="e.t('discard_changes_title')">
+        {{ e.t('discard_changes_button') }}
+      </button>
+      <button type="button" class="ew-btn ew-btn--primary ew-savebar-btn" (click)="e.onSubmit()"
+              [disabled]="e.saving || (e.loadingService.isLoading$ | async)">
+        {{ (e.loadingService.isLoading$ | async) ? e.t('saving_label') : saveLabel }}
+      </button>
+    </div>
+  }
+  <!-- Options of the texts given by the application (e.g. the copyright switch of the footer). -->
+  <ng-content select="[textsOptions]"></ng-content>
+
+  <!-- Texts missing in the active languages (the orange dot of the menu): which languages lack
+       them and a button per language that opens it with only its missing texts. -->
+  @if (e.missingLanguages.length) {
+    <div class="ew-missing-banner" role="status">
+      <svg class="ew-missing-banner-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span class="ew-missing-banner-text">{{ e.t('missing_banner_text').replace('{count}', '' + e.missingTotal) }}</span>
+      <span class="ew-missing-banner-actions">
+        @for (item of e.missingLanguages; track item.code) {
+          <button type="button" class="ew-btn ew-btn--warn-outline ew-btn--sm" (click)="e.showMissingIn(item.code)"
+                  [title]="e.t('missing_banner_button_title').replace('{lang}', item.name)">
+            {{ item.name }}: {{ item.count }}
+          </button>
+        }
+      </span>
+    </div>
+  }
+
+  <div class="ew-lang-panel" [class.ew-lang-panel--compact]="compactActions">
+    @if (e.hasLanguages) {
+    <div class="ew-lang-tabs">
+      @for (lang of e.languages; track e.trackByCode($index, lang)) {
+        <button
+          class="ew-lang-tab"
+          [class.ew-lang-tab--active]="e.currentLang === lang.code"
+          [class.ew-lang-tab--inactive]="!lang.active"
+          (click)="e.loadLang(lang.code)"
+          [title]="lang.name + (lang.active ? '' : ' – ' + e.i18n.getValue('shared.inactive_language_title'))">
+          <!-- `compactActions`: the flag when there is one, else only the code (no letter stand-in
+               next to the same code). -->
+          @if (lang.iconUrl) {
+            <img [src]="lang.iconUrl" class="ew-lang-icon-sm" [alt]="lang.name">
+          } @else if (!compactActions) {
+            <span class="ew-lang-icon-placeholder">{{ lang.code[0] | uppercase }}</span>
+          }
+          <span class="ew-lang-tab-code">{{ lang.code | uppercase }}</span>
+          <span class="ew-lang-tab-name">{{ lang.name }}</span>
+          <!-- Texts it misses: orange in an active language, grey in a switched off one (the tab
+               itself is dashed - visitors do not see it, it is being prepared). -->
+          @if (e.langTabMissing(lang); as missing) {
+            <span class="ew-lang-tab-count" [class.ew-lang-tab-count--attention]="missing.tone === 'attention'">{{ missing.count }}</span>
+          }
+
+          <!-- `compactActions`: the tab only switches the language - managing it is in "Spravovat jazyky". -->
+          @if (!lang.isBuiltIn && !compactActions) {
+            <span class="ew-lang-tab-actions" (click)="$event.stopPropagation()">
+              @if (e.canUpdate) {
+                <button
+                  class="ew-tab-action-btn"
+                  [title]="lang.active ? e.t('deactivate_title') : e.t('activate_title')"
+                  [attr.aria-label]="lang.active ? e.t('deactivate_title') : e.t('activate_title')"
+                  (click)="e.toggleLangActive(lang)">
+                  @if (lang.active) {
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64A9 9 0 0 1 20.77 15"/><path d="M6.16 6.16a9 9 0 1 0 12.68 12.68"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  } @else {
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  }
+                </button>
+                <button
+                  class="ew-tab-action-btn ew-tab-action-btn--danger"
+                  [title]="e.t('delete_language_title')"
+                  [attr.aria-label]="e.t('delete_language_title')"
+                  (click)="e.askDeleteLang(lang)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                </button>
+                <button
+                  class="ew-tab-action-btn"
+                  [title]="e.t('upload_json_title')"
+                  [attr.aria-label]="e.t('upload_json_title')"
+                  (click)="e.openUploadModal(lang.code)">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </button>
+              }
+            </span>
+          }
+        </button>
+      }
+
+      <!-- `compactActions`: the row only switches the language - a new language is added in the
+           window "Spravovat jazyky" (a one-off action of managing the languages). -->
+      @if (e.canUpdate && !compactActions) {
+        <button class="ew-lang-tab ew-lang-tab--add" (click)="e.openAddForm()" [title]="e.t('add_language_title')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          {{ e.t('add_language_button') }}
+        </button>
+      }
+    </div>
+    }
+
+    <!-- `compactActions`: the statistics of the whole language as one quiet line (the missing filter
+         is the "Chybí" toggle of the search row). -->
+    @if (compactActions) {
+    <p class="ew-stats-line" aria-live="polite">
+      <span><strong>{{ e.langTotal }}</strong> {{ e.t('stat_keys_label') }}</span>
+      <span class="ew-stats-line-sep" aria-hidden="true">·</span>
+      <span class="ew-stats-line-ok"><strong>{{ e.langFilled }}</strong> {{ e.t('stat_filled_label') }}</span>
+      <span class="ew-stats-line-sep" aria-hidden="true">·</span>
+      <span [class.ew-stats-line-warn]="e.langMissing > 0"><strong>{{ e.langMissing }}</strong> {{ e.t('stat_missing_label') }}</span>
+    </p>
+    } @else {
+    <div class="ew-stats">
+      <span class="ew-stat">
+        <span class="ew-stat-num">{{ e.totalCount }}</span>
+        <span class="ew-stat-label">{{ e.t('stat_keys_label') }}</span>
+      </span>
+      <span class="ew-stat-sep"></span>
+      <span class="ew-stat">
+        <span class="ew-stat-num ew-stat-num--ok">{{ e.filledCount }}</span>
+        <span class="ew-stat-label">{{ e.t('stat_filled_label') }}</span>
+      </span>
+      <span class="ew-stat-sep"></span>
+      <span class="ew-stat ew-stat--clickable" (click)="e.filterMissing()" [title]="e.t('show_missing_only_title')">
+        <span class="ew-stat-num" [class.ew-stat-num--warn]="e.missingCount > 0">{{ e.missingCount }}</span>
+        <span class="ew-stat-label">{{ e.t('stat_missing_label') }}</span>
+      </span>
+    </div>
+    }
+  </div>
+
+  <div class="ew-controls" [class.ew-controls--compact]="compactActions">
+    <div class="ew-search-group">
+      <div class="ew-input-wrap">
+        <svg class="ew-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input
+          type="text"
+          [(ngModel)]="e.searchQuery"
+          (ngModelChange)="e.applyFilter()"
+          (keyup.enter)="e.applyFilter()"
+          [placeholder]="e.t('search_placeholder')"
+          class="ew-search-input">
+        @if (e.searchQuery) {
+          <button type="button" class="ew-search-clear" [attr.aria-label]="e.t('clear_search')" (click)="e.resetFilter()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        }
+      </div>
+      <!-- Only the missing texts on / off (shown while some are missing or while the filter is on -
+           a filter whose texts were all filled can still be turned off). -->
+      @if (compactActions) {
+        @if (e.langMissing > 0 || e.onlyMissing) {
+          <button type="button" class="ew-missing-toggle" [class.is-on]="e.onlyMissing"
+                  [attr.aria-pressed]="e.onlyMissing" (click)="e.toggleMissing()"
+                  [title]="e.onlyMissing ? e.t('show_all_texts_title') : e.t('show_missing_only_title')">
+            @if (e.onlyMissing) {
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            }
+            {{ e.t('missing_toggle_label') }}
+            <span class="ew-missing-toggle-count">{{ e.langMissing }}</span>
+          </button>
+        }
+      } @else {
+        @if (e.langMissing > 0 || e.onlyMissing) {
+          <button class="ew-btn ew-btn--warn-outline" [attr.aria-pressed]="e.onlyMissing" (click)="e.toggleMissing()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            {{ e.langMissing }} {{ e.t('missing_count_suffix') }}
+          </button>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="ew-table-wrap" [class.ew-loading]="e.loadingService.isLoading$ | async">
+    <table class="ew-table">
+      <thead>
+        <tr>
+          <th class="ew-th-key">{{ e.t('col_key') }}</th>
+          <th class="ew-th-val">{{ e.t('col_value_prefix') }} — {{ e.getCurrentLangMeta()?.name ?? e.currentLang }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of e.filteredKeys; track e.trackByPath($index, item)) {
+          <tr class="ew-row" [class.ew-row--missing]="item.missing">
+            <td class="ew-td-key">
+              <!-- Readable path of the text for people; the exact key under it (debugging). -->
+              @if (e.hasKeyLabels) {
+                <span class="ew-key-path">{{ e.keyLabel(item.path) }}</span>
+              }
+              <!-- `compactActions`: the key breaks only after its dots (<wbr> - not copied with the
+                   key); on a phone it is one line cut at its start, whole while its text is edited. -->
+              @if (compactActions) {
+                <span class="ew-key-text" [title]="item.path"><span class="ew-key-inner">@for (part of keySegments(item.path); track $index) {<ng-container>{{ part }}</ng-container><wbr>}</span></span>
+              } @else {
+                <span class="ew-key-text">{{ item.path }}</span>
+              }
+              @if (item.missing) {
+                <span class="ew-missing-badge" [title]="e.t('missing_translation_title')">!</span>
+              }
+              <!-- A changed text: back to its saved version (no confirmation - one text). -->
+              @if (e.canUpdate && e.changedPaths.has(item.path)) {
+                <button type="button" class="ew-revert-btn" (click)="e.revertValue(item.path)"
+                        [title]="e.t('editor_revert_button')" [attr.aria-label]="e.t('editor_revert_button') + ': ' + item.path">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+                </button>
+              }
+            </td>
+            <td class="ew-td-val">
+              <textarea
+                [(ngModel)]="item.value"
+                (ngModelChange)="e.updateValue(item.path, $event)"
+                (input)="e.adjustHeight($event)"
+                class="ew-edit-input"
+                [class.ew-edit-input--missing]="item.missing"
+                [disabled]="!e.canUpdate"
+                rows="1"
+                spellcheck="false">
+              </textarea>
+            </td>
+          </tr>
+        }
+        @if (e.filteredKeys.length === 0 && !(e.loadingService.isLoading$ | async)) {
+          <tr>
+            <td colspan="2" class="ew-empty">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>{{ e.onlyMissing && !e.searchQuery ? e.t('no_missing_results') : e.t('no_results') }}</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+@if (e.isTabOpened('page_titles')) {
+  <div class="ew-titles-wrap" [style.display]="e.activeTab === 'page_titles' ? null : 'none'">
+    <app-page-titles-editor
+      [area]="e.module"
+      [endpoint]="e.module + '/page-titles'"
+      [updatePermission]="e.updatePermission"
+      [labelSection]="e.section"
+      [focusLang]="e.focusLang"
+      (dirtyChange)="e.setTabDirty('page_titles', $event)">
+    </app-page-titles-editor>
+  </div>
+}
+
+<!-- Panels of the extra tabs of the application (shown by e.activeTab). -->
+<ng-content></ng-content>
+
+<!-- Languages: the window "Jazyky" (`compactActions`) and the windows of a new language, of the JSON
+     upload and of deleting a language (shared with the visual text editor). -->
+<app-translation-languages [e]="e" [open]="compactActions && manageOpen" (closed)="closeManage()" />
+
+<!-- `compactActions`: confirmation of throwing away the unsaved edits of the open language. -->
+@if (compactActions && discardOpen) {
+  <app-admin-modal size="sm" [heading]="e.t('discard_confirm_heading')" (dismissed)="closeDiscard()">
+    <div class="ew-modal-content">
+      <p class="ew-modal-desc">{{ discardMessage }}</p>
+    </div>
+    <ng-container modal-footer>
+      <button type="button" class="am-btn am-btn--secondary" (click)="closeDiscard()">{{ e.t('discard_keep_button') }}</button>
+      <button type="button" class="am-btn am-btn--danger" (click)="confirmDiscard()">{{ e.t('discard_changes_button') }}</button>
+    </ng-container>
+  </app-admin-modal>
+}
+
+<!-- `editorRoute`: on a phone the visual text editor is not offered - a notice instead. -->
+@if (editorPhoneOpen) {
+  <app-admin-modal size="sm" [heading]="e.t('editor_phone_title')" (dismissed)="closeEditorPhone()">
+    <div class="ew-modal-content">
+      <p class="ew-modal-desc">{{ e.t('editor_phone_text') }}</p>
+    </div>
+    <ng-container modal-footer>
+      <button type="button" class="am-btn am-btn--primary" (click)="closeEditorPhone()">{{ e.t('editor_phone_ok') }}</button>
+    </ng-container>
+  </app-admin-modal>
+}
+
+<!-- Leaving the page with unsaved edits (unsavedTextsGuard): stay, or leave without saving. -->
+@if (leaveOpen) {
+  <app-admin-modal size="sm" level="prompt" [heading]="e.t('leave_confirm_heading')" (dismissed)="answerLeave(false)">
+    <div class="ew-modal-content">
+      <p class="ew-modal-desc">{{ e.t('leave_confirm_message') }}</p>
+    </div>
+    <ng-container modal-footer>
+      <button type="button" class="am-btn am-btn--secondary" (click)="answerLeave(false)">{{ e.t('leave_stay_button') }}</button>
+      <button type="button" class="am-btn am-btn--danger" (click)="answerLeave(true)">{{ e.t('leave_confirm_button') }}</button>
+    </ng-container>
+  </app-admin-modal>
+}

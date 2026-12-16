@@ -1,0 +1,81 @@
+/*
+    @file: page-header.component.css
+    @path: /src/app/admin/components/page-header/page-header.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: The single style of the admin page headers: Poppins title 1.6 rem / 700 (the
+        global h1 font), muted subtitle, actions vertically centred with the title on the right;
+        on a phone the actions wrap under the title (a compact header keeps them beside it) and
+        the title is 1.3 rem.
+    @dependencies: global colour variables (--color-zinc-*), global h1 font (styles.css)
+*/
+
+/*
+    @module: Page header
+    @usage: header.ph > .ph-text (.ph-before > [phBefore], .ph-title-row > h1.ph-title + [phMeta], .ph-subtitle) + .ph-actions
+*/
+:host { display: block; }
+
+.ph {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 12px; /* small on purpose - the admin saves room (same on every page) */
+}
+
+.ph-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 320px; }
+
+/* Content above the title (a back link) keeps its own width; nothing projected = no gap. */
+.ph-before { display: flex; align-items: center; gap: 8px; }
+.ph-before:empty { display: none; }
+
+.ph-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-width: 0; }
+
+.ph-title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-zinc-900);
+  overflow-wrap: anywhere;
+}
+
+.ph-subtitle { margin: 0; max-width: 80ch; font-size: 0.92rem; line-height: 1.5; color: var(--color-zinc-500); }
+/* Projected subtitle with markup (links, bold) - same text style; nothing projected = no gap. */
+.ph-subtitle--rich:empty { display: none; }
+
+.ph-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 38px; /* one line of the title - the actions sit at its height */
+}
+
+@media (max-width: 768px) {
+  .ph { margin-bottom: 10px; }
+  .ph-title { font-size: 1.3rem; }
+  .ph-actions { min-height: 0; }
+}
+
+/* Phone: the title and the actions in ONE row when they fit (the 320px basis of the text would
+   always push the actions to a row of their own); a long title or subtitle still wraps. */
+@media (max-width: 640px) {
+  .ph { align-items: center; }
+  .ph-text { flex-basis: auto; }
+  /* Only the help button (no actions of the page): it stays beside the title instead of a row of
+     its own under a long subtitle (booking audit C14). */
+  .ph:has(> .ph-actions > app-page-help:only-child) { position: relative; flex-wrap: nowrap; align-items: flex-start; }
+  .ph:has(> .ph-actions > app-page-help:only-child) .ph-text { flex: 1 1 auto; }
+  .ph-actions:has(> app-page-help:only-child) { flex: 0 0 auto; min-height: 0; }
+  /* Compact header (the dashboards - a few small actions): one row, the long title and the
+     subtitle wrap in their column, the actions keep their width at the top right (audit D7). */
+  .ph--compact { flex-wrap: nowrap; align-items: flex-start; }
+  .ph--compact .ph-text { flex: 1 1 auto; }
+  .ph--compact .ph-actions { flex: 0 0 auto; flex-wrap: nowrap; min-height: 0; }
+}

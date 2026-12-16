@@ -1,0 +1,573 @@
+/*
+    @file: visual-text-editor-view.component.css
+    @path: /src/app/admin/components/translation-editor/visual-text-editor/visual-text-editor-view.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Visual text editor: full screen above the admin (top bar, the frame of the
+        website, the side panel 320 px) and the phone notice.
+    @usage: .te-root > .te-bar + .te-main > (.te-stage > iframe.te-frame) + aside.te-panel; .te-phone > .te-phone-card
+*/
+
+:host { display: block; }
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.te-root {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  font-family: var(--ff);
+  color: var(--text);
+}
+
+.te-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.te-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-rose-600);
+  color: var(--color-white, #fff);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.te-page-select {
+  height: 34px;
+  max-width: 260px;
+  padding: 0 32px 0 12px;
+  border: 1px solid var(--border-mid);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.te-langs {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.te-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-mid);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.te-lang--on {
+  background: var(--color-zinc-900);
+  border-color: var(--color-zinc-900);
+  color: var(--color-white, #fff);
+}
+
+/* A switched off language (visitors do not see it): dashed and quieter - never orange (orange
+   means texts missing in an active language). */
+.te-lang--off:not(.te-lang--on) { border-style: dashed; color: var(--color-zinc-500, #71717a); }
+
+/* Texts a language misses: grey (switched off, being prepared), orange (an active language). */
+.te-lang-count {
+  min-width: 16px;
+  padding: 0 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-zinc-600);
+  background: var(--color-zinc-200);
+  border-radius: 999px;
+}
+.te-lang-count--attention {
+  color: var(--color-amber-800, #92400e);
+  background: var(--color-amber-100);
+}
+
+.te-langs-btn { flex-shrink: 0; }
+
+/* Notice under the bar: the open language is switched off (with its switch-on). */
+.te-inactive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--color-orange-200);
+  background: var(--color-orange-50);
+  color: var(--color-orange-800);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.te-inactive-btn { height: 30px; }
+/* what the switched off language lacks (it is switched on only complete) */
+.te-inactive-missing { font-weight: 500; }
+/* A part of what the language lacks - opens where it is filled in. */
+.te-missing-part {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.te-missing-part:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.te-lang-flag {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.te-spacer { flex: 1; }
+
+.te-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.te-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.te-btn--primary { background: var(--color-zinc-900); color: var(--color-white, #fff); }
+.te-btn--primary:hover:not(:disabled) { background: var(--color-black, #000); }
+
+.te-btn--ghost { background: var(--surface); border-color: var(--border-mid); color: var(--text-dim); }
+.te-btn--ghost:hover:not(:disabled) { color: var(--text); background: var(--color-zinc-100); }
+
+.te-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-mid);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.te-close:hover { color: var(--text); }
+
+.te-btn:focus-visible,
+.te-close:focus-visible,
+.te-lang:focus-visible,
+.te-page-select:focus-visible,
+.te-hidden-item:focus-visible,
+.te-link:focus-visible {
+  outline: 2px solid var(--color-zinc-900);
+  outline-offset: 2px;
+}
+
+.te-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.te-stage {
+  position: relative;
+  min-width: 0;
+  background: var(--color-zinc-900);
+}
+
+.te-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Phone preview: the page in a phone-wide frame in the middle of the stage (its own scroll). */
+.te-stage--mobile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  overflow: auto;
+}
+.te-stage--mobile .te-frame {
+  flex-shrink: 0;
+  box-sizing: content-box; /* the page gets the full phone width inside the bezel */
+  width: var(--te-mobile-width, 390px);
+  height: min(844px, calc(100% - 12px));
+  border: 6px solid var(--color-zinc-700);
+  border-radius: 28px;
+  background: var(--color-white, #fff);
+}
+
+/* Switch of the preview: desktop / phone. */
+.te-device {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-zinc-100);
+}
+.te-device-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.te-device-btn--on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--border-mid);
+}
+.te-device-btn:focus-visible { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
+
+.te-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 24, 27, 0.55);
+  color: var(--color-white, #fff);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ── Side panel ─────────────────────────────────────────────── */
+.te-panel {
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.te-key {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 14px;
+  padding: 3px 8px;
+  border: 1px solid var(--color-rose-200);
+  border-radius: 6px;
+  background: var(--color-rose-50);
+  color: var(--color-rose-600);
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.te-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.te-ref {
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.te-value {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1.5px solid var(--color-zinc-900);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: vertical;
+  /* grows with its text (fitField) up to half of the screen, then scrolls */
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.te-value--missing { border-color: var(--warn); background: var(--warn-dim); }
+.te-value[readonly] { border-color: var(--border-mid); background: var(--bg); }
+
+.te-missing { margin: 6px 0 0; color: var(--warn); font-size: 0.8rem; font-weight: 600; }
+.te-hint, .te-count { margin: 8px 0 0; color: var(--text-dim); font-size: 0.8rem; }
+.te-empty { margin: 0; color: var(--text); line-height: 1.5; }
+
+.te-note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-indigo-50);
+  border-radius: 10px;
+  background: var(--color-indigo-50);
+  color: var(--color-indigo-700);
+  line-height: 1.5;
+}
+
+.te-section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.te-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.te-hidden {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.te-hidden-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.te-hidden-item:hover { background: var(--bg); }
+.te-hidden-item--on { border-color: var(--color-rose-200); background: var(--color-rose-50); }
+.te-hidden-key { color: var(--text); font-family: var(--ff-mono); font-size: 0.72rem; overflow-wrap: anywhere; }
+.te-hidden-where { color: var(--text-dim); font-size: 0.72rem; }
+
+/* Readable path of the selected text (the exact key under it). */
+.te-path {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Note of a shared text (menu, footer…): an edit changes every page. */
+.te-shared {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--color-indigo-50, #eef2ff);
+  color: var(--color-indigo-700, #4338ca);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.te-shared svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Quiet "Uloženo" by the save button (instead of a window over the bar). */
+.te-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #2f7a4a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Without the edit permission: why the field cannot be changed. */
+.te-readonly {
+  margin: 0 0 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+
+/* Browser title of the page: loading (the placeholder) / missing. */
+.te-ref--pending { color: var(--text-dim); font-style: italic; }
+.te-ref--missing { color: var(--color-orange-700); }
+
+/* Other texts of the page grouped by where they are. */
+.te-hidden-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 2px;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.te-hidden-count {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  font-weight: 600;
+}
+
+/* "Vrátit uloženou verzi" under the field of a changed text. */
+.te-revert {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-indigo-700, #4338ca);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.te-revert:hover { text-decoration: underline; }
+
+/* List "Upravené texty": key (+ "jiná stránka"), the new text on one line, ↺ beside it. */
+.te-changed-row { display: flex; align-items: center; gap: 4px; }
+.te-changed-item { flex: 1; min-width: 0; }
+.te-changed-value {
+  overflow: hidden;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.te-changed-other {
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-dim);
+  font-family: var(--ff);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+.te-changed-revert {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.te-changed-revert:hover { background: var(--bg); color: var(--text); }
+.te-revert:focus-visible,
+.te-changed-revert:focus-visible { outline: 2px solid var(--color-zinc-900); outline-offset: 2px; }
+
+/* Texts missing in the language on the page (orange as their outline on the page). */
+.te-label--missing { color: var(--color-orange-700); }
+.te-missing-item { border-left: 3px solid var(--color-orange-500); border-radius: 0 8px 8px 0; }
+.te-missing-item.te-hidden-item--on { border-color: var(--color-orange-500); background: var(--color-orange-50); }
+
+.te-modal-text { margin: 0; line-height: 1.5; }
+
+.te-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Narrower screens: a narrower panel. */
+@media (max-width: 1100px) {
+  .te-main { grid-template-columns: minmax(0, 1fr) 280px; }
+  .te-page-select { max-width: 180px; }
+  .te-device-text { display: none; }
+  .te-device-btn { padding: 0 9px; }
+}
+
+/* ── Phone notice ───────────────────────────────────────────── */
+.te-phone {
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.te-phone-card {
+  max-width: 360px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  font-family: var(--ff);
+  color: var(--text);
+}
+
+.te-phone-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
+.te-phone-text { margin: 0 0 14px; color: var(--text-dim); line-height: 1.5; }
+
+/* Dark mode (2026-11-30): this file keeps its own light colours - their dark values. */
+:host-context(html[data-theme='dark']) .te-saved { color: #6ee7b7; }

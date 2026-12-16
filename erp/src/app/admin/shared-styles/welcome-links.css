@@ -1,0 +1,96 @@
+/*
+    @file: welcome-links.css
+    @path: /src/app/admin/shared-styles/welcome-links.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Page frame, section titles and the grid of link cards on the shop and web welcome pages.
+    @dependencies: none
+*/
+
+/*
+    @module: Welcome page link cards
+    @description: Page frame, section titles and the grid of link cards on the shop and web welcome pages.
+    @usage: .wp-cards-grid, .wp-link-body, .wp-link-card, .wp-link-card:hover, .wp-link-desc, .wp-link-icon, .wp-link-title, .wp-page, .wp-section-title, .wp-welcome-sub
+*/
+
+.wp-page {
+  width: 100%;
+  max-width: 1000px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--color-zinc-900);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wp-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-zinc-400);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+
+.wp-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.wp-link-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 16px;
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.wp-link-card:hover {
+  border-color: var(--color-zinc-900);
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.08);
+  transform: translateY(-1px);
+}
+
+.wp-link-icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-link-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.wp-link-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  line-height: 1.25;
+}
+
+.wp-link-desc {
+  font-size: 0.78rem;
+  color: var(--color-zinc-500);
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .wp-cards-grid { grid-template-columns: 1fr; }
+}

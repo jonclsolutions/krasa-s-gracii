@@ -1,0 +1,12 @@
+<!--
+    @file: dashboard.component.html
+    @path: /src/app/apps/web/admin/dashboard/dashboard.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Web dashboard: the shared module dashboard for the module web (the state of the
+        web with its maintenance switch in the header, the web log for the activity).
+    @dependencies: DashboardComponent
+-->
+<app-module-dashboard module="web" section="web-dashboard" appId="web" [log]="log" logsRoute="/admin/web/logs"
+                      logsPermission="web-view-web-logs" [activityFilters]="activityFilters"></app-module-dashboard>

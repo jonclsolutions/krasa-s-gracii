@@ -1,0 +1,111 @@
+<!--
+    @file: kb-article.component.html
+    @path: /src/app/admin/intranet/knowledge-base/kb-article/kb-article.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description Generic renderer - iterates page.sections and inside them section.blocks,
+        renders by block.type (texts arrive from the API in the current language) with the links
+        of their texts (app-kb-text); "Otevřít stránku v administraci" when the user may open the
+        admin page of the topic. See kb-content.ts for the block types.
+-->
+
+@if (page) {
+  <div class="kb-article-container">
+    <header class="article-header">
+      <div class="breadcrumb">{{ breadcrumb }}</div>
+      <h1>{{ page.header }}</h1>
+      @if (adminPageUrl) {
+        <!-- the admin page this manual page describes (only when the user may open it) -->
+        <a class="kb-admin-link" [routerLink]="adminPageUrl">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          {{ openAdminText }}
+        </a>
+      }
+    </header>
+
+    <hr class="section-divider">
+
+    @for (section of page.sections; track $index) {
+      <!-- id = jump target of the chapter links of the side menu (anchor = section index) -->
+      <section class="kb-section" [id]="'kb-s-' + $index">
+        @if (section.heading) {
+          <h2>{{ section.heading }}</h2>
+        }
+
+        @for (block of section.blocks; track $index) {
+          @switch (block.type) {
+            @case ('lead') {
+              <p class="lead-text"><app-kb-text [text]="block.content" /></p>
+            }
+            @case ('text') {
+              <p><app-kb-text [text]="block.content" /></p>
+            }
+            @case ('alert') {
+              <div class="alert-box" [class]="'alert-' + block.variant">
+                <app-kb-text [text]="block.content" />
+              </div>
+            }
+            @case ('note') {
+              <div class="note-box" [class.highlight-note]="block.highlight">
+                <app-kb-text [text]="block.content" />
+              </div>
+            }
+            @case ('image') {
+              <figure class="kb-figure">
+                <img [src]="'/assets/kb/' + block.path" [alt]="block.alt || ''">
+                @if (block.caption) {
+                  <figcaption>{{ block.caption }}</figcaption>
+                }
+              </figure>
+            }
+            @case ('link') {
+              @if (block.external) {
+                <a [href]="block.url" target="_blank" rel="noopener noreferrer" class="kb-link">{{ block.label }}</a>
+              } @else {
+                <a [routerLink]="block.url" class="kb-link">{{ block.label }}</a>
+              }
+            }
+            @case ('list') {
+              @if (block.ordered) {
+                <ol class="kb-list">
+                  @for (item of block.items; track $index) { <li><app-kb-text [text]="item" /></li> }
+                </ol>
+              } @else {
+                <ul class="kb-list">
+                  @for (item of block.items; track $index) { <li><app-kb-text [text]="item" /></li> }
+                </ul>
+              }
+            }
+            @case ('grid') {
+              <div class="grid-layout">
+                @for (card of block.cards; track $index) {
+                  <div class="info-card">
+                    <h3>{{ card.title }}</h3>
+                    <p class="small-text"><app-kb-text [text]="card.text" /></p>
+                  </div>
+                }
+              </div>
+            }
+            @case ('flow') {
+              <div class="process-flow">
+                @for (step of block.steps; track $index) {
+                  <div class="flow-item" [class.active]="step.active">
+                    <span class="step">{{ step.label }}</span>
+                    <p><app-kb-text [text]="step.text" /></p>
+                  </div>
+                }
+              </div>
+            }
+          }
+        }
+      </section>
+    }
+  </div>
+} @else if (!loading) {
+  <div class="kb-article-container">
+    <p>{{ notFoundText }}</p>
+  </div>
+}

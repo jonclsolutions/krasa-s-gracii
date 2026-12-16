@@ -1,0 +1,63 @@
+<!--
+    @file: product-builder.component.html
+    @path: /src/app/apps/shop/public/components/builders/product-builder/product-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the product builder component (catalogue product card); the image,
+      the title link and the detail button open /shop/products/<slug or id>.
+-->
+
+<div class="product-card">
+  <div class="product-image-container" [routerLink]="productLink">
+    <img [src]="getThumbnailUrl()" [alt]="product?.name" class="product-img">
+
+    @if (product?.is_featured) {
+      <div class="badge-overlay">
+        <span class="badge featured">{{ t?.featured_badge }}</span>
+      </div>
+    }
+
+  </div>
+
+  <div class="product-info">
+    <div class="info-top">
+      <!-- The title is a real link (<a href>), so search engines follow it to the product. -->
+      <h3 class="product-title">
+        <a class="product-title-link" [routerLink]="productLink">{{ product?.name }}</a>
+      </h3>
+
+      <div class="product-stock">
+        <span class="stock-badge" [ngClass]="{
+          'in-stock': product?.stock_quantity >= 5,
+          'low-stock': product?.stock_quantity > 0 && product?.stock_quantity < 5,
+          'out-of-stock': product?.stock_quantity <= 0
+        }">
+          @if (product?.stock_quantity >= 5) {
+            {{ t?.stock_many }}
+          }
+          @if (product?.stock_quantity > 0 && product?.stock_quantity < 5) {
+            {{ t?.stock_few?.replace('{count}', '' + product?.stock_quantity) }}
+          }
+          @if (product?.stock_quantity <= 0) {
+            {{ t?.stock_none }}
+          }
+        </span>
+      </div>
+    </div>
+
+    <div class="product-footer">
+      <div class="price-box">
+        <span class="price-value">{{ getFormattedPrice() }}</span>
+      </div>
+
+      <button class="btn-detail"
+        [routerLink]="productLink">
+        <span>{{ t?.detail_button }}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,110 @@
+/*
+    @file: button-builder.component.css
+    @path: /src/app/admin/components/builders/button-builder/button-builder.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of the button builder component.
+*/
+
+.toolbar-actions-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Basic button definition */
+.small-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.small-btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-icon{
+  display: flex;
+}
+
+/* Specific colors and borders - per action */
+.btn-filter {
+  background-color: var(--color-zinc-100);
+  color: var(--color-zinc-700);
+  border-color: var(--color-zinc-200);
+}
+.btn-filter:hover { background-color: var(--color-zinc-200); }
+
+.btn-trash {
+  background-color: var(--color-rose-50);
+  color: var(--color-rose-700);
+  border-color: var(--color-rose-200);
+}
+.btn-trash:hover { background-color: var(--color-rose-100); }
+
+.btn-create {
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-700);
+  border-color: var(--color-emerald-200);
+}
+.btn-create:hover { background-color: var(--color-emerald-100); }
+
+.btn-export {
+  background-color: var(--color-indigo-50);
+  color: var(--color-indigo-700);
+  border-color: var(--color-indigo-200);
+}
+.btn-export:hover { background-color: var(--color-indigo-100); }
+
+/* Active state of toggles (e.g. an active filter) - the button "flips" to a solid color,
+   the same pattern as the active tab of the module switcher in the header. */
+.small-btn.active {
+  filter: none;
+}
+
+.btn-filter.active {
+  background-color: var(--color-zinc-700);
+  color: var(--color-white);
+  border-color: var(--color-zinc-700);
+}
+
+.btn-trash.active {
+  background-color: var(--color-rose-700);
+  color: var(--color-white);
+  border-color: var(--color-rose-700);
+}
+
+.btn-create.active {
+  background-color: var(--color-emerald-700);
+  color: var(--color-white);
+  border-color: var(--color-emerald-700);
+}
+
+.btn-export.active {
+  background-color: var(--color-indigo-700);
+  color: var(--color-white);
+  border-color: var(--color-indigo-700);
+}
+
+/* Responzivita */
+@media (max-width: 768px) {
+  .toolbar-actions-in {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .small-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

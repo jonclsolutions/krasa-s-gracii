@@ -1,0 +1,94 @@
+<!--
+    @file: apps.component.html
+    @path: /src/app/admin/core-pages/apps/apps.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the page "Applications" - one card per application the user may
+        open: name, description, state with its explanation (in maintenance the saved text the
+        page shows; a link to the errors in the log), diagnosis (folded on a phone),
+        maintenance switch and "Manage". The header shows when the states were checked.
+-->
+
+<div class="wp-page">
+
+  <app-page-header [title]="strings.header" [subtitle]="strings.intro">
+    @if (cards.length) {
+      @if (checkedAt; as checked) {
+        <span class="apps-checked">{{ strings.checked_at }} {{ checked | date:'HH:mm:ss' }}</span>
+      }
+      <button type="button" class="apps-refresh-btn" (click)="refresh()" [disabled]="status.loading()">{{ strings.refresh }}</button>
+    }
+  </app-page-header>
+
+  @if (status.failed()) {
+    <div class="apps-error" role="alert">{{ strings.status_failed }}</div>
+  }
+
+  @if (cards.length) {
+    <div class="apps-list">
+      @for (card of cards; track card.app.id) {
+        @let st = statusOf(card.app.id);
+        @let tone = toneOf(st);
+        <article class="apps-card apps-card--{{ tone }}" [class.apps-card--open]="isExpanded(card.app.id)"
+                 [attr.aria-labelledby]="'apps-title-' + card.app.id">
+          <div class="apps-card-main">
+            <span class="wp-link-icon"><app-admin-icon [name]="card.app.icon" [size]="18" /></span>
+            <div class="apps-card-text">
+              <h2 class="wp-link-title apps-card-title" [id]="'apps-title-' + card.app.id">{{ layoutText(card.app.nameKey) }}</h2>
+              <span class="wp-link-desc">{{ layoutText(card.app.descriptionKey) }}</span>
+            </div>
+          </div>
+
+          <div class="apps-card-status">
+            <span class="apps-health apps-health--{{ tone }}">
+              <span class="apps-dot" aria-hidden="true"></span>
+              {{ stateText(st) }}
+            </span>
+            @if (hintOf(st, card.app); as hint) {
+              <span class="apps-health-hint">{{ hint }}</span>
+            }
+            @if (st?.health === 'offline') {
+              @if (card.app.maintenance?.showsMessage && st?.maintenance_message) {
+                <q class="apps-maintenance-text">{{ st?.maintenance_message }}</q>
+              }
+            }
+            @if (card.logsUrl && (st?.diagnostics?.errors_24h ?? 0) > 0) {
+              <a class="apps-errors-link" [routerLink]="card.logsUrl" [queryParams]="errorsQuery">{{ strings.show_errors }}</a>
+            }
+          </div>
+
+          <div class="apps-card-actions">
+            <app-status-control [appId]="card.app.id" [showState]="false"></app-status-control>
+            <a class="apps-card-manage" [routerLink]="card.url">{{ strings.manage }}</a>
+          </div>
+
+          @if (st?.diagnostics; as diag) {
+            <button type="button" class="apps-diag-toggle" (click)="toggleDiagnosis(card.app.id)"
+                    [attr.aria-expanded]="isExpanded(card.app.id)" [attr.aria-controls]="'apps-diag-' + card.app.id">
+              {{ isExpanded(card.app.id) ? strings.diag_hide : strings.diag_show }}
+            </button>
+            <dl class="apps-diag" [id]="'apps-diag-' + card.app.id">
+              <div><dt>{{ strings.diag_activity }}</dt><dd>{{ diag.activity_24h }}</dd></div>
+              <div [class.apps-diag--bad]="diag.errors_24h > 0">
+                <dt>{{ strings.diag_errors }}</dt>
+                <dd>
+                  @if (card.logsUrl && diag.errors_24h > 0) {
+                    <a [routerLink]="card.logsUrl" [queryParams]="errorsQuery" [attr.aria-label]="strings.show_errors">{{ diag.errors_24h }}</a>
+                  } @else {
+                    {{ diag.errors_24h }}
+                  }
+                </dd>
+              </div>
+              <div><dt>{{ strings.diag_last_activity }}</dt><dd>{{ diag.last_activity_at ? (diag.last_activity_at | date:dateFormat) : strings.diag_none }}</dd></div>
+              <div><dt>{{ strings.diag_last_error }}</dt><dd>{{ diag.last_error_at ? (diag.last_error_at | date:dateFormat) : strings.diag_none }}</dd></div>
+            </dl>
+          }
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="apps-empty">{{ strings.empty }}</div>
+  }
+
+</div>

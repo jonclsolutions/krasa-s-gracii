@@ -1,0 +1,97 @@
+<!--
+    @file: action-menu-builder.component.html
+    @path: /src/app/admin/components/builders/action-menu-builder/action-menu-builder.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Action menu of a page: a button that opens the list of the page actions below it.
+    @note: (click)="$event.stopPropagation()" on .action-menu-list is NOT needed - the
+        HostListener in TS closes the menu only on a click OUTSIDE the host element
+        (see onDocumentClick), so a click inside the list does not close it before
+        onSelect() emits the action.
+-->
+<div class="action-menu">
+  <!-- The filter panel of the page (filter audit F-03): its own button with the number of active
+       filters - visible without opening the menu. -->
+  @if (filterButton; as filter) {
+    <button type="button" class="action-menu-filter" [class.active]="filtersOpen" (click)="onSelect(filter.action)"
+            [attr.aria-pressed]="filtersOpen" [attr.aria-label]="filterAriaLabel" [attr.title]="filterAriaLabel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+      <span class="action-menu-filter-label">{{ filterLabel }}</span>
+      @if (filterCount > 0) {
+        <span class="action-menu-filter-count" aria-hidden="true">{{ filterCount }}</span>
+      }
+    </button>
+  }
+  <!-- The main action of the page (`primaryAction`): "+ Přidat" next to the menu; on a phone a
+       round green "+" (its name stays for the screen readers and as the tooltip). -->
+  @if (primaryButton; as primary) {
+    <button type="button" class="action-menu-primary" (click)="onSelect(primary.action)"
+            [attr.aria-label]="primaryLabel" [attr.title]="primaryLabel">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+           stroke-linecap="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"/>
+        <line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      <span class="action-menu-primary-label">{{ primaryLabel }}</span>
+    </button>
+  }
+
+  <button
+    #trigger
+    type="button"
+    class="action-menu-trigger"
+    [class.active]="isOpen"
+    [class.action-menu-trigger--compact]="compact"
+    (click)="toggleMenu()"
+    aria-haspopup="true"
+    [attr.aria-expanded]="isOpen"
+    [attr.aria-label]="compact ? triggerLabel : null"
+    [attr.title]="attentionTitle ?? (compact ? triggerLabel : null)">
+    <span class="btn-icon" [attr.aria-hidden]="compact ? 'true' : null">{{ triggerIcon }}</span>
+    @if (!compact) {
+      <span class="btn-label">{{ triggerLabel }}</span>
+    }
+    <!-- An item needs attention (e.g. the e-mail lacks texts) - seen without opening the menu -->
+    @if (attentionTitle; as hint) {
+      <span class="action-menu-dot" [class.action-menu-dot--preparing]="attentionPreparing" aria-hidden="true"></span>
+      <span class="action-menu-sr">{{ hint }}</span>
+    }
+    @if (!compact) {
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+           stroke-linecap="round" stroke-linejoin="round"
+           [class.action-menu-chevron-open]="isOpen" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    }
+  </button>
+
+  @if (isOpen) {
+    <div #menu class="action-menu-list"
+         [style.top.px]="menuPosition?.top ?? 0"
+         [style.left.px]="menuPosition?.left ?? 0"
+         [style.visibility]="menuPosition ? 'visible' : 'hidden'">
+      <!-- track by the action: pages build their buttons in a getter (new objects on every change
+           detection) - tracked by the object the items were re-created on each mouse move, so a
+           press and its release hit two different elements and the click never came (2026-11-28) -->
+      @for (btn of menuConfigs; track btn.action) {
+        @if (btn.showIf !== false) {
+          <button
+            type="button"
+            class="action-menu-item"
+            [class.active]="btn.isActive"
+            [attr.title]="btn.attention ? (btn.attentionTitle || null) : null"
+            (click)="onSelect(btn.action)">
+            @if (btn.icon) { <span class="btn-icon">{{ btn.icon }}</span> }
+            <span class="btn-label">{{ btn.label }}</span>
+            @if (btn.attention) {
+              <span class="action-menu-dot" [class.action-menu-dot--preparing]="btn.attentionTone === 'preparing'" aria-hidden="true"></span>
+              @if (btn.attentionTitle) { <span class="action-menu-sr">{{ btn.attentionTitle }}</span> }
+            }
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

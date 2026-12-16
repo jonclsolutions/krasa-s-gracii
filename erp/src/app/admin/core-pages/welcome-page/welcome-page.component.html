@@ -1,0 +1,52 @@
+<!--
+    @file: welcome-page.component.html
+    @path: /src/app/admin/core-pages/welcome-page/welcome-page.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the welcome page component.
+-->
+
+<div class="wp-page">
+
+  <app-page-header [title]="welcomeMessage"></app-page-header>
+
+  @if (errorMessage) {
+    <div class="wp-error-banner">⚠️ {{ errorMessage }}</div>
+  }
+
+  <div class="wp-card">
+    <div class="wp-card-header">
+      <span class="wp-card-title">{{ strings.profile_card_title }}</span>
+    </div>
+    <div class="wp-card-body">
+      @if (isLoadingProfile) {
+        <div class="wp-profile-skeleton"></div>
+      }
+      @if (!isLoadingProfile) {
+        <div class="wp-profile-info">
+          <div class="wp-profile-name">{{ userData?.full_name ?? strings.empty_value }}</div>
+          <div class="wp-profile-row">
+            <span class="wp-label">{{ strings.label_email }}</span>
+            <span class="wp-value wp-value-mono">{{ userEmail ?? strings.empty_value }}</span>
+          </div>
+          <div class="wp-profile-row">
+            <span class="wp-label">{{ strings.label_role }}</span>
+            <span class="wp-value">{{ userRole ?? strings.empty_value }}</span>
+          </div>
+          @if (userData?.created_at) {
+            <div class="wp-profile-row">
+              <span class="wp-label">{{ strings.label_account_created }}</span>
+              <span class="wp-value">{{ formatDate(userData!.created_at) }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="wp-footer">
+    <span>{{ strings.footer_text }}</span>
+  </div>
+
+</div>

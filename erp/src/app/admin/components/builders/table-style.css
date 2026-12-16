@@ -1,0 +1,812 @@
+/*
+    @file: table-style.css
+    @path: /src/app/admin/components/builders/table-style.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Shared table style styles.
+*/
+
+.table-responsive {
+overflow-x: auto;
+border: 1px solid var(--color-sand-200);
+border-radius: 18px;
+background-color: var(--color-white);
+box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+font-size: 0.85rem;
+table-layout: fixed;
+}
+
+table.fit-content-table {
+width: auto;
+table-layout: auto;
+}
+
+caption {
+display: none;
+}
+
+/*
+ * @module Column widths by content (`autoColumnWidths`, review point 8)
+ * @description Short columns (.col-fit: ID, date, label, number, price, yes / no, picture) take
+ *   exactly the width of their content and never wrap; text columns (.col-flex) share the rest by
+ *   the length of their content, keep a readable minimum and end a long text with "…". On a full
+ *   width table the texts may shrink below their content (max-width: 0 lets the ellipsis work);
+ *   on a narrow ("fit content") table they stop at a readable maximum.
+ */
+table.auto-widths {
+table-layout: auto;
+}
+
+table.auto-widths .col-fit {
+width: 1%;
+white-space: nowrap;
+}
+
+/* A table without any text column (e.g. the coupons): the short columns share the spare width
+   (else it would all go to the fixed checkbox column). */
+table.auto-widths.auto-widths--all-fit .col-fit {
+width: auto;
+}
+
+table.auto-widths td.col-fit {
+font-variant-numeric: tabular-nums;
+}
+
+table.auto-widths .col-flex {
+min-width: 6rem;
+}
+
+table.auto-widths:not(.fit-content-table) td.col-flex {
+max-width: 0;
+}
+
+table.auto-widths.fit-content-table td.col-flex {
+max-width: 18rem;
+}
+
+th, td {
+padding: 10px 14px;
+text-align: left;
+border-bottom: 1px solid var(--color-zinc-100);
+vertical-align: middle;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+color: var(--color-zinc-900);
+}
+
+th {
+font-size: 0.72rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+color: var(--color-zinc-500);
+}
+
+th.button-header {
+text-align: center;
+width: 48px !important;
+padding: 8px 2px;
+font-size: 0.68rem;
+color: var(--color-zinc-400);
+white-space: nowrap;
+}
+
+td.action-button-cell {
+text-align: center;
+width: 40px !important;
+min-width: 40px !important;
+padding: 2px !important;
+}
+
+.action-button-cell button {
+padding: 6px;
+border: none;
+background: transparent;
+cursor: pointer;
+font-size: 1rem;
+border-radius: 999px;
+transition: background 0.15s ease, transform 0.1s ease;
+}
+.action-button-cell button:hover:not(:disabled) {
+background: var(--color-zinc-100);
+transform: scale(1.12);
+}
+
+thead {
+background-color: var(--color-zinc-50);
+}
+
+tr:nth-child(even) {
+background-color: var(--color-zinc-50);
+}
+
+tr:hover {
+background-color: var(--color-zinc-100);
+}
+
+/* Profile photo cell: no vertical padding, the 28 px photo fits into the height of a text row,
+   so a table with photos has the same row height as every other table. */
+td.table-cell-avatar {
+padding-top: 0;
+padding-bottom: 0;
+line-height: 0;
+}
+
+/*
+ * @module Count cell
+ * @description Highlighted pill of a 'count' column (e.g. unread messages); zero renders nothing.
+ * @usage <span class="table-cell-count">3</span>
+ */
+.table-cell-count {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 22px;
+height: 22px;
+padding: 0 7px;
+border-radius: 999px;
+background-color: var(--color-rose-600);
+color: var(--color-white);
+font-size: 0.75rem;
+font-weight: 600;
+line-height: 1;
+}
+
+.table-cell-image {
+width: 28px;
+height: 28px;
+object-fit: cover;
+border-radius: 8px;
+display: block;
+margin: 0 auto;
+}
+
+td a {
+color: var(--color-zinc-900);
+font-weight: 600;
+text-decoration: none;
+border-bottom: 1px solid var(--color-zinc-300);
+}
+td a:hover {
+border-bottom-color: var(--color-zinc-900);
+}
+.no-data-msg {
+color: var(--color-zinc-400);
+padding: 28px !important;
+text-align: center;
+}
+
+@media (max-width: 1024px) {
+.table-responsive {
+width: 100%;
+  }
+}
+
+.delete_button:disabled {
+filter: grayscale(1);
+opacity: 0.4;
+cursor: not-allowed;
+}
+
+/*
+ * @module Phone cards (`mobileCards`)
+ * @description On a phone the rows are compact cards (2 lines): the title and the date, below
+ *   the coloured labels and up to 2 short values. A tap opens the record; in the selection mode
+ *   ("Vybrat") a tap selects - a round check on the left shows it.
+ */
+.table-cards-bar {
+/* The font of the card texts - the buttons and the label of the bar must not fall back to the
+   browser's default font. */
+font-family: 'Source Sans Pro', sans-serif;
+}
+
+.table-cards-bar {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+gap: 8px;
+min-height: 28px;
+margin-bottom: 6px;
+}
+
+/* The bulk actions of the selection mode sit next to Hotovo. */
+.table-cards-bar .bulk-actions-dropdown { margin-left: 0; }
+
+.table-cards-all {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+margin-right: auto;
+min-width: 0;
+white-space: nowrap;
+font-size: 0.82rem;
+font-weight: 500;
+color: var(--text, var(--color-zinc-900));
+}
+
+.table-cards-all input {
+width: 16px;
+height: 16px;
+margin: 0;
+accent-color: var(--color-zinc-900);
+}
+
+.table-cards-select-btn {
+flex-shrink: 0;
+height: 28px;
+padding: 0 13px;
+border: 1px solid var(--border-mid, var(--color-sand-300));
+border-radius: 999px;
+background: var(--surface, var(--color-white));
+color: var(--text, var(--color-zinc-900));
+font: inherit;
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
+}
+
+.table-cards-select-btn.is-on {
+background: var(--color-zinc-900);
+border-color: var(--color-zinc-900);
+color: var(--color-white);
+}
+
+.table-cards {
+list-style: none;
+margin: 0;
+padding: 0;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.table-card {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 9px 12px;
+border: 1px solid var(--border, var(--color-sand-200));
+border-radius: 12px;
+background: var(--surface, var(--color-white));
+cursor: pointer;
+-webkit-tap-highlight-color: transparent;
+transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.table-card:active { background: var(--surface-2, var(--color-zinc-50)); }
+
+.table-card:focus-visible {
+outline: 2px solid var(--color-zinc-900);
+outline-offset: 2px;
+}
+
+.table-card.is-selected {
+border-color: var(--color-zinc-900);
+background: var(--surface-2, var(--color-zinc-50));
+}
+
+.table-card[aria-disabled="true"] {
+opacity: 0.5;
+cursor: not-allowed;
+}
+
+/* Round check of the selection mode. */
+.table-card-check {
+flex-shrink: 0;
+width: 18px;
+height: 18px;
+border: 1.5px solid var(--border-mid, var(--color-sand-300));
+border-radius: 50%;
+}
+
+.table-card.is-selected .table-card-check {
+border-color: var(--color-zinc-900);
+background: var(--color-zinc-900) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+.table-card-thumb {
+flex-shrink: 0;
+display: flex;
+width: 36px;
+height: 36px;
+align-items: center;
+justify-content: center;
+border-radius: 8px;
+overflow: hidden;
+background: var(--surface-2, var(--color-zinc-50));
+}
+
+.table-card-thumb img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+.table-card-body {
+flex: 1 1 auto;
+min-width: 0;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.table-card-head {
+display: flex;
+align-items: baseline;
+gap: 10px;
+min-width: 0;
+}
+
+.table-card-title {
+flex: 1 1 auto;
+min-width: 0;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+font-size: 0.9rem;
+font-weight: 600;
+color: var(--text, var(--color-zinc-900));
+}
+
+.table-card-date {
+flex-shrink: 0;
+font-size: 0.74rem;
+color: var(--text-dim, var(--color-zinc-400));
+font-variant-numeric: tabular-nums;
+white-space: nowrap;
+}
+
+.table-card-line {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 4px 8px;
+min-width: 0;
+}
+
+.table-card-line:empty { display: none; }
+
+.table-card-line .table-badge {
+font-size: 0.72rem;
+padding: 1px 8px 1px 7px;
+}
+
+.table-card-meta {
+min-width: 0;
+max-width: 100%;
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+font-size: 0.8rem;
+color: var(--text-muted, var(--color-zinc-500));
+}
+
+.table-card-meta-label { color: var(--text-dim, var(--color-zinc-400)); }
+
+/* Window of a deleted record (trash on a phone): its values as label / value rows. */
+.trash-record {
+margin: 0;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.trash-record-row {
+display: grid;
+grid-template-columns: minmax(90px, 38%) 1fr;
+gap: 10px;
+align-items: baseline;
+}
+
+.trash-record-row dt {
+font-size: 0.78rem;
+color: var(--text-dim, var(--color-zinc-400));
+}
+
+.trash-record-row dd {
+margin: 0;
+min-width: 0;
+overflow-wrap: anywhere;
+font-size: 0.88rem;
+color: var(--text, var(--color-zinc-900));
+}
+
+.table-cards-empty {
+margin: 0;
+padding: 24px 12px;
+text-align: center;
+font-size: 0.85rem;
+color: var(--text-dim, var(--color-zinc-400));
+}
+
+/*
+ * @module Table footer
+ * @description One row under the table (2026-11): on the left the freshness of the data (refresh,
+ *   "Aktualizováno v …") or Delete all in the trash, and the full-width toggle; on the right the
+ *   count of the records and the paging (the page's `footer` template). It wraps on a narrow
+ *   screen: the left part above, the paging below across the whole width.
+ */
+.table-footer {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 10px 24px;
+padding-top: 10px;
+}
+
+.table-footer-meta {
+display: flex;
+align-items: center;
+gap: 10px;
+min-width: 0;
+}
+
+.table-footer-pager {
+display: flex;
+justify-content: flex-end;
+margin-left: auto;
+}
+
+/* Full page width - a quiet icon toggle; dark when on. */
+.table-width-toggle {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 30px;
+height: 30px;
+padding: 0;
+border-radius: 999px;
+border: 1px solid transparent;
+background: transparent;
+color: var(--text-dim, var(--color-zinc-400));
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.table-width-toggle:hover {
+background: var(--surface-2, var(--color-zinc-50));
+color: var(--text, var(--color-zinc-900));
+}
+.table-width-toggle.is-on {
+border-color: var(--border-mid, var(--color-sand-300));
+color: var(--text, var(--color-zinc-900));
+}
+.table-width-toggle:focus-visible,
+.table-refresh-icon-btn:focus-visible {
+outline: 2px solid var(--color-zinc-900);
+outline-offset: 2px;
+}
+
+.small-btn {
+padding: 7px 14px;
+font-size: 13px;
+font-weight: 600;
+border-radius: 999px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 6px;
+border: 1px solid transparent;
+font-family: inherit;
+transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.small-btn:hover { transform: translateY(-1px); }
+
+.btn-trash {
+background-color: var(--color-rose-50);
+color: var(--color-rose-700);
+border-color: var(--color-rose-200);
+}
+.btn-trash:hover { background-color: var(--color-rose-100); }
+
+.table-refresh-icon-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 30px;
+height: 30px;
+padding: 0;
+border-radius: 999px;
+border: 1px solid var(--border-mid, var(--color-sand-300));
+background: var(--surface, var(--color-white));
+color: var(--text-muted, var(--color-zinc-500));
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
+flex-shrink: 0;
+}
+.table-refresh-icon-btn:hover {
+background: var(--surface-2, var(--color-zinc-50));
+color: var(--text, var(--color-zinc-900));
+}
+.table-refresh-icon-btn svg {
+transition: transform 0.5s ease;
+}
+.table-refresh-icon-btn:active svg {
+transform: rotate(180deg);
+}
+
+.table-last-updated {
+font-size: 0.78rem;
+color: var(--text-dim, var(--color-zinc-400));
+margin-left: 4px;
+white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  /* Phone: the paging takes its own full row; the width toggle has no use here. */
+  .table-footer-pager {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .table-width-toggle {
+    display: none;
+  }
+
+  .table-last-updated {
+    margin-left: 0;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   BULK SELECTION - checkbox column
+   ══════════════════════════════════════════════════════════════════════ */
+
+th.checkbox-header,
+td.checkbox-cell {
+width: 36px !important;
+min-width: 36px !important;
+padding: 8px 2px !important;
+text-align: center;
+}
+
+.checkbox-header input[type="checkbox"],
+.checkbox-cell input[type="checkbox"] {
+cursor: pointer;
+width: 15px;
+height: 15px;
+accent-color: var(--color-zinc-900);
+margin: 0;
+border-radius: 4px;
+vertical-align: middle;
+}
+
+.checkbox-cell input[type="checkbox"]:disabled {
+cursor: not-allowed;
+opacity: 0.35;
+}
+
+/*
+ * @module Coloured labels (badges)
+ * @description Status / priority / severity cells (column `tones`, badge-tones.ts): the text in a
+ *   soft pastel label - calm colours, dark text on a light tint (contrast above 4.5:1). Meaning:
+ *   danger = act now, warning = waiting / in progress, success = done, info = new, neutral =
+ *   closed / nothing to do. The text stays - the colour is only an extra hint.
+ * @usage <span class="table-badge" data-tone="warning">Vysoká</span>
+ */
+.table-badge {
+--badge-bg: #f2f2f0;
+--badge-fg: #57575e;
+--badge-dot: #b4b4ae;
+display: inline-flex;
+align-items: center;
+gap: 6px;
+max-width: 100%;
+padding: 2px 10px 2px 8px;
+border-radius: 999px;
+background: var(--badge-bg);
+color: var(--badge-fg);
+font-size: 0.78rem;
+font-weight: 600;
+line-height: 1.5;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+vertical-align: middle;
+}
+.table-badge::before {
+content: '';
+flex-shrink: 0;
+width: 6px;
+height: 6px;
+border-radius: 50%;
+background: var(--badge-dot);
+}
+.table-badge[data-tone="info"]    { --badge-bg: #edf3fa; --badge-fg: #3d5f85; --badge-dot: #8aaed4; }
+.table-badge[data-tone="success"] { --badge-bg: #edf6ef; --badge-fg: #3d6a4a; --badge-dot: #8cc29b; }
+.table-badge[data-tone="warning"] { --badge-bg: #fbf3e4; --badge-fg: #85581d; --badge-dot: #e0b56e; }
+.table-badge[data-tone="danger"]  { --badge-bg: #fbeeec; --badge-fg: #96413a; --badge-dot: #e29a91; }
+
+/* Dark mode (2026-11-30): this file keeps its own light colours - their dark values. */
+:host-context(html[data-theme='dark']) .table-badge { --badge-bg: #2a2a2f; --badge-fg: #c4c4ca; --badge-dot: #6b6b73; }
+:host-context(html[data-theme='dark']) .table-badge[data-tone="info"]    { --badge-bg: #172636; --badge-fg: #9cc0e6; --badge-dot: #4f7aa8; }
+:host-context(html[data-theme='dark']) .table-badge[data-tone="success"] { --badge-bg: #15291c; --badge-fg: #9fd3ae; --badge-dot: #4f8a60; }
+:host-context(html[data-theme='dark']) .table-badge[data-tone="warning"] { --badge-bg: #2e2412; --badge-fg: #e8c58a; --badge-dot: #a57a35; }
+:host-context(html[data-theme='dark']) .table-badge[data-tone="danger"]  { --badge-bg: #321a18; --badge-fg: #eba79f; --badge-dot: #a5564d; }
+
+/*
+ * @module Clickable rows
+ * @description Rows that open the record popup (TableBuilderComponent `openOnRowClick`): hand
+ *   cursor, the main column underlined while the row is hovered (the "title" of the record),
+ *   a visible focus ring for the keyboard (Tab + Enter). No extra element in the row.
+ * @usage <tr class="row-clickable" tabindex="0"> ... <td class="table-cell-primary">
+ */
+tr.row-clickable { cursor: pointer; }
+tr.row-clickable:hover td.table-cell-primary {
+text-decoration: underline;
+text-decoration-thickness: 1px;
+text-underline-offset: 3px;
+}
+tr.row-clickable:focus-visible {
+outline: 2px solid var(--color-zinc-900);
+outline-offset: -2px;
+}
+
+tr.row-selected {
+background-color: var(--color-zinc-100);
+}
+tr.row-selected:hover {
+background-color: var(--color-sand-200);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   BULK ACTIONS - bar above the table (selected count + "Actions" dropdown)
+   ══════════════════════════════════════════════════════════════════════ */
+
+.bulk-actions-bar {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 10px 12px;
+padding: 10px 14px;
+margin-bottom: 10px;
+border: 1px solid var(--color-zinc-200);
+border-radius: 14px;
+background-color: var(--color-zinc-50);
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.bulk-actions-count {
+font-size: 0.82rem;
+font-weight: 700;
+color: var(--color-zinc-900);
+}
+
+.bulk-actions-dropdown {
+position: relative;
+margin-left: auto;
+}
+
+.bulk-actions-btn {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 6px 12px;
+border-radius: 999px;
+border: 1px solid var(--color-zinc-300);
+background: var(--color-white);
+color: var(--color-zinc-900);
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
+font-family: inherit;
+transition: background-color 0.15s ease;
+}
+.bulk-actions-btn:hover:not(:disabled) { background: var(--color-zinc-100); }
+.bulk-actions-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.bulk-actions-btn svg {
+transition: transform 0.15s ease;
+}
+.bulk-actions-btn svg.bulk-actions-chevron-open {
+transform: rotate(180deg);
+}
+
+.bulk-actions-menu {
+position: absolute;
+top: calc(100% + 6px);
+right: 0;
+min-width: 190px;
+background: var(--color-white);
+border: 1px solid var(--color-zinc-200);
+border-radius: 12px;
+box-shadow: 0 6px 20px rgba(24, 24, 27, 0.12);
+padding: 6px;
+z-index: 20;
+}
+
+.bulk-actions-menu-item {
+display: flex;
+align-items: center;
+gap: 8px;
+width: 100%;
+padding: 8px 10px;
+border: none;
+background: transparent;
+border-radius: 8px;
+font-size: 0.82rem;
+font-weight: 600;
+font-family: inherit;
+color: var(--color-zinc-900);
+cursor: pointer;
+text-align: left;
+transition: background-color 0.12s ease;
+}
+.bulk-actions-menu-item:hover { background: var(--color-zinc-100); }
+
+.bulk-actions-menu-item-danger {
+color: var(--color-rose-700);
+}
+.bulk-actions-menu-item-danger:hover {
+background: var(--color-rose-50);
+}
+
+.bulk-actions-clear {
+padding: 6px 10px;
+border: none;
+background: transparent;
+color: var(--color-zinc-500);
+font-size: 0.8rem;
+font-weight: 600;
+font-family: inherit;
+cursor: pointer;
+border-radius: 999px;
+transition: background-color 0.15s ease, color 0.15s ease;
+}
+.bulk-actions-clear:hover {
+background: var(--color-zinc-100);
+color: var(--color-zinc-900);
+}
+
+@media (max-width: 640px) {
+  .bulk-actions-bar {
+    justify-content: center;
+  }
+  .bulk-actions-dropdown {
+    margin-left: 0;
+  }
+  .bulk-actions-count {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+/**
+ * @module Link filter bar
+ * @description The list shows only the records of a link preset (e.g. from the calendar) - the
+ *   bar names it and offers the whole list.
+ * @usage .link-filter-bar > svg + .link-filter-text + button.link-filter-clear
+ */
+.link-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-indigo-200, #c7d2fe);
+  border-radius: 12px;
+  background: var(--color-indigo-50, #eef2ff);
+  color: var(--color-indigo-800, #3730a3);
+  font-size: 0.85rem;
+}
+.link-filter-text { flex: 1 1 auto; min-width: 0; }
+.link-filter-clear {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.link-filter-clear:hover { background: var(--color-indigo-100, #e0e7ff); }

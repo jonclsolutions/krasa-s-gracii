@@ -1,0 +1,46 @@
+<!--
+    @file: not-found.component.html
+    @path: /src/app/public/not-found/not-found.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the not found component.
+-->
+
+<div class="main-content not-found--{{ area.theme }}">
+  <div class="not-found-container">
+    <div class="error-box">
+      @if (area.theme === 'dark') {
+        <!-- Dark look: illustration from the assets (decorative - the heading carries the message). -->
+        <img class="not-found-illustration" src="assets/images/icons/404-error.svg" alt="" aria-hidden="true" width="480" height="360" decoding="async">
+      } @else {
+        <div class="svg-placeholder">
+          <svg viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <!-- "4" -->
+            <path d="M28 40 L12 100 H56 M44 70 V128" />
+            <!-- magnifier as the "0" -->
+            <circle cx="120" cy="84" r="34" />
+            <path d="M144 110 L164 132" />
+            <path d="M110 74 a10 10 0 1 1 14 9 c-4 2 -4 5 -4 9" />
+            <circle cx="120" cy="102" r="1.5" fill="currentColor" />
+            <!-- "4" -->
+            <path d="M200 40 L184 100 H228 M216 70 V128" />
+          </svg>
+        </div>
+      }
+
+      @if (t) {
+        <h1 class="header-0-2-t">{{ t.header }}</h1>
+        <p class="text-1">
+          {{ t.text }}
+        </p>
+
+        <div class="btn-wrapper">
+          <a [routerLink]="homeLink" class="home-btn-404">
+            {{ t.button }}
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</div>

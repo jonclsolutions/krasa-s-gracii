@@ -1,0 +1,134 @@
+/*
+ * @file retention-settings.component.css
+ * @path src/app/admin/core-pages/settings/retention-settings/retention-settings.component.css
+ * @project JS web-platform
+ * @author JS
+ * @created 2026
+ * @description Styles of the "Data retention" tab (legal documents page) - same card / field /
+ *   button look as the company profile (settings.component.css), the actions in the sticky card
+ *   header, stacked rows on narrow screens.
+ * @usage .rs-card > .rs-card-header + .rs-card-body > .rs-rows > .rs-row
+ */
+
+.rs-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 18px;
+  overflow: clip;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+}
+.rs-card-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px 10px 18px;
+  min-height: 52px;
+  background: var(--color-zinc-50);
+  border-bottom: 1px solid var(--color-zinc-100);
+}
+.rs-card-header .rs-card-title { flex: 1; }
+.rs-card-header .rs-btn { padding: 6px 14px; font-size: 0.8rem; }
+.rs-card-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  letter-spacing: -0.01em;
+}
+.rs-card-body { padding: 20px 18px; display: flex; flex-direction: column; gap: 16px; }
+.rs-intro, .rs-note { margin: 0; font-size: 0.84rem; line-height: 1.55; color: var(--color-zinc-600); }
+.rs-note { font-size: 0.78rem; color: var(--color-zinc-500); }
+.rs-link { color: var(--color-zinc-900); font-weight: 600; text-underline-offset: 3px; }
+
+.rs-rows { display: flex; flex-direction: column; border: 1px solid var(--color-zinc-100); border-radius: 12px; }
+.rs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-zinc-100);
+}
+.rs-row:last-child { border-bottom: none; }
+.rs-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rs-row-title { font-size: 0.88rem; font-weight: 600; color: var(--color-zinc-900); }
+.rs-row-hint { font-size: 0.78rem; color: var(--color-zinc-500); }
+.rs-row-last { font-size: 0.74rem; color: var(--color-zinc-400); }
+.rs-row-value { flex-shrink: 0; }
+
+.rs-select {
+  padding: 8px 12px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-family: inherit;
+  color: var(--color-zinc-900);
+  background: var(--color-white);
+  min-width: 140px;
+}
+.rs-select:focus { outline: none; border-color: var(--color-zinc-900); box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08); }
+.rs-readonly { font-size: 0.86rem; font-weight: 600; color: var(--color-zinc-700); }
+
+.rs-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+/*
+    @module: Sticky save header
+    @description: The card header with the save / run-now actions sticks to the top of the admin
+        content while the card is scrolled (as in the text editors); `.is-stuck`
+        (StickyBarDirective) shows it as a floating bar. Nothing floats over the rows when the
+        tab opens.
+    @usage: .rs-card-header[appStickyBar], .rs-card-header.is-stuck
+    @note: The card uses `overflow: clip` (not hidden) - hidden would stop the header sticking.
+*/
+.rs-card-header {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  transition: border-radius 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rs-card-header.is-stuck {
+  border-radius: 14px;
+  border-bottom-color: transparent;
+  /* The first shadow paints the page background over the strip above the stuck header, so no
+     scrolled text shows between it and the top of the content. */
+  box-shadow: 0 -9px 0 1px var(--bg, var(--color-sand-50)), 0 0 0 1px var(--color-zinc-200), 0 8px 20px rgba(24, 24, 27, 0.1);
+}
+
+.rs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.rs-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.rs-btn-primary { background: var(--color-zinc-900); color: var(--color-white); }
+.rs-btn-primary:hover:not(:disabled) { background: var(--color-black); }
+.rs-btn-secondary { background: var(--color-white); color: var(--color-zinc-700); border-color: var(--color-zinc-200); }
+.rs-btn-secondary:hover:not(:disabled) { background: var(--color-zinc-100); border-color: var(--color-zinc-300); }
+
+.rs-skeleton { height: 220px; border-radius: 12px; background: var(--color-zinc-100); }
+.rs-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--color-rose-50);
+  border: 1px solid var(--color-rose-200);
+  color: var(--color-rose-800);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .rs-row { flex-direction: column; align-items: stretch; }
+  .rs-select { width: 100%; }
+}

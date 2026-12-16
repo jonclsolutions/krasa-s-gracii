@@ -1,0 +1,233 @@
+{
+  "pages": {
+    "js-servers-servers": {
+      "navLabel": "Servers",
+      "header": "JS Servery – servers of the clients",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The servers of the clients in one place: every registered installation sends a signed report after every check of its System status (every 10 minutes) and its state shows here."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "JS Servery is for the sysadmin role only and only on the central installation (JS_SERVERS_ENABLED=true). The central installation never connects to the servers of the clients and never runs anything there - it only receives the reports."
+            }
+          ]
+        },
+        {
+          "key": "chapter-01",
+          "heading": "01. Adding a server",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Add a server",
+                  "text": "Fill in the name of the client and the domain of its installation (without https://). The optional note is for the administrators only - e.g. what runs there, who looks after it, where the hosting is; the list shows it in one line, the detail of the server whole. No passwords or personal data in it.",
+                  "active": true
+                },
+                {
+                  "label": "Command",
+                  "text": "The window shows the command for your computer (not the server): ssh -t deploy@domain /srv/app/deploy.sh report-to. Run it – it waits for the lines.",
+                  "active": false
+                },
+                {
+                  "label": "Three lines",
+                  "text": "Copy the STATUS_REPORT_* lines (shown only once), paste them into the waiting terminal, Enter and Ctrl+D.",
+                  "active": false
+                },
+                {
+                  "label": "Done",
+                  "text": "The script writes .env, restarts the containers and sends the first report – the state shows within a minute.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "It can also be done by hand: on the server fill the three lines into /srv/app/.env and run cd /srv/app && docker compose up -d. A new server is connected right away by provision.sh (step 8). A lost key cannot be shown again – make a New key in the detail of the server (asks for the password) and repeat the steps. The window of the key is closed by Done; Escape or ✕ ask first, as the key is not shown again."
+            }
+          ]
+        },
+        {
+          "key": "chapter-02",
+          "heading": "02. States of the servers",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Failure",
+                  "text": "The last report has a failure (a red check)."
+                },
+                {
+                  "title": "Silent",
+                  "text": "The last report is older than 30 minutes - the server, its scheduler or the connection is down."
+                },
+                {
+                  "title": "Warning",
+                  "text": "Something needs attention soon."
+                },
+                {
+                  "title": "Not reporting yet",
+                  "text": "The server is added but nothing came yet - check its .env."
+                },
+                {
+                  "title": "OK",
+                  "text": "The last report without a problem."
+                },
+                {
+                  "title": "Blocked",
+                  "text": "The reports of the server are refused."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "The list puts the servers with a problem first; Problems only hides the others. The page refreshes itself every minute. The orange dot at the tab shows the servers with a problem too; the e-mails about failures and silent servers are switched on in Settings."
+            }
+          ]
+        },
+        {
+          "key": "chapter-03",
+          "heading": "03. Detail of a server",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The card of the last report: state, time (and how long ago), whether the check ran automatically, by hand or as a backup, the version and environment of the installation.",
+                "SSH commands to copy (user deploy, folder /srv/app).",
+                "The checks of the report - the same as Core → System status on the server of the client.",
+                "History of 7 days by hours; a click on an hour lists all reports of the hour, a click on a report opens it. An hour without a report after the first report of the server is striped (Silent) - an outage shows also later (not while it is blocked).",
+                "Menu ⋯: Download the report (TXT or JSON - the shown report, the download is written to the log), Edit (name, domain, note), New key, Block / Unblock, Delete. A new key, blocking and deleting are confirmed with the password (unblocking is not). A refused report (e.g. an old key, a wrong clock of the server) is shown in the detail with its reason and what to do; the bottom line says when the key changed."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chapter-04",
+          "heading": "04. Security",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Every server has its own key; the central installation keeps it encrypted and shows it only once.",
+                "A report is signed (HMAC-SHA256), valid 5 minutes and accepted only once; an unsigned, foreign or repeated report is refused.",
+                "A report holds the technical state only - no personal data, passwords or addresses. Kept 7 days."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "js-servers-settings": {
+      "navLabel": "Settings",
+      "header": "JS Servery – e-mails about the servers",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "When a server of a client gets a problem, the central installation sends an e-mail - to the sysadmins who switch it on here. One e-mail about the problem and one when it is gone."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Only the sysadmin role gets the e-mails and only who switches them on (each for themselves). The e-mails of the System status of the central installation itself are switched on separately in My account → Preferences."
+            }
+          ]
+        },
+        {
+          "key": "chapter-01",
+          "heading": "01. When an e-mail comes",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "New failure",
+                  "text": "The last report of the server has a failure (a red check) - one e-mail per new failure."
+                },
+                {
+                  "title": "Silent",
+                  "text": "The server sent no report for 30 minutes - the server, its scheduler or the connection is down."
+                },
+                {
+                  "title": "Resolved",
+                  "text": "The failure is gone or the server reports again; it also comes when you block or delete the server (it says why)."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "One e-mail names every server it is about. Warnings and servers that do not report yet are not e-mailed - the orange dot at Servers and at the tab JS Servery shows them."
+            }
+          ]
+        },
+        {
+          "key": "chapter-02",
+          "heading": "02. No e-mail is lost",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The evaluation runs every 5 minutes. An e-mail that could not be delivered is sent again at the next evaluation - until it goes. Delivery shows how many wait.",
+                "Who switches the e-mails on during a problem gets the e-mail about the problems that last; who switches them off gets no resolved e-mail either.",
+                "A server that keeps switching does not flood the inbox: the same problem is told again at most once in 60 minutes (the e-mail waits, it is not dropped).",
+                "After an outage of the central installation every server would look silent (their reports were lost meanwhile). So Silent is told only after 30 minutes of evaluation without a pause - no false alarm."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "chapter-03",
+          "heading": "03. Delivery",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Sent to: how many sysadmins have them on (active, not blocked account, allowed e-mail address).",
+                "Waiting to be sent: e-mails that could not be delivered yet - sent again at the next evaluation.",
+                "Last evaluation: when it last ran. Older than 15 minutes = a warning on the page - the scheduler of the central installation is probably down (check Core → System status)."
+              ]
+            },
+            {
+              "type": "note",
+              "content": "The e-mails go at once (not through the queue), so even a stopped worker does not hold them. When the mail server does not answer, the evaluation stops sending and tries again in 5 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    "js-servers-logs": {
+      "navLabel": "Logs – JS Servery",
+      "header": "JS Servery – logs",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Audit log of JS Servery: who added, changed, blocked or deleted a server or made it a new key, and when."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "JS Servery and its log are for the sysadmin role only. The keys of the servers never get into the log."
+            },
+            {
+              "type": "text",
+              "content": "The records can be filtered by user, event, module and IP address, exported and drawn into charts."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

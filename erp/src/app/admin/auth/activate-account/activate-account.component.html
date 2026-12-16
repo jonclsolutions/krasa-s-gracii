@@ -1,0 +1,89 @@
+<!--
+    @file: activate-account.component.html
+    @path: src/app/admin/auth/activate-account/activate-account.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: "Set password & activate account" page opened from the activation e-mail, in the
+        shared sign-in layout (AdminAuthShellComponent). States: loading (token check on entry)
+        -> invalid | form -> success (auto-redirect to login with a countdown). Same pattern as
+        reset-password.component.html. Texts from the admin translations `activate-account`.
+    @dependencies: activate-account.component.ts, AdminAuthShellComponent, SetPasswordFormComponent,
+        RouterLink, shared/styles/auth-form.css
+-->
+<app-admin-auth-shell>
+  <div class="auth-body">
+
+    <!--
+        @component: Card header
+        @description: Status icon (lock / spinning lock / warning / check) + state title.
+            Subtitle shows the account e-mail in the form state.
+        @usage: Driven by `state` ('loading' | 'invalid' | 'form' | 'success').
+    -->
+    <div class="card-header card-header--row">
+      <div class="card-header-text">
+        <h1 class="card-title" aria-live="polite">
+          @switch (state) {
+            @case ('loading') { {{ t('title_loading') }} }
+            @case ('invalid') { {{ t('title_invalid') }} }
+            @case ('success') { {{ t('title_success') }} }
+            @default { {{ t('title_form') }} }
+          }
+        </h1>
+        @if (state === 'form') {
+          <p class="card-subtitle">{{ email }}</p>
+        }
+      </div>
+    </div>
+
+    <!--
+        @component: Invalid link notice
+        @description: Expired / used / unknown activation token.
+        @usage: `state === 'invalid'`; `errorKey` = translated reason from the component.
+    -->
+    @if (state === 'invalid') {
+      <div class="error-message" role="alert">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+        <span>{{ t(errorKey) }} {{ t('invalid_link_before') }} <a routerLink="/auth/login">{{ t('login_link') }}</a> {{ t('invalid_link_after') }}</span>
+      </div>
+    }
+
+    <!--
+        @component: Set password form
+        @description: Shared form of the "link from e-mail" pages (app-set-password-form).
+        @usage: (submitted)="onSubmit($event)"; errors of the API in `fieldErrorKey`.
+    -->
+    @if (state === 'form') {
+      <app-set-password-form section="activate-account" [submitting]="submitting" [errorKey]="fieldErrorKey"
+                             (submitted)="onSubmit($event)"></app-set-password-form>
+    }
+
+    <!--
+        @component: Success state
+        @description: Confirmation with a redirect countdown and a link to sign in now.
+        @usage: `state === 'success'`; `redirectCountdown` is decremented by the component.
+    -->
+    @if (state === 'success') {
+      <div class="success-message" role="status">
+        <div>
+          <p>{{ t('success_message') }}</p>
+          <p class="message-note">{{ t('redirect_countdown').replace('{seconds}', '' + redirectCountdown) }}</p>
+        </div>
+      </div>
+      <a routerLink="/auth/login" class="submit-btn">{{ t('go_to_login') }}</a>
+    }
+
+  </div>
+
+  <div class="auth-card-footer">
+    <a routerLink="/auth/login" class="back-link">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 5l-7 7 7 7"/>
+      </svg>
+      {{ backToSignIn }}
+    </a>
+  </div>
+</app-admin-auth-shell>

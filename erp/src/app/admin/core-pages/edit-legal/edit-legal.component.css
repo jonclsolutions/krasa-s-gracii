@@ -1,0 +1,667 @@
+/*
+    @file: edit-legal.component.css
+    @path: /src/app/admin/core-pages/edit-legal/edit-legal.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Styles of the legal documents page: header badge, missing banner, publishing
+        panel (state, unfilled company data, date + publish, preview, version archive), the
+        numbered section cards (formatted text preview, move / edit / delete), the edit and add
+        forms with the formatting hint; phones stack the actions under the heading.
+*/
+
+.legal-container {
+  width: 100%;
+  max-width: 860px;
+  color: var(--color-zinc-900);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Warning badge and the help button ("?") at the right end of the header. */
+
+.legal-warning-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-amber-700);
+  background: var(--color-amber-50);
+  border: 1px solid var(--color-amber-200);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.missing-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  background: var(--color-amber-50);
+  border: 1px solid var(--color-amber-200);
+  border-radius: 14px;
+}
+
+.missing-banner-icon {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.missing-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.missing-banner-text {
+  font-size: 0.82rem;
+  color: var(--color-amber-800);
+  line-height: 1.5;
+}
+
+.missing-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.missing-add-btn {
+  padding: 6px 13px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-amber-700);
+  background: var(--color-white);
+  border: 1px solid var(--color-amber-300);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.missing-add-btn:hover {
+  background: var(--color-amber-100);
+  border-color: var(--color-amber-500);
+}
+
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legal-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 20px;
+  background: var(--color-zinc-50);
+  border: 1px dashed var(--color-zinc-300);
+  border-radius: 18px;
+  color: var(--color-zinc-500);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.legal-empty-icon {
+  font-size: 2rem;
+}
+
+.legal-empty-sub {
+  font-size: 0.78rem;
+  color: var(--color-zinc-400);
+}
+
+.legal-section-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.legal-section-card:hover {
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.07);
+}
+
+.legal-section-card.is-editing {
+  border-color: var(--color-zinc-900);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.section-view-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--color-zinc-50);
+  border-bottom: 1px solid var(--color-zinc-100);
+  flex-wrap: wrap;
+}
+
+.section-position {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-900);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.is-editing .section-position {
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+}
+
+.section-heading {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section-missing-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-amber-700);
+  background: var(--color-amber-50);
+  border: 1px solid var(--color-amber-200);
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.section-content-preview {
+  padding: 12px 16px 15px;
+  font-size: 0.82rem;
+  color: var(--color-zinc-600);
+  line-height: 1.65;
+  word-break: break-word;
+  /* formatted text (paragraphs, lists, links) cut to a few lines, fading out */
+  max-height: 9.2em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, var(--color-black) 70%, transparent);
+  mask-image: linear-gradient(to bottom, var(--color-black) 70%, transparent);
+  /* the paragraphs / lists are drawn by app-legal-text - compact spacing through its custom properties */
+  --legal-text-block-margin: 0 0 0.5em;
+  --legal-text-list-indent: 1.2em;
+}
+
+.section-edit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: var(--color-zinc-50);
+  border-bottom: 1px solid var(--color-sand-200);
+  flex-wrap: wrap;
+}
+
+.section-edit-label {
+  flex: 1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-zinc-900);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-badge {
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-zinc-700);
+  background: var(--color-zinc-100);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 999px;
+}
+
+.add-position-tag {
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--color-zinc-700);
+  background: var(--color-zinc-100);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 999px;
+}
+
+.section-edit-fields {
+  padding: 15px 16px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.edit-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.edit-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-zinc-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.edit-input,
+.edit-textarea {
+  padding: 10px 13px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: var(--color-zinc-900);
+  background: var(--color-white);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  resize: vertical;
+}
+.edit-input:focus,
+.edit-textarea:focus {
+  outline: none;
+  border-color: var(--color-zinc-900);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.edit-textarea {
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  /* neutral by default (preview, history, move, retry); the variants below colour it */
+  background: var(--color-white);
+  border: 1px solid var(--color-zinc-200);
+  color: var(--color-zinc-700);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.edit-btn {
+  background: var(--color-zinc-50);
+  color: var(--color-zinc-600);
+  border-color: var(--color-zinc-200);
+}
+
+.edit-btn:hover:not(:disabled) {
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-900);
+  border-color: var(--color-zinc-300);
+}
+
+.delete-btn {
+  background: var(--color-rose-50);
+  color: var(--color-rose-700);
+  border-color: var(--color-rose-200);
+  padding: 6px 11px;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: var(--color-rose-100);
+  border-color: var(--color-rose-700);
+}
+
+.save-btn {
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: var(--color-black);
+}
+
+.cancel-btn {
+  background: var(--color-white);
+  color: var(--color-zinc-600);
+  border-color: var(--color-zinc-200);
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: var(--color-zinc-100);
+  border-color: var(--color-zinc-300);
+}
+
+.legal-add-card {
+  background: var(--color-white);
+  border: 2px dashed var(--color-zinc-300);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.legal-add-card .section-edit-header {
+  background: var(--color-zinc-100);
+  border-bottom-color: var(--color-zinc-200);
+}
+
+.legal-add-card .section-edit-label {
+  color: var(--color-zinc-900);
+}
+
+.legal-add-card .section-position {
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+}
+
+.legal-add-row {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+.add-section-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-zinc-900);
+  background: var(--color-white);
+  border: 1px dashed var(--color-zinc-400);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.add-section-btn:hover {
+  background: var(--color-zinc-100);
+  border-color: var(--color-zinc-900);
+  border-style: solid;
+}
+
+.add-section-plus {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-zinc-900);
+}
+
+@media (max-width: 640px) {
+  .section-view-header,
+  .section-edit-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .section-heading {
+    white-space: normal;
+    -webkit-line-clamp: unset;
+  }
+
+  .section-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .edit-textarea {
+    min-height: 100px;
+  }
+
+  .missing-banner {
+    flex-direction: column;
+  }
+}
+
+/* Arrow / icon buttons (move up / down, delete). */
+.icon-btn {
+  min-width: 30px;
+  justify-content: center;
+  padding: 6px 8px;
+}
+
+.section-missing-tag--muted {
+  color: var(--color-zinc-600);
+  background: var(--color-zinc-50);
+  border-color: var(--color-zinc-200);
+}
+
+.section-edit-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+
+.format-hint {
+  margin: 4px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--color-zinc-500);
+}
+
+.legal-empty--error {
+  color: var(--color-red-700, #b91c1c);
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Publishing panel ─────────────────────────────────────────── */
+
+.publish-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--color-white);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 14px;
+}
+
+.publish-state {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 14px;
+  font-size: 0.82rem;
+}
+
+.publish-line {
+  display: contents;
+}
+
+.publish-key {
+  color: var(--color-zinc-500);
+  font-weight: 600;
+}
+
+.publish-value {
+  color: var(--color-zinc-900);
+}
+
+.publish-value--warn {
+  color: var(--color-amber-700);
+  font-weight: 600;
+}
+
+.publish-placeholders {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-amber-800);
+  background: var(--color-amber-50);
+  border: 1px solid var(--color-amber-200);
+  border-radius: 10px;
+}
+
+.publish-link {
+  margin-left: 4px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.publish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.publish-date {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-zinc-500);
+}
+
+.publish-date .edit-input {
+  padding: 5px 10px;
+  width: auto;
+}
+
+.publish-hint {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--color-zinc-500);
+}
+
+.version-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.version-btn {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  color: var(--color-zinc-800);
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-zinc-100);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.version-btn:hover {
+  border-color: var(--color-zinc-300);
+}
+
+.version-meta {
+  color: var(--color-zinc-500);
+}
+
+.version-tag {
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-emerald-700, #047857);
+  background: var(--color-emerald-50, #ecfdf5);
+  border-radius: 999px;
+}
+
+.version-tag--planned {
+  color: var(--color-sky-700, #0369a1);
+  background: var(--color-sky-50, #f0f9ff);
+}
+
+/* Preview / archived wording: the public look in a bordered box. */
+.legal-preview {
+  margin-top: 6px;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  background: var(--color-white);
+  border: 1px dashed var(--color-zinc-300);
+  border-radius: 12px;
+  /* compact headings of app-legal-document-sections through its custom properties */
+  --legal-h2-size: 0.95rem;
+  --legal-h3-size: 0.95rem;
+  --legal-h2-margin: 14px 0 6px;
+  --legal-h3-margin: 14px 0 6px;
+}
+
+.legal-preview-title {
+  margin-bottom: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-zinc-500);
+}
+
+/* Phones: the actions go under the heading, the state rows stack. */
+@media (max-width: 600px) {
+  .section-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .publish-state {
+    grid-template-columns: 1fr;
+  }
+
+  .publish-key {
+    margin-top: 4px;
+  }
+}

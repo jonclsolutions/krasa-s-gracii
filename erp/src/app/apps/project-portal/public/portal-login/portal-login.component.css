@@ -1,0 +1,41 @@
+/*
+    @file: portal-login.component.css
+    @path: src/app/apps/project-portal/public/portal-login/portal-login.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Portal sign-in - only what is its own: the switch of the sign-in mode (password /
+        e-mailed code). The layout (AuthShellComponent) and the controls of the card
+        (shared/styles/auth-form.css) are shared with the sign-in pages of the administration.
+    @dependencies: ../../../../shared/styles/auth-form.css (tokens)
+*/
+
+/*
+    @module: Sign-in modes
+    @description: Two equal tabs on a dark track - password / e-mailed code; the active one lit.
+    @usage: .pp-login-modes > button(.active)
+*/
+.pp-login-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.pp-login-modes button {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 0.82rem var(--ff-body);
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease);
+}
+
+.pp-login-modes button:hover { color: var(--text); }
+.pp-login-modes button.active { background: var(--accent-dim-2); color: var(--white); }
+.pp-login-modes button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

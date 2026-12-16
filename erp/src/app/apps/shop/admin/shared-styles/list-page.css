@@ -1,0 +1,77 @@
+/*
+    @file: list-page.css
+    @path: /src/app/apps/shop/admin/shared-styles/list-page.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Additions of the orders and products pages of the shop admin to the standard
+        admin list page: page title row, badges, fieldsets, form rows (of the order / product
+        forms in the shared popup frame) and the totals summary. The layout with the filter side panel and the table comes
+        from the core page.css (listed before this sheet in styleUrls).
+    @dependencies: admin/shared-styles/page.css
+*/
+
+/*
+    @module: Shop list page
+    @description: Title row, badges, fieldsets, form rows and totals of the shop list pages.
+    @usage: .row, .badge, fieldset, .form-row-2, .form-row-3, .form-group, .btn:disabled, .summary-grid, .summary-row(.total), .total-amount
+*/
+
+.row {
+  display: flex;
+  gap: 5px;
+  padding-bottom: 4px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+fieldset {
+  border: 1px solid var(--color-sand-200);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 15px;
+  background: var(--color-zinc-50);
+}
+
+legend { font-weight: 700; color: var(--color-zinc-600); padding: 0 8px; font-size: 0.9rem; }
+
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.form-row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; }
+
+.form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-zinc-700);
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-zinc-900);
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+.btn-icon.danger:hover { background: var(--color-rose-100); border-color: var(--color-rose-700); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary:hover:not(:disabled) { background: var(--color-zinc-100); border-color: var(--color-zinc-300); }
+
+.summary-section { background: var(--color-zinc-50); border-color: var(--color-sand-200); }
+
+.summary-grid { display: flex; flex-direction: column; gap: 8px; max-width: 350px; margin-left: auto; }
+
+.summary-row { display: flex; justify-content: space-between; font-size: 0.92rem; }
+
+.summary-row.total { margin-top: 8px; padding-top: 8px; border-top: 2px solid var(--color-zinc-200); font-weight: 700; }
+
+.total-amount { font-size: 1.2rem; color: var(--color-zinc-900); }

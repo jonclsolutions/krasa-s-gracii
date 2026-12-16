@@ -1,0 +1,96 @@
+{
+  "pages": [
+    {
+      "id": "js-creator-templates",
+      "group": "js-creator",
+      "order": 5,
+      "permission": "js-creator-images-view",
+      "devNote": "TemplatesPageComponent (apps/js-creator/admin/images/templates), route 'js-creator/image-templates' (úvodní stránka aplikace), permission 'js-creator-images-view'. API js-creator/images/templates (TemplateController, routa za každou sekci z JsCreatorSections, sekce v route defaults): GET (only_trashed, search, size=<š>x<v>, sort_by name|updated_at|created_at, meta.sizes), POST (name, width, height → prázdný dokument), GET/PUT {id}, POST {id}/duplicate (name, volitelně width + height), POST {id}/thumbnail, DELETE {id} (?force=1), POST {id}/restore, DELETE trash. Tabulky js_creator_templates (dokument JSON, version, thumb_path/thumb_bytes) a js_creator_usages (šablona → obrázek/font knihovny; použitý soubor nejde smazat, 409 in_use). Miniatura WebP 480 px se počítá do kvóty. Vše jen v pracovním prostoru přihlášeného účtu (ownedBy, cizí ID = 404, ani sysadmin). Retence koše: JsCreatorRetentionSource (klíč js_creator_trash). Hlavní akce karty (náhled, tlačítko Generovat) otevře route 'js-creator/image-templates/:id/generate', tužka editor. Multiselect (CardSelection, lišta ws-selection): POST js-creator/images/templates/bulk {action delete|restore|destroy, ids ≤ 200} (permission delete, BulkItemsRequest). Export / import (TransferController, TransferPackage formát js-creator v1): POST js-creator/images/export {template_ids|block_ids|set_ids} (view, throttle 30/min) vrací balíček v data, prohlížeč ho uloží jako .json; POST js-creator/images/import multipart file (create, profil js_creator_import - jen .json do 20 MB) - striktní kontrola (TransferPackage::check, TemplateDocument, LibraryImage, FontFile), vše nebo nic, přemapování ID v dokumentech, obsazené názvy ' (2)', stejný font se znovu použije, kvóta; 422 invalid_package s cestami chyb. Importované šablony / bloky mají thumb_stale (miniaturu kreslí ThumbnailRefresherService). Audit modul Transfer, události export / import. Pomocníci (patch 0196): hvězdička PUT js-creator/images/templates/{id}/favorite {favorite} (view; osobní značka, verze ani updated_at se nemění), sloupce favorite / last_used_at / default_folder_id (migrace 2026_12_01_000000); GET ?favorite=1 a ?used=1&sort_by=last_used_at pro pruhy Oblíbené / Naposledy použité nad seznamem; last_used_at nastaví OutputController::store.",
+      "sections": {
+        "edit": "js-creator-images-create",
+        "trash": "js-creator-images-delete"
+      }
+    },
+    {
+      "id": "js-creator-generate",
+      "group": "js-creator",
+      "order": 6,
+      "permission": "js-creator-images-view",
+      "devNote": "GeneratePageComponent (apps/js-creator/admin/images/generate) + GeneratePreviewComponent, route 'js-creator/image-templates/:id/generate', permission 'js-creator-images-view' (generování 'js-creator-images-create', bez něj jen náhled). Pravidla formuláře generate-form.ts (text příspěvku {{klic}}, zvýraznění **…**, co blokuje generování, výchozí název), fotky z počítače local-image.ts (createImageBitmap s orientací EXIF, náhled max. 2048 px, pro výstup znovu v potřebném rozlišení; na server se NEPOSÍLAJÍ), výřez field-images.ts (fieldImageBoxes, panCrop, zoomCrop 1–4×, requiredScale) a RenderValues.crops v renderer.ts. Generovat: RenderResourceStore.ensureFonts + missingFonts (náhradní font nesmí do výstupu) + assetsReady → renderPage v režimu output v přesné velikosti šablony → PNG → POST js-creator/images/outputs (OutputController::store, DataHandler.postQuietly; upload profil js_creator_output – PNG do 20 MB; OutputImage ověří PNG a přesné rozměry, převede do PNG / JPG šablony, miniatura WebP 480 px; kvóta 422 quota_exceeded; 422 template_id / folder_id / file). Poslední cílová složka v localStorage 'jsc.generate.folder' (jen id). Pole instancí bloků: effectiveFields (block-fields.ts), výřez i uvnitř instance (fieldImageBoxes s resolverem bloků). Sada: stejná stránka s route data kind 'set' (viz js-creator-sets). Karusel (patch 0194): záložky slidů v náhledu (GeneratePreviewComponent input page, zones), kontrola reports přes všechny slidy všech šablon; každý slide → POST js-creator/{section}/outputs/pages (OutputController::stagePage, throttle js-creator-stage 240/min, soubor bez záznamu v DB v js-creator/{uid}/staging/{token}.{ext} + miniatura, kvóta včetně rozpracovaných) → token; pak POST outputs s pages[] (počet = slidy šablony, tokeny jen z vlastního staging; 422 pages / pages.N), soubory se přesunou k výstupu; nepoužité staging soubory maže JsCreatorRetentionSource jako sirotky. Bezpečné zóny jako v editoru (safe-zones.ts), seznam zásahů s číslem slidu. Předvolby (patch 0195): tabulka js_creator_presets (migrace 2026_11_30_000000; hodnoty ve sloupci payload, template_id / set_id s ON DELETE CASCADE, bez koše), API js-creator/{section}/presets (PresetController: GET ?template_id|set_id, POST (create), PUT {id} (create), DELETE {id} (delete); SavePresetRequest, values ze surového JSON těla, PresetValues – přesné klíče texts / images (id vlastních obrázků knihovny) / crops (podle id šablon předvolby) / caption, max. 64 KB; název unikátní v šabloně / sadě bez ohledu na velikost písmen, max. 50, 422 error_code preset_limit; log modul Preset bez názvu a hodnot). Fotky z počítače se do předvolby nikdy neukládají. Hromadně z tabulky (patch 0195): BulkGenerateComponent + bulk-table.ts (CSV RFC 4180, UTF-8 / Windows-1250, oddělovač ; , tab; XLSX přes balíček xlsx načtený až při potřebě; max. 200 řádků, 60 sloupců, 5 MB), mapování sloupců podle klíče / popisku pole, obrázky podle názvu vybrané fotky nebo obrázku knihovny; řádky kontroluje a generuje stránka (BulkRunner: checkRow, runRow → produce(), při 429 čeká Retry-After a zkusí znovu). Tabulka ani fotky se na server neposílají. Pomocníci (patch 0196): CAPTION_LIMITS a captionLength v generate-form.ts (orientační limity sítí), sady hashtagů a barvy značky v GET/PUT js-creator/preferences (PreferenceController, Preferences – přesné klíče colors / hashtag_sets, max. 16 barev / 30 sad; tabulka js_creator_preferences, jeden řádek na účet; PreferencesService v adminu), výchozí složka PUT js-creator/images/templates/{id}/default-folder {folder_id} (create; vlastní složka, smazání složky ji vynuluje – ON DELETE SET NULL), rozpracované vyplnění v sessionStorage 'jsc.generate.draft.<template|set>.<id>' (texty, ručně upravený text příspěvku, název; nikdy fotky).",
+      "sections": {
+        "generate": "js-creator-images-create"
+      }
+    },
+    {
+      "id": "js-creator-editor",
+      "group": "js-creator",
+      "order": 7,
+      "permission": "js-creator-images-view",
+      "devNote": "TemplateEditorComponent (apps/js-creator/admin/images/editor), route 'js-creator/image-templates/:id/edit' s canDeactivate unsavedTemplateGuard, permission 'js-creator-images-view' (ukládání jen s 'js-creator-images-update', jinak jen pro čtení). Stav: EditorStore (signály, historie 150 kroků, schránka). Plátno: EditorCanvasComponent (Canvas 2D + SVG vrstva editoru, snapping.ts). Vykreslovací jádro shared/render (document.ts – typy, limity a výchozí hodnoty dokumentu schema 1; geometry.ts – kotvy; text-layout.ts – sazba, zvýraznění **…**, zmenšení, přetečení; renderer.ts; resource-store.ts – obrázky knihovny, fonty jsc-*, ikony). Uložení: PUT js-creator/images/templates/{id} (DataHandler.putQuietly) s version → 409 version_conflict / 422 cesty chyb (TemplateDocument validuje dokument striktně, vlastnictví obrázků a fontů) → POST {id}/thumbnail. Bloky (etapa 4): vrstva block, vložení BlockChooserComponent, měřítko (setScale, úchyty drží poměr), Upravit blok, Rozpojit (unpackInstance), Vytvořit blok z výběru (blockFromSelection + POST js-creator/images/blocks s dokumentem); stejná komponenta edituje bloky (route data kind 'block'). Editor je pro obrazovky ≥ 1024 px. Tlačítko Generovat v horní liště otevře generování (neuložené změny se ptají přes guard). Karusel (patch 0194): document.pages max. 20 slidů (DOCUMENT_LIMITS.maxPages, TemplateDocument::MAX_PAGES; blok jen 1), id vrstev unikátní přes všechny slidy; EditorStore.page / pageOf / addPage(copy) / removePage / movePage, lišta PagesBarComponent (náhledy renderPage v režimu editor); pole přes všechny slidy (EffectiveFields, effectiveFields). Bezpečné zóny: shared/render/safe-zones.ts – sítě tiktok, ig-reels, ig-story, yt-shorts, fb-reels pro 9:16 (hodnoty pro 1080 × 1920, přepočet na velikost) a ig-grid (ořez 3:4 mřížky profilu); safeZoneHits = viditelné vrstvy, jejichž otočený obdélník zasahuje do zóny (vrstvy > 60 % plochy se přeskočí); volba sítě v localStorage 'jsc-safe-zone' (jen název sítě), jen upozornění. Barvy značky (patch 0196): ColorInputComponent ukazuje barvy z PreferencesService (klik použije barvu se zachovanou průhledností, + uloží aktuální), seznam s odebráním v TemplatePanelComponent; ukládá se celé nastavení PUT js-creator/preferences.",
+      "sections": {
+        "save": "js-creator-images-update"
+      }
+    },
+    {
+      "id": "js-creator-sets",
+      "group": "js-creator",
+      "order": 8,
+      "permission": "js-creator-images-view",
+      "devNote": "SetsPageComponent (apps/js-creator/admin/images/sets), route 'js-creator/image-sets', permission 'js-creator-images-view'; generování sady GeneratePageComponent s route data kind 'set', route 'js-creator/image-sets/:id/generate' (generovat 'js-creator-images-create'). API js-creator/images/sets (SetController): GET (only_trashed, search, sort_by), POST/PUT (name, caption_template, template_ids – max. 10, vlastní šablony sekce; šablona v koši jen pokud už v sadě je), GET {id}, DELETE {id} (?force=1), POST {id}/restore, DELETE trash. Tabulky js_creator_sets a js_creator_set_templates (pořadí; šablona smazaná natrvalo ze sady zmizí – FK cascade). Kontrola druhů polí EffectiveFields (PHP) = block-fields.ts (TS): pole šablony + pole instancí bloků, obsazený klíč dostane _2, _3 …; stejný klíč s jiným druhem → 422 field_conflict (conflict: key, template_id, type, other_id, other_type). Formulář sady: unionFields (generate-form.ts – povinné, pokud je povinné kdekoli; nejkratší limit; největší doporučené rozlišení), výřez zvlášť pro každou šablonu (cropsOf), ostatní formáty se měří mimo obrazovku (přetečení), výstupy postupně přes POST js-creator/images/outputs, název + ' – <š>×<v>'. Vzor textu: sady, jinak první šablony. Multiselect: POST js-creator/images/sets/bulk. Export sady (set_ids) obsahuje její šablony mimo koš a jejich závislosti; import na stránce Sady vytvoří sadu i šablony a vykreslí miniatury importovaných šablon a bloků.",
+      "sections": {
+        "edit": "js-creator-images-create|js-creator-images-update",
+        "trash": "js-creator-images-delete"
+      }
+    },
+    {
+      "id": "js-creator-blocks",
+      "group": "js-creator",
+      "order": 9,
+      "permission": "js-creator-images-view",
+      "devNote": "TemplatesPageComponent s route data kind 'block' (route 'js-creator/image-blocks') a TemplateEditorComponent s kind 'block' (route 'js-creator/image-blocks/:id/edit', canDeactivate unsavedTemplateGuard), permission 'js-creator-images-view'. API js-creator/images/blocks (BlockController): GET (only_trashed, search, sort_by; každý blok s used_by), POST (name, width, height, volitelně document – blok z výběru), GET/PUT {id} (version, 409 version_conflict; dokument bez vrstev block – bloky se nevnořují; DocumentCheck ověří vlastnictví obrázků a fontů), POST {id}/thumbnail, POST {id}/duplicate, DELETE {id} (?force=1; použitý blok 409 in_use se šablonami), POST {id}/restore, DELETE trash. Tabulka js_creator_blocks; js_creator_usages: owner_type block → asset/font, šablona → target_type block. Vrstva block v dokumentu šablony (blockId, scale 0,05–20; w/h = velikost bloku × měřítko, renderer bere aktuální velikost bloku). TemplateDetailResource posílá bloky instancí (blocks). Uložení bloku nastaví js_creator_templates.thumb_stale; miniatury překreslí ThumbnailRefresherService (editor bloku po uložení, seznam šablon pro thumb_stale). Editor: blockFromSelection / unpackInstance (block-instances.ts), BlockChooserComponent. Multiselect: POST js-creator/images/blocks/bulk (použitý blok se přeskočí, odpověď skipped s used_by). Export / import jako u šablon (block_ids); blok má thumb_stale (migrace 2026_11_29) pro miniatury importovaných bloků.",
+      "sections": {
+        "edit": "js-creator-images-create|js-creator-images-update",
+        "trash": "js-creator-images-delete"
+      }
+    },
+    {
+      "id": "js-creator-outputs",
+      "group": "js-creator",
+      "order": 10,
+      "permission": "js-creator-images-view",
+      "devNote": "OutputsPageComponent (apps/js-creator/admin/outputs) + FolderTreeComponent (admin/shared/folder-tree), route 'js-creator/outputs' (?folder=<id|root>&output=<id> otevře složku a detail), permission 'js-creator-images-view' (s dalšími sekcemi '…|js-creator-videos-view'). Složky: API js-creator/folders (FolderController, FolderTree, tabulka js_creator_folders): GET (?only_trashed=1 = položky koše), POST, PUT {id} (název / parent_id), DELETE {id} (?force=1 = z koše natrvalo), POST {id}/restore, DELETE folders/trash. Pravidla: max. 10 úrovní, unikátní název v nadřazené složce (bez ohledu na velikost písmen), nelze přesunout do vlastní podsložky; smazání přesune celý podstrom i s výstupy do koše jako jednu položku (trash_root_id u složek i výstupů), trvalé smazání smaže i výstupy a jejich soubory. Výstupy: API js-creator/outputs (OutputController, OutputsApiService; tabulky js_creator_outputs + js_creator_output_files po stránkách): GET (folder_id, search ve všech složkách, section, sort_by created_at|name|size_bytes, only_trashed = výstupy smazané samostatně), PUT {id} (name / folder_id), DELETE {id} (?force=1), POST {id}/restore (chybí-li složka, do kořene), DELETE outputs/trash, POST outputs/bulk (move|delete|restore|destroy, max. 200 id), POST outputs/zip (max. 200 výstupů / 500 MB → podepsaná URL js-creator/files/zip platná 10 min, ZIP bez komprese s unikátními názvy). Soubory jen přes podepsané URL js-creator/files/outputs/{id}/{original|thumb|download} (download = Content-Disposition attachment s názvem výstupu). Každý výstup potřebuje oprávnění své sekce (JsCreatorSections::allowed). Vše jen v pracovním prostoru přihlášeného účtu (ownedBy, cizí ID = 404, ani sysadmin). Karusel (patch 0194): page_count > 1, OutputResource.pages [page, url, thumb_url, download_url], soubory files/outputs/{id}/{variant}?page=N (název stažení 'Název NN'), ZIP 'Název 01.png' …; karta ukazuje počet slidů a stahuje ZIP, detail přepíná slidy (slide, detailPage). Filtry (patch 0196): GET js-creator/outputs ?template_id a ?period=today|week|month hledají ve všech složkách; GET js-creator/outputs/templates = šablony vlastních výstupů (id, název v době generování) pro výběr filtru.",
+      "sections": {
+        "edit": "js-creator-images-create|js-creator-images-update",
+        "trash": "js-creator-images-delete"
+      }
+    },
+    {
+      "id": "js-creator-library",
+      "group": "js-creator",
+      "order": 20,
+      "permission": "js-creator-images-view",
+      "devNote": "LibraryPageComponent (apps/js-creator/admin/library) se záložkami LibraryImagesComponent, LibraryFontsComponent, LibraryIconsComponent; route 'js-creator/library', permission 'js-creator-images-view'. Obrázky: API js-creator/library/assets (AssetController, LibraryImage - přeuložení GD bez metadat, orientace EXIF, max. 4000 px, miniatura WebP 480 px; upload profil js_creator_image), soubory jen přes podepsané URL js-creator/files/assets/{id}/{original|thumb} (FileController, WorkspaceFiles, platnost 1-2 h). Fonty: API js-creator/library/fonts (FontController, typ podle signatury FontFile - TTF/OTF/WOFF/WOFF2, profil js_creator_font), soubor js-creator/files/fonts/{id}; v prohlížeči FontLibraryService (FontFace 'jsc-user-<id>'). Sada fontů: apps/js-creator/admin/assets/fonts (fonts.json, 25 rodin OFL, latin + latin-ext, 'jsc-<slug>'). Ikony: assets/icons/icons.json (Lucide, ISC), IconSetService + CreatorIconComponent. Kvóta: WorkspaceQuota (422 error_code quota_exceeded), GET js-creator/usage + QuotaBarComponent. Obrázek či font použitý v šabloně (i v koši) nejde smazat: seznam vrací used_by, API 409 in_use (TemplateUsages); GET library/assets?ids=… vrací obrázky šablony v editoru. Vlastní ikony: js_creator_assets.kind = icon (migrace 2026_11_29), POST library/assets s kind=icon (profil js_creator_icon - PNG/JPG do 5 MB, LibraryImage::processKind zmenší na 1024 px), GET library/assets?kind=icon, DELETE library/assets/trash?kind=icon; v editoru výběr obrázku se záložkou Moje ikony (vrstva obrázku se zdrojem asset). Multiselect (patch 0193): POST library/assets/bulk a library/fonts/bulk {action, ids} (použitý soubor se přeskočí `in_use`, obnovení fontu s obsazeným řezem `face_taken`), POST library/assets/zip a library/fonts/zip {ids} → podepsaná URL files/library-zip (kind assets|fonts, max. 200 souborů / 500 MB); jeden soubor files/assets/{id}/download (download_url) a files/fonts/{id} (název Rodina-váha[-italic].formát).",
+      "sections": {
+        "upload": "js-creator-images-create",
+        "trash": "js-creator-images-delete"
+      }
+    },
+    {
+      "id": "js-creator-settings",
+      "group": "js-creator",
+      "order": 80,
+      "permission": "js-creator-settings-view",
+      "devNote": "CreatorSettingsComponent (apps/js-creator/admin/settings), route 'js-creator/settings', API GET/PUT js-creator/settings (výchozí kvóta, tabulka js_creator_settings), GET js-creator/settings/users (počty složek, obrázků, fontů, šablon a výstupů; obsazené místo vč. miniatur šablon a výstupů; účty s view-js-creator - role, explicitní oprávnění, sysadmin - a účty s daty; jen čísla), PUT js-creator/settings/users/{id}/quota (js_creator_user_quotas, null = výchozí). SettingsController, oprávnění 'js-creator-settings-view' / '-update'. Retence koše: JsCreatorRetentionSource (klíč js_creator_trash, 30 dní; cleanUp maže soubory bez záznamu starší 1 dne). Trvalé smazání účtu: cizí klíče user_id ON DELETE CASCADE.",
+      "sections": {
+        "quota": "js-creator-settings-update"
+      }
+    },
+    {
+      "id": "js-creator-logs",
+      "group": "js-creator",
+      "order": 900,
+      "permission": "js-creator-view-logs",
+      "devNote": "AuditLogPageComponent (core) with JS_CREATOR_AUDIT_LOG (js-creator-logs.config.ts), route 'js-creator/logs', API GET js-creator/logs (JsCreatorLogController, table js_creator_logs), permission 'js-creator-view-logs'. Záznamy obsahují jen typ a ID (Folder, Asset, Font, Template, Output) a změny kvót / nastavení - nikdy názvy ani obsah pracovního prostoru."
+    }
+  ]
+}

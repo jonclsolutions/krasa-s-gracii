@@ -1,0 +1,211 @@
+/*
+    @file: styles.css
+    @path: /src/styles.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Global styles: html/body, scrollbar, headings font. Only truly global rules belong
+        here – component styles live in the components and their shared-styles/ folders.
+        HOW THE CSS IS ORGANISED (structure, tokens, where to put a new rule):
+        see docs/frontend/css.md
+    @dependencies: app/shared/styles/tokens.css (global colour primitives)
+ */
+
+/* Global colour primitives (admin + public) – see docs/frontend/css.md */
+@import './app/shared/styles/tokens.css';
+
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+html.no-scroll {
+  overflow: hidden;
+  height: 100vh;
+}
+html {
+    box-sizing: border-box;
+
+    &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+    &::-webkit-scrollbar-track {
+        background: rgba(17, 17, 31, 0.2);
+    }
+    &::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(0, 191, 255, 0.4));
+        border-radius: 10px;
+        border: 1px solid rgba(17, 17, 31, 0.2);
+    }
+    &::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, rgba(153, 50, 204, 0.6), rgba(30, 144, 255, 0.6));
+    }
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+}
+.services-info-text-2 p {
+    margin-bottom: 25px;
+    line-height: 1.7;
+    font-size: 1.2em;
+    color: #c0c0c0;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+@media (max-width: 480px) {
+     .services-info-text-2 p{
+        font-size: 1rem;
+    }
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    /* No `width: 100vw` - 100vw counts the scrollbar too, and the custom scrollbar of the page
+       (above) takes room: the body was wider than the page and a phone zoomed the page out (the
+       administration stayed ~5px wider than the display). A block is as wide as the page anyway. */
+    overflow-x: hidden;
+    background-color: #0d0d1b;
+    cursor: crosshair;
+
+    &::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+    &::-webkit-scrollbar-track {
+        background: rgba(17, 17, 31, 0.2);
+    }
+    &::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.4), rgba(0, 191, 255, 0.4));
+        border-radius: 10px;
+        border: 1px solid rgba(17, 17, 31, 0.2);
+    }
+    &::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, rgba(153, 50, 204, 0.6), rgba(30, 144, 255, 0.6));
+    }
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+}
+
+body.no-scroll {
+    overflow: hidden;
+    padding-right: var(--scrollbar-width, 0px);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+p, li, span {
+    font-family: 'Source Sans Pro', sans-serif;
+}
+button, .nav-link {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'DhuwurLoroRegular';
+    src: url('assets/fonts/DhuwurLoroRegular-KGno.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'DhuwurRegular';
+    src: url('assets/fonts/DhuwurRegular-nZ4Y.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'HighSansSerif7';
+    src: url('assets/fonts/HighSansSerif7-xZeR.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'ValderoRegular';
+    src: url('assets/fonts/ValderoRegular-Vd06.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+a { cursor: pointer; }
+button { cursor: pointer; }
+input, textarea { cursor: text; }
+[draggable="true"] { cursor: grab; }
+.clickable-div { cursor: pointer; }
+
+.blue { background-color: blue; }
+.green { background-color: green; }
+.black { background-color: black; }
+.yellow { background-color: yellow; }
+.white { background-color: white; }
+.red { background-color: red; }
+
+.info_button {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  background-color: #007bff; /* blue */
+  color: white;
+}
+
+.info_button:hover {
+  background-color: #0056b3;
+}
+
+.neutral_button {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  background-color: #6c757d; /* grey */
+  color: white;
+}
+
+.neutral_button:hover {
+  background-color: #5a6268;
+}
+
+.delete_button {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  background-color: #dc3545; /* red */
+  color: white;
+}
+
+.delete_button:hover {
+  background-color: #c82333;
+}
+
+.confirm_button {
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  background-color: #28a745; /* green */
+  color: white;
+}
+
+.confirm_button:hover {
+  background-color: #218838;
+}

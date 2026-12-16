@@ -1,0 +1,309 @@
+/*
+    @file: apps.component.css
+    @path: /src/app/admin/core-pages/apps/apps.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Page "Applications": the applications one below the other - each card with its
+        name, the state (coloured dot, explanation, maintenance text, link to the errors), the
+        light diagnosis (folded on a phone), the maintenance switch and the "Manage" button in
+        fixed columns; header actions (time of the check, refresh), error and empty state.
+    @dependencies: admin/shared-styles/welcome-links.css
+        (icon, title and description of an application)
+*/
+
+/*
+    @module: Page header
+    @description: Time of the last check and the refresh button beside the help.
+    @usage: .apps-checked + .apps-refresh-btn (in app-page-header), .apps-error
+*/
+
+.apps-refresh-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200);
+  background: var(--color-white);
+  color: var(--color-zinc-900);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.apps-refresh-btn:hover:not(:disabled),
+.apps-refresh-btn:focus-visible { background: var(--color-zinc-100); }
+
+.apps-refresh-btn:disabled { opacity: 0.6; cursor: default; }
+
+.apps-error {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-rose-200, #fecdd3);
+  border-radius: 12px;
+  background: var(--color-rose-50, #fff1f2);
+  color: var(--color-rose-700, #be123c);
+  font-size: 0.82rem;
+}
+
+.apps-checked {
+  font-size: 0.75rem;
+  color: var(--color-zinc-500);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+    @module: Application row
+    @description: One application per card: identity | state | actions in FIXED columns (the
+        states line up whether a card has the switch or not), the diagnosis under them across
+        the card; the left edge takes the colour of the state. Stacks when the list is narrow
+        (container queries - the width of the list, not of the window).
+    @usage: .apps-list, .apps-card(--ok|--warning|--offline|--error|--neutral|--unknown)(.apps-card--open),
+        .apps-card-main, .apps-card-text, .apps-card-title, .apps-card-status, .apps-card-actions,
+        .apps-card-manage
+*/
+/* The layout follows the width of the list (not of the window - the sidebar takes a part). */
+.apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  container-type: inline-size;
+}
+
+.apps-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px 300px;
+  grid-template-areas:
+    "main status actions"
+    "diag diag diag";
+  align-items: start;
+  gap: 14px 20px;
+  padding: 18px 20px;
+  background: var(--color-white);
+  border: 1px solid var(--color-sand-200);
+  border-left: 4px solid var(--color-zinc-300, #d4d4d8);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03);
+}
+
+.apps-card--ok { border-left-color: var(--color-emerald-600, #059669); }
+.apps-card--warning { border-left-color: var(--color-amber-500, #f59e0b); }
+.apps-card--offline,
+.apps-card--error { border-left-color: var(--color-rose-600, #e11d48); }
+.apps-card--neutral { border-left-color: var(--color-zinc-400, #a1a1aa); }
+
+.apps-card-main {
+  grid-area: main;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.apps-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.apps-card-title { margin: 0; }
+
+.apps-card-status {
+  grid-area: status;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.apps-card-actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: center;
+}
+
+.apps-card-manage {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--color-zinc-900);
+  color: var(--color-white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.apps-card-manage:hover,
+.apps-card-manage:focus-visible {
+  background: var(--color-zinc-700, #3f3f46);
+}
+
+/*
+    @module: Health
+    @description: State pill with the coloured dot (green on, amber errors, red maintenance /
+        unreadable, grey admin only / unknown), the explanation, the quoted maintenance text and
+        the link to the errors in the log.
+    @usage: .apps-health(--ok|--warning|--offline|--error|--neutral|--unknown), .apps-dot,
+        .apps-health-hint, .apps-maintenance-text, .apps-errors-link
+*/
+.apps-health {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-zinc-600);
+  white-space: nowrap;
+}
+
+.apps-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-zinc-400, #a1a1aa);
+}
+
+.apps-health--ok { color: var(--color-emerald-700, #047857); }
+.apps-health--ok .apps-dot { background: var(--color-emerald-600, #059669); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18); }
+.apps-health--warning { color: var(--color-amber-700, #b45309); }
+.apps-health--warning .apps-dot { background: var(--color-amber-500, #f59e0b); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+.apps-health--offline,
+.apps-health--error { color: var(--color-rose-700, #be123c); }
+.apps-health--offline .apps-dot,
+.apps-health--error .apps-dot { background: var(--color-rose-600, #e11d48); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18); }
+
+.apps-health-hint {
+  font-size: 0.74rem;
+  color: var(--color-zinc-500);
+  line-height: 1.35;
+}
+
+.apps-maintenance-text {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: var(--color-zinc-700, #3f3f46);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.apps-errors-link,
+.apps-diag dd a {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-rose-700, #be123c);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.apps-diag dd a { font-size: inherit; }
+
+.apps-errors-link:hover,
+.apps-errors-link:focus-visible,
+.apps-diag dd a:hover,
+.apps-diag dd a:focus-visible { color: var(--color-rose-900, #881337); }
+
+/*
+    @module: Diagnosis
+    @description: Small figures of an application from its audit log (entries / errors in 24 h,
+        last entry / error); an error count above zero is red and links to the log. On a phone
+        the figures are folded under a button (.apps-diag-toggle).
+    @usage: dl.apps-diag > div > dt + dd, .apps-diag--bad, .apps-diag-toggle
+*/
+.apps-diag {
+  grid-area: diag;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-sand-200);
+}
+
+.apps-diag div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.apps-diag dt {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-zinc-400);
+}
+
+.apps-diag dd {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-zinc-900);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.apps-diag--bad dd { color: var(--color-rose-700, #be123c); }
+
+.apps-diag-toggle {
+  grid-area: toggle;
+  display: none;
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-zinc-600, #52525b);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/*
+    @module: Empty state
+    @description: Shown when the user may open no application.
+    @usage: .apps-empty
+*/
+.apps-empty {
+  padding: 24px;
+  border: 1px dashed var(--color-sand-200);
+  border-radius: 16px;
+  color: var(--color-zinc-500);
+  font-size: 0.85rem;
+}
+
+@container (max-width: 880px) {
+  .apps-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "main actions"
+      "status status"
+      "diag diag";
+  }
+  .apps-diag { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (max-width: 560px) {
+  .apps-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main" "status" "toggle" "diag" "actions";
+    padding: 16px;
+  }
+  .apps-diag-toggle { display: inline; }
+  .apps-diag { display: none; }
+  .apps-card--open .apps-diag { display: grid; }
+  .apps-card-actions { justify-content: space-between; }
+}

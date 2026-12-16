@@ -1,0 +1,1622 @@
+{
+  "pages": {
+    "shop-welcome-page": {
+      "navLabel": "E-shop welcome page",
+      "header": "Welcome page of the E-shop application",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The signpost of the E-shop application. It opens after switching to the E-shop in the header and its cards show all parts of the e-shop management."
+            }
+          ]
+        },
+        {
+          "heading": "01. Page cards",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Products",
+                  "text": "The product catalogue, variants and images."
+                },
+                {
+                  "title": "Categories",
+                  "text": "The tree of categories products are sorted into."
+                },
+                {
+                  "title": "E-shop orders",
+                  "text": "Customer orders, their statuses and payments."
+                },
+                {
+                  "title": "Customers",
+                  "text": "Customers and the history of their orders."
+                },
+                {
+                  "title": "Shipping methods",
+                  "text": "Shipping the customer chooses at checkout."
+                },
+                {
+                  "title": "Payment methods",
+                  "text": "Payment methods offered at checkout."
+                },
+                {
+                  "title": "Suppliers",
+                  "text": "The register of product suppliers."
+                },
+                {
+                  "title": "Discount coupons",
+                  "text": "Discount codes and their conditions."
+                },
+                {
+                  "title": "E-shop texts",
+                  "text": "Texts and languages of the public e-shop and the titles of its pages."
+                },
+                {
+                  "title": "E-shop logs",
+                  "text": "History of actions taken in the e-shop."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "A card is shown only for a page you have permission for. The same pages are in the left menu in the groups Catalog, Transactions, Customers, Logistics, Content and System."
+            }
+          ]
+        },
+        {
+          "heading": "02. Who sees the page",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The permission to show the e-shop welcome page (shop-welcome-page-view); you get into the application only with the permission of the E-shop tab (view-eshop)."
+            }
+          ]
+        },
+        {
+          "heading": "03. Currency and languages - good to know",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "All prices in the e-shop are in euros (EUR).",
+                "Names and descriptions of products, categories, shipping and payment methods are entered once and are the same in all languages of the e-shop. Only the texts of the e-shop pages are translated (E-shop texts).",
+                "Customers have no account or password in the e-shop - they buy without registering."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-dashboard": {
+      "navLabel": "E-shop dashboard",
+      "header": "E-shop dashboard",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The e-shop dashboard (title Shop overview) shows the most important things right away: what is waiting, how revenue, orders and customers develop over the last 1, 3 or 6 months or all time, the latest orders and the latest actions. With the permission you can also switch the e-shop to maintenance here."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "The dashboard is shown to accounts with the permission E-shop dashboard (shop-view-dashboard). Every item, metric and list is shown only to those who may open its page - so each person can see a different dashboard (section Who sees what)."
+            }
+          ]
+        },
+        {
+          "heading": "01. Header, state and refresh",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Next to the title is the state of the public e-shop: On, On · errors (an error in the log in the last hour), Maintenance or State unknown. With the permission Switch the e-shop to maintenance mode (shop-set-maintenance-mode) the state works as a button - a click starts or ends the maintenance; you confirm the change with your password (see the chapter Applications)."
+            },
+            {
+              "type": "text",
+              "content": "On the right is the time of the last update, the button Refresh (only an icon with arrows on a phone) and the help. The dashboard reloads by itself every minute while the browser tab is open and visible; the button reloads it at once, including the state of the application. When the data cannot be refreshed, the last figures stay with the sentence “The data could not be refreshed – the figures may be older.”"
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "A switched-off e-shop takes no orders and customers see the maintenance page instead."
+            }
+          ]
+        },
+        {
+          "heading": "02. Needs attention",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "At the right end of the row Trends over time is the button Needs attention with the number of things that need to be dealt with; its colour is that of the most serious one (red a serious problem, amber a warning, grey information). It opens a window with the list: each item shows a count and leads straight to the list of those records, the most serious first. When nothing is waiting, a green All clear is shown instead of the button."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Orders to process - orders in the state Pending, Confirmed or Processing (page [E-shop orders](/admin/shop/orders) with the preset Orders to process).",
+                "Products low in stock - active products with stock at or under their warning level (page [Products](/admin/shop/products)).",
+                "Texts missing in a language - texts and titles of the e-shop missing in an active language (only with the permission to edit the E-shop texts).",
+                "Errors in the log in the last 24 hours - errors written to the log of the application; the link opens E-shop logs with the errors only."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Trends over time",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Next to the title Trends over time is the period the nodes count (e.g. 8 Sep – 7 Dec). The nodes are split into groups; click a node (or use the arrow keys and Home / End) to show it in the large chart below. Each node shows the number for the period, the change against the previous period of the same length (↑ / ↓ and percent, new = nothing before, no change) and a small chart of its course."
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Sales",
+                  "text": "Revenue - the final amounts of the paid orders that were not canceled or returned (shipped but not yet delivered ones too); Orders - all new orders, with the filter Order state; Average order - revenue / the number of those orders; Canceled and returned - orders that ended without a sale. All by the day of the order."
+                },
+                {
+                  "title": "Customers",
+                  "text": "New customers - new customer accounts, with the number of all customers."
+                },
+                {
+                  "title": "Operation",
+                  "text": "Data changes - records created, edited, deleted and restored, payments, unpaid orders cancelled automatically and anonymised customers; Log entries - every row of the e-shop log; Errors - errors written to the log. All three have the filter Log area."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "The colour of the change says whether it is good: for metrics where more is better (e.g. new inquiries) a rise is green and a fall red; for errors, cancellations and similar it is the other way round; for the others the change is grey."
+            },
+            {
+              "type": "text",
+              "content": "The amounts are in euros (the prices of the e-shop are kept in EUR), rounded to whole euros - in the chart and in the tooltip too. For Canceled and returned a rise is red."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Revenue and the average are summed by the server in the database - the dashboard no longer downloads all orders, so it stays fast with thousands of orders."
+            },
+            {
+              "type": "text",
+              "content": "Large chart: the solid line is this period, the dashed one the previous period. For 1 month it counts by day, for 3 and 6 months by week, for all time by month from the first month with a record (no comparison with a previous period); hover (tap on a phone) to see the values of both periods. Days follow your time zone. All filters are in the head of the chart: the period 1 month / 3 months / 6 months (changes the nodes and the chart) and, for metrics that have one, a filter (e.g. Log area) - it narrows only the chart and shows the chosen part against the whole in the head (“Inquiries: 12 of 40”); the nodes keep the whole numbers. The chosen node, period and filter stay in the page address."
+            }
+          ]
+        },
+        {
+          "heading": "04. Latest orders",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Under the chart are the eight newest orders: number, buyer (the name given in the order), date and payment state, order state (Pending amber, Delivered green, Canceled and Returned red) and amount. A row opens the order, the link All orders the whole list. Only with the permission to Orders."
+            }
+          ]
+        },
+        {
+          "heading": "05. Latest actions",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The last 15 entries of the e-shop log, grouped by day (Today, Yesterday, a date). Each shows the type of the action, the description, who did it, the area and the time; errors have an amber name. Click to open the detail of the entry in the log; View all opens the whole log. Filters: All, Changes, Errors."
+            },
+            {
+              "type": "text",
+              "content": "The description is the technical text of the log entry (in English), as on the log page. Actions of visitors of the public pages have “system” as their author."
+            }
+          ]
+        },
+        {
+          "heading": "06. Who sees what",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Sales, Latest orders and Orders to process - permission to E-shop orders.",
+                "New customers - permission to Customers; Products low in stock - to Products.",
+                "Texts missing in a language - permission to edit the E-shop texts.",
+                "The Operation metrics, the errors of the log and Latest actions - permission to the E-shop logs.",
+                "Without the permission E-shop dashboard (shop-view-dashboard) the dashboard returns nothing."
+              ]
+            },
+            {
+              "type": "note",
+              "highlight": "Why it helps",
+              "content": "At a glance you see how sales are doing against the previous period and what waits for processing. The details are in E-shop orders, Products and E-shop logs."
+            }
+          ]
+        }
+      ]
+    },
+    "shop-products": {
+      "navLabel": "Products",
+      "header": "Products - the e-shop catalogue",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "On this page you manage the e-shop catalogue: products, their prices, stock, categories, supplier, variants (for example colour and size) and images."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "A product is shown in the e-shop only when it is Active and has at least one active category."
+            }
+          ]
+        },
+        {
+          "heading": "01. The table of products",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "ID, Product, SKU",
+                  "text": "Number, name and stock code of the product."
+                },
+                {
+                  "title": "Price EUR",
+                  "text": "Selling price incl. VAT."
+                },
+                {
+                  "title": "In stock",
+                  "text": "The number of pieces in stock (for a product with variants the sum of the variants)."
+                },
+                {
+                  "title": "Row actions",
+                  "text": "Click a row to open the product; Variants, Images and Delete are at the bottom left of the window."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Product filters (conditions Field · Operator · Value): category, supplier, name, code, price and stock (= > ≥ < ≤, e.g. Price ≥ 100 and Price ≤ 500), active and featured; search in all columns and the quick choice Low stock. The product details show the categories (with the main one), supplier, prices, stock and warning threshold, variants, images and status."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "02. Adding and editing a product",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Add record / Edit",
+                  "text": "Add a new product in the Actions menu, edit an existing one by clicking its row.",
+                  "active": true
+                },
+                {
+                  "label": "Name *",
+                  "text": "The product name as the customer sees it.",
+                  "active": false
+                },
+                {
+                  "label": "Slug",
+                  "text": "Part of the product address on the website. When empty, the system creates it from the name.",
+                  "active": false
+                },
+                {
+                  "label": "SKU *",
+                  "text": "A unique stock code, for example APPLE-I15P-BLK.",
+                  "active": false
+                },
+                {
+                  "label": "Short and Detailed description",
+                  "text": "The short one for the list, the detailed one for the product detail.",
+                  "active": false
+                },
+                {
+                  "label": "Categories",
+                  "text": "Choose categories in the list -- Add to category --. Click the name of an assigned category to make it the main one. An active product needs at least one category.",
+                  "active": false
+                },
+                {
+                  "label": "Supplier",
+                  "text": "Optional - from the Suppliers register.",
+                  "active": false
+                },
+                {
+                  "label": "Pricing (EUR)",
+                  "text": "Selling price incl. VAT (required, greater than 0) and the purchase price (for your records; the customer does not see it).",
+                  "active": false
+                },
+                {
+                  "label": "Stock",
+                  "text": "Warning threshold (pcs) - when stock drops to this value, the product appears in Low stock and in the calendar. For a product with variants the stock is calculated automatically as the sum of the variants.",
+                  "active": false
+                },
+                {
+                  "label": "Active / Featured",
+                  "text": "Active = the product is in the e-shop. Featured = the product carries the featured mark in the e-shop.",
+                  "active": false
+                },
+                {
+                  "label": "Save",
+                  "text": "The product is saved; on an error the system lists what is missing (name, SKU, price, category).",
+                  "active": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "variants",
+          "heading": "03. Variants",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Variants are versions of one product, for example “Black - M”. The Variants button at the bottom left of the product window opens their editor."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Add variant",
+                  "text": "Creates a new variant row.",
+                  "active": true
+                },
+                {
+                  "label": "Variant name",
+                  "text": "Required, for example “Black - M”.",
+                  "active": false
+                },
+                {
+                  "label": "Attribute and value",
+                  "text": "Up to two pairs, for example Colour = Black, Size = M.",
+                  "active": false
+                },
+                {
+                  "label": "Variant SKU",
+                  "text": "The variant's own stock code.",
+                  "active": false
+                },
+                {
+                  "label": "Price & VAT (EUR)",
+                  "text": "VAT rate (%) and Price incl. VAT (required, greater than 0); the price without VAT is calculated.",
+                  "active": false
+                },
+                {
+                  "label": "Stock (pcs)",
+                  "text": "Pieces of the variant. The product stock is the sum of the variants.",
+                  "active": false
+                },
+                {
+                  "label": "Variant images",
+                  "text": "Images of its own shown after choosing the variant. The same rules apply as to the images of the product (JPG, PNG or WebP up to 5 MB).",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Delete a variant with the bin icon (after a confirmation)."
+            }
+          ]
+        },
+        {
+          "key": "images",
+          "heading": "04. Product images",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "The Images button at the bottom left of the product window opens the image editor.",
+                "Add product image adds a row: choose the File (JPG, PNG or WebP up to 5 MB; any other file is refused and a stored image gets the extension of its real content), fill in the Alt text (a description of the image for blind users and search engines) and the Sort order.",
+                "Mark the primary image - it is the main preview of the product in the catalogue.",
+                "Save images saves the changes. Delete an image with the bin icon."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "05. Stock and orders",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "An order takes the goods out of stock right when it is created.",
+                "Canceling or returning an order puts the pieces back; reopening takes them out again.",
+                "Deleting an order that was not canceled or returned puts the pieces back.",
+                "A customer cannot order more pieces than are in stock - the checkout says the goods were sold out in the meantime."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "06. Deleting and the trash",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Delete moves a product to the trash (it disappears from the e-shop). In the trash you restore it or delete it permanently. Orders that contained the product stay unchanged."
+            }
+          ]
+        },
+        {
+          "heading": "07. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-products-view"
+                },
+                {
+                  "title": "Adding",
+                  "text": "shop-products-create"
+                },
+                {
+                  "title": "Editing incl. variants and images",
+                  "text": "shop-products-update"
+                },
+                {
+                  "title": "Deleting and restoring",
+                  "text": "shop-products-delete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "08. In the calendar",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Waiting for you: Products with low stock - active products at or below their warning level. A click opens the product list filtered to them."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-categories": {
+      "navLabel": "Categories",
+      "header": "Product categories",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Categories form the tree customers browse the catalogue by. A main category can have subcategories (for example Clothing → T-shirts). On this page you create, rename, switch on and off and delete categories and assign products to them."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "01. Using the tree",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Expand all / Collapse all expand or collapse all subcategories.",
+                "Main category adds a new top-level category.",
+                "At a category: Subcategory (adds a subcategory), Edit (rename - Save / Cancel), Active / Inactive (switches the display in the e-shop) and Delete.",
+                "The products icon at a category shows the products in the category."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Inactive categories and subcategories of an inactive category are not shown in the e-shop. A name must be unique and must not be empty."
+            }
+          ]
+        },
+        {
+          "key": "products",
+          "heading": "02. Products in a category",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Open the products of the category. You see the list with the name, SKU and status (Active / Inactive) and the number of products; Search product… narrows the list.",
+                "Add product opens a search of products not yet in the category; Add puts the product in.",
+                "The icon Remove from category (after a confirmation) takes the product out of the category - the product itself is not deleted."
+              ]
+            },
+            {
+              "type": "text",
+              "content": "A product can be in several categories; the main category is set at the product (page Products)."
+            }
+          ]
+        },
+        {
+          "key": "delete",
+          "heading": "03. Deleting a category",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "A category with subcategories cannot be deleted - delete the subcategories first.",
+                "A category with assigned products cannot be deleted - move or delete the products first.",
+                "Deletion after a confirmation is permanent."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "04. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-categories-view"
+                },
+                {
+                  "title": "Adding",
+                  "text": "shop-categories-create"
+                },
+                {
+                  "title": "Editing and assigning products",
+                  "text": "shop-categories-update"
+                },
+                {
+                  "title": "Deleting",
+                  "text": "shop-categories-delete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-orders": {
+      "navLabel": "E-shop orders",
+      "header": "E-shop orders",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "On this page you handle customer orders: check the content, change the order and payment status, edit items and the address, create orders manually and edit the confirmation e-mail the customer receives after ordering."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Orders to process are shown in the calendar in the panel Waiting for you and on the e-shop dashboard."
+            }
+          ]
+        },
+        {
+          "heading": "01. How an order is created",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Cart and checkout",
+                  "text": "In the e-shop the customer puts goods into the cart and at checkout fills in the contact, the delivery address with the country, the shipping method (only those delivering to the chosen country) and the payment method and possibly a discount coupon and a note to the order. Buying on a company, they tick Buying on a company and fill in the company name and the company ID (required) and the VAT ID.",
+                  "active": true
+                },
+                {
+                  "label": "Check",
+                  "text": "The system checks that the order is not sent by a bot (an invisible check, as on the website forms), the prices against the catalogue, the validity of the coupon and the availability of the goods. It accepts at most 3 orders per hour and 10 per day for one e-mail address - the customer sends another order later.",
+                  "active": false
+                },
+                {
+                  "label": "Saving",
+                  "text": "The order gets a number in the form YYYYMM + sequence (for example 2026110007), the status Received and the payment Awaiting payment. The goods are taken out of stock. The consent of the customer with the terms and conditions is stored too - the time and the wording of the terms agreed to (without the consent the order cannot be sent).",
+                  "active": false
+                },
+                {
+                  "label": "Customer",
+                  "text": "An existing customer is found by e-mail, or a new one is created.",
+                  "active": false
+                },
+                {
+                  "label": "Confirmation",
+                  "text": "The customer receives a confirmation e-mail in the language of the e-shop they ordered in ([chapter 07](#email)).",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Card payments through a payment gateway are not connected yet. Check bank transfers on the bank account and change the payment status manually ([chapter 04](#chapter-04))."
+            }
+          ]
+        },
+        {
+          "heading": "02. Order overviews",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "All orders",
+                  "text": "The list of all orders."
+                },
+                {
+                  "title": "To process",
+                  "text": "Only orders in the statuses Received, Confirmed, Processing and Shipped."
+                },
+                {
+                  "title": "Trash",
+                  "text": "Deleted orders."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Columns: ID, Order number, Customer, Status, Payment, Total, Created. Order filters (conditions Field · Operator · Value): status and payment status (e.g. Status = Done or Cancelled), total (= > ≥ < ≤), the day of creation and payment, order number, customer e-mail, ID; search in all columns."
+            }
+          ]
+        },
+        {
+          "heading": "03. Order details",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Customer",
+                  "text": "Name, e-mail, phone, company, company ID, VAT ID and city."
+                },
+                {
+                  "title": "Payment & shipping",
+                  "text": "Payment and shipping method, shipping price, when it was paid, shipped and delivered."
+                },
+                {
+                  "title": "Delivery address",
+                  "text": "Where the goods go."
+                },
+                {
+                  "title": "Metadata",
+                  "text": "Order number, when it was created and last edited, the consent with the terms and conditions (when the customer agreed and to which wording - the date of their last change; the fingerprint of the text on mouse-over), the coupon used and the note."
+                },
+                {
+                  "title": "Order items",
+                  "text": "Product / variant, number of pieces, unit price, VAT and total; the summary of goods, shipping, VAT, discount and the total to pay."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "A canceled order shows the bar “This order has been canceled” in its details, a returned one “Goods from this order have been returned”."
+            }
+          ]
+        },
+        {
+          "key": "chapter-04",
+          "heading": "04. Order and payment statuses",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Received",
+                  "text": "A new order waiting for a check.",
+                  "active": true
+                },
+                {
+                  "label": "Confirmed",
+                  "text": "You checked and accept it.",
+                  "active": false
+                },
+                {
+                  "label": "Processing",
+                  "text": "The goods are being prepared.",
+                  "active": false
+                },
+                {
+                  "label": "Shipped",
+                  "text": "The parcel is on its way.",
+                  "active": false
+                },
+                {
+                  "label": "Delivered",
+                  "text": "The customer received the goods.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Canceled",
+                  "text": "The order will not go ahead - the pieces go back to stock."
+                },
+                {
+                  "title": "Returned",
+                  "text": "The customer returned the goods - the pieces go back to stock."
+                },
+                {
+                  "title": "Payment status",
+                  "text": "Awaiting payment, Paid, Payment failed, Refunded, Cash on delivery, Unpaid."
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "A manual status change sends no e-mail to the customer automatically. Inform them about shipping or cancelation yourself. The exception is the automatic cancellation of an unpaid bank transfer ([chapter 08](#unpaid))."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "05. Editing an order",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Edit",
+                  "text": "The Edit button opens the form Edit order.",
+                  "active": true
+                },
+                {
+                  "label": "Basic details & contact",
+                  "text": "E-mail, phone, company, company ID, VAT ID, first and last name, payment and shipping method.",
+                  "active": false
+                },
+                {
+                  "label": "Order statuses",
+                  "text": "Order status and payment status.",
+                  "active": false
+                },
+                {
+                  "label": "Delivery address",
+                  "text": "Street and number, city, postal code, country.",
+                  "active": false
+                },
+                {
+                  "label": "Order items",
+                  "text": "Product variant, quantity and unit price (incl. VAT). Add item adds a row, the bin icon removes an item.",
+                  "active": false
+                },
+                {
+                  "label": "Price summary",
+                  "text": "Total without VAT, VAT, with VAT, shipping and discount - calculated automatically.",
+                  "active": false
+                },
+                {
+                  "label": "Internal notes",
+                  "text": "A note on the order.",
+                  "active": false
+                },
+                {
+                  "label": "Save order",
+                  "text": "Saves the changes; stock is adjusted according to the changes of items and status.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The coupon of an existing order cannot be changed.",
+                "The saved total = goods - discount + the base shipping price. The fee of the payment method is not added to the saved total yet, even though the summary of the form shows it."
+              ]
+            }
+          ]
+        },
+        {
+          "key": "create",
+          "heading": "06. Creating an order manually",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Create an order received outside the e-shop (phone, e-mail) with Add record in the Actions menu. You fill in the same form as when editing and can choose a valid discount coupon (the system says when it is inactive, not started, expired, used up or the order is below the minimum value). The goods are taken out of stock. The order needs at least one item and a complete address."
+            }
+          ]
+        },
+        {
+          "key": "email",
+          "heading": "07. Order e-mails",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "In the Actions menu choose Edit order e-mails. The confirmation e-mail confirms the concluded contract and the customer receives it right after ordering. The summary (goods, prices, shipping, payment, address) is added by the system. The same window holds the texts of the payment reminder and of the cancellation of an unpaid order ([chapter 08](#unpaid))."
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "E-mail subject",
+                  "text": "The order number is added."
+                },
+                {
+                  "title": "Heading, Greeting, Intro message",
+                  "text": "The greeting gets the customer's name."
+                },
+                {
+                  "title": "Summary (labels)",
+                  "text": "Labels of the rows: order number and date, goods, quantity, prices, discount, shipping, payment, total to pay, VAT, delivery address, contact, note."
+                },
+                {
+                  "title": "Payment details (bank transfer)",
+                  "text": "Heading and labels: account number, IBAN, SWIFT / BIC, variable symbol. For a bank transfer the system adds them to the confirmation e-mail and to the payment reminder from the data of the payment method (variable symbol = order number when the payment method uses it)."
+                },
+                {
+                  "title": "Unpaid bank transfer",
+                  "text": "Subject and intro message of the payment reminder, the Pay by label and the subject and intro message of the cancellation. The order number is added to the subject. These texts are not in the live preview."
+                },
+                {
+                  "title": "Right of withdrawal",
+                  "text": "The text about the consumer's right to withdraw from the contract within 14 days - it is mandatory, do not remove it."
+                },
+                {
+                  "title": "Link to the terms and conditions",
+                  "text": "The text of the link to the terms and conditions of the e-shop."
+                },
+                {
+                  "title": "Closing message",
+                  "text": "Thanks and contact."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "The text is filled in for every language of the e-shop; Czech is the default language and must be filled in completely (otherwise the texts cannot be saved), an empty field of another language uses the Czech text - empty fields are marked orange, every language shows their number and while something is missing, a dot is shown at the Actions menu and in the menu - orange, grey when only a switched off language lacks texts. The live preview shows a simplified e-mail with sample data. Saving requires the permission to edit orders."
+            }
+          ]
+        },
+        {
+          "key": "unpaid",
+          "heading": "08. Unpaid orders",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Orders paid by bank transfer that are Received and wait for the payment are watched by the system itself (every hour)."
+            },
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Payment reminder",
+                  "text": "After the set number of days from the order (default 3) the customer gets an e-mail with the date to pay by and the payment details. The reminder is sent only once.",
+                  "active": true
+                },
+                {
+                  "label": "Cancellation",
+                  "text": "After the set number of days from the order (default 7) the order is cancelled: status Canceled, the goods go back to stock (variants too), the use of the discount coupon is returned and the customer gets an e-mail.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Set the deadlines in the Actions menu → Unpaid orders (whole days 0-60, 0 = off, the reminder must come before the cancellation). Orders you confirmed, marked as paid or cancelled are never changed - so mark a paid order in time. Orders created before this feature was introduced are neither reminded nor cancelled. The sent reminder is shown in the order details, every step is in the E-shop log."
+            }
+          ]
+        },
+        {
+          "heading": "09. Deleting and the trash",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Delete moves an order to the trash and puts the goods back into stock (unless it was canceled or returned). Orders are accounting documents - delete only ones created by mistake. Orders are not deleted automatically, not even by retention."
+            }
+          ]
+        },
+        {
+          "heading": "10. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-orders-view"
+                },
+                {
+                  "title": "Manual creation",
+                  "text": "shop-orders-create"
+                },
+                {
+                  "title": "Editing, e-mails and deadlines of unpaid orders",
+                  "text": "shop-orders-update"
+                },
+                {
+                  "title": "Deleting and restoring",
+                  "text": "shop-orders-delete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "11. In the calendar",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Waiting for you: E-shop orders to process - orders pending, confirmed or being processed. A click opens the order list filtered to them."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-customers": {
+      "navLabel": "Customers",
+      "header": "E-shop customers",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "E-shop customers and their orders. A customer is created automatically with the first order (by e-mail); later orders fill in missing details. You can also add and edit customers manually."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Customer details are personal data. When a customer asks for erasure, use Anonymise ([chapter 04](#anonymize))."
+            }
+          ]
+        },
+        {
+          "heading": "01. The table of customers",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Columns: ID, Last name, First name, Email, Phone, Total spent. The filter searches by name, e-mail and phone and by the Active status. The details also show the company, company ID, VAT ID, address, country, registration date (first order) and the note."
+            }
+          ]
+        },
+        {
+          "heading": "02. Orders of a customer",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The Orders button at the bottom left of the customer window (click its row) opens the overview of the customer's orders: the number of orders and the total spent, and for every order its items, delivery (address, shipping, payment, when paid and shipped), note and price summary."
+            }
+          ]
+        },
+        {
+          "key": "edit",
+          "heading": "03. Adding and editing",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Form: First name and Last name (required, max. 100 characters), Email, Phone, Company, Company ID, VAT ID (spaces are removed, the VAT ID starts with the country code, e.g. CZ12345678), street address, City, Postal code, Active and an internal Note (max. 1000 characters). Editing a customer does not change the details in orders already created."
+            }
+          ]
+        },
+        {
+          "key": "anonymize",
+          "heading": "04. Anonymisation (erasure under the GDPR)",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "When",
+                  "text": "The customer asked for erasure of personal data but has orders that must be kept as accounting documents.",
+                  "active": true
+                },
+                {
+                  "label": "Anonymise",
+                  "text": "The button at the bottom left of the customer window and a confirmation in the dialog.",
+                  "active": false
+                },
+                {
+                  "label": "Result",
+                  "text": "Name, e-mail, phone and other personal details of the customer are removed irreversibly. The orders are kept.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "danger",
+              "content": "Anonymisation cannot be undone."
+            }
+          ]
+        },
+        {
+          "heading": "05. Deleting",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "A customer without orders is deleted to the trash and from the trash permanently.",
+                "A customer with orders cannot be deleted permanently - emptying the trash keeps them and recommends anonymisation."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "06. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-customers-view"
+                },
+                {
+                  "title": "Adding",
+                  "text": "shop-customers-create"
+                },
+                {
+                  "title": "Editing",
+                  "text": "shop-customers-update"
+                },
+                {
+                  "title": "Deleting, restoring and anonymisation",
+                  "text": "shop-customers-delete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-shipping-methods": {
+      "navLabel": "Shipping methods",
+      "header": "Shipping methods",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The shipping methods the customer chooses from at checkout (for example a courier to the address, a pickup point, in-store pickup). Customers are offered only active methods in the set order."
+            }
+          ]
+        },
+        {
+          "heading": "01. Data of a shipping method",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Method code",
+                  "text": "An internal code: 3-50 characters, lower-case letters, digits and underscores, for example ppl_parcel."
+                },
+                {
+                  "title": "Shipping name and Description",
+                  "text": "What the customer sees at checkout."
+                },
+                {
+                  "title": "Shipping type",
+                  "text": "Delivery to address, Pickup point or In-store pickup."
+                },
+                {
+                  "title": "Delivery countries",
+                  "text": "Tick the countries the shipping delivers to (the EU countries and Switzerland, the United Kingdom, Iceland, Liechtenstein, Norway); at least one is required. Checkout offers only the countries some active shipping delivers to and, for the chosen country, only the shipping methods delivering there. Shipping from before the countries delivers to Czechia."
+                },
+                {
+                  "title": "Base price (EUR)",
+                  "text": "The shipping price the customer pays."
+                },
+                {
+                  "title": "Sort order",
+                  "text": "The order in the checkout offer."
+                },
+                {
+                  "title": "Active",
+                  "text": "Only active shipping is offered to customers."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "The other data - Supports cash on delivery?, COD surcharge, Free shipping from, Max. weight, Requires a pickup point?, Delivery min / max (days) and Tracking URL - are for your records. The e-shop does not use them yet for the price or at checkout: the customer always pays the base shipping price."
+            }
+          ]
+        },
+        {
+          "heading": "02. Working with the list",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The table (ID, Name, Type, Price, Delivery countries) works like the other tables - adding in the Actions menu, editing, details, deleting to the trash and restoring. Rather switch off (Active) a shipping method you do not offer for a while than delete it."
+            }
+          ]
+        },
+        {
+          "heading": "03. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-shipping-methods-view"
+                },
+                {
+                  "title": "Adding",
+                  "text": "shop-shipping-methods-create"
+                },
+                {
+                  "title": "Editing",
+                  "text": "shop-shipping-methods-update"
+                },
+                {
+                  "title": "Deleting and restoring",
+                  "text": "shop-shipping-methods-delete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-payment-methods": {
+      "navLabel": "Payment methods",
+      "header": "Payment methods",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The payment methods the customer sees at checkout. The list of methods is fixed (bank transfer CZ and SEPA, online card payment, Apple Pay, Google Pay, PayPal, cash on delivery, cash at in-store pickup) - you do not add or delete methods, you only edit and switch them on. After installation only cash at in-store pickup is on."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "Online payments (card, Apple Pay, Google Pay, PayPal) need a payment gateway connected by developers. Until it is connected, keep these methods inactive and offer bank transfer."
+            }
+          ]
+        },
+        {
+          "heading": "01. Data of a payment method",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Payment name and Description for customer",
+                  "text": "What the customer sees at checkout."
+                },
+                {
+                  "title": "Provider",
+                  "text": "Manual (bank transfer), Stripe or PayPal - decides the type of the method and does not change."
+                },
+                {
+                  "title": "Sort order",
+                  "text": "The order at checkout."
+                },
+                {
+                  "title": "Active",
+                  "text": "Only active methods are offered."
+                },
+                {
+                  "title": "Account number, Bank code, Variable symbol",
+                  "text": "Details for a bank transfer; the variable symbol can be the order number, the customer's phone or none."
+                },
+                {
+                  "title": "Fee (EUR)",
+                  "text": "The fee of the method."
+                },
+                {
+                  "title": "Gateway configuration (JSON)",
+                  "text": "Technical settings of the payment gateway - filled in only by a developer."
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "The payment fee is not added to the order price yet. The payment details of a bank transfer (account number and bank code, IBAN, SWIFT / BIC and the variable symbol) are sent to the customer in the order confirmation e-mail and in the payment reminder - so fill in at least the account number or the IBAN. A variable symbol from the phone is its digits (with a country code only the last 9)."
+            }
+          ]
+        },
+        {
+          "heading": "02. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-payment-methods-view"
+                },
+                {
+                  "title": "Editing",
+                  "text": "shop-payment-methods-update"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-suppliers": {
+      "navLabel": "Suppliers",
+      "header": "Suppliers",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The register of the suppliers you buy goods from. You then assign suppliers to products and filter products by supplier. The customer does not see suppliers."
+            }
+          ]
+        },
+        {
+          "heading": "01. Data of a supplier",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Supplier name",
+                  "text": "Required, 2-200 characters."
+                },
+                {
+                  "title": "Company ID",
+                  "text": "Registration number (max. 20 characters)."
+                },
+                {
+                  "title": "Contact person, e-mail, phone",
+                  "text": "Whom and how to contact."
+                },
+                {
+                  "title": "Address",
+                  "text": "Street address, City, Postal code, Country."
+                },
+                {
+                  "title": "Payment terms",
+                  "text": "For example “Due in 14 days”."
+                },
+                {
+                  "title": "Active and Note",
+                  "text": "Status and an internal note."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "Table: ID, Company name, Company ID, Email, Created; filters by ID, name, company ID, e-mail and status."
+            }
+          ]
+        },
+        {
+          "heading": "02. Working with the list",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Adding, editing, details, export and charts - as in the other tables.",
+                "Importing suppliers from a file (Actions → Import data) - procedure in the introductory chapter.",
+                "Bulk deletion of selected suppliers and the trash with restoring."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "03. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-suppliers-view"
+                },
+                {
+                  "title": "Adding and import",
+                  "text": "shop-suppliers-create"
+                },
+                {
+                  "title": "Editing",
+                  "text": "shop-suppliers-update"
+                },
+                {
+                  "title": "Deleting and restoring",
+                  "text": "shop-suppliers-delete"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "coupons": {
+      "navLabel": "Discount coupons",
+      "header": "Discount coupons",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "Discount coupons are codes the customer enters at checkout to get a discount. You set the type and amount of the discount, the minimum order value, the number of uses and the validity period."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "The start and end of coupons' validity are shown in the calendar."
+            }
+          ]
+        },
+        {
+          "heading": "01. Creating a coupon",
+          "blocks": [
+            {
+              "type": "flow",
+              "steps": [
+                {
+                  "label": "Add record",
+                  "text": "In the Actions menu.",
+                  "active": true
+                },
+                {
+                  "label": "Coupon code",
+                  "text": "3-50 characters: letters, digits, _ and -, no spaces, for example SUMMER20. The customer enters this code at checkout.",
+                  "active": false
+                },
+                {
+                  "label": "Discount type and value",
+                  "text": "Percentage (%) or Fixed amount (EUR).",
+                  "active": false
+                },
+                {
+                  "label": "Minimum order (EUR)",
+                  "text": "The coupon applies only from this value of goods.",
+                  "active": false
+                },
+                {
+                  "label": "Max. number of uses",
+                  "text": "How many times the coupon can be used in total; empty = unlimited.",
+                  "active": false
+                },
+                {
+                  "label": "Valid from / until",
+                  "text": "The period when the coupon is valid - days in the time zone of the shop (the installation): from the start of the first day to the end of the last day included.",
+                  "active": false
+                },
+                {
+                  "label": "Active",
+                  "text": "An inactive coupon cannot be used.",
+                  "active": false
+                },
+                {
+                  "label": "Description",
+                  "text": "An internal note, for example which campaign the coupon belongs to.",
+                  "active": false
+                }
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "The option Applies to (Everything, Products, Categories) is for your records only so far - the discount is always calculated from the whole value of goods in the order."
+            }
+          ]
+        },
+        {
+          "heading": "02. When a coupon cannot be used",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "the coupon is not active,",
+                "its validity has not started yet or has ended,",
+                "the coupon has been used the maximum number of times (column Used),",
+                "the order is below the minimum value."
+              ]
+            },
+            {
+              "type": "text",
+              "content": "In these cases the customer gets an explanation at checkout."
+            }
+          ]
+        },
+        {
+          "heading": "03. Table and management",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Columns: ID, Code, Type, Discount, Used, Active, Valid until. Edit a coupon (Edit), delete it to the trash and restore it. For a finished campaign it is enough to switch the coupon off (Active) - it stays in the records."
+            }
+          ]
+        },
+        {
+          "heading": "04. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-coupons-view"
+                },
+                {
+                  "title": "Adding",
+                  "text": "shop-coupons-create"
+                },
+                {
+                  "title": "Editing",
+                  "text": "shop-coupons-update"
+                },
+                {
+                  "title": "Deleting and restoring",
+                  "text": "shop-coupons-delete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "05. In the calendar",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Coupon starts / Coupon ends - the first and the last day of an active coupon (tag icon). A click opens that coupon."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "shop-logs": {
+      "navLabel": "E-shop logs",
+      "header": "E-shop logs",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The e-shop log is the history of all actions in the e-shop: products, categories, orders (also from checkout), customers, suppliers, coupons, shipping and payments, imports and changes of the maintenance mode."
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Entries cannot be edited or deleted. Old entries are deleted by the nightly clean-up according to the retention of audit logs."
+            }
+          ]
+        },
+        {
+          "heading": "01. What you find in the log",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Action",
+                  "text": "Created, Updated, Soft deleted, Permanently deleted, Bulk deleted, Restored, Trash emptied, Imported, Payment, Error, Maintenance mode changed, Unauthorized maintenance toggle attempt."
+                },
+                {
+                  "title": "Module",
+                  "text": "Products, Categories, Orders, Orders (checkout), Customers, Suppliers, Coupons, Shipping methods, Payment methods, E-shop (general)."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "content": "An error at an order from checkout often means the confirmation e-mail could not be sent - the order itself is fine. Filters, details, export and charts work as in System logs."
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "The log contains personal data of customers - protect exports."
+            }
+          ]
+        },
+        {
+          "heading": "02. Who sees the page",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The permission to show the log history of the e-shop (shop-view-logs)."
+            }
+          ]
+        }
+      ]
+    },
+    "edit-eshop": {
+      "navLabel": "E-shop texts",
+      "header": "E-shop texts",
+      "sections": [
+        {
+          "blocks": [
+            {
+              "type": "lead",
+              "content": "The E-shop texts page manages the texts of the public e-shop in all languages (headings, buttons, labels of the cart and checkout, messages), the languages of the e-shop and the titles of its pages in the browser."
+            },
+            {
+              "type": "text",
+              "content": "It works the same as the Website texts page (Web application) - the chapters Translations and Page titles there describe every step. Except: the e-shop has no editor of the texts right on the pages yet - its texts are edited in the table only. Here only what is different for the e-shop."
+            }
+          ]
+        },
+        {
+          "key": "tab-translations",
+          "heading": "01. Tab Translations",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The row of e-shop languages - adding a language from the central languages ([Core → Languages](/admin/core/languages) - languages are created, renamed and get their flag there; an added language is switched off), switching on only a complete language (the Languages window says what is missing - texts, page titles, the order e-mails and the company profile tagline; every item is a link to the place where it is filled in), switching off, removing from the e-shop (deletes all texts of the e-shop in the language, including page titles and the order e-mail; the language stays in the central languages). Czech is the default language. A switched off language is offered for editing in the Page titles tab and in the order e-mail in Orders too - its tab is dashed and greyer, so you complete it before you switch it on. What a switched off language lacks is shown by a grey dot in the menu and a grey number on the tab; orange means a text is missing in a switched on language.",
+                "The language is in the e-shop address too, for example /cs/shop/catalog in Czech and /en/shop/catalog in English - the same as on the website ([manual Website texts, chapter 03](kb:edit-website#chapter-03)). An active language gets its addresses by itself, nothing else is set.",
+                "The table with the readable path of a text (for example Checkout › Field labels › First name) and the exact key under it, search (by the readable path too), the statistics line and the Missing toggle.",
+                "Downloading and uploading JSON for a translator.",
+                "Save (with the count of the changes) stores the changed texts of the current language. Texts saved meanwhile by someone else are not overwritten without asking (Overwrite / Do not save). Leaving the page with unsaved edits (menu, Back) asks first; on a phone the Save button is in the bar at the bottom.",
+                "After an update of the application new texts of the Czech version are added by themselves and texts you have not edited are updated. Texts edited here stay as they are. In other languages the new texts show as missing (filter of missing ones) and texts the application no longer uses are removed. An orange dot at this page in the menu and a banner above the languages on this page show that texts are missing in the active languages: how many are missing in which language and a button that opens the language with only its missing texts. The dot and the banner disappear once the texts are filled.",
+                "The copyright line of the e-shop footer is the text footer.copyright_text ({year} = current year), edited here in every language. The option Show the copyright in the footer above the list of texts hides it in every language (saved at once); a hidden text is not counted as missing."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "warning",
+              "content": "A missing text is shown to the customer as “Cannot load text” - never the text of another language. That is why a language can be switched on only complete (texts and page titles)."
+            }
+          ]
+        },
+        {
+          "key": "tab-page_titles",
+          "heading": "02. Tab Page titles",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Titles in the browser tab and in search results for the pages Product catalog, Product detail, Cart, Checkout, E-shop maintenance and Page not found (404), separately in every language (recommended up to 60 characters)."
+            }
+          ]
+        },
+        {
+          "key": "tab-media",
+          "heading": "03. Tab Media",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The tab is prepared for images and videos of the e-shop pages. The e-shop has no replaceable media yet, so the tab only says there is nothing here. Once it gets some, it works like Website texts ([chapter Media](kb:edit-website#tab-media))."
+            }
+          ]
+        },
+        {
+          "heading": "04. What is not edited here",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Names, descriptions and prices of products - page Products.",
+                "The order confirmation e-mail - page E-shop orders (Actions → Edit confirmation e-mail).",
+                "Terms of service, the privacy policy and the cookies policy - Core → Legal documents. The e-shop has its own cookies policy page (/shop/cookies-policy), linked from its cookie bar and footer.",
+                "Contacts, logo, tagline and social media - Core → Company profile."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "05. Who may do what",
+          "blocks": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "title": "Viewing",
+                  "text": "shop-edit-eshop-view"
+                },
+                {
+                  "title": "Editing",
+                  "text": "shop-edit-eshop-update"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

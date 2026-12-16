@@ -1,0 +1,479 @@
+/*
+    @file: knowledge-base.component.css
+    @path: /src/app/admin/intranet/knowledge-base/knowledge-base.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Styles of the knowledge base component.
+*/
+
+:host {
+  --bg:           var(--color-sand-50);
+  --accent-dark:  var(--color-black);
+  --accent-dim:   var(--color-zinc-100);
+  --accent-dim-2: var(--color-zinc-200);
+  --error:        var(--color-rose-600);
+  --error-dim:    var(--color-rose-50);
+  --warning:      var(--color-amber-600);
+  --warning-dim:  var(--color-amber-50);
+  --sidebar-w:    220px;
+  --header-h:     60px;
+  --radius:       10px;
+  --radius-md:    16px;
+  --radius-lg:    20px;
+  --ease:         0.18s ease;
+}
+
+.kb-fullscreen-wrapper {
+  /* inset, not 100vw / 100vh: exactly the visible page (100vw counts a scrollbar, 100vh on a
+     phone reaches under the bar of the browser) */
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--text-muted);
+  font-family: var(--ff);
+  z-index: 10000;
+  overflow: hidden;
+}
+
+.kb-top-bar {
+  height: var(--header-h);      /* the same height as the admin header: 60 px + its 1 px border */
+  box-sizing: content-box;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+  z-index: 10002;
+}
+
+.kb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-toggle .bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-muted);
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.kb-logo {
+  display: block;
+  height: 32px;
+  max-width: 140px;
+  object-fit: contain;
+}
+
+.logo-square {
+  background: var(--accent);
+  color: var(--color-white);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.brand-text {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+}
+
+/*
+    @module: Header actions
+    @description: Home (back to the administration) and the admin language switcher, top right.
+    @usage: .kb-header-actions, .kb-home-link, .kb-lang-switcher, .kb-lang-button, .kb-lang-menu,
+      .kb-lang-option, .kb-lang-flag
+*/
+.kb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kb-home-link,
+.kb-lang-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--ff);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+.kb-lang-button { padding: 0 8px; }
+
+.kb-home-link:hover,
+.kb-lang-button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-mid);
+}
+
+.kb-home-link:focus-visible,
+.kb-lang-button:focus-visible,
+.kb-lang-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.kb-lang-switcher { position: relative; }
+
+.kb-lang-flag {
+  width: 16px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.kb-lang-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10003;
+}
+
+.kb-lang-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10004;
+  min-width: 160px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.kb-lang-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--ff);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+.kb-lang-option:hover { background: var(--surface-2); }
+.kb-lang-option.active { background: var(--color-zinc-100); font-weight: 600; }
+
+.kb-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  background: var(--bg);
+  position: relative;
+}
+
+.kb-sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  overflow-y: auto;
+  background: var(--surface);
+  transition: transform 0.3s ease-in-out;
+}
+
+.nav-group { margin-bottom: 24px; }
+
+.group-title {
+  display: block;
+  padding: 0 20px;
+  margin-bottom: 8px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.kb-nav ul { list-style: none; padding: 0; margin: 0; }
+
+.kb-nav a {
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+
+.kb-nav a.active-kb {
+  color: var(--accent);
+  background: var(--accent-dim);
+  border-left: 2px solid var(--accent);
+  font-weight: 600;
+}
+
+.num {
+  font-family: 'JetBrains Mono', monospace;
+  margin-right: 10px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  /* the same width for 1. and 12. - the names stay in one column */
+  display: inline-block;
+  min-width: 3ch;
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.kb-nav a.active-kb .num { color: var(--accent); }
+
+/*
+    @module: Chapters in the side menu
+    @description: A page row with the expand button of its chapters and the indented list of the
+        chapters (headed sections of the page); a chapter link opens the page at that chapter.
+    @usage: .nav-page > a + button.chapter-toggle(.open); ul.kb-chapters > li > a.kb-chapter(.active-chapter)
+*/
+.nav-page { display: flex; align-items: stretch; }
+.nav-page:has(> a.active-kb) { background: var(--accent-dim); } /* highlight under the toggle too */
+.nav-page > a { flex: 1; min-width: 0; }
+
+.chapter-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+.chapter-toggle svg { transition: transform 0.2s ease; }
+.chapter-toggle.open svg { transform: rotate(90deg); }
+.chapter-toggle:hover { color: var(--accent); }
+.chapter-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.kb-chapters { margin: 2px 0 6px; }
+.kb-nav a.kb-chapter {
+  display: block;
+  padding: 5px 16px 5px 46px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.kb-nav a.kb-chapter:hover { color: var(--accent); }
+.kb-nav a.kb-chapter.active-chapter { color: var(--accent); font-weight: 600; border-left-color: var(--accent); }
+
+.kb-main-content {
+  flex: 1;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  padding: 20px 40px;
+}
+
+@media (max-width: 768px) {
+  .kb-home-label { display: none; }
+  .menu-toggle { display: flex; }
+
+  .menu-open .menu-toggle .bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-open .menu-toggle .bar:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle .bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .kb-sidebar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 10010;
+    transform: translateX(-100%);
+    box-shadow: 20px 0 50px rgba(0,0,0,0.15);
+    border-right: 1px solid var(--border-mid);
+  }
+  .kb-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .kb-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 10005;
+  }
+
+  .content-wrapper { padding: 20px; }
+}
+
+.welcome-view {
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.welcome-view h1 { color: var(--text); font-size: 2rem; margin: 10px 0; }
+.doc-code { font-family: monospace; color: var(--accent); font-size: 0.7rem; }
+/* ── Search of the manual (above the menu; its results replace the menu while typing) ── */
+.kb-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 16px 16px;
+}
+
+.kb-search-icon {
+  position: absolute;
+  left: 11px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.kb-search-input {
+  width: 100%;
+  padding: 8px 34px 8px 32px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.kb-search-input::-webkit-search-cancel-button { display: none; }
+
+.kb-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.kb-search-kbd,
+.kb-search-clear {
+  position: absolute;
+  right: 8px;
+  min-width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.kb-search-clear {
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.kb-search-results {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+}
+
+.kb-search-note {
+  margin: 4px 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.kb-search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.kb-search-result.active {
+  background: var(--accent-dim);
+}
+
+.kb-search-result:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.kb-sr-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.kb-sr-chapter {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kb-sr-snippet {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.kb-sr-snippet mark {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--color-amber-100, #fef3c7);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* a phone has no keyboard shortcut; 16px keeps iOS from zooming into the field */
+@media (hover: none) {
+  .kb-search-kbd { display: none; }
+  .kb-search-input { font-size: 16px; }
+}

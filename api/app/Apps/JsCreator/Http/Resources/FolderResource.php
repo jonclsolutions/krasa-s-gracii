@@ -1,0 +1,36 @@
+<?php
+/**
+ * @file FolderResource.php
+ * @path app/Apps/JsCreator/Http/Resources/FolderResource.php
+ * @project JS web-platform
+ * @author JS
+ * @created 2026
+ * @description Folder of the own workspace (the frontend builds the tree from `parent_id`).
+ * @dependencies App\Apps\JsCreator\Models\CreatorFolder
+ */
+
+namespace App\Apps\JsCreator\Http\Resources;
+
+use App\Support\Time\AppTime;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class FolderResource extends JsonResource
+{
+    /**
+     * @description Fields of the folder.
+     * @param Request $request
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'         => $this->id,
+            'parent_id'  => $this->parent_id,
+            'name'       => $this->name,
+            'created_at' => AppTime::api($this->created_at),
+            'updated_at' => AppTime::api($this->updated_at),
+            'deleted_at' => AppTime::api($this->deleted_at),
+        ];
+    }
+}

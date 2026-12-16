@@ -1,0 +1,166 @@
+/*
+    @file: legal-page.component.css
+    @path: src/app/public/legal/legal-page/legal-page.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the legal document page of every public application (privacy policy,
+        terms, cookies policy): page column, title, update / effective lines and the notes under
+        the document. Dark look by default, the light look (public area with the light theme)
+        with the host class `legal--light`. The typography of the sections is in
+        legal-document-sections.component.css and takes the `--legal-*` colours defined here.
+    @dependencies: none (defines its own spacing and colour tokens on :host)
+*/
+
+:host {
+  --read-w:     860px;  /* long-form text column (readability) */
+
+  /* ── Unified spacing (same values on every public page) ── */
+  --gutter:     24px;   /* side padding of every container */
+  --section-y:  96px;   /* page bottom spacing */
+  --hero-top:   180px;  /* navbar height + air above page title */
+
+  /* ── Colours: dark look (default) ── */
+  --legal-heading: #eeeef7;
+  --legal-text:    #a0a0b0;
+  --legal-body:    #8a8a9c;
+  --legal-strong:  #b0b0c0;
+  --legal-em:      #9090a8;
+  --legal-link:    #a67dff;
+  --legal-link-hover: #c09fff;
+  --legal-muted:   #888899;  /* contrast 5.5 : 1 (WCAG AA) */
+  --legal-line:    rgba(166, 125, 255, 0.2);
+  --legal-grid:    rgba(166, 125, 255, 0.03);
+}
+
+/*
+    @module: Light legal look
+    @description: Colours of the legal pages in a public area with the light theme.
+    @usage: host class `legal--light` (set by the component when the public area of the route is light)
+*/
+:host(.legal--light) {
+  --hero-top:      64px;
+  --legal-heading: var(--color-black);
+  --legal-text:    #3a3a3a;
+  --legal-body:    #4a4a4a;
+  --legal-strong:  var(--color-black);
+  --legal-em:      #555555;
+  --legal-link:    var(--color-black);
+  --legal-link-hover: #555555;
+  --legal-muted:   #707070;
+  --legal-line:    #e5e5e5;
+  --legal-grid:    transparent;
+}
+.container::before{
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--legal-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--legal-grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: calc(var(--read-w) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: var(--hero-top) var(--gutter) var(--section-y);
+  color: var(--legal-text);
+  font-family: "Source Sans Pro", sans-serif;
+  line-height: 1.7;
+}
+
+/* Page title – identical to .about-hero-title / .svc-hero-title / ... */
+h1 {
+  font-family: 'Source Sans Pro', 'Segoe UI', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--legal-heading);
+  line-height: 1.15;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 16px;
+}
+
+p {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--legal-body);
+}
+
+strong {
+  font-weight: 700;
+  color: var(--legal-strong);
+}
+
+a {
+  color: var(--legal-link);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--legal-link-hover);
+  text-decoration: underline;
+}
+
+.last-update {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--legal-muted);
+  font-family: "Source Sans Pro", sans-serif;
+  margin-top: 40px;
+  border-top: 1px solid var(--legal-line);
+  padding-top: 14px;
+}
+
+/*
+    @module: Notes of the document
+    @description: Paragraphs under the sections (change cookie settings, more information); the
+        cookie settings action is a button that looks like the links of the page.
+    @usage: p.legal-note > a | button.legal-link-button
+*/
+.legal-note {
+  margin-top: 20px;
+}
+
+.legal-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--legal-link);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.legal-link-button:hover,
+.legal-link-button:focus-visible {
+  color: var(--legal-link-hover);
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  /* Mobile spacing tokens – container follows automatically */
+  :host {
+    --gutter:     16px;
+    --section-y:  64px;
+    --hero-top:   120px;
+  }
+  :host(.legal--light) { --hero-top: 40px; }
+
+  /* Same mobile title size as other public pages */
+  h1 { font-size: 2rem; }
+}
+
+/* Note of a document shown in another language / still being prepared. */
+.legal-fallback {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--legal-line, #e5e5e5);
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 0.9rem;
+  color: var(--legal-muted, #6b6b6b);
+}

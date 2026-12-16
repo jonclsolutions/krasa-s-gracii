@@ -1,0 +1,11 @@
+<!--
+    @file: dashboard.component.html
+    @path: /src/app/admin/core-pages/dashboard/dashboard.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Dashboard of the core: the shared module dashboard for the module core with the
+        core log (every activity filter - the core log has the sign-ins).
+-->
+<app-module-dashboard module="core" section="core-dashboard" [log]="log"
+                      logsRoute="/admin/core/logs" logsPermission="core-logs-view"></app-module-dashboard>

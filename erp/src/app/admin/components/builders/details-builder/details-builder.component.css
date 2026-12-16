@@ -1,0 +1,211 @@
+/*
+    @file: details-builder.component.css
+    @path: /src/app/admin/components/builders/details-builder/details-builder.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2025
+    @description: Styles of the details builder component - the values of the record; the frame is
+        AdminModalComponent, the footer button admin/shared-styles/modal.css.
+*/
+
+/* ── Content ────────────────────────────────────────────── */
+
+.details-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.details-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-zinc-100);
+  align-items: start;
+}
+
+.details-row:last-child {
+  border-bottom: none;
+}
+
+.label-cell {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-zinc-500);
+  padding-top: 1px;
+}
+
+.value-cell {
+  font-size: 0.87rem;
+  color: var(--color-zinc-900);
+  font-weight: 500;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* 'lines' column: a note or "key: value" lines keep their line breaks and indentation. */
+.details-lines {
+  white-space: pre-wrap;
+}
+
+.text-muted {
+  color: var(--color-zinc-400);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.json-block {
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: var(--color-zinc-700);
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+}
+
+/* ── Soubory ────────────────────────────────────────────── */
+.file-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-action.view {
+  background: var(--color-indigo-50);
+  color: var(--color-indigo-700);
+  border-color: var(--color-indigo-200);
+}
+.btn-action.view:hover { background: var(--color-indigo-100); }
+
+.btn-action.download {
+  background: var(--color-emerald-50);
+  color: var(--color-emerald-700);
+  border-color: var(--color-emerald-200);
+}
+.btn-action.download:hover { background: var(--color-emerald-100); }
+
+/* ── Responzivita ───────────────────────────────────────── */
+@media (max-width: 640px) {
+  .details-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .label-cell {
+    color: var(--color-zinc-400);
+  }
+}
+.details-files-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.details-file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--color-zinc-50);
+  border: 1px solid var(--color-sand-200);
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.details-file-info {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.details-file-name {
+  font-weight: 600;
+  color: var(--color-zinc-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details-file-size {
+  color: var(--color-zinc-400);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+/*
+    @module: Embedded values
+    @description: The values inside another popup (`embedded`): no frame of their own; `compact`
+        lays short read-only values (ID, created, updated) side by side as a low block above the
+        form of the record popup - "label: value" on one line each, wrapped when narrow; plain
+        text, so they read and copy well.
+    @usage: .details-embedded(.details-embedded--compact) > .details-grid > .details-row
+*/
+.details-embedded--compact {
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-zinc-100);
+  border-radius: 12px;
+  background: var(--color-zinc-50);
+}
+
+.details-embedded--compact .details-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+.details-embedded--compact .details-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+
+.details-embedded--compact .label-cell {
+  /* flex: the spaces of the template around the text drop, ':' follows the label directly */
+  display: inline-flex;
+  width: auto;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.details-embedded--compact .label-cell::after {
+  content: ':';
+}
+
+.details-embedded--compact .value-cell {
+  min-width: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  /* a long value goes under its label as a whole, a word is broken only when it cannot fit */
+  overflow-wrap: break-word;
+}

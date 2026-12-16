@@ -1,0 +1,293 @@
+/*
+    @file: row-button-builder.component.css
+    @path: src/app/admin/components/builders/row-button-builder/row-button-builder.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Styles of the shared row of buttons of the administration and of its phone
+        drop-down (tabs with `phoneSelect`).
+*/
+
+/*
+    @module: Row of buttons
+    @description: Grey pill holding the buttons; the active button is white with a soft shadow.
+      Icon + text, optional number (grey / amber) and amber dot, or a flag instead of the icon.
+      Long rows scroll sideways instead of overflowing the page.
+    @usage: .rbb, .rbb--sm, .rbb--stretch, .rbb-btn, .rbb-btn.active, .rbb-btn--danger, .rbb-btn--attention, .rbb-btn--muted,
+      .rbb-image, .rbb-label, .rbb-count, .rbb-count--attention, .rbb-dot
+*/
+:host {
+  display: block;
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* `phoneSelect` tabs: the whole given width (the place of the row is measured - see
+   RowButtonBuilderComponent.selectHost). */
+:host(.rbb-host--select) {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.rbb {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-zinc-100);
+  border-radius: 999px;
+  font-family: var(--ff, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rbb::-webkit-scrollbar { display: none; }
+
+.rbb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 8px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.2;
+  color: var(--color-zinc-600);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.rbb-btn:hover { color: var(--color-zinc-900); }
+.rbb-btn.active {
+  background: var(--color-white, #fff);
+  color: var(--color-zinc-900);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08);
+}
+.rbb-btn.rbb-btn--danger.active { color: var(--color-rose-700); }
+.rbb-btn.rbb-btn--attention.active { color: var(--color-amber-800, #92400e); }
+.rbb-btn:focus-visible {
+  outline: 2px solid var(--color-zinc-900);
+  outline-offset: 2px;
+}
+/* Switched off (a language visitors do not see): still chosen and edited, quieter, dashed. */
+.rbb-btn--muted:not(.active) {
+  color: var(--color-zinc-500, #71717a);
+  outline: 1px dashed var(--color-zinc-300, #d4d4d8);
+  outline-offset: -3px;
+}
+.rbb-btn--muted:not(.active) .rbb-image { opacity: 0.6; }
+.rbb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Flag / picture of a button: the whole picture in a square - the language icons are square
+   pictures (often a round flag), so a cropping fit would cut them; a rectangular flag shows whole
+   with a small margin. */
+.rbb-image {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.rbb-count {
+  min-width: 18px;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--color-zinc-600);
+  background: var(--color-zinc-200);
+  border-radius: 999px;
+}
+.rbb-btn.active .rbb-count { background: var(--color-zinc-100); color: var(--color-zinc-800); }
+.rbb-count--attention,
+.rbb-btn.active .rbb-count--attention {
+  color: var(--color-amber-800, #92400e);
+  background: var(--color-amber-100);
+}
+
+.rbb-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-amber-600);
+  flex-shrink: 0;
+}
+
+/* Small variant - inside cards, language tabs. */
+.rbb--sm { padding: 3px; gap: 2px; }
+.rbb--sm .rbb-btn { padding: 5px 12px; font-size: 0.78rem; gap: 6px; }
+
+@media (max-width: 768px) {
+  /* Stretch: the buttons share the full width (page tabs). */
+  .rbb--stretch { width: auto; }
+  .rbb--stretch .rbb-btn { flex: 1; padding: 8px 10px; }
+}
+
+/*
+    @module: Phone drop-down of the tabs (`phoneSelect`)
+    @description: On a phone (≤ 640 px), and wider whenever the row of the tabs does not fit,
+      the tabs are one full-width trigger with the active tab (icon, text, its number / dot),
+      "+n" when other tabs wait and a chevron; the list below it shows every tab with its icon,
+      number and dot, the active one with a tick. Where the row fits it stays.
+    @usage: .rbb-select > button.rbb-select-trigger (> .rbb-select-others, .rbb-select-chevron)
+      + .rbb-select-menu[role=listbox] > button.rbb-select-option(.active) > … .rbb-select-check
+*/
+.rbb-select { display: none; position: relative; width: fit-content; min-width: min(100%, 260px); max-width: 100%; }
+
+.rbb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Shown: on a phone always, wider when the row of the tabs does not fit (`.rbb-select--on`,
+   the row then stays only measured - `.rbb--measure`). */
+.rbb-select--on { display: block; }
+
+.rbb-box { display: contents; }
+
+/* A hidden row still counts for the scrolling of the page - the zero-size clipping box keeps
+   the measured row out of it (no sideways scroll on a narrower screen). */
+.rbb-box--measure {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rbb--measure {
+  width: max-content;
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .rbb--has-select { display: none; }
+  .rbb-select { display: block; width: auto; }
+}
+
+.rbb-select-trigger,
+.rbb-select-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-family: var(--ff, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-zinc-900);
+  text-align: left;
+  cursor: pointer;
+}
+
+.rbb-select-trigger {
+  min-height: 44px;
+  padding: 0 14px 0 16px;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.06);
+}
+
+.rbb-select-trigger[aria-expanded='true'] { border-color: var(--color-zinc-400); }
+
+.rbb-select-trigger:focus-visible,
+.rbb-select-option:focus-visible {
+  outline: 2px solid var(--color-zinc-900);
+  outline-offset: 2px;
+}
+
+.rbb-select-trigger .rbb-label,
+.rbb-select-option .rbb-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* "+n" - other tabs wait: amber outline, not a dot (the active tab may have its own dot). */
+.rbb-select-others {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 1px solid var(--color-amber-200);
+  background: var(--color-amber-50);
+  border-radius: 999px;
+  color: var(--color-amber-800, #92400e);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rbb-select-chevron {
+  margin-left: auto;
+  color: var(--color-zinc-500);
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.rbb-select-others + .rbb-select-chevron { margin-left: 0; }
+
+.rbb-select-trigger[aria-expanded='true'] .rbb-select-chevron { transform: rotate(180deg); }
+
+.rbb-select-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(24, 24, 27, 0.16);
+}
+
+.rbb-select-option {
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: var(--color-zinc-700);
+}
+
+.rbb-select-option:hover { background: var(--color-zinc-50, #fafafa); }
+
+.rbb-select-option.active {
+  background: var(--color-zinc-100);
+  color: var(--color-zinc-900);
+}
+
+.rbb-select-option:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.rbb-select-check {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+

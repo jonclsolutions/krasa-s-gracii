@@ -1,0 +1,105 @@
+/*
+    @file: app-status-control.component.css
+    @path: src/app/admin/components/app-status/app-status-control.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: State of an application (coloured dot + text) with its maintenance switch
+        button (the confirmation is the shared password dialog).
+    @dependencies: colour tokens of the admin (with fallbacks)
+*/
+
+/*
+    @module: State and switch
+    @description: Pill with the dot of the state (green on, amber errors, red maintenance /
+        unreadable, grey admin only / unknown), the round outlined switch button beside it (amber
+        text while in maintenance - "End maintenance") and the note of a successful switch.
+    @usage: .as-control, .as-state--{ok|warning|offline|error|neutral|unknown}, .as-dot,
+        .as-switch-btn(--end), .as-notice
+*/
+:host { display: inline-block; }
+
+.as-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.as-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200, #e4e4e7);
+  background: var(--color-white, #fff);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-zinc-700, #3f3f46);
+  white-space: nowrap;
+}
+
+.as-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-zinc-400, #a1a1aa);
+  flex-shrink: 0;
+}
+
+.as-state--ok .as-dot { background: var(--color-emerald-600, #059669); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18); }
+.as-state--ok { color: var(--color-emerald-700, #047857); }
+.as-state--warning .as-dot { background: var(--color-amber-500, #f59e0b); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
+.as-state--warning { color: var(--color-amber-700, #b45309); }
+.as-state--offline .as-dot,
+.as-state--error .as-dot { background: var(--color-rose-600, #e11d48); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18); }
+.as-state--offline,
+.as-state--error { color: var(--color-rose-700, #be123c); }
+
+/*
+    @module: State as the switch
+    @description: Compact control (the header of a dashboard): the state itself is the button of
+        the maintenance switch - the same pill, a power icon and a hover / focus ring say it can
+        be clicked.
+    @usage: button.as-state.as-state--switch > .as-dot + text + svg.as-switch-icon
+*/
+.as-state--switch { cursor: pointer; font-family: inherit; line-height: inherit; transition: border-color 0.15s ease, background 0.15s ease; }
+.as-state--switch:hover { border-color: var(--color-zinc-400, #a1a1aa); background: var(--color-zinc-50, #fafafa); }
+.as-state--switch:focus-visible { outline: 2px solid var(--color-zinc-900, #18181b); outline-offset: 2px; }
+.as-switch-icon { opacity: 0.6; }
+.as-state--switch:hover .as-switch-icon { opacity: 1; }
+
+.as-switch-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-zinc-200, #e4e4e7);
+  background: var(--color-white, #fff);
+  color: var(--color-zinc-900, #18181b);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.as-switch-btn:hover,
+.as-switch-btn:focus-visible { background: var(--color-zinc-100, #f4f4f5); }
+
+.as-switch-btn--end {
+  border-color: var(--color-amber-300, #fcd34d);
+  color: var(--color-amber-800, #92400e);
+}
+
+.as-switch-btn--end:hover,
+.as-switch-btn--end:focus-visible { background: var(--color-amber-50, #fffbeb); }
+
+.as-notice {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-emerald-700, #047857);
+}
+
+.as-notice:empty { display: none; }
