@@ -4,8 +4,9 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Types of the content editors of the public website (web/edit-website, tab FAQ;
- *   API web/faq). Every text is stored per language (`{ cz: '...', en: '...' }`).
+ * @description Types of the content editors of the public website (web/edit-website, tabs FAQ
+ *   and Ceník; API web/faq, web/price-list). Texts of the FAQ are stored per language
+ *   (`{ cz: '...', en: '...' }`), the price list has plain texts of one language.
  * @dependencies none
  */
 
@@ -35,5 +36,23 @@ export interface FaqCategoryDraft {
   id: number | null;
   name_i18n: I18nText;
   items: FaqItemDraft[];
+  open: boolean;
+}
+
+/** One service of the price list with its price. */
+export interface PriceItemDraft {
+  key: number;
+  id: number | null;
+  name: string;
+  price: string;
+}
+
+/** One group of the price list: optional heading and note, its items; `open` = expanded (not sent). */
+export interface PriceCategoryDraft {
+  key: number;
+  id: number | null;
+  name: string;
+  note: string;
+  items: PriceItemDraft[];
   open: boolean;
 }

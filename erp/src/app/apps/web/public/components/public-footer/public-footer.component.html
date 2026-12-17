@@ -5,7 +5,7 @@
     @author: JS
     @created: 2025
     @description: Template of the public footer: brand with its tagline, identification of the operator,
-      bottom bar with the copyright, the privacy policy and the sign-in.
+      bottom bar with the copyright, the privacy policy and the sign-in, the author of the website.
 -->
 @if (t && settings) {
   <footer class="footer">
@@ -41,5 +41,10 @@
         <a class="footer-link" routerLink="/auth/login">{{ t.login }}</a>
       </nav>
     </div>
+
+    <!-- Author of the website: written here on purpose, not a text of the admin -->
+    <p class="footer-inner footer-author" lang="en">
+      <span>Created by <a class="footer-author-link" href="https://www.jonclsolutions.com" target="_blank" rel="noopener">JonclSolutions</a> 2026</span>
+    </p>
   </footer>
 }

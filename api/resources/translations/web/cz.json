@@ -10,8 +10,10 @@
         "menu_label": "Hlavní menu",
         "menu_open": "Otevřít menu",
         "menu_close": "Zavřít menu",
+        "intro": "Úvod",
         "brand": "O značce",
         "services": "Služby",
+        "price_list": "Ceník",
         "about_me": "O mně",
         "faq": "Časté otázky",
         "contact": "Kontakt"
@@ -51,6 +53,10 @@
             "heading": "S čím vám pomohu",
             "lead": "Nejdřív si povíme, co potřebujete a co už používáte. Teprve potom vybíráme.",
             "items": {
+                "beauty_hour": {
+                    "title": "Hodinka krásy zdarma",
+                    "text": "Úvodní setkání je zdarma. Ukážu vám produkty a rovnou si vyzkoušíte, jak se používají."
+                },
                 "skin_care": {
                     "title": "Péče o pleť",
                     "text": "Sestavíme každodenní péči podle vaší pleti a času, který jí chcete dát."
@@ -70,6 +76,11 @@
             "text": "Jsem kosmetická poradkyně a Krása s grácií je moje osobní značka. Věnuji se ženám, které chtějí o sebe pečovat a přitom zůstat samy sebou.\n\nNehledáme spolu návrat k mládí. Hledáme péči, ve které se budete cítit dobře dnes.",
             "photo_alt": "Kosmetická poradkyně při práci"
         }
+    },
+    "price_list": {
+        "heading": "Ceník",
+        "lead": "Vyberte si, co se vám hodí. Na termínu se pak domluvíme společně.",
+        "cta": "Zarezervovat termín"
     },
     "faq": {
         "heading": "Časté otázky"

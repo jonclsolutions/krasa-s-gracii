@@ -1,0 +1,26 @@
+/*
+    @file: price-list-editor.component.css
+    @path: /src/app/apps/web/admin/edit-website/content-editors/price-list-editor/price-list-editor.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Layout of an item of the price list - the name and its price side by side.
+    @dependencies: ../content-editor.css (ce-*)
+*/
+
+/*
+    @module: Item row
+    @description: Wide name, narrow price; one under the other up to 640 px.
+    @usage: .price-row > .ce-field + .ce-field, textarea.price-note
+*/
+.price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  gap: 12px;
+}
+
+.price-note { min-height: 60px; }
+
+@media (max-width: 640px) {
+  .price-row { grid-template-columns: minmax(0, 1fr); }
+}

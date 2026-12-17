@@ -43,10 +43,10 @@ html {
         display: none;
     }
 }
-/* The sections of the one-page website are reached smoothly from a link of the page (focus-within);
-   an address opened with an anchor starts at its section at once. */
+/* The sections of the one-page website are reached smoothly from a link of the page (class of
+   HomeComponent); an address opened with an anchor starts at its section at once. */
 @media (prefers-reduced-motion: no-preference) {
-    html:focus-within:has(app-home) {
+    html.smooth-sections {
         scroll-behavior: smooth;
     }
 }
@@ -77,6 +77,32 @@ body {
     }
     &::-webkit-scrollbar-button {
         display: none;
+    }
+}
+
+/* The public website (class of WebLayoutComponent) has a scrollbar in the colours of the brand, wide
+   enough to be held. The page scrolls in <body> (its overflow-x above), so the rules are there. */
+html.public-web body {
+    &::-webkit-scrollbar {
+        width: 14px;
+    }
+    &::-webkit-scrollbar-track {
+        background: #f7f1e7;
+    }
+    &::-webkit-scrollbar-thumb {
+        border: 4px solid #f7f1e7;
+        border-radius: 999px;
+        background: #7b2435;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+        border-width: 3px;
+        background: #611a29;
+    }
+}
+/* Browsers without the rules above (Firefox) know only the two colours. */
+@supports not selector(::-webkit-scrollbar) {
+    html.public-web {
+        scrollbar-color: #7b2435 #f7f1e7;
     }
 }
 

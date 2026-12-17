@@ -4,35 +4,37 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Template of the contact section: heading, short text, phone, e-mail and social
-      networks of the company profile (no form).
+    @description: Template of the contact section: a card with the invitation and a card for the phone,
+      the e-mail and the social networks of the company profile (no form).
 -->
-<div class="section-inner">
-  <h2 class="section-title" id="contact-title">{{ t?.heading }}</h2>
-  <p class="section-lead">{{ t?.text }}</p>
+<div class="section-inner contact-grid" appZip>
+  <div class="card contact-invite" data-zip>
+    <h2 class="card-title contact-title" id="contact-title">{{ t?.heading }}</h2>
+    <p class="card-text">{{ t?.text }}</p>
+  </div>
 
   @if (settings) {
     <dl class="contacts">
       @if (settings.contact_phone) {
-        <div class="contact">
+        <div class="card contact" data-zip>
           <dt class="contact-label">{{ t?.phone_label }}</dt>
           <dd><a class="contact-link" [href]="phoneHref">{{ settings.contact_phone }}</a></dd>
         </div>
       }
       @if (settings.contact_email) {
-        <div class="contact">
+        <div class="card contact" data-zip>
           <dt class="contact-label">{{ t?.email_label }}</dt>
           <dd><a class="contact-link" [href]="emailHref">{{ settings.contact_email }}</a></dd>
         </div>
       }
       @if (socialLinks.length > 0) {
-        <div class="contact">
+        <div class="card contact contact--social" data-zip>
           <dt class="contact-label">{{ t?.social_label }}</dt>
           @for (link of socialLinks; track link.id) {
             <dd>
               <a class="contact-social" [href]="link.url" target="_blank" rel="noopener">
                 @if (link.icon_path) {
-                  <img [src]="getIconUrl(link.icon_path)" alt="" width="20" height="20" loading="lazy">
+                  <img [src]="getIconUrl(link.icon_path)" alt="" width="22" height="22" loading="lazy">
                 }
                 {{ link.name }}
               </a>

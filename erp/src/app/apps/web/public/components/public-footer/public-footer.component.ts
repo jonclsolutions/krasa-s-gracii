@@ -12,6 +12,8 @@
  *   (`footer.register_text`).
  * @note The copyright line is a text of the website (`footer.copyright_text`, Texty webu), shown
  *   unless switched off on that page (`show_footer_copyright` of web/public/status).
+ * @note The author of the website (JonclSolutions) is written in the template - nobody changes it in the
+ *   admin.
  * @dependencies BasePublicComponent, companyText
  */
 

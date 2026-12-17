@@ -24,9 +24,9 @@ describe('homeReadyResolver', () => {
     results = [];
   });
 
-  /** Runs the resolver with the given FAQ. */
-  function run(faq: Observable<unknown[]>): void {
-    TestBed.configureTestingModule({ providers: [{ provide: WebContentService, useValue: { faq: () => faq } }] });
+  /** Runs the resolver with the given FAQ and price list. */
+  function run(faq: Observable<unknown[]>, priceList: Observable<unknown[]> = of([])): void {
+    TestBed.configureTestingModule({ providers: [{ provide: WebContentService, useValue: { faq: () => faq, priceList: () => priceList } }] });
     (TestBed.runInInjectionContext(() => homeReadyResolver({} as never, {} as never)) as Observable<boolean>).subscribe(value => results.push(value));
   }
 
@@ -57,11 +57,11 @@ describe('homeReadyResolver', () => {
 
   /**
    * @description A slow answer does not hold the page.
-   * @input the FAQ never comes.
+   * @input the price list never comes.
    * @output nothing just before the limit; true at the limit.
    */
   it('renders after the limit', fakeAsync(() => {
-    run(NEVER);
+    run(of([]), NEVER);
     tick(HOME_READY_TIMEOUT_MS - 1);
     expect(results).toEqual([]);
     tick(1);

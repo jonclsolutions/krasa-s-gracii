@@ -4,13 +4,15 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Look of the FAQ section - one reading column, questions divided by thin lines.
+    @description: Look of the FAQ section - one reading column, every question on its own card.
     @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css
 */
 
 :host { display: block; }
 
-.faq { max-width: calc(780px + var(--gutter) * 2); }
+.faq { max-width: calc(820px + var(--gutter) * 2); }
+
+.faq-title { text-align: center; }
 
 .faq-group { margin-top: 40px; }
 
@@ -19,24 +21,32 @@
   font-family: var(--ff);
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--tone-text, var(--text));
+  transition: color var(--tone-change);
 }
 
 /*
     @module: Question
-    @description: Native disclosure: the whole row opens the answer, the arrow turns.
-    @usage: details.faq-item > summary.faq-question + p.faq-answer
+    @description: Native disclosure: the whole row opens the answer, the arrow turns. The height of the
+        answer is animated by SmoothDetailsDirective; .is-closing = the answer is rolling up.
+    @usage: details.faq-item(.is-closing) > summary.faq-question + .faq-body > p.faq-answer
 */
-.faq-item { border-bottom: 1px solid var(--line); }
-.faq-item:first-of-type { border-top: 1px solid var(--line); }
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.faq-item + .faq-item { margin-top: 12px; }
 
 .faq-question {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 56px;
-  padding: 14px 0;
+  min-height: 64px;
+  padding: 16px clamp(20px, 3vw, 32px);
+  border-radius: var(--radius-card);
   font-family: var(--ff);
   font-size: 1.15rem;
   font-weight: 600;
@@ -50,19 +60,21 @@
 
 .faq-question:focus-visible {
   outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
 
 .faq-icon {
   flex-shrink: 0;
   color: var(--accent);
-  transition: transform var(--ease);
+  transition: transform 0.4s var(--ease-out);
 }
 
-.faq-item[open] .faq-icon { transform: rotate(180deg); }
+.faq-item[open]:not(.is-closing) .faq-icon { transform: rotate(180deg); }
+
+.faq-body { overflow: hidden; }
 
 .faq-answer {
-  padding: 0 32px 20px 0;
+  padding: 0 clamp(20px, 3vw, 32px) 24px;
   font-size: 1.08rem;
   line-height: 1.65;
   color: var(--text-soft);

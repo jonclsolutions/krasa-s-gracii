@@ -98,6 +98,31 @@
   outline-offset: 2px;
 }
 
+/*
+    @module: Author
+    @description: Small line with the author of the website at the very bottom.
+    @usage: p.footer-author > span > a.footer-author-link
+*/
+.footer-author {
+  justify-content: center;
+  margin-top: 20px;
+  font-size: 0.875rem;
+  color: var(--on-dark-soft);
+}
+
+.footer-author-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-on-dark);
+  text-underline-offset: 3px;
+}
+
+.footer-author-link:focus-visible {
+  outline: 3px solid var(--on-dark);
+  outline-offset: 2px;
+}
+
 @media (hover: hover) {
-  .footer-link:hover { text-decoration-color: currentColor; }
+  .footer-link:hover,
+  .footer-author-link:hover { text-decoration-color: currentColor; }
 }

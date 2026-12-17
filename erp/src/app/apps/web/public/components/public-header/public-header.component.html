@@ -4,38 +4,54 @@
     @project: JS web-platform
     @author: JS
     @created: 2025
-    @description: Template of the public header: logo with the name of the brand, the button of the menu
-      (narrow screen) and the links to the sections of the home page.
+    @description: Template of the public header, three tabs hanging from the top edge of the screen: the
+      logo with the name of the brand, the menu of the sections (on a narrow screen a button with the
+      name of the section being read; the opened menu unrolls from it over a dimmed page) and the
+      phone of the company profile. A section without a text has no item.
+    @dependencies: none
 -->
-<header class="header">
-  <div class="header-inner">
-    <a class="brand" routerLink="/" (click)="closeMenu()">
-      @if (settings?.logo_path) {
-        <img class="brand-logo" [src]="getIconUrl(settings.logo_path)" alt="" width="44" height="44">
-      }
-      <span class="brand-name">{{ t?.brand_name }}</span>
-    </a>
+<header class="header" [class.header--compact]="sections.pastIntro()">
+  <!-- Dims the page under the opened menu of a narrow screen; a touch beside the menu closes it -->
+  <div class="backdrop" [class.backdrop--shown]="menuOpen()" (click)="closeMenu()"></div>
 
-    <button #menuButton type="button" class="menu-button" aria-controls="web-menu"
-            [attr.aria-expanded]="menuOpen()" [attr.aria-label]="menuOpen() ? t?.menu_close : t?.menu_open" (click)="toggleMenu()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        @if (menuOpen()) {
-          <path d="M6 6l12 12M18 6L6 18"/>
-        } @else {
-          <path d="M4 7h16M4 12h16M4 17h16"/>
-        }
-      </svg>
-    </button>
+  <a class="tab brand" routerLink="/" (click)="closeMenu()">
+    @if (settings?.logo_path) {
+      <img class="brand-logo" [src]="getIconUrl(settings.logo_path)" alt="" width="40" height="40">
+    }
+    <span class="brand-name">{{ t?.brand_name }}</span>
+  </a>
 
-    <nav class="menu" id="web-menu" [class.menu--open]="menuOpen()" [attr.aria-label]="t?.menu_label">
-      <ul class="menu-list">
-        @for (section of sections.visible(); track section.id) {
-          <li>
+  <button #menuButton type="button" class="tab menu-button" aria-controls="web-menu"
+          [attr.aria-expanded]="menuOpen()" [attr.aria-label]="buttonLabel" (click)="toggleMenu()">
+    @if (currentLabel; as label) {
+      <span class="menu-current">{{ label }}</span>
+    }
+    <svg class="menu-icon" [class.menu-icon--open]="menuOpen()" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+    </svg>
+  </button>
+
+  <nav class="tab menu" id="web-menu" [class.menu--open]="menuOpen()" [attr.aria-label]="t?.menu_label">
+    <ul #menuList class="menu-list">
+      <li class="menu-marker" aria-hidden="true" [class.menu-marker--shown]="marker()"
+          [style.left.px]="marker()?.left" [style.width.px]="marker()?.width"></li>
+      @for (section of sections.visible(); track section.id) {
+        @if (t?.[section.labelKey]; as label) {
+          <li class="menu-item" [style.--i]="$index">
             <a class="menu-link" routerLink="/" [fragment]="section.id" [class.menu-link--active]="sections.active() === section.id"
-               [attr.aria-current]="sections.active() === section.id ? 'true' : null" (click)="closeMenu()">{{ t?.[section.labelKey] }}</a>
+               [attr.aria-current]="sections.active() === section.id ? 'true' : null" (click)="closeMenu()">{{ label }}</a>
           </li>
         }
-      </ul>
-    </nav>
-  </div>
+      }
+    </ul>
+  </nav>
+
+  @if (settings?.contact_phone) {
+    <a class="tab phone" [href]="phoneHref">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 16.5v3a1.8 1.8 0 0 1-2 1.8A17.5 17.5 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2h3a1.8 1.8 0 0 1 1.8 1.5l.6 2.8a1.8 1.8 0 0 1-.5 1.7L8 10.5a14 14 0 0 0 5.5 5.5l1.5-1.4a1.8 1.8 0 0 1 1.7-.5l2.8.6a1.8 1.8 0 0 1 1.5 1.8Z"/>
+      </svg>
+      {{ settings.contact_phone }}
+    </a>
+  }
 </header>

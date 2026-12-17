@@ -118,7 +118,7 @@ describe('WebTextEditorComponent', () => {
    *   scan sets the page, its title and its hidden texts; select opens the text in the panel;
    *   content shows the note of its part. Messages of another origin / window are ignored.
    * @input ready; scan /faq; select faq.title; content faq; foreign select
-   * @output init cz {} with the labels of the 4 content parts; select shows /faq, title, hidden placeholder; key and
+   * @output init cz {} with the labels of the 5 content parts; select shows /faq, title, hidden placeholder; key and
    *   value in the panel; the content note; nothing from foreign messages
    */
   it('follows the page in the frame', fakeAsync(() => {
@@ -126,7 +126,7 @@ describe('WebTextEditorComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     fromPage({ type: 'ready' });
     expect(lastSent()).toEqual(jasmine.objectContaining({ type: 'init', lang: 'cz', drafts: {}, selected: null }));
-    expect(Object.keys(lastSent().contentLabels)).toEqual(['faq', 'jobs', 'references', 'knowledge_base']);
+    expect(Object.keys(lastSent().contentLabels)).toEqual(['faq', 'price_list', 'jobs', 'references', 'knowledge_base']);
 
     fromPage({ type: 'scan', path: '/faq', title: 'FAQ | Web', visible: ['faq.title'], hidden: [{ key: 'faq.sub', where: 'placeholder' }] });
     flush();

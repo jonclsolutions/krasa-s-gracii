@@ -8,21 +8,21 @@
       categories only when there are more of them), each answer in a native disclosure.
 -->
 <div class="section-inner faq">
-  <h2 class="section-title" id="faq-title">{{ t?.heading }}</h2>
+  <h2 class="section-title faq-title" id="faq-title" appReveal [appRevealWords]="t?.heading"></h2>
   @for (category of categories(); track category.id) {
-    <div class="faq-group">
+    <div class="faq-group" appZip>
       @if (categories().length > 1) {
         <h3 class="faq-category">{{ text(category.name, lang()) }}</h3>
       }
       @for (item of category.items; track item.id) {
-        <details class="faq-item">
+        <details class="faq-item" data-zip appSmoothDetails>
           <summary class="faq-question">
             <span>{{ text(item.question, lang()) }}</span>
             <svg class="faq-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </summary>
-          <p class="faq-answer">{{ text(item.answer, lang()) }}</p>
+          <div class="faq-body"><p class="faq-answer">{{ text(item.answer, lang()) }}</p></div>
         </details>
       }
     </div>

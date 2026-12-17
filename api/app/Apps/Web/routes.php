@@ -6,7 +6,7 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description API endpoints of the web application: the public website (status, FAQ)
+ * @description API endpoints of the web application: the public website (status, FAQ, price list)
  *   and the administration (web/..., signed-in users with permissions). Loaded by routes/api.php inside
  *   the `api` prefix (AppManifest::routesFile()), so every path here is below /api.
  * @dependencies
@@ -16,6 +16,7 @@
 
 use App\Apps\Web\Http\Controllers\WebFaqController;
 use App\Apps\Web\Http\Controllers\WebLogController;
+use App\Apps\Web\Http\Controllers\WebPriceListController;
 use App\Apps\Web\Http\Controllers\WebPublicController;
 use App\Apps\Web\Http\Controllers\WebSiteSettingController;
 use App\Http\Controllers\Api\Legal\PageTitleController;
@@ -31,11 +32,12 @@ Route::get('web/public/status', [WebPublicController::class, 'getStatus'])->midd
 
 /*
 |--------------------------------------------------------------------------
-| PUBLIC FAQ — content of the public website (edited in web/edit-website)
+| PUBLIC FAQ, PRICE LIST — content of the public website (edited in web/edit-website)
 |--------------------------------------------------------------------------
 */
 Route::prefix('public/web')->middleware(['web.active', 'throttle:60,1,public-web-content'])->group(function () {
     Route::get('faq', [WebFaqController::class, 'publicIndex']);
+    Route::get('price-list', [WebPriceListController::class, 'publicIndex']);
 });
 
 /*
@@ -58,6 +60,12 @@ Route::middleware(['auth:sanctum', 'throttle:300,1'])->group(function () {
         Route::get('/faq', [WebFaqController::class, 'index'])
             ->middleware('permission:web-edit-website-view');
         Route::put('/faq', [WebFaqController::class, 'update'])
+            ->middleware('permission:web-edit-website-update');
+
+        // Price list of the public website (web/edit-website, tab Ceník).
+        Route::get('/price-list', [WebPriceListController::class, 'index'])
+            ->middleware('permission:web-edit-website-view');
+        Route::put('/price-list', [WebPriceListController::class, 'update'])
             ->middleware('permission:web-edit-website-update');
 
         Route::prefix('settings')->group(function () {

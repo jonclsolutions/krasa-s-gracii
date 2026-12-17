@@ -199,6 +199,10 @@ return [
         'name' => 'Název',
         'url' => 'Adresa odkazu',
         'position' => 'Pořadí',
+        'categories.*.name' => 'Nadpis',
+        'categories.*.note' => 'Poznámka',
+        'categories.*.items.*.name' => 'Název položky',
+        'categories.*.items.*.price' => 'Cena',
         // texts, documents and media
         'heading' => 'Nadpis',
         'content' => 'Text',

@@ -4,12 +4,12 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Holds the home page until the things that change its height are known: the FAQ (its
- *   section exists only with a question) and the font of the website. A link to an anchor (`/#faq`,
+ * @description Holds the home page until the things that change its height are known: the FAQ and
+ *   the price list (their sections exist only with content) and the font of the website. A link to an anchor (`/#faq`,
  *   `/#kontakt`) then scrolls to the right place and the text does not jump.
  * @usage `resolve: { ready: homeReadyResolver }` of the home route.
  * @dependencies WebContentService (the same request the page and the menu read), document.fonts.
- * @note The page never waits longer than HOME_READY_TIMEOUT_MS - a late FAQ or font is used once it
+ * @note The page never waits longer than HOME_READY_TIMEOUT_MS - a late content or font is used once it
  *   comes.
  */
 
@@ -32,9 +32,11 @@ const FONT_SAMPLE = 'aě';
  */
 export const homeReadyResolver: ResolveFn<boolean> = () => {
   const fonts = inject(DOCUMENT).fonts;
+  const content = inject(WebContentService);
 
   return forkJoin([
-    inject(WebContentService).faq(),
+    content.faq(),
+    content.priceList(),
     from(Promise.all(FONTS.map(font => fonts.load(font, FONT_SAMPLE)))).pipe(catchError(() => of(null))),
   ]).pipe(map(() => true), timeout({ first: HOME_READY_TIMEOUT_MS, with: () => of(true) }));
 };

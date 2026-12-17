@@ -7,7 +7,7 @@
  * @author JS
  * @created 2026
  * @description Test tables of the web application (SQLite mirror of its migrations):
- *   the audit log, the site settings and the FAQ.
+ *   the audit log, the site settings, the FAQ and the price list.
  * @dependencies Tests\Support\TestSchema (audit log shape); run by TestSchema::create() while
  *   the application is in config/apps.php.
  */
@@ -48,6 +48,26 @@ final class WebSchema
             $t->json('answer_i18n')->nullable();
             $t->unsignedInteger('sort_order')->default(0);
             $t->timestamps();
+        });
+
+        // Price list (migration 2026_12_17_000001_create_web_price_list).
+        Schema::create('web_price_categories', function (Blueprint $t) {
+            $t->id();
+            $t->string('name', 120)->default('');
+            $t->text('note')->nullable();
+            $t->unsignedInteger('sort_order')->default(0);
+            $t->timestamps();
+            \App\Support\Audit\Authorship::columns($t);
+        });
+
+        Schema::create('web_price_items', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('category_id')->constrained('web_price_categories')->cascadeOnDelete();
+            $t->string('name', 200);
+            $t->string('price', 60);
+            $t->unsignedInteger('sort_order')->default(0);
+            $t->timestamps();
+            \App\Support\Audit\Authorship::columns($t);
         });
 
         Schema::create('web_site_settings', function (Blueprint $t) {

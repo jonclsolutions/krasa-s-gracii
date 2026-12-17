@@ -20,7 +20,7 @@
               "cards": [
                 {
                   "title": "Texty webu",
-                  "text": "Úprava textů a obsahu veřejných stránek webu - texty, názvy stránek, FAQ a média."
+                  "text": "Úprava textů a obsahu veřejných stránek webu - texty, názvy stránek, FAQ, ceník a média."
                 },
                 {
                   "title": "Logy webu",
@@ -185,7 +185,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Log webu je historie všech akcí v aplikaci Web: kdo měnil texty webu, FAQ a média, kdo co exportoval, kdy se web vypnul nebo zapnul a které chyby nastaly."
+              "content": "Log webu je historie všech akcí v aplikaci Web: kdo měnil texty webu, FAQ, ceník a média, kdo co exportoval, kdy se web vypnul nebo zapnul a které chyby nastaly."
             },
             {
               "type": "alert",
@@ -206,7 +206,7 @@
                 },
                 {
                   "title": "Modul",
-                  "text": "Texty webu, Web (obecné - FAQ, nastavení webu) a další části aplikace."
+                  "text": "Texty webu, Web (obecné - FAQ, ceník, nastavení webu) a další části aplikace."
                 },
                 {
                   "title": "Ostatní sloupce",
@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ) a fotky. Web je jedna stránka se sekcemi Úvod, O značce, Služby, O mně, Časté otázky a Kontakt. Každá část je samostatná záložka nahoře."
+              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ), ceník a fotky. Web je jedna stránka se sekcemi Úvod, O značce, Služby, Ceník, O mně, Časté otázky a Kontakt. Každá část je samostatná záložka nahoře."
             },
             {
               "type": "alert",
@@ -279,6 +279,10 @@
                 {
                   "title": "FAQ",
                   "text": "Časté dotazy rozdělené do kategorií."
+                },
+                {
+                  "title": "Ceník",
+                  "text": "Skupiny služeb s cenami."
                 },
                 {
                   "title": "Média",
@@ -368,7 +372,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Tlačítko Otevřít editor v hlavičce stránky otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ) modře. Seznam klíčů na záložce Texty zůstává - editor je druhá cesta ke stejným textům."
+              "content": "Tlačítko Otevřít editor v hlavičce stránky otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ, ceník) modře. Seznam klíčů na záložce Texty zůstává - editor je druhá cesta ke stejným textům."
             },
             {
               "type": "flow",
@@ -478,8 +482,34 @@
           ]
         },
         {
+          "key": "tab-price_list",
+          "heading": "06. Ceník",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Položky se na webu zobrazí v sekci Ceník mezi Službami a částí O mně, skupiny pod sebou v daném pořadí. Dokud žádnou položku nepřidáte, sekce ani odkaz v menu na webu nejsou. Pod ceníkem je tlačítko, které vede na kontakt; jeho text, nadpis a úvod sekce změníte na záložce Texty (část Ceník)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Přidat skupinu vytvoří skupinu položek. Nadpis (například Líčení) i poznámka pod ním jsou nepovinné; poznámka zachová řádky, hodí se třeba na výčet, co je v ceně.",
+                "Přidat položku přidá službu s cenou. Obojí je povinné - bez nich ceník nejde uložit.",
+                "Do ceny můžete psát číslo i text: z čísla 10000 udělá web „10 000 Kč“, text jako „od 500 Kč“ ukáže tak, jak je.",
+                "Šipkami Posunout výš / Posunout níž měníte pořadí skupin i položek; nabídkou Přesunout do… přesunete položku do jiné skupiny.",
+                "Vše uložíte najednou tlačítkem Uložit; Zahodit změny vrátí poslední uložený stav."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Ceny na webu musí být konečné, tedy to, co zákaznice opravdu zaplatí. Když se cena změní, upravte ji hned i tady."
+            }
+          ]
+        },
+        {
           "key": "tab-media",
-          "heading": "06. Média (fotky webu)",
+          "heading": "07. Média (fotky webu)",
           "blocks": [
             {
               "type": "text",
@@ -517,7 +547,7 @@
           ]
         },
         {
-          "heading": "07. Kdo smí co",
+          "heading": "08. Kdo smí co",
           "blocks": [
             {
               "type": "grid",
@@ -528,7 +558,7 @@
                 },
                 {
                   "title": "Úpravy",
-                  "text": "web-edit-website-update - texty, názvy stránek, FAQ a fotky."
+                  "text": "web-edit-website-update - texty, názvy stránek, FAQ, ceník a fotky."
                 }
               ]
             },

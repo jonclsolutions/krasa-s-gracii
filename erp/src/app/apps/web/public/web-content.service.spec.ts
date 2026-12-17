@@ -5,7 +5,7 @@
  * @author JS
  * @created 2026
  * @description Unit tests of WebContentService: one shared request of the FAQ, a failed
- *   request gives [] and is tried again next time; localizedText picks the current
+ *   request gives [] and is tried again next time; localizedText, priceText picks the current
  *   language ('Cannot load text' when missing).
  * @dependencies
  * - PublicDataService stub (get).
@@ -14,7 +14,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 
-import { MISSING_TEXT, WebContentService, localizedText } from './web-content.service';
+import { MISSING_TEXT, WebContentService, localizedText, priceText } from './web-content.service';
 import { PublicDataService } from '../../../shared/services/public-data.service';
 import { PublicTextEditorService } from '../../../public/text-editor/public-text-editor.service';
 import { scanMarks } from '../../../public/text-editor/text-editor-markers';
@@ -89,5 +89,45 @@ describe('WebContentService', () => {
     const marks = scanMarks(list[0].name.cz);
     expect(editor.entry(marks[0].index!)).toEqual({ kind: 'content', section: 'faq' });
     expect(list[0].id).toBe(4);
+  });
+
+  /**
+   * @description A bare number becomes a price; inside a text a number keeps together with its currency.
+   * @input '10000', ' 1 590 ', '500', a text with two prices, a text without a number.
+   * @output thousands divided + Kč; the text with non-breaking spaces; the text unchanged.
+   */
+  it('writes a price', () => {
+    const plain = (price: string) => priceText(price).replace(/\u00a0/g, '~');
+    expect(['10000', ' 1 590 ', '500', '1234567'].map(plain)).toEqual(['10~000~Kč', '1~590~Kč', '500~Kč', '1~234~567~Kč']);
+    expect(plain('3 000 Kč + zkouška 1 000 Kč')).toBe('3~000~Kč + zkouška 1~000~Kč');
+    expect(plain('dohodou')).toBe('dohodou');
+  });
+
+  /**
+   * @description The price list is requested once, its prices are written; in the visual editor its texts
+   *   are marked with their part of the admin, a missing note stays empty.
+   * @input GET public/web/price-list, twice; the same in the editor mode.
+   * @output one request; the list; marks of price_list in the name and the price, note ''.
+   */
+  it('loads the price list', () => {
+    get.and.returnValue(of([{ id: 1, name: 'Líčení', note: null, items: [{ id: 2, name: 'Denní', price: '1000' }] }]));
+    let list: any[] = [];
+    service.priceList().subscribe(r => (list = r));
+    service.priceList().subscribe();
+    expect(get.calls.allArgs()).toEqual([['public/web/price-list']]);
+    expect(list).toEqual([{ id: 1, name: 'Líčení', note: '', items: [{ id: 2, name: 'Denní', price: '1\u00a0000\u00a0Kč' }] }]);
+
+    const editor = TestBed.inject(PublicTextEditorService);
+    Object.defineProperty(editor, 'active', { value: true });
+    get.and.returnValue(throwError(() => new Error('down')));
+    const marked = TestBed.runInInjectionContext(() => new WebContentService());
+    marked.priceList().subscribe(r => (list = r));
+    expect(list).toEqual([]);
+    get.and.returnValue(of([{ id: 1, name: 'Líčení', note: null, items: [{ id: 2, name: 'Denní', price: '1000' }] }]));
+    marked.priceList().subscribe(r => (list = r));
+    for (const text of [list[0].name, list[0].items[0].name, list[0].items[0].price]) {
+      expect(editor.entry(scanMarks(text)[0].index!)).toEqual({ kind: 'content', section: 'price_list' });
+    }
+    expect(list[0].note).toBe('');
   });
 });

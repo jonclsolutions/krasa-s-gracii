@@ -90,29 +90,6 @@ export class FaqEditorComponent extends I18nContentEditorBase<FaqCategoryDraft> 
   }
 
   /**
-   * @description Moves a question to another category (at its end).
-   * @param from Current category.
-   * @param index Position of the question.
-   * @param targetKey Key of the target category.
-   */
-  moveItemTo(from: FaqCategoryDraft, index: number, targetKey: number | string): void {
-    const target = this.entries.find(c => c.key === Number(targetKey));
-    if (!target || target === from) return;
-    target.items.push(...from.items.splice(index, 1));
-    target.open = true;
-    this.changed();
-  }
-
-  /**
-   * @description Expands / collapses a category.
-   * @param category The category.
-   */
-  toggle(category: FaqCategoryDraft): void {
-    category.open = !category.open;
-    this.cd.markForCheck();
-  }
-
-  /**
    * @description How many texts of a category miss the edited language (badge of the category).
    * @param category The category.
    */

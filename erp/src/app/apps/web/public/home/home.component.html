@@ -4,75 +4,109 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Template of the one-page website: introduction, the brand and its values, services,
-      about me, FAQ (only with questions) and contact. The ids are the anchors of the menu
-      (home-sections.ts).
+    @description: Template of the one-page website: introduction and the brand with its values (one scroll
+      scene - opening/), services, price list (only with items), about me, FAQ (only with questions) and contact. The ids are the
+      anchors of the menu (home-sections.ts).
+    @dependencies: app-beauty-icon, app-service-art, app-price-list-section, app-faq-section, app-contact-section
 -->
 @if (t) {
-  <section #section class="intro" [id]="introId" aria-labelledby="intro-title">
-    <div class="section-inner intro-grid">
-      <div class="intro-text">
-        <p class="intro-brand">{{ t.intro?.brand }}</p>
-        <h1 class="intro-title" id="intro-title">{{ t.intro?.heading }}</h1>
-        <p class="section-lead">{{ t.intro?.lead }}</p>
-        <div class="intro-actions">
-          <a class="btn" routerLink="/" fragment="kontakt">{{ t.intro?.cta_contact }}</a>
-          <a class="btn btn--secondary" routerLink="/" fragment="sluzby">{{ t.intro?.cta_services }}</a>
+  <div class="page" [attr.data-tone]="sections.tone()">
+    <div class="opening" appOpeningScene>
+      <section #section class="intro" [id]="introId" aria-labelledby="intro-title">
+        <div class="section-inner intro-text">
+          <p class="intro-brand">{{ t.intro?.brand }}</p>
+          <h1 class="intro-title" id="intro-title" appReveal [appRevealWords]="t.intro?.heading"></h1>
+          <p class="section-lead intro-lead">{{ t.intro?.lead }}</p>
+          <div class="intro-actions" data-above-mirror>
+            <a class="btn" routerLink="/" fragment="kontakt">{{ t.intro?.cta_contact }}</a>
+            <a class="btn btn--secondary" routerLink="/" fragment="sluzby">{{ t.intro?.cta_services }}</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tiles around the slogan; the ones named after a value fly to it (decoration) -->
+      <div class="tiles" data-tiles aria-hidden="true">
+        @for (tile of tiles; track tile.icon) {
+          <span class="tile" [class]="'tile--' + tile.icon" [attr.data-tile]="tile.value ?? tile.icon">
+            <span class="tile-face" [style.--i]="$index"><app-beauty-icon [name]="tile.icon" /></span>
+          </span>
+        }
+      </div>
+
+      <section #section class="brand" id="o-znacce" aria-labelledby="brand-title">
+        <div class="section-inner brand-grid">
+          <h2 class="section-title brand-title" id="brand-title" appReveal [appRevealWords]="t.brand?.heading"></h2>
+          <div class="mirror" data-mirror>
+            <img class="mirror-photo" appMediaSlot="home.intro" mediaModule="web" [src]="photoPlaceholder" [alt]="t.intro?.photo_alt ?? ''"
+                 sizes="(max-width: 480px) 78vw, 480px" width="1200" height="1500" fetchpriority="high" decoding="async">
+          </div>
+          <p class="section-lead brand-text" appReveal>{{ t.brand?.text }}</p>
+          <dl class="values">
+            @for (value of values; track value.key) {
+              <div class="value">
+                <dt class="value-title">
+                  <span class="value-icon" [attr.data-landing]="value.key"><app-beauty-icon [name]="value.icon" /></span>
+                  {{ t.brand?.values?.[value.key]?.title }}
+                </dt>
+                <dd class="value-text">{{ t.brand?.values?.[value.key]?.text }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <section #section class="section services" id="sluzby" aria-labelledby="services-title">
+      <div class="section-inner">
+        <div class="services-head">
+          <h2 class="section-title" id="services-title" appReveal [appRevealWords]="t.services?.heading"></h2>
+          <p class="section-lead" appReveal>{{ t.services?.lead }}</p>
+        </div>
+        <ul class="bento" appZip>
+          @for (key of serviceKeys; track key) {
+            <li class="card service" [class]="'service--' + key" data-zip appReveal>
+              <div class="service-text">
+                <h3 class="card-title">{{ t.services?.items?.[key]?.title }}</h3>
+                <p class="card-text">{{ t.services?.items?.[key]?.text }}</p>
+              </div>
+              <app-service-art class="service-art" [kind]="key" />
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    @if (sections.priceList().length > 0) {
+      <section #section class="section" id="cenik" aria-labelledby="price-list-title">
+        <app-price-list-section [categories]="sections.priceList()" />
+      </section>
+    }
+
+    <section #section class="section about" id="o-mne" aria-labelledby="about-title">
+      <div class="section-inner about-grid" appZip>
+        <div data-zip>
+          <h2 class="section-title" id="about-title" appReveal [appRevealWords]="t.about_me?.heading"></h2>
+          <p class="about-text" appReveal>{{ t.about_me?.text }}</p>
+        </div>
+        <div class="about-photo" data-zip appReveal>
+          <img appMediaSlot="home.about_me" mediaModule="web" [src]="photoPlaceholder" [alt]="t.about_me?.photo_alt ?? ''"
+               sizes="(max-width: 820px) 100vw, 560px" width="1200" height="1500" loading="lazy" decoding="async">
         </div>
       </div>
-      <img class="photo" appMediaSlot="home.intro" mediaModule="web" [src]="photoPlaceholder" [alt]="t.intro?.photo_alt ?? ''"
-           sizes="(max-width: 820px) 100vw, 460px" width="1200" height="1500" fetchpriority="high" decoding="async">
-    </div>
-  </section>
-
-  <section #section class="section section--soft" id="o-znacce" aria-labelledby="brand-title">
-    <div class="section-inner">
-      <h2 class="section-title" id="brand-title">{{ t.brand?.heading }}</h2>
-      <p class="section-lead">{{ t.brand?.text }}</p>
-      <dl class="values">
-        @for (key of valueKeys; track key) {
-          <div class="value">
-            <dt class="item-title">{{ t.brand?.values?.[key]?.title }}</dt>
-            <dd class="item-text">{{ t.brand?.values?.[key]?.text }}</dd>
-          </div>
-        }
-      </dl>
-    </div>
-  </section>
-
-  <section #section class="section" id="sluzby" aria-labelledby="services-title">
-    <div class="section-inner">
-      <h2 class="section-title" id="services-title">{{ t.services?.heading }}</h2>
-      <p class="section-lead">{{ t.services?.lead }}</p>
-      <ul class="services">
-        @for (key of serviceKeys; track key) {
-          <li class="service">
-            <h3 class="item-title">{{ t.services?.items?.[key]?.title }}</h3>
-            <p class="item-text">{{ t.services?.items?.[key]?.text }}</p>
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section #section class="section section--soft" id="o-mne" aria-labelledby="about-title">
-    <div class="section-inner about-grid">
-      <img class="photo" appMediaSlot="home.about_me" mediaModule="web" [src]="photoPlaceholder" [alt]="t.about_me?.photo_alt ?? ''"
-           sizes="(max-width: 820px) 100vw, 400px" width="1200" height="1500" loading="lazy" decoding="async">
-      <div>
-        <h2 class="section-title" id="about-title">{{ t.about_me?.heading }}</h2>
-        <p class="about-text">{{ t.about_me?.text }}</p>
-      </div>
-    </div>
-  </section>
-
-  @if (sections.faqCategories().length > 0) {
-    <section #section class="section" id="faq" aria-labelledby="faq-title">
-      <app-faq-section [categories]="sections.faqCategories()" />
     </section>
-  }
 
-  <section #section class="section section--contact" id="kontakt" aria-labelledby="contact-title">
-    <app-contact-section />
-  </section>
+    @if (sections.faqCategories().length > 0) {
+      <section #section class="section" id="faq" aria-labelledby="faq-title">
+        <app-faq-section [categories]="sections.faqCategories()" />
+      </section>
+    }
+
+    <section #section class="section contact" id="kontakt" aria-labelledby="contact-title">
+      <!-- Ribbon that draws itself behind the cards (decoration) -->
+      <svg class="ribbon" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" appReveal>
+        <path pathLength="1" d="M-60 300C20 190 130 210 130 320S-20 480-60 470C120 640 420 560 520 330 590 160 500 60 410 90S330 330 560 480C760 600 1060 570 1180 360 1260 210 1190 90 1100 130S1120 400 1520 470"/>
+      </svg>
+      <app-contact-section />
+    </section>
+  </div>
 }

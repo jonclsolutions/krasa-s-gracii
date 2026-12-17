@@ -1,0 +1,97 @@
+<!--
+    @file: service-art.component.html
+    @path: /src/app/apps/web/public/home/service-art/service-art.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Drawings of the services; every `.part` has its order (--i) for the entrance.
+    @dependencies: none
+-->
+@switch (kind()) {
+  @case ('beauty_hour') {
+    <svg viewBox="0 0 440 124" aria-hidden="true">
+      <path class="shelf" d="M14 113h412"/>
+      <!-- alarm clock -->
+      <g class="part" style="--i: 0">
+        <path class="rose" d="M44 25a15 15 0 0 1 25-13L48 33a15 15 0 0 1-4-8zM124 25a15 15 0 0 0-25-13l21 21a15 15 0 0 0 4-8z"/>
+        <path class="wine" d="m56 100 8 5-7 8h-9zM112 100l-8 5 7 8h9z"/>
+        <circle class="wine" cx="84" cy="63" r="45"/>
+        <circle class="pale" cx="84" cy="63" r="34"/>
+        <path class="hands" d="M84 42v21l14 9"/>
+      </g>
+      <!-- jar -->
+      <g class="part" style="--i: 1">
+        <path class="wine" d="M164 68h72v16h-72z"/>
+        <path class="blush" d="M168 84h64v19a10 10 0 0 1-10 10h-44a10 10 0 0 1-10-10z"/>
+      </g>
+      <!-- lipstick -->
+      <g class="part" style="--i: 2">
+        <path class="wine" d="M268 58V30l18-11v39z"/>
+        <path class="blush" d="M264 58h26v20h-26z"/>
+        <path class="rose" d="M260 78h34v35h-34z"/>
+      </g>
+      <!-- bottle with a pump -->
+      <g class="part" style="--i: 3">
+        <path class="rose" d="M326 58a10 10 0 0 1 10-10h24a10 10 0 0 1 10 10v55h-44z"/>
+        <path class="wine" d="M340 36h16v12h-16zM345 22h6v14h-6zM332 16h19v7h-19z"/>
+        <path class="pale" d="M334 70h28v25h-28z"/>
+      </g>
+      <!-- sample -->
+      <g class="part" style="--i: 4">
+        <path class="blush" d="M392 80h28v33h-28z"/>
+        <path class="wine" d="M392 72h28v8h-28z"/>
+      </g>
+    </svg>
+  }
+  @case ('skin_care') {
+    <svg viewBox="0 0 440 260" aria-hidden="true">
+      <path class="shelf" d="M20 222h400"/>
+      <!-- bottle with a pump -->
+      <g class="part" style="--i: 0">
+        <path class="rose" d="M52 112c0-10 7-16 16-16h36c9 0 16 6 16 16v110H52z"/>
+        <path class="wine" d="M74 78h24v18H74zM82 54h8v24h-8zM62 46h30v10H62z"/>
+        <path class="pale" d="M64 142h44v42H64z"/>
+      </g>
+      <!-- jar -->
+      <g class="part" style="--i: 1">
+        <path class="wine" d="M144 152h92v24h-92z"/>
+        <path class="blush" d="M148 176h84v30c0 9-7 16-16 16h-52c-9 0-16-7-16-16z"/>
+      </g>
+      <!-- bottle with a dropper -->
+      <g class="part" style="--i: 2">
+        <path class="wine" d="M280 128c0-10 8-16 16-16h20c8 0 16 6 16 16v94h-52z"/>
+        <path class="rose" d="M292 88h28v24h-28zM299 62c0-10 14-10 14 0v26h-14z"/>
+        <path class="pale" d="M288 156h36v34h-36z"/>
+      </g>
+      <!-- tube -->
+      <g class="part" style="--i: 3">
+        <path class="blush" d="M356 92h54l-6 108h-42z"/>
+        <path class="rose" d="M362 200h42v22h-42z"/>
+      </g>
+    </svg>
+  }
+  @case ('make_up') {
+    <svg viewBox="0 0 280 400" aria-hidden="true">
+      <rect class="blush" x="10" y="14" width="260" height="338" rx="30"/>
+      @for (pan of pans; track $index) {
+        <circle class="part" [style.--i]="$index" [attr.cx]="pan.x" [attr.cy]="pan.y" r="30" [style.fill]="pan.color"/>
+      }
+      <!-- brush lying over the palette -->
+      <g class="part" style="--i: 12">
+        <path class="wine" d="m92 372 96-72 10 13-96 72c-9 6-18-6-10-13z"/>
+        <path class="pale" d="m186 301 18-14 11 15-18 13z"/>
+        <path class="rose" d="M204 287c10-16 26-22 46-20-4 20-15 32-35 35z"/>
+      </g>
+    </svg>
+  }
+  @case ('products') {
+    <svg viewBox="0 0 440 180" aria-hidden="true">
+      <path class="shelf" d="M4 151h432"/>
+      @for (product of products; track $index) {
+        <g [attr.transform]="'translate(' + product.x + ' 0)'">
+          <path class="part" [class.wine]="product.chosen" [class.outline]="!product.chosen" [style.--i]="$index" [attr.d]="product.path"/>
+        </g>
+      }
+    </svg>
+  }
+}

@@ -85,4 +85,17 @@ describe('PublicFooterComponent', () => {
     fixture.componentInstance.t = null;
     expect(fixture.componentInstance.copyrightText).toBe('');
   });
+
+  /**
+   * @description The author of the website is always there, also when the copyright is switched off, and
+   *   leads to its website in a new tab without access to this one.
+   * @input the copyright switched off.
+   * @output the line; the address, target and rel of the link.
+   */
+  it('names the author of the website', () => {
+    create({}, of({ show_footer_copyright: false }));
+    expect(text('.footer-author')).toBe('Created by JonclSolutions 2026');
+    const link = el().querySelector<HTMLAnchorElement>('.footer-author-link')!;
+    expect([link.textContent, link.getAttribute('href'), link.target, link.rel]).toEqual(['JonclSolutions', 'https://www.jonclsolutions.com', '_blank', 'noopener']);
+  });
 });

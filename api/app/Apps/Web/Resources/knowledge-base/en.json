@@ -20,7 +20,7 @@
               "cards": [
                 {
                   "title": "Website texts",
-                  "text": "Editing the texts and content of the public pages of the website - translations, page titles, FAQ and media."
+                  "text": "Editing the texts and content of the public pages of the website - translations, page titles, FAQ, price list and media."
                 },
                 {
                   "title": "Web logs",
@@ -185,7 +185,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The web log is the history of all actions in the Web application: who changed the website texts, the FAQ and the media, who exported what, when the website was switched off or on and which errors occurred."
+              "content": "The web log is the history of all actions in the Web application: who changed the website texts, the FAQ, the price list and the media, who exported what, when the website was switched off or on and which errors occurred."
             },
             {
               "type": "alert",
@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The page Website texts manages all the content of the public website: the texts of the pages, the page titles in the browser, the frequently asked questions (FAQ) and the photos. The website is one page with the sections Introduction, The brand, Services, About me, FAQ and Contact. Every part is a tab of its own at the top."
+              "content": "The page Website texts manages all the content of the public website: the texts of the pages, the page titles in the browser, the frequently asked questions (FAQ), the price list and the photos. The website is one page with the sections Introduction, The brand, Services, Price list, About me, FAQ and Contact. Every part is a tab of its own at the top."
             },
             {
               "type": "alert",
@@ -279,6 +279,10 @@
                 {
                   "title": "FAQ",
                   "text": "Frequently asked questions divided into categories."
+                },
+                {
+                  "title": "Price list",
+                  "text": "Groups of services with their prices."
                 },
                 {
                   "title": "Media",
@@ -363,7 +367,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "The Open editor button in the page header (next to Languages) opens the real pages of the website with all their colours and styles. Texts edited here are outlined in red; content entered in the admin (FAQ) in blue. The list of keys on the Translations tab stays - the editor is a second way to the same texts."
+              "content": "The Open editor button in the page header (next to Languages) opens the real pages of the website with all their colours and styles. Texts edited here are outlined in red; content entered in the admin (FAQ, price list) in blue. The list of keys on the Translations tab stays - the editor is a second way to the same texts."
             },
             {
               "type": "flow",
@@ -469,8 +473,34 @@
           ]
         },
         {
+          "key": "tab-price_list",
+          "heading": "06. Price list",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The items are shown in the section Ceník between the services and the part About me, the groups one under another in their order. Until you add an item, neither the section nor its link in the menu is on the website. A button under the list leads to the contact; its text, the heading and the lead of the section are on the tab Texts (part Price list)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Add group creates a group of items. Its heading and the note under it are optional; the note keeps its line breaks.",
+                "Add item adds a service with its price. Both are required - the list cannot be saved without them.",
+                "A price may be a number or a text: the website shows 10000 as \"10 000 Kč\", a text like \"od 500 Kč\" as it is.",
+                "Move up / Move down change the order of groups and items; Move to… moves an item to another group.",
+                "Save stores everything at once; Discard changes returns the last saved state."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "The prices on the website must be final - what the customer really pays. When a price changes, change it here too."
+            }
+          ]
+        },
+        {
           "key": "tab-media",
-          "heading": "06. Media (photos of the website)",
+          "heading": "07. Media (photos of the website)",
           "blocks": [
             {
               "type": "text",
@@ -508,7 +538,7 @@
           ]
         },
         {
-          "heading": "07. Who may do what",
+          "heading": "08. Who may do what",
           "blocks": [
             {
               "type": "grid",
@@ -519,7 +549,7 @@
                 },
                 {
                   "title": "Editing",
-                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ and the photos."
+                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ, the price list and the photos."
                 }
               ]
             },

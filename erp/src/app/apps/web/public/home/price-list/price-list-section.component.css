@@ -1,0 +1,114 @@
+/*
+    @file: price-list-section.component.css
+    @path: /src/app/apps/web/public/home/price-list/price-list-section.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the price list - wide cards one under another, every service joined with its
+        price by a dotted line.
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (cards, buttons,
+        entrances)
+*/
+
+:host { display: block; }
+
+.prices-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.prices-head .section-lead { text-wrap: balance; }
+
+.prices-action { margin-top: 48px; text-align: center; }
+
+/*
+    @module: Group
+    @description: The heading with the note on the left, the items over the wider right part; a group
+        without both has the items over the whole card. One column up to 820 px.
+    @usage: .card.price-group(.price-group--plain) > div + dl.price-items
+*/
+.price-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 24px clamp(32px, 5vw, 80px);
+  padding: clamp(24px, 3.6vw, 48px);
+}
+
+.price-group + .price-group { margin-top: 20px; }
+.price-group--plain { grid-template-columns: minmax(0, 1fr); }
+.price-note { white-space: pre-line; }
+
+/*
+    @module: Item
+    @description: Name, dotted line to the price, price; a long name or price wraps and the line keeps
+        at least a short piece.
+    @usage: .price-item > dt.price-name + dd.price-value
+*/
+.price-item {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  padding: 12px 0;
+}
+
+.price-item:first-child { padding-top: 2px; }
+.price-item:last-child { padding-bottom: 0; }
+
+.price-name,
+.price-value {
+  font-family: var(--ff);
+  font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.price-name { display: flex; flex: 1; align-items: baseline; min-width: 0; color: var(--text); }
+
+.price-name::after {
+  flex: 1;
+  min-width: 28px;
+  margin: 0 12px;
+  border-bottom: 2px dotted var(--rose);
+  content: '';
+  transform-origin: 0 50%;
+}
+
+.price-value {
+  max-width: 55%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--accent);
+}
+
+/*
+    @module: Entrance of the items
+    @description: The dotted lines draw themselves to the prices, one row after another, once the card
+        has been seen. Not with reduced motion.
+    @usage: .price-group.reveal(.is-visible) .price-item with --i (order)
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .price-name::after {
+    transition: transform 0.9s var(--ease-out);
+    transition-delay: calc(0.25s + var(--i, 0) * 0.08s);
+  }
+
+  .price-value {
+    transition: opacity 0.5s ease;
+    transition-delay: calc(0.5s + var(--i, 0) * 0.08s);
+  }
+
+  .price-group.reveal:not(.is-visible) .price-name::after { transform: scaleX(0); }
+  .price-group.reveal:not(.is-visible) .price-value { opacity: 0; }
+}
+
+@media (max-width: 820px) {
+  .price-group { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .prices-action .btn { width: 100%; }
+}

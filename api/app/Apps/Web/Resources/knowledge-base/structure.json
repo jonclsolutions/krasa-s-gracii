@@ -26,7 +26,7 @@
       "group": "web",
       "order": 10,
       "permission": "web-edit-website-view",
-      "devNote": "EditWebsiteComponent (TranslationEditorViewComponent of the core + FAQ tab), route 'web/edit-website', permission 'web-edit-website-view' (changes 'web-edit-website-update'). FAQ: FaqEditorComponent, API GET / PUT web/faq (WebFaqController, tables web_faq_categories, web_faq_items); public GET public/web/faq. Media: MediaSlotsEditorComponent of the core, slots WebApp::MEDIA_SLOTS."
+      "devNote": "EditWebsiteComponent (TranslationEditorViewComponent of the core + FAQ and price list tabs), route 'web/edit-website', permission 'web-edit-website-view' (changes 'web-edit-website-update'). FAQ: FaqEditorComponent, API GET / PUT web/faq (WebFaqController, tables web_faq_categories, web_faq_items); public GET public/web/faq. Price list: PriceListEditorComponent, API GET / PUT web/price-list (WebPriceListController, tables web_price_categories, web_price_items); public GET public/web/price-list. Media: MediaSlotsEditorComponent of the core, slots WebApp::MEDIA_SLOTS."
     }
   ]
 }

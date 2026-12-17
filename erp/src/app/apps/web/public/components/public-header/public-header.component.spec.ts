@@ -5,8 +5,8 @@
  * @author JS
  * @created 2026
  * @description Unit tests of PublicHeaderComponent: links to the sections of the home page (the FAQ
- *   only with a question), the marked section, the logo of the company profile and the menu of a
- *   narrow screen (button, choosing a link, Escape).
+ *   only with a question), the marked section with its sliding marker, the smaller header after the introduction,
+ *   the logo and the phone of the company profile and the menu of a narrow screen (button, choosing a link, Escape).
  * @dependencies
  * - createPublicPageContext (translations + site settings, public/web/faq answered by the
  *   PublicDataService stub).
@@ -22,7 +22,7 @@ import { PublicPageContext, createPublicPageContext } from '../../../../../../te
 describe('PublicHeaderComponent', () => {
   let ctx: PublicPageContext;
   let fixture: ComponentFixture<PublicHeaderComponent>;
-  const navigation = { brand_name: 'Krása', menu_open: 'Open', menu_close: 'Close', brand: 'Brand', services: 'Services', about_me: 'Me', faq: 'FAQ', contact: 'Contact' };
+  const navigation = { brand_name: 'Krása', menu_open: 'Open', menu_close: 'Close', intro: 'Intro', brand: 'Brand', services: 'Services', about_me: 'Me', faq: 'FAQ', contact: 'Contact' };
   const FAQ = [{ id: 1, name: { cz: 'A' }, items: [{ id: 2, question: { cz: 'Q' }, answer: { cz: 'A' } }] }];
   const el = () => fixture.nativeElement as HTMLElement;
   const links = () => Array.from(el().querySelectorAll<HTMLAnchorElement>('.menu-link'));
@@ -40,12 +40,12 @@ describe('PublicHeaderComponent', () => {
   /**
    * @description The menu leads to the sections of the home page in their order; the brand to its top.
    * @input FAQ with a question; a company profile with a logo.
-   * @output 5 links with their anchors and texts; brand → '/', its logo from the storage.
+   * @output 6 links with their anchors and texts; brand → '/', its logo from the storage.
    */
   it('links the sections of the home page', () => {
     create(FAQ, { logo_path: 'logo.svg' });
     expect(links().map(a => [a.getAttribute('href'), a.textContent])).toEqual([
-      ['/#o-znacce', 'Brand'], ['/#sluzby', 'Services'], ['/#o-mne', 'Me'], ['/#faq', 'FAQ'], ['/#kontakt', 'Contact'],
+      ['/#uvod', 'Intro'], ['/#o-znacce', 'Brand'], ['/#sluzby', 'Services'], ['/#o-mne', 'Me'], ['/#faq', 'FAQ'], ['/#kontakt', 'Contact'],
     ]);
     expect(el().querySelector('.brand')!.getAttribute('href')).toBe('/');
     expect(el().querySelector('.brand')!.textContent).toContain('Krása');
@@ -55,11 +55,11 @@ describe('PublicHeaderComponent', () => {
   /**
    * @description Without a question the FAQ is not in the menu; without a logo only the name is shown.
    * @input Empty FAQ; a company profile without a logo.
-   * @output 4 links, none to #faq; no image.
+   * @output 5 links, none to #faq; no image.
    */
   it('leaves out the empty FAQ and a missing logo', () => {
     create([]);
-    expect(links().map(a => a.getAttribute('href'))).toEqual(['/#o-znacce', '/#sluzby', '/#o-mne', '/#kontakt']);
+    expect(links().map(a => a.getAttribute('href'))).toEqual(['/#uvod', '/#o-znacce', '/#sluzby', '/#o-mne', '/#kontakt']);
     expect(el().querySelector('.brand-logo')).toBeNull();
   });
 
@@ -83,7 +83,7 @@ describe('PublicHeaderComponent', () => {
 
   /**
    * @description The button opens and closes the menu and tells its state; a chosen link closes it.
-   * @input click on the button twice; open + click on a link; open + click on the brand.
+   * @input click on the button twice; open + click on a link / the brand / the page beside the menu.
    * @output aria-expanded and the name of the button follow; closed after each choice.
    */
   it('opens and closes the menu of a narrow screen', () => {
@@ -98,7 +98,7 @@ describe('PublicHeaderComponent', () => {
     fixture.detectChanges();
     expect(state()).toEqual(['false', 'Open', false]);
 
-    for (const link of [links()[1], el().querySelector<HTMLAnchorElement>('.brand')!]) {
+    for (const link of [links()[1], el().querySelector<HTMLElement>('.brand')!, el().querySelector<HTMLElement>('.backdrop')!]) {
       button().click();
       link.click();
       fixture.detectChanges();
@@ -125,5 +125,93 @@ describe('PublicHeaderComponent', () => {
     fixture.detectChanges();
     expect(focus).toHaveBeenCalledTimes(1);
     expect(el().querySelector('.menu--open')).toBeNull();
+  });
+
+  /**
+   * @description The marker lies under the link of the section being read and follows it, also when
+   *   only the width of the menu changes; outside the home page it is hidden.
+   * @input header in the page; active 'sluzby', 'kontakt'; a resize reported by the observer; null.
+   * @output left / width of the marker = the item; a new object only for a new place; no marker.
+   */
+  it('slides the marker under the section being read', () => {
+    let resized!: () => void;
+    const disconnect = jasmine.createSpy('disconnect');
+    spyOn(window, 'ResizeObserver').and.callFake(function (callback: () => void) {
+      resized = callback;
+      return { observe: () => {}, disconnect };
+    } as any);
+    create([]);
+    document.body.appendChild(fixture.nativeElement);
+    const sections = TestBed.inject(HomeSectionsService);
+    const marker = () => el().querySelector<HTMLElement>('.menu-marker')!;
+    const read = (id: string | null) => { sections.active.set(id); fixture.detectChanges(); fixture.detectChanges(); };
+    const expected = (index: number) => {
+      const item = links()[index].parentElement!;
+      return [`${item.offsetLeft}px`, `${item.offsetWidth}px`];
+    };
+    for (const [id, index] of [['sluzby', 2], ['kontakt', 4]] as const) {
+      read(id);
+      expect([marker().style.left, marker().style.width]).withContext(id).toEqual(expected(index));
+      expect(marker().classList).toContain('menu-marker--shown');
+    }
+    const place = fixture.componentInstance['marker']();
+    resized();
+    expect(fixture.componentInstance['marker']()).toBe(place);
+    links()[4].style.width = '500px';
+    resized();
+    expect(fixture.componentInstance['marker']()!.width).toBe(links()[4].parentElement!.offsetWidth);
+
+    read(null);
+    expect(marker().classList).not.toContain('menu-marker--shown');
+    fixture.destroy();
+    expect(disconnect).toHaveBeenCalled();
+  });
+
+  /**
+   * @description The header is in its full size in the introduction and outside the home page, smaller
+   *   in the other sections; the button of the menu shows and says the section being read.
+   * @input active null, 'uvod', 'sluzby'.
+   * @output compact only for 'sluzby'; the names of the button.
+   */
+  it('gets smaller after the introduction', () => {
+    create([]);
+    const state = (id: string | null) => {
+      TestBed.inject(HomeSectionsService).active.set(id);
+      fixture.detectChanges();
+      return [!!el().querySelector('.header--compact'), button().textContent!.trim(), button().getAttribute('aria-label')];
+    };
+    expect(state(null)).toEqual([false, '', 'Open']);
+    expect(state('uvod')).toEqual([false, 'Intro', 'Intro – Open']);
+    expect(state('sluzby')).toEqual([true, 'Services', 'Services – Open']);
+  });
+
+  /**
+   * @description The phone of the company profile is a link to call; without it there is nothing.
+   * @input a profile with a phone; an empty profile.
+   * @output tel: link with the number; no link.
+   */
+  it('offers the phone of the company profile', () => {
+    create([], { contact_phone: '+420 111 222' });
+    const phone = el().querySelector<HTMLAnchorElement>('.phone')!;
+    expect([phone.getAttribute('href'), phone.textContent!.trim()]).toEqual(['tel:+420111222', '+420 111 222']);
+    TestBed.resetTestingModule();
+    create([]);
+    expect(el().querySelector('.phone')).toBeNull();
+  });
+
+  /**
+   * @description A section whose text the website does not have yet has no item - never an empty one;
+   *   the button then offers only the action.
+   * @input texts without `intro`; active 'uvod'.
+   * @output the other 4 links, no marker; the name of the button without a section.
+   */
+  it('leaves out a section without a text', () => {
+    create([]);
+    ctx.setTranslations({ navigation: { ...navigation, intro: undefined } });
+    TestBed.inject(HomeSectionsService).active.set('uvod');
+    fixture.detectChanges();
+    expect(links().map(a => a.textContent)).toEqual(['Brand', 'Services', 'Me', 'Contact']);
+    expect(el().querySelector('.menu-marker--shown')).toBeNull();
+    expect([button().textContent!.trim(), button().getAttribute('aria-label')]).toEqual(['', 'Open']);
   });
 });

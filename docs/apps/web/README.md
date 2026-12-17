@@ -29,34 +29,38 @@ návštěvníků nic neukládá – kontakt je telefon, e-mail a sociální sít
 
 | Administrace (`/admin/web/…`) | Veřejně |
 |---|---|
-| `dashboard`, `welcome-page`, `edit-website` (texty, názvy stránek, FAQ, média) + `edit-website/editor` (vizuální editor), `logs` | `/` (sekce `#o-znacce`, `#sluzby`, `#o-mne`, `#faq`, `#kontakt`), `/privacy-policy`, `/maintenance`, `/404` |
+| `dashboard`, `welcome-page`, `edit-website` (texty, názvy stránek, FAQ, ceník, média) + `edit-website/editor` (vizuální editor), `logs` | `/` (sekce `#uvod`, `#o-znacce`, `#sluzby`, `#cenik`, `#o-mne`, `#faq`, `#kontakt`), `/privacy-policy`, `/maintenance`, `/404` |
 
 - **Sekce a kotvy** jsou na jednom místě: `public/home/home-sections.ts`. Čte je menu i stránka. Kotvy
   jsou veřejné adresy (lidé je sdílejí) – neměň je bez důvodu.
-- **FAQ** se na stránce i v menu objeví, až když má aspoň jednu otázku. Stránka před vykreslením
-  čeká na FAQ a písmo, nejdéle 1,5 s (`home-ready.resolver.ts`), aby odkaz na kotvu dojel na správné místo.
-- **Menu** označuje sekci, kterou návštěvník čte (`HomeSectionsService.active`, `aria-current`).
+- **FAQ a ceník** se na stránce i v menu objeví, až když mají aspoň jednu otázku / položku. Stránka před
+  vykreslením čeká na oboje a písmo, nejdéle 1,5 s (`home-ready.resolver.ts`), aby odkaz na kotvu dojel na správné místo.
+- **Menu** označuje sekci, kterou návštěvník čte (`HomeSectionsService.active`, `aria-current`); podle ní se
+  mění i pozadí stránky a velikost hlavičky – viz [design.md](design.md).
 - **Nová instalace začíná v údržbě** s textem „Nový web právě připravujeme“ a s rolí **Správce webu** pro
   klientku (`Database/Seeders/data`). Na vývojovém počítači je web zapnutý.
 - `/home` přesměruje na `/` (vedou tam odkazy sdílených stránek, např. přihlášení).
 
 ## API, data, oprávnění
 
-- API: `web/…` (administrace); veřejně `web/public/status` (údržba) a `public/web/faq`.
-- Tabulky `web_*`: nastavení webu, log, FAQ. Ostatní `web_*` a `shop_*` z `baseline.sql` jsou
+- API: `web/…` (administrace); veřejně `web/public/status` (údržba) `public/web/faq` a
+  `public/web/price-list`.
+- Tabulky `web_*`: nastavení webu, log, FAQ, ceník. Ostatní `web_*` a `shop_*` z `baseline.sql` jsou
   prázdné a nic je nepoužívá.
 - Oprávnění: `view-web` (záložka), `web-view-dashboard`, `web-view-web-logs`,
   `web-set-maintenance-mode`, `web-edit-website-view` / `-update`, `web-welcome-page-view`.
 - Napojení na core (`WebApp`): údržba (`availability()`), retence logu, upozornění na chybějící
   texty, nástěnka, texty (`translationPermission()`, `contentMissing()`), média (`mediaSlots()`), sitemap.
 - **Fotky** (`home.intro`, `home.about_me`): dvě fotky na výšku 4 : 5, v šířkách 480 / 800 / 1200 px.
+  Úvodní je v zrcadle s obloukem, který zakryje horní rohy a kousek boků – obličej má být uprostřed.
   Dokud je klientka nenahraje, ukazuje se `assets/images/home/photo-placeholder.svg`.
 - **Kontakt**: telefon, e-mail a sociální sítě; nevyplněný údaj se nezobrazí. Adresa je jen v patičce.
 - **Patička** nese údaje podle § 435 občanského zákoníku: jméno, sídlo, IČO (z firemního profilu) a údaj
   o zápisu v rejstříku (text `footer.register_text` v Textech webu).
+  Úplně dole je autor webu s odkazem na jonclsolutions.com – napevno v šabloně, v administraci se nemění.
 
 ## Další dokumenty
 
-- [content.md](content.md) – obsah webu (FAQ) v administraci
+- [content.md](content.md) – obsah webu (FAQ, ceník) v administraci
 - [design.md](design.md) – vzhled veřejného webu (barvy, rozložení, přístupnost)
 - [docs/api/public-translations.md](../../api/public-translations.md) – texty veřejných stránek

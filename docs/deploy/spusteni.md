@@ -100,7 +100,7 @@ Web je v údržbě, stránky ukazuje editor (**Web → Texty webu → Otevřít 
 
 1. **Core → Firemní profil:** jméno, IČO, sídlo, telefon, e-mail, logo, sociální sítě. DIČ je vypnuté –
    zapni ho jen u plátce DPH.
-2. **Web → Texty webu:** texty, dvě fotky (na výšku 4 : 5, aspoň 1200 × 1500 px), časté otázky.
+2. **Web → Texty webu:** texty, dvě fotky (na výšku 4 : 5, aspoň 1200 × 1500 px), časté otázky, ceník.
 3. **Core → Právní dokumenty:** v ochraně osobních údajů přepiš `[Commercial register entry]` (např.
    „zapsaná v živnostenském rejstříku“) a `[Hosting provider]` (provozovatel VPS podle faktury), nech
    text zkontrolovat a **vydej ho**. Bez vydání se stránka ochrany údajů návštěvníkům neukáže.
@@ -114,7 +114,8 @@ Web je v údržbě, stránky ukazuje editor (**Web → Texty webu → Otevřít 
 - [ ] telefon, e-mail, odkazy na sociální sítě
 - [ ] dvě fotky, ke kterým má práva; kdo je na fotce, souhlasí
 - [ ] schválené texty, hlavně tři služby (péče o pleť, líčení, výběr kosmetiky)
-- [ ] časté otázky a odpovědi (3–6 stačí)
+- [ ] **ceník: nahradit ukázkové služby a ceny skutečnými** (Texty webu → Ceník); ceny musí být konečné
+- [ ] časté otázky a odpovědi – web začíná s pěti návrhy, ať je projde a upraví
 - [ ] logo (PNG nebo SVG s průhledným pozadím)
 - [ ] ochrana údajů: jak dlouho uchovává zprávy a údaje zákaznic, komu je předává (účetní, objednávky)
       a zda si zapisuje zdravotní údaje (alergie) – ty potřebují výslovný souhlas

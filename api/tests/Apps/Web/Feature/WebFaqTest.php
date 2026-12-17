@@ -6,7 +6,8 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Feature tests of the FAQ of the public website: the tables of its migration, the admin
+ * @description Feature tests of the FAQ of the public website: the tables of its migration, the
+ *   first questions of a new installation, the admin
  *   API (web/faq - permissions web-edit-website-view / -update, the whole content saved at once:
  *   create / update / delete / reorder, clean-up of the texts per language, stale ids refused) and
  *   the public API (public/web/faq - the order of the admin, empty languages left out).
@@ -70,6 +71,36 @@ class WebFaqTest extends TestCase
                 WebFaqItem::create(['category_id' => $category->id, 'question_i18n' => ['cz' => $question], 'answer_i18n' => ['cz' => 'Odpověď'], 'sort_order' => $index]);
             }
         }
+    }
+
+    /**
+     * @description The first questions come only into a FAQ without a question, complete and in their
+     *   order; an empty category does not stop them and stays.
+     * @input up() with the FAQ of the test; with one empty category left; again; down().
+     * @output unchanged; a second category with 5 questions, every text filled, visible on the website; no
+     *   more; kept.
+     */
+    public function test_first_questions_of_a_new_installation(): void
+    {
+        $migration = require app_path('Apps/Web/Database/Migrations/2026_12_17_000000_web_default_faq.php');
+        $migration->up();
+        $this->assertSame([2, 3], [WebFaqCategory::count(), WebFaqItem::count()]);
+
+        WebFaqCategory::query()->delete();
+        $empty = WebFaqCategory::create(['name_i18n' => ['cz' => 'Prázdná'], 'sort_order' => 0]);
+        $migration->up();
+        $migration->up();
+        $migration->down();
+        $this->assertTrue(WebFaqCategory::whereKey($empty->id)->exists());
+        $this->assertSame([2, 5], [WebFaqCategory::count(), WebFaqItem::count()]);
+
+        $items = $this->getJson('/api/public/web/faq')->assertOk()->json('data.1.items');
+        $this->assertSame('Pro koho je Krása s grácií?', $items[0]['question']['cz']);
+        $this->assertSame('Jak si domluvím termín?', $items[4]['question']['cz']);
+        foreach ($items as $item) {
+            $this->assertNotEmpty($item['answer']['cz']);
+        }
+        $this->assertSame(0, WebFaqItem::whereNull('created_by_type')->count());
     }
 
     /**

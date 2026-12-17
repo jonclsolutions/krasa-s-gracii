@@ -21,8 +21,9 @@ describe('WebLayoutComponent', () => {
   /**
    * @description The layout starts the data for search engines and renders the header and the footer
    *   around the page; the website asks for no consent and loads no Google script.
-   * @input detectChanges().
-   * @output SeoService.init once; header, main and footer; no cookie bar; nothing in the dataLayer.
+   * @input detectChanges(); destroy.
+   * @output SeoService.init once; header, main and footer; no cookie bar; nothing in the dataLayer; the
+   *   class of the website on the root element only while it is shown.
    */
   it('renders the header and the footer without a cookie bar', () => {
     delete (window as any).dataLayer;
@@ -36,6 +37,9 @@ describe('WebLayoutComponent', () => {
     expect(seo.init).toHaveBeenCalledTimes(1);
     expect(Array.from(el.children).map(child => child.tagName)).toEqual(['APP-PUBLIC-HEADER', 'MAIN', 'APP-PUBLIC-FOOTER']);
     expect((window as any).dataLayer).toBeUndefined();
+    const root = document.documentElement.classList;
+    expect(root).toContain('public-web');
     fixture.destroy();
+    expect(root).not.toContain('public-web');
   });
 });

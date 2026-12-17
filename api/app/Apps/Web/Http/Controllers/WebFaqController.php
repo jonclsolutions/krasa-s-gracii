@@ -21,11 +21,11 @@ use App\Apps\Web\Models\WebFaqCategory;
 use App\Apps\Web\Models\WebFaqItem;
 use App\Apps\Web\Models\WebLog;
 use App\Support\I18n\I18nText;
+use App\Apps\Web\Support\ContentTree;
 use App\Apps\Web\Support\WebContentLanguages;
 use App\Traits\LogsActivity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class WebFaqController extends Controller
 {
@@ -70,53 +70,23 @@ class WebFaqController extends Controller
             I18nText::rules('categories.*.items.*.answer_i18n', self::MAX_ANSWER),
         ));
 
-        $categories = array_values($request->input('categories', []));
-        $categoryIds = array_values(array_filter(array_column($categories, 'id'), fn ($id) => $id !== null));
-        $itemIds = [];
-        foreach ($categories as $category) {
-            foreach ($category['items'] as $item) {
-                if (($item['id'] ?? null) !== null) {
-                    $itemIds[] = (int) $item['id'];
-                }
-            }
-        }
-
-        // Every sent id must exist (once) - otherwise the client works with stale data.
-        if (count($itemIds) !== count(array_unique($itemIds))
-            || WebFaqCategory::whereIn('id', $categoryIds)->count() !== count($categoryIds)
-            || WebFaqItem::whereIn('id', $itemIds)->count() !== count($itemIds)) {
-            return response()->json(['message' => 'The FAQ was changed in the meantime. Reload the page.'], 422);
-        }
-
+        $categories = $request->input('categories', []);
         // Only the languages of the web module (a page opened before a language was deleted
         // must not store it again).
         $languages = WebContentLanguages::codes();
-
-        DB::transaction(function () use ($languages, $categories, $categoryIds, $itemIds) {
-            WebFaqItem::whereNotIn('id', $itemIds)->delete();
-            $keptCategoryIds = $categoryIds;
-
-            foreach ($categories as $categoryIndex => $data) {
-                $category = WebFaqCategory::findOrNew($data['id'] ?? null);
-                $category->fill([
-                    'name_i18n'  => I18nText::clean($data['name_i18n'] ?? [], self::MAX_NAME, false, $languages),
-                    'sort_order' => $categoryIndex,
-                ])->save();
-
-                foreach (array_values($data['items']) as $itemIndex => $itemData) {
-                    WebFaqItem::findOrNew($itemData['id'] ?? null)->fill([
-                        'category_id'   => $category->id,
-                        'question_i18n' => I18nText::clean($itemData['question_i18n'] ?? [], self::MAX_QUESTION, false, $languages),
-                        'answer_i18n'   => I18nText::clean($itemData['answer_i18n'] ?? [], self::MAX_ANSWER, true, $languages),
-                        'sort_order'    => $itemIndex,
-                    ])->save();
-                }
-                $keptCategoryIds[] = $category->id;
-            }
-
-            // Last: a question moved out of a deleted category is already in its new one.
-            WebFaqCategory::whereNotIn('id', $keptCategoryIds)->delete();
-        });
+        $saved = ContentTree::save(
+            WebFaqCategory::class,
+            WebFaqItem::class,
+            $categories,
+            fn (array $row) => ['name_i18n' => I18nText::clean($row['name_i18n'] ?? [], self::MAX_NAME, false, $languages)],
+            fn (array $row) => [
+                'question_i18n' => I18nText::clean($row['question_i18n'] ?? [], self::MAX_QUESTION, false, $languages),
+                'answer_i18n'   => I18nText::clean($row['answer_i18n'] ?? [], self::MAX_ANSWER, true, $languages),
+            ],
+        );
+        if (!$saved) {
+            return response()->json(['message' => 'The FAQ was changed in the meantime. Reload the page.'], 422);
+        }
 
         $questions = array_sum(array_map(fn ($category) => count($category['items']), $categories));
         // The texts themselves are not copied into the log (only the counts).

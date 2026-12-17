@@ -15,8 +15,10 @@
     @description: Colours (contrast on --bg / --surface at least 4.5 : 1 for every text colour),
         fonts, content column, vertical rhythm and shapes.
     @usage: :host (included first in styleUrls)
-    @note: --header-h is the height of the sticky header; a section starts with a padding bigger
+    @note: --header-h is the height kept for the sticky header; a section starts with a padding bigger
         than it, so a heading is never hidden under the header after a jump to its anchor.
+    @note: --tone-* are the colours of the page behind the section being read (home.component.css);
+        the texts lying directly on the page take them and fall back to the colours above.
 */
 :host {
   --bg: #fffdfa;
@@ -27,19 +29,24 @@
   --text-soft: #5f4c46;
   --accent: #7b2435;
   --accent-hover: #611a29;
+  --rose: color-mix(in srgb, var(--accent) 42%, var(--surface-2));
   --on-accent: #fffdfa;
   --on-dark: #f7f1e7;
   --on-dark-soft: #d9cbbf;
   --line: rgba(59, 43, 39, 0.16);
   --line-on-dark: rgba(247, 241, 231, 0.2);
   --ff: 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
-  --max-w: 1120px;
+  --max-w: 1200px;
   --read-w: 680px;
   --gutter: 24px;
   --section-y: clamp(88px, 11vw, 128px);
   --header-h: 72px;
-  --radius: 4px;
+  --radius: 999px;
+  --radius-card: 28px;
+  --shadow: 0 18px 40px -22px rgba(59, 43, 39, 0.45);
   --ease: 0.2s ease;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --tone-change: 0.7s ease;
   font-family: var(--ff);
 }
 

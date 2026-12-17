@@ -5,7 +5,7 @@
     @author: JS
     @created: 2026
     @description: Texts of the website: the shared translation editor page with the panels of
-        the FAQ and the media (extra tabs, created on their first open; `focusLang` - the language asked for in the window Jazyky) and the
+        the FAQ, the price list and the media (extra tabs, created on their first open; `focusLang` - the language asked for in the window Jazyky) and the
         copyright switch of the footer above the texts.
 -->
 
@@ -19,6 +19,12 @@
   @if (isTabOpened('faq')) {
     <div class="ew-titles-wrap" [style.display]="activeTab === 'faq' ? null : 'none'">
       <app-faq-editor [hostLanguages]="languages" [focusLang]="focusLang" (dirtyChange)="setTabDirty('faq', $event)"></app-faq-editor>
+    </div>
+  }
+
+  @if (isTabOpened('price_list')) {
+    <div class="ew-titles-wrap" [style.display]="activeTab === 'price_list' ? null : 'none'">
+      <app-price-list-editor [hostLanguages]="languages" (dirtyChange)="setTabDirty('price_list', $event)"></app-price-list-editor>
     </div>
   }
 

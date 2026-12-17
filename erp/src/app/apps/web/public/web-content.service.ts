@@ -4,10 +4,11 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Content of the public website managed in the admin (web/edit-website, tab FAQ): the
- * FAQ (`public/web/faq`). Every text comes in all languages (`{ cz: '...', en: '...' }`, a language
- * without text has no key); a component picks the current language with `localizedText()`. The list
- * is loaded once per page load and shared by all components.
+ * @description Content of the public website managed in the admin (web/edit-website, tabs FAQ and
+ * Ceník): the FAQ (`public/web/faq`) and the price list (`public/web/price-list`, plain texts of one
+ * language). A text of the FAQ comes in all languages (`{ cz: '...', en: '...' }`, a language without
+ * text has no key); a component picks the current language with `localizedText()`. Each list is loaded
+ * once per page load and shared by all components.
  * @note A text missing in the current language shows MISSING_TEXT ('Cannot load text', the same
  * placeholder as the localization services) - the admin warns about every missing translation.
  * @note In the visual text editor of the admin every text of the content is marked with its part
@@ -22,7 +23,6 @@ import { Observable, of } from 'rxjs';
 import { catchError, map, shareReplay } from 'rxjs/operators';
 import { PublicDataService } from '../../../shared/services/public-data.service';
 import { PublicTextEditorService } from '../../../public/text-editor/public-text-editor.service';
-import { TextEditorContentSection } from '../../../public/text-editor/text-editor-protocol';
 import { MISSING_TEXT } from '../../../shared/utils/missing-text';
 
 /** Text per language code. */
@@ -37,6 +37,33 @@ export interface PublicFaqCategory {
   id: number;
   name: I18nText;
   items: { id: number; question: I18nText; answer: I18nText }[];
+}
+
+/** One group of the price list; a group without a heading has the name ''. */
+export interface PublicPriceCategory {
+  id: number;
+  name: string;
+  note: string;
+  items: { id: number; name: string; price: string }[];
+}
+
+/** Group of the price list as the API sends it. */
+type PriceCategoryRow = Omit<PublicPriceCategory, 'note'> & { note: string | null };
+
+/** Text of the price list in the shape the marks of the visual text editor know (per language). */
+const asMarkable = (text: string | null): I18nText => ({ cz: text ?? '' });
+
+/**
+ * @description Price as shown on the website: a bare number gets its thousands divided and the currency; a
+ *   number and its currency inside a text never break into two lines.
+ * @param price Price written in the admin.
+ * @returns `10000` → `10 000 Kč`, `od 1 500 Kč` → the same with non-breaking spaces in `1 500 Kč`.
+ */
+export function priceText(price: string): string {
+  const digits = price.replace(/\s/g, '');
+  if (/^\d+$/.test(digits)) return `${digits.replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0Kč`;
+
+  return price.replace(/(\d)\s(?=\d{3}(?!\d)|Kč)/g, '$1\u00a0');
 }
 
 /**
@@ -57,6 +84,7 @@ export class WebContentService {
 
   /** Shared requests (one per page load; a failed one is tried again next time). */
   private faq$: Observable<PublicFaqCategory[]> | null = null;
+  private priceList$: Observable<PublicPriceCategory[]> | null = null;
 
   /**
    * @description FAQ categories with their questions in the order of the website.
@@ -64,20 +92,42 @@ export class WebContentService {
    */
   faq(): Observable<PublicFaqCategory[]> {
     if (!this.faq$) {
-      this.faq$ = this.load<PublicFaqCategory[]>('public/web/faq', 'faq', () => (this.faq$ = null));
+      this.faq$ = this.load<PublicFaqCategory[], PublicFaqCategory[]>('public/web/faq', () => (this.faq$ = null),
+        rows => this.textEditor.markContent(rows, 'faq', MISSING_TEXT));
     }
     return this.faq$;
   }
 
   /**
+   * @description Price list in the order of the website, only the groups with an item.
+   * @returns {Observable<PublicPriceCategory[]>} [] when it cannot be loaded.
+   */
+  priceList(): Observable<PublicPriceCategory[]> {
+    if (!this.priceList$) {
+      this.priceList$ = this.load<PriceCategoryRow[], PublicPriceCategory[]>('public/web/price-list', () => (this.priceList$ = null), rows => {
+        const marked = this.textEditor.markContent(rows.map(row => ({
+          id: row.id, name: asMarkable(row.name), note: asMarkable(row.note),
+          items: row.items.map(item => ({ id: item.id, name: asMarkable(item.name), price: asMarkable(priceText(item.price)) })),
+        })), 'price_list');
+
+        return marked.map(row => ({
+          id: row.id, name: row.name['cz'], note: row.note['cz'],
+          items: row.items.map(item => ({ id: item.id, name: item.name['cz'], price: item.price['cz'] })),
+        }));
+      });
+    }
+    return this.priceList$;
+  }
+
+  /**
    * @description Loads a list once and shares it; an error gives [] and forgets the request.
    * @param endpoint Public endpoint.
-   * @param section Its part of the admin (marks of the visual text editor).
    * @param forget Drops the shared request (after an error).
+   * @param prepare The list as the page shows it, with the marks of the visual text editor.
    */
-  private load<T extends unknown[]>(endpoint: string, section: TextEditorContentSection, forget: () => void): Observable<T> {
-    return this.publicData.get<T>(endpoint).pipe(
-      map(list => this.textEditor.markContent(list, section, MISSING_TEXT)),
+  private load<R extends unknown[], T extends unknown[]>(endpoint: string, forget: () => void, prepare: (rows: R) => T): Observable<T> {
+    return this.publicData.get<R>(endpoint).pipe(
+      map(prepare),
       catchError(() => {
         forget();
         return of([] as unknown as T);

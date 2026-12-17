@@ -4,7 +4,7 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Shared logic of the content editors of the public website (FAQ): the
+ * @description Shared logic of the content editors of the public website (FAQ, price list): the
  *   languages of the web module, the whole content loaded and saved at once (GET / PUT of the
  *   endpoint), unsaved changes (dot on the tab, save / discard), reordering and removing list
  *   entries and the missing translations - counted per language (badge on the language tab) and
@@ -46,8 +46,15 @@ const FALLBACK_LANGUAGES: ContentLang[] = [{ code: 'cz', name: 'Čeština', acti
 /** @description Permission needed to save (without it the editor is read-only). */
 export const CONTENT_UPDATE_PERMISSION = 'web-edit-website-update';
 
+/** What every entry of an editor has: client-side key, expanded state and its own list. */
+export interface ContentEntry {
+  key: number;
+  open: boolean;
+  items: unknown[];
+}
+
 @Directive()
-export abstract class I18nContentEditorBase<T extends { open: boolean }> implements OnInit, DoCheck {
+export abstract class I18nContentEditorBase<T extends ContentEntry> implements OnInit, DoCheck {
   /** Whether there are unsaved changes (for a dot on the tab of the host page). */
   @Output() dirtyChange = new EventEmitter<boolean>();
 
@@ -379,6 +386,29 @@ export abstract class I18nContentEditorBase<T extends { open: boolean }> impleme
   remove<E>(list: E[], index: number): void {
     list.splice(index, 1);
     this.changed();
+  }
+
+  /**
+   * @description Moves an item to another entry (at its end).
+   * @param from Current entry.
+   * @param index Position of the item.
+   * @param targetKey Key of the target entry.
+   */
+  moveItemTo(from: T, index: number, targetKey: number | string): void {
+    const target = this.entries.find(entry => entry.key === Number(targetKey));
+    if (!target || target === from) return;
+    target.items.push(...from.items.splice(index, 1));
+    target.open = true;
+    this.changed();
+  }
+
+  /**
+   * @description Expands / collapses an entry.
+   * @param entry The entry.
+   */
+  toggle(entry: T): void {
+    entry.open = !entry.open;
+    this.cd.markForCheck();
   }
 
   /** @description Reverts every unsaved edit to the last loaded state. */

@@ -1,0 +1,45 @@
+<!--
+    @file: price-list-section.component.html
+    @path: /src/app/apps/web/public/home/price-list/price-list-section.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the price list: heading, a card per group (its heading and note only when
+      written) with the services and their prices, the button to the contact.
+    @dependencies: none
+-->
+<div class="section-inner">
+  <div class="prices-head">
+    <h2 class="section-title" id="price-list-title" appReveal [appRevealWords]="t?.heading"></h2>
+    <p class="section-lead" appReveal>{{ t?.lead }}</p>
+  </div>
+
+  <div appZip>
+    @for (category of categories(); track category.id) {
+      <div class="card price-group" [class.price-group--plain]="!category.name && !category.note" data-zip appReveal>
+        @if (category.name || category.note) {
+          <div>
+            @if (category.name) {
+              <h3 class="card-title">{{ category.name }}</h3>
+            }
+            @if (category.note) {
+              <p class="card-text price-note">{{ category.note }}</p>
+            }
+          </div>
+        }
+        <dl class="price-items">
+          @for (item of category.items; track item.id) {
+            <div class="price-item" [style.--i]="$index">
+              <dt class="price-name">{{ item.name }}</dt>
+              <dd class="price-value">{{ item.price }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+  </div>
+
+  <p class="prices-action" appReveal>
+    <a class="btn" routerLink="/" fragment="kontakt">{{ t?.cta }}</a>
+  </p>
+</div>
