@@ -64,7 +64,7 @@ class CzechTextsTest extends TestCase
      * @description Every sentence of the code has a Czech text and none is put together from parts (it
      *   could not be translated).
      * @input `'message' => …`, sentences in arrays and the calls of SENTENCE_CALLS in app (without the
-     *   commands and the logs, which stay English), bootstrap/app.php, routes and the
+     *   commands and the logs, which stay English, and the seeded data), bootstrap/app.php, routes and the
      *   compiled e-mail templates; constants *MESSAGE; messages() of every form request; names and
      *   results of the system checks.
      * @output No sentence without a translation.
@@ -73,7 +73,7 @@ class CzechTextsTest extends TestCase
     {
         $sentences = [...array_values(SystemStatusTexts::LABELS), ...array_values(SystemStatusTexts::RESULTS)];
         $composed = [];
-        $sources = array_filter(File::allFiles(app_path()), fn ($file) => !preg_match('#^(Console|Logging|Traits/LogsActivity)#', $file->getRelativePathname()));
+        $sources = array_filter(File::allFiles(app_path()), fn ($file) => !preg_match('#^(Console|Logging|Traits/LogsActivity|Apps/[^/]+/Database)#', $file->getRelativePathname()));
         foreach ([...$sources, ...File::allFiles(base_path('routes')), ...File::allFiles(resource_path('views'))] as $file) {
             $code = $file->getContents();
             if (str_ends_with($file->getFilename(), '.blade.php')) {

@@ -135,8 +135,8 @@ Data žijí ve volume Dockeru `<app>_db-data` – `./dev.sh stop` / `down` je za
   Laravelu – kvůli ní nikdy needituj `baseline.sql`.
 - **Základní data** (`BaseDataSeeder`, každá instalace): oprávnění, chráněná role `sysadmin`
   se všemi oprávněními, názvy stránek, typy právních dokumentů, výchozí nastavení webu,
-  **zástupné firemní údaje** („Company name Ltd.“, info@example.com – potřebuje je patička,
-  kontaktní stránka a FAQ) s neutrálním výchozím logem, **české znění ochrany
+  **zástupné firemní údaje** („Jméno a příjmení“, info@example.com – potřebuje je patička,
+  stránka údržby a kontakt) s neutrálním výchozím logem, roli **Správce webu** pro klientku, **české znění ochrany
   osobních údajů** jako nevydaný koncept (`data/document_sections_cz.php`; zástupné texty jako
   `[Company name]`, `[Contact e-mail]` se doplní z firemního profilu) a výchozí soubory, na které odkazují (logo, vlajka vestavěného jazyka – `storage/` není v gitu). Běží při každém `./dev.sh up` a každém vydání
   (`db:seed --force`) a jen přidává, co chybí. **Před spuštěním naostro:** vyplň v administraci firemní

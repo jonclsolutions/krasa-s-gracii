@@ -24,7 +24,7 @@ import { AUTH_SHELL_LOGO, AuthShellComponent } from './auth-shell.component';
     </app-auth-shell>`,
 })
 class HostComponent {
-  tagline = 'Engineering better tomorrows.';
+  tagline = 'Krása nemá věk.';
 }
 
 describe('AuthShellComponent', () => {
@@ -42,7 +42,7 @@ describe('AuthShellComponent', () => {
     expect(el.querySelector('.auth-card > form.content')).not.toBeNull();
     expect(el.querySelector('.auth-lang > .lang')).not.toBeNull();
     expect(el.querySelector('.auth-hero-visual')!.getAttribute('src')).toBe(AUTH_SHELL_LOGO);
-    expect(el.querySelector('.auth-hero-title')!.textContent).toBe('Engineering better tomorrows.');
+    expect(el.querySelector('.auth-hero-title')!.textContent).toBe('Krása nemá věk.');
 
     fixture.componentInstance.tagline = '';
     fixture.changeDetectorRef.markForCheck();

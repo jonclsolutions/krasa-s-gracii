@@ -5,8 +5,8 @@
  * @author JS
  * @created 2026
  * @description Search engine and link preview data of the public pages built from the site
- * settings of THIS installation (company name, tagline, logo, contacts) instead of values
- * hard-coded in index.html: meta description / author, the canonical URL and og:* of the current
+ * settings of THIS installation (company name, tagline, logo, contacts) - for every tag index.html
+ * does not write itself (there it is for the robots without scripts and it wins): meta description / author, the canonical URL and og:* of the current
  * page, the schema.org Organization JSON-LD block, the language versions of the page (hreflang +
  * x-default, 2026-11) and `robots: noindex` for pages search engines should not list (route data
  * SEO_NOINDEX_DATA: 404, maintenance). Updated on every navigation, language change, language
@@ -19,7 +19,7 @@
  * - seo-route-data: SEO_NOINDEX_DATA route data key.
  * - Meta / DOCUMENT / Router: head tags, canonical link, current path.
  * @note The data are set in the browser - search engines that render JavaScript read them;
- * link preview bots that do not run JavaScript see only the neutral defaults of index.html. The
+ * link preview bots that do not run JavaScript see only the tags written in index.html. The
  * same language versions are listed server-side in /sitemap.xml (PublicSeoController).
  */
 
@@ -52,6 +52,8 @@ export class SeoService {
   private readonly localizationService = inject(LocalizationService);
 
   private initialized = false;
+  /** Tags written in index.html with a content (selectors) - they win over the site settings. */
+  private readonly fixed = new Set<string>();
 
   /**
    * @description Starts keeping the head tags in sync. Call once from the public layouts -
@@ -60,6 +62,10 @@ export class SeoService {
   init(): void {
     if (this.initialized) return;
     this.initialized = true;
+    this.document.head.querySelectorAll<HTMLMetaElement>('meta[name="description"], meta[property^="og:"]').forEach(tag => {
+      const property = tag.getAttribute('property');
+      if (tag.content) this.fixed.add(property ? `property="${property}"` : 'name="description"');
+    });
 
     const navigation$ = this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
@@ -131,12 +137,14 @@ export class SeoService {
   }
 
   /**
-   * @description Sets a meta tag, or removes it when the value is empty (no empty tags).
+   * @description Sets a meta tag, or removes it when the value is empty (no empty tags). A tag of
+   *   index.html stays - it is what the robots without scripts read.
    * @param key `{ name }` or `{ property }` of the tag.
    * @param content Value of the tag.
    */
   private setOrRemove(key: { name: string } | { property: string }, content: string): void {
     const selector = 'name' in key ? `name="${key.name}"` : `property="${key.property}"`;
+    if (this.fixed.has(selector)) return;
     if (content) {
       this.meta.updateTag({ ...key, content });
     } else {

@@ -55,6 +55,7 @@ jen krátký úvod s rychlým startem a odkazy sem.
 
 | Dokument | Obsah |
 |---|---|
+| [deploy/spusteni.md](deploy/spusteni.md) | **spuštění tohoto webu krok za krokem**: co koupit, co mít připravené, první vydání, vyplnění administrace, zapnutí webu, další změny |
 | [deploy/production.md](deploy/production.md) | produkce na VPS s Dockerem: stack, changelog, vydání, `verify`, stav systému, kontrola `.env` |
 | [deploy/release-history.md](deploy/release-history.md) | historie jednorázových kroků vydání (jen pro převod starší instalace) |
 | [deploy/setup_hosting.md](deploy/setup_hosting.md) | FORPSI: doména, e-mail, SPF / DKIM / DMARC, VPS, SSH, `bootstrap.sh`, `/srv/app/.env`, Turnstile, DNS |

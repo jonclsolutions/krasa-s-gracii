@@ -377,8 +377,8 @@ restore_storage_from() {
 # -----------------------------------------------------------------------------
 # @description Smoke test of the whole chain (Caddy → PHP-FPM → Laravel → MariaDB) through the
 # internal door of the Caddyfile (http://127.0.0.1:8080 inside the proxy container - works before
-# the DNS points here): /api/version answers the release, the page contains the app (the root
-# redirects to the language), /robots.txt is answered by Laravel (Sitemap line), /.env is
+# the DNS points here): /api/version answers the release, the home page contains the app
+# (index.html, served by Caddy itself), /robots.txt is answered by Laravel (Sitemap line), /.env is
 # 404 and a probe path (/wp-login.php) reaches Laravel - its plain "Not Found." of the probe
 # fallback (routes/seo.php, matcher @probe of the Caddyfile: the security monitoring records it).
 # Then the public HTTPS address on this server: a missing certificate is only a warning

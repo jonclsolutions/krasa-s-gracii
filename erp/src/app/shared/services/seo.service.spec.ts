@@ -6,7 +6,7 @@
  * @created 2026
  * @description Unit tests of SeoService: the head tags (description, author, og:*, canonical) and
  *   the Organization JSON-LD follow the site settings, the public language and the navigation;
- *   empty values remove their tag; a second init() is ignored; the language versions (hreflang +
+ *   empty values remove their tag; a tag of index.html wins; a second init() is ignored; the language versions (hreflang +
  *   x-default) follow the active languages and the page; noindex pages get `robots` and no hreflang.
  * @dependencies
  * - PublicDataService / LocalizationService stubs (BehaviorSubjects), Router stub (events Subject,
@@ -67,6 +67,26 @@ describe('SeoService', () => {
   });
 
   afterEach(cleanHead);
+
+  /**
+   * @description The description and the link preview written in index.html stay whatever the site
+   *   settings say (the robots without scripts read the same); an empty tag and the address of the
+   *   page are still filled in.
+   * @input head with a description, og:title, empty og:image and og:url; settings Acme with a logo.
+   * @output description and og:title unchanged; og:image the logo; og:url of the page; author Acme.
+   */
+  it('keeps the tags written in index.html', () => {
+    meta.addTags([{ name: 'description', content: 'Static' }, { property: 'og:title', content: 'Static title' },
+      { property: 'og:image', content: '' }, { property: 'og:url', content: 'https://example.com/' }]);
+    service.init();
+    settings$.next({ settings: { company_name: 'Acme', brand_tagline_i18n: { cz: 'Tagline' }, logo_path: 'logo.png' } });
+
+    expect(content('name="description"')).toBe('Static');
+    expect(content('property="og:title"')).toBe('Static title');
+    expect(content('property="og:image"')).toBe(`${location.origin}/storage/logo.png`);
+    expect(content('property="og:url"')).toBe(`${location.origin}/home`);
+    expect(content('name="author"')).toBe('Acme');
+  });
 
   /**
    * @description Before the settings arrive only the URL tags exist; the settings fill the brand

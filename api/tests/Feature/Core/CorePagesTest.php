@@ -252,8 +252,8 @@ class CorePagesTest extends TestCase
      *   privacy policy is the only legal document; it can be published only after the operator fills in
      *   what the company profile does not know.
      * @input The three switches off; BaseDataSeeder twice; then the two placeholders written.
-     * @output Type gdpr with 8 Czech sections (once); publishing refused for the register entry and
-     *   the hosting; then published without any known placeholder left.
+     * @output Type gdpr with 8 Czech sections (once); publishing refused for the register entry, the
+     *   hosting and the phone missing in the company profile; then published without any known placeholder left.
      */
     public function test_base_data_of_a_czech_website(): void
     {
@@ -266,11 +266,12 @@ class CorePagesTest extends TestCase
         $type = DocumentType::firstOrFail();
         $this->assertSame(array_fill(0, 8, 'cz'), DocumentSection::pluck('lang')->all());
         $today = AppTime::today(AppTime::displayZone());
-        $this->assertEqualsCanonicalizing(['Commercial register entry', 'Hosting provider'], LegalDocuments::unresolved(LegalDocuments::preview($type->id, 'cz', $today)));
+        $this->assertEqualsCanonicalizing(['Commercial register entry', 'Hosting provider', 'Phone'], LegalDocuments::unresolved(LegalDocuments::preview($type->id, 'cz', $today)));
 
         DocumentSection::all()->each(fn (DocumentSection $section) => $section->update([
             'content' => str_replace(['[Commercial register entry]', '[Hosting provider]'], ['zapsaná v živnostenském rejstříku', 'Hosting s.r.o.'], $section->content),
         ]));
+        SiteSetting::firstOrFail()->update(['contact_phone' => '+420 111 222 333']);
         $version = LegalDocuments::publish($type->id, 'cz', $today, null);
         $this->assertStringContainsString('Hosting s.r.o.', $version->sections[4]['content']);
         $this->assertSame([], LegalDocuments::unresolved($version->sections));

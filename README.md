@@ -68,4 +68,5 @@ Rozcestník celé dokumentace je **[docs/README.md](docs/README.md)**. Nejčast�
 | Pochopit core a aplikace | [docs/architecture.md](docs/architecture.md) |
 | Bezpečnost a GDPR | [docs/security.md](docs/security.md) |
 | Spouštět testy | [docs/testing/unit-tests.md](docs/testing/unit-tests.md) |
+| Spustit web (doména, VPS, první vydání) | [docs/deploy/spusteni.md](docs/deploy/spusteni.md) |
 | Nasadit a vydat novou verzi | [docs/deploy/production.md](docs/deploy/production.md) |

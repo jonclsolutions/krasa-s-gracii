@@ -36,6 +36,8 @@ návštěvníků nic neukládá – kontakt je telefon, e-mail a sociální sít
 - **FAQ** se na stránce i v menu objeví, až když má aspoň jednu otázku. Stránka před vykreslením
   čeká na FAQ a písmo, nejdéle 1,5 s (`home-ready.resolver.ts`), aby odkaz na kotvu dojel na správné místo.
 - **Menu** označuje sekci, kterou návštěvník čte (`HomeSectionsService.active`, `aria-current`).
+- **Nová instalace začíná v údržbě** s textem „Nový web právě připravujeme“ a s rolí **Správce webu** pro
+  klientku (`Database/Seeders/data`). Na vývojovém počítači je web zapnutý.
 - `/home` přesměruje na `/` (vedou tam odkazy sdílených stránek, např. přihlášení).
 
 ## API, data, oprávnění

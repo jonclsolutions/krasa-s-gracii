@@ -314,6 +314,10 @@ check_external() {
     if [[ "$(header_value "$h" content-security-policy)" == *"default-src 'none'"* ]]; then report PASS external "API answers carry their strict CSP"
     else report WARN external "API answer without CSP default-src 'none'"; fi
 
+    if [[ "$(curl -sS --max-time 15 "$base/" 2>/dev/null)" == *"property=\"og:image\" content=\"$base/"* ]]; then
+        report PASS external "link preview (Facebook, WhatsApp) has the full address of its picture"
+    else report WARN external "link preview without the address of its picture - docker compose logs proxy (web-entrypoint)"; fi
+
     local robots
     robots="$(curl -sS --max-time 15 "$base/robots.txt" 2>/dev/null)"
     if [[ "$robots" == *"Sitemap:"* ]]; then report PASS external "robots.txt lists the sitemap"

@@ -53,7 +53,8 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
   nadpis sekce.
 - Písmo je Source Sans Pro, dodávané s webem (`src/fonts.css`). Nic se nenačítá z cizích serverů.
 - Sdílené stránky (ochrana údajů, 404) používají světlý vzhled – `WEB_PUBLIC_AREA.theme = 'light'`.
-- Přihlášení a stránka údržby mají zatím tmavý vzhled platformy.
+- Přihlášení (`shared/styles/auth-form.css`) a stránka údržby (`maintenance-shell.component.css`) mají
+  vlastní tokeny se stejnými barvami, protože se vykreslují mimo web. Při změně barvy uprav i je.
 
 ## 3. Chování
 
@@ -74,7 +75,10 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 
 - `/sitemap.xml` a `/robots.txt` generuje API (`PublicSeoController`). Nová adresa = cesta
   v `sitemapPaths()` manifestu `WebApp`; kotvy do sitemap nepatří.
-- Popis stránky je slogan z firemního profilu, titulek se mění v Textech webu → Názvy stránek.
+- Titulek v prohlížeči se mění v Textech webu → Názvy stránek.
+- Popis pro vyhledávače a **náhled při sdílení** (název, text, obrázek `erp/public/share.png`) jsou přímo
+  v `erp/src/index.html`, protože roboti sociálních sítí nespouštějí skripty. Doménu doplní kontejner
+  `proxy` při startu (`%SITE_ORIGIN%`).
 - Stránka, která do výsledků nepatří, má v routě `data: { [SEO_NOINDEX_DATA]: true }`.
 - Odkaz musí být skutečné `<a routerLink>`.
 

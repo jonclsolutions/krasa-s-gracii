@@ -4,9 +4,13 @@
     @project: JS web-platform
     @author: JS
     @created: 2025
-    @description: Host page of the Angular application (neutral meta tags, inline initial loader).
-        Brand-specific SEO data come from the site settings at runtime (SeoService). The web
-        fonts are self-hosted (src/fonts.css) - nothing is loaded from Google.
+    @description: Host page of the Angular application: title, description and link preview of the
+        website, inline initial loader. The robots of the social networks (Facebook, WhatsApp …) run
+        no script, so they see only what is written here; SeoService adds the rest at runtime
+        (canonical, og:url, JSON-LD). The web fonts are self-hosted (src/fonts.css) - nothing is
+        loaded from Google.
+    @note: %SITE_ORIGIN% = https://<domain>, filled in by the proxy container at its start
+        (deploy/docker/web-entrypoint.sh) - the networks need a full address of the picture.
 -->
 
 <!doctype html>
@@ -15,13 +19,27 @@
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="">
+<!-- Shown until the logo of the company profile is known (AppComponent). -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#fffdfa">
 
-<title>Loading</title>
+<title>Krása s grácií | kosmetická poradkyně</title>
+<meta name="description" content="Osobní péče o pleť, líčení a výběr kosmetiky pro ženy, které chtějí zůstat samy sebou. Krása nemá věk, má jen svůj příběh.">
 <meta name="robots" content="index, follow">
-<!-- description, author, canonical, og:* and the Organization JSON-LD are set at runtime from
-     the site settings of this installation (SeoService) - nothing brand-specific here. -->
+<!-- Link preview (Facebook, WhatsApp, Messenger …). A tag written here is never overwritten by
+     SeoService. The picture: public/share.png, 1200 x 630. -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Krása s grácií">
+<meta property="og:title" content="Krása s grácií | kosmetická poradkyně">
+<meta property="og:description" content="Osobní péče o pleť, líčení a výběr kosmetiky pro ženy, které chtějí zůstat samy sebou.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="%SITE_ORIGIN%/">
+<meta property="og:image" content="%SITE_ORIGIN%/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Krása s grácií – Krása nemá věk, má jen svůj příběh.">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Settings of this installation (public values only) - loaded before the app bundle;
      written by the proxy container at start, see public/runtime-config.js. -->
 <script src="runtime-config.js"></script>
@@ -65,5 +83,6 @@
 <div id="initial-loader">
   <div class="initial-spinner"></div>
 </div>
+<noscript>Tento web potřebuje zapnutý JavaScript. Zapněte ho prosím v nastavení prohlížeče.</noscript>
 </body>
 </html>

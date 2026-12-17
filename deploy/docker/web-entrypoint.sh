@@ -8,7 +8,9 @@
 # @description Start of the `proxy` container (web.Dockerfile): writes /srv/runtime/runtime-config.js
 #   - the PUBLIC settings of this installation read by the Angular app before its bundle
 #   (erp/public/runtime-config.js, environment.prod.ts) - from the environment, checks the
-#   settings of the Caddyfile, then runs the given command (Caddy).
+#   settings of the Caddyfile, fills the address of the site into the link preview of index.html
+#   (%SITE_ORIGIN% - the social networks need a full URL of the picture), then runs the given command
+#   (Caddy).
 # @note Environment: TURNSTILE_SITE_KEY (public site key of Cloudflare Turnstile), APP_VERSION
 #   (the release tag of the image, web.Dockerfile - the admin compares it with /api/version and
 #   offers a reload after a release), SITE_DOMAIN, ACME_EMAIL (Caddyfile).
@@ -38,5 +40,10 @@ cat > /srv/runtime/runtime-config.js <<JS
 /* Settings of this installation - written by web-entrypoint.sh at the container start. */
 window.__RUNTIME_CONFIG__ = { turnstileSiteKey: "${key}", appVersion: "${version}" };
 JS
+
+# The domain has passed the pattern above - no character special for sed. A failure costs only the
+# picture of a shared link, never the start of the website.
+sed -i "s#%SITE_ORIGIN%#https://${SITE_DOMAIN}#g" /srv/www/index.html \
+    || echo "[web-entrypoint] WARNING: the address of the link preview was not filled into index.html" >&2
 
 exec "$@"

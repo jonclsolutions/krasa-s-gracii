@@ -37,7 +37,7 @@ describe('TurnstileService', () => {
 
   /**
    * @description Script injected once for concurrent renders; after load render() gets the site
-   *   key, dark theme, visible widget and callbacks; expired / error callbacks call onExpired
+   *   key, light theme, visible widget and callbacks; expired / error callbacks call onExpired
    *   (optional) unless an own onError is given (a failed check ends a waiting submit at once,
    *   VP-26); the theme / appearance options are passed on.
    * @input Two render() calls before the script loads; script onload; callbacks invoked; a render
@@ -61,7 +61,7 @@ describe('TurnstileService', () => {
     expect(await second).toBe('widget-1');
     const options = api.render.calls.first().args[1];
     expect(options.sitekey).toBe(environment.turnstileSiteKey);
-    expect(options.theme).toBe('dark');
+    expect(options.theme).toBe('light');
     expect(options.appearance).toBe('always');
     options.callback('tok');
     options['expired-callback']();

@@ -380,9 +380,9 @@ class DatabaseSetupTest extends TestCase
      * @output permissions = the data files of the core and of every registered application (keys incl.
      *   view-core, view-web, core-administrators-view); sysadmin with every permission and protected;
      *   the default titles of the applications incl. web.not-found, none of the administration (its
-     *   tab title is a text of the admin UI); types gdpr / tos / cookies; web active; placeholder
-     *   company details (English, example.com, no analytics ID - the GA field switched off) with the
-     *   default logo; Czech page titles with the name of the website; English legal templates
+     *   tab title is a text of the admin UI); types gdpr / tos / cookies; web in maintenance
+     *   with its message; placeholder company details (example.com, the slogan, no analytics ID and no
+     *   VAT ID - both fields switched off) with the default logo; Czech page titles with the name of the website; English legal templates
      *   8 / 10 / 7 sections with placeholders; logo + flag on the public disk; no account.
      */
     public function test_base_data_seeder(): void
@@ -391,15 +391,15 @@ class DatabaseSetupTest extends TestCase
         $this->seed(BaseDataSeeder::class);
 
         $company = SiteSetting::firstOrFail();
-        $this->assertSame('Company name Ltd.', $company->company_name);
+        $this->assertSame('Jméno a příjmení', $company->company_name);
         $this->assertSame('info@example.com', $company->contact_email);
         $this->assertNull($company->google_analytics_id);
-        $this->assertSame(['google_analytics_id'], $company->hidden_fields);
+        $this->assertSame(['google_analytics_id', 'dic'], $company->hidden_fields);
         $homeTitle = json_decode((string) DB::table('legal_page_titles')->where('area', 'web')->where('page_key', 'home')->value('title_i18n'), true);
         $this->assertSame(['cz' => 'Krása s grácií | kosmetická poradkyně'], $homeTitle);
         $this->assertSame(0, DB::table('legal_page_titles')->where('title_i18n', 'like', '%JonclSolutions%')->count());
         $this->assertSame(BaseDataSeeder::DEFAULT_LOGO_PATH, $company->logo_path);
-        $this->assertSame(['cz' => 'Your company tagline'], $company->brand_tagline_i18n);
+        $this->assertSame(['cz' => 'Krása nemá věk, má jen svůj příběh.'], $company->brand_tagline_i18n);
         $counts = [];
         foreach (['gdpr', 'tos', 'cookies'] as $slug) {
             $sections = DocumentSection::where('document_type_id', DocumentType::where('slug', $slug)->value('id'))->orderBy('position')->get();
@@ -423,7 +423,9 @@ class DatabaseSetupTest extends TestCase
         $this->assertTrue(DB::table('legal_page_titles')->where(['area' => 'web', 'page_key' => 'not-found'])->exists());
         $this->assertFalse(DB::table('legal_page_titles')->where('area', 'admin')->exists());
         $this->assertEqualsCanonicalizing(['gdpr', 'tos', 'cookies'], DocumentType::pluck('slug')->all());
-        $this->assertTrue(WebSiteSetting::firstOrFail()->is_web_active);
+        $web = DB::table('web_site_settings')->first();
+        $this->assertFalse((bool) $web->is_web_active); // a new installation opens once its content is ready
+        $this->assertSame('Nový web právě připravujeme. Brzy tu najdete všechno důležité.', $web->web_maintenance_message);
         $this->assertSame(0, User::count());
     }
 
@@ -523,11 +525,12 @@ class DatabaseSetupTest extends TestCase
         $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true])->assertExitCode(0);
         $this->assertTrue(CoreRole::where('role_name', 'sysadmin')->exists());
         $this->assertSame(0, User::count());
-        $this->assertSame(1, CoreRole::count());
+        $testRoles = fn (): int => CoreRole::where('description', 'like', '%Test role (local development)%')->count();
+        $this->assertSame(0, $testRoles());
 
         $this->app['env'] = 'local';
         $this->seed(DatabaseSeeder::class);
         $this->assertTrue(User::where('user_email', DevelopmentSeeder::TEST_EMAIL)->exists());
-        $this->assertSame(3 + 2 * count(AppRegistry::apps()), CoreRole::count());
+        $this->assertSame(2 + 2 * count(AppRegistry::apps()), $testRoles());
     }
 }

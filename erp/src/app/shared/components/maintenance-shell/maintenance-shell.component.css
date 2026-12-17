@@ -4,42 +4,37 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: The one look of the maintenance pages - the dark page of the public website,
-        violet shapes in the top-left and bottom-right corners, logo at the top, notice in the middle, contacts in the bottom
-        right. Change the look of every maintenance page here.
+    @description: The one look of the maintenance pages - cream page, rose shapes in the top-left and
+        bottom-right corners, the name of the brand at the top, notice in the middle, contacts in the
+        bottom right. Change the look of every maintenance page here.
     @dependencies: ../../styles/base.css
 */
 
 /*
     @module: Tokens
-    @description: Colours and fonts of the maintenance page - the palette of the public website
-        (apps/web/public/shared-styles/theme.css): dark background, violet accent; --mnt-brand is
-        the colour of the brand wordmark in the footer of the website (assets/images/logos/logo_big.svg),
-        used by the logo and the corner shapes.
+    @description: Colours and font of the maintenance page - the palette of the public website
+        (apps/web/public/shared-styles/theme.css).
     @usage: :host
 */
 :host {
-  --mnt-bg: #0d0d1b;
-  --mnt-grid: rgba(166, 125, 255, 0.03);
-  --mnt-brand: #241a4a;
-  --mnt-shape: var(--mnt-brand);
-  /* Text: no pure white on the dark page - soft light heading, muted body (as the hero of the website). */
-  --mnt-heading: #dcdcea;
-  --mnt-text: #a0a0b5;
-  --mnt-text-muted: #6f6f88;
-  --mnt-shape-text: #c4c4d6;
-  --mnt-accent: #a67dff;
-  --mnt-accent-dark: #6b2e91;
-  --mnt-accent-hover: #7d35ae;
-  --mnt-surface: #111128;
-  --mnt-border: rgba(166, 125, 255, 0.22);
-  --mnt-ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mnt-bg: #f7f1e7;
+  --mnt-shape: #eedfda;
+  --mnt-heading: #3b2b27;
+  --mnt-text: #5f4c46;
+  --mnt-text-muted: #6b5850;
+  --mnt-shape-text: #3b2b27;
+  --mnt-accent: #7b2435;
+  --mnt-accent-hover: #611a29;
+  --mnt-on-accent: #fffdfa;
+  --mnt-surface: #fffdfa;
+  --mnt-border: rgba(59, 43, 39, 0.2);
+  --mnt-ff: 'Source Sans Pro', 'Segoe UI', system-ui, sans-serif;
   display: block;
 }
 
 /*
     @module: Page
-    @description: Full-screen dark page above everything (the module layouts stay hidden), the
+    @description: Full-screen page above everything (the module layouts stay hidden), the
         content in a column: logo, notice, contacts.
     @usage: .mnt-page > .mnt-header, .mnt-main, .mnt-contacts
 */
@@ -56,21 +51,9 @@
   color: var(--mnt-text);
 }
 
-/* Brand grid of the public website in the background. */
-.mnt-page::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--mnt-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--mnt-grid) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-}
-
 /*
     @module: Shapes
-    @description: Organic shapes in the brand colour in the top-left and bottom-right corners
+    @description: Organic shapes in the rose colour of the brand in the top-left and bottom-right corners
         (decoration).
     @usage: svg.mnt-shape.mnt-shape--top / --bottom
 */
@@ -84,7 +67,7 @@
 
 /*
     @module: Language switcher
-    @description: Top-left corner, on the violet shape.
+    @description: Top-left corner, on the shape.
     @usage: .mnt-lang > app-auth-language-switcher
 */
 .mnt-lang { position: fixed; top: 14px; left: 16px; z-index: 2; }
@@ -98,7 +81,7 @@
 .mnt-logo {
   display: block;
   width: clamp(200px, 30vw, 380px);
-  height: auto; /* Original colour of the file = the brand wordmark of the website footer. */
+  height: auto;
 }
 
 .mnt-main {
@@ -122,7 +105,7 @@
 .mnt-heading {
   margin: 0;
   font-family: var(--mnt-ff);
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -132,32 +115,32 @@
 .mnt-text {
   margin: 0;
   font-family: var(--mnt-ff);
-  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.65;
   color: var(--mnt-text);
   white-space: pre-line;
 }
 
-.mnt-note { margin: 2px 0 0; font-family: var(--mnt-ff); font-size: 0.85rem; line-height: 1.55; color: var(--mnt-text-muted); }
+.mnt-note { margin: 2px 0 0; font-family: var(--mnt-ff); font-size: 1rem; line-height: 1.55; color: var(--mnt-text-muted); }
 
 .mnt-action {
   margin-top: 18px;
   padding: 10px 22px;
-  background: var(--mnt-accent-dark);
+  background: var(--mnt-accent);
   border: 1px solid var(--mnt-accent);
-  border-radius: 999px;
-  color: #f0eefa;
-  font: 600 0.85rem var(--mnt-ff);
+  border-radius: 4px;
+  color: var(--mnt-on-accent);
+  font: 600 1rem var(--mnt-ff);
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease;
 }
-.mnt-action:hover:not(:disabled) { background: var(--mnt-accent-hover); transform: translateY(-1px); }
+.mnt-action:hover:not(:disabled) { background: var(--mnt-accent-hover); }
 .mnt-action:disabled { opacity: 0.6; cursor: default; }
 
 /*
     @module: Contacts
-    @description: Bottom-right corner on the violet shape: e-mail, phone, social icons.
+    @description: Bottom-right corner on the shape: e-mail, phone, social icons.
     @usage: .mnt-contacts > a.mnt-contact, .mnt-social > a.mnt-social-link
 */
 .mnt-contacts {
@@ -175,12 +158,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font: 500 0.85rem var(--mnt-ff);
+  font: 500 1rem var(--mnt-ff);
   color: inherit;
   text-decoration: none;
   transition: color 0.18s ease;
 }
-.mnt-contact:hover { color: var(--mnt-heading); }
+.mnt-contact:hover { color: var(--mnt-accent); }
 .mnt-social { display: flex; gap: 8px; margin-top: 4px; }
 .mnt-social-link {
   display: flex;
@@ -189,11 +172,11 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(59, 43, 39, 0.08);
   transition: background 0.18s ease;
 }
-.mnt-social-link:hover { background: rgba(255, 255, 255, 0.16); }
-.mnt-social-link img { filter: brightness(0) invert(0.8); }
+.mnt-social-link:hover { background: rgba(59, 43, 39, 0.16); }
+.mnt-social-link img { filter: brightness(0) opacity(0.75); }
 
 /*
     @module: Admin sign-in link
@@ -222,13 +205,11 @@
   outline: 2px solid var(--mnt-accent);
   outline-offset: 3px;
 }
-.mnt-contacts a:focus-visible { outline-color: #fff; }
 
 @keyframes mntFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .mnt-main > * { animation: none; }
-  .mnt-action:hover:not(:disabled) { transform: none; }
 }
 
 /* Phone: smaller shapes, centred notice; the contacts leave the corner and close the page
@@ -246,5 +227,5 @@
     max-width: 100%;
     padding: 0 22px 72px; /* keeps clear of the admin icon in the corner */
   }
-  .mnt-contact { font-size: 0.82rem; overflow-wrap: anywhere; }
+  .mnt-contact { overflow-wrap: anywhere; }
 }

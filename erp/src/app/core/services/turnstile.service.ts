@@ -18,7 +18,7 @@ export type TurnstileTheme = 'light' | 'dark' | 'auto';
 
 /**
  * @description Display options of the widget.
- * - theme: colour scheme (default 'dark' - admin login).
+ * - theme: colour scheme (default 'light' - admin login).
  * - appearance: 'always' (default) shows the widget; 'interaction-only' keeps it invisible and
  *   shows it only when Cloudflare needs the visitor to click (suspicious traffic) - the public forms.
  */
@@ -79,7 +79,7 @@ export class TurnstileService {
       callback: onSuccess,
       'expired-callback': () => onExpired?.(),
       'error-callback': () => (onError ?? onExpired)?.(),
-      theme: options.theme ?? 'dark',
+      theme: options.theme ?? 'light',
       appearance: options.appearance ?? 'always',
     });
   }

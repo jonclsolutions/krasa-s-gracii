@@ -317,7 +317,9 @@ ensure_redis_password() {
 write_env() {
     info "values of the installation (secrets are hidden and never printed or stored on this computer)"
     local app_name mail_user reply_to acme mail_password site_key secret_key app_key=""
-    ask_value "name of the application (e-mails, titles)" "$DOMAIN" app_name
+    # the name written in the template of this repository, else the domain
+    app_name="$(sed -n 's/^APP_NAME=//p' "$TEMPLATE" | tail -n1 | tr -d '"')"
+    ask_value "name of the application (e-mails, titles)" "${app_name:-$DOMAIN}" app_name
     ask_value "sender mailbox (FORPSI)" "noreply@$DOMAIN" mail_user
     ask_value "Reply-To address" "info@$DOMAIN" reply_to
     ask_value "address for Let's Encrypt notices" "sysadmin@$DOMAIN" acme
@@ -496,10 +498,12 @@ first_release() {
 
 finish() {
     step "First sysadmin, backups and the host status"
-    if dep_ssh 'crontab -l 2>/dev/null | grep -q web-platform-backup'; then
-        info "nightly backups on - kept"
+    # asks for the account only while there is none (--if-none); the cron is no sign of a finished
+    # installation - the first release has set it up already
+    ssh -t "$ALIAS" '/srv/app/deploy.sh create-sysadmin' </dev/tty
+    if dep_ssh 'ls -A /srv/app/backups 2>/dev/null | grep -q .'; then
+        info "a backup exists - kept"
     else
-        ssh -t "$ALIAS" '/srv/app/deploy.sh create-sysadmin' </dev/tty
         dep_ssh '/srv/app/deploy.sh backup manual'
     fi
     # every release sets the jobs up too; again here in case an older deploy.sh made the release

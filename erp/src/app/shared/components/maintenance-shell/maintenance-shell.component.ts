@@ -4,14 +4,13 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description The one look of every maintenance page (public web, e-shop, project portal):
- *   the dark page of the public website with two violet shapes (top left, bottom right), the
- *   language switcher in the top
- *   left corner, the logo at the top, the notice in the middle (heading, text, optional note and
- *   one action - a link back or "try again"), the contacts and social links in the bottom right
- *   corner and an optional quiet link to the admin sign-in. Presentational: the page passes the
- *   texts and data of its module and reacts to `languageSelected` / `action`; the look lives only
- *   here.
+ * @description The one look of every maintenance page (public web, e-shop, project portal): a page
+ *   in the colours of the public website with two shapes (top left, bottom right), the language
+ *   switcher in the top left corner, the name of the brand at the top, the notice in the middle
+ *   (heading, text, optional note and one action - a link back or "try again"), the contacts and
+ *   social links in the bottom right corner and an optional quiet link to the admin sign-in.
+ *   Presentational: the page passes the texts and data of its module and reacts to
+ *   `languageSelected` / `action`; the look lives only here.
  * @usage
  *   <app-maintenance-shell [heading]="…" [text]="…" [languages]="…" [currentLanguage]="…"
  *     [actionLabel]="…" (action)="retry()" (languageSelected)="switch($event)" />
@@ -22,7 +21,7 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from 
 import { RouterLink } from '@angular/router';
 import { AuthLanguage, AuthLanguageSwitcherComponent } from '../auth-language-switcher/auth-language-switcher.component';
 
-/** Logo at the top of the maintenance page. */
+/** Picture at the top of the maintenance page (the name of the brand). */
 export const MAINTENANCE_LOGO = 'assets/images/logos/logo_big.svg';
 
 /** One social link of the contacts. */

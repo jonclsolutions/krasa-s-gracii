@@ -5,10 +5,9 @@
  * @author JS
  * @created 2026
  * @description Shared layout of the sign-in pages (admin login, account activation, password
- *   reset, sign-in of the project portal): dark page with the brand grid, the logo with a short
- *   tagline on the left, the card on the right (whatever the page needs - a form, a code, a
- *   message) and the language switcher in the top-right corner. On a narrow screen the logo sits
- *   above the card.
+ *   reset): the name of the brand with a short tagline on the left, the card on the right (whatever
+ *   the page needs - a form, a code, a message) and the language switcher in the top-right corner.
+ *   On a narrow screen the name sits above the card.
  * @usage
  *   <app-auth-shell [tagline]="t.hero.title">
  *     <app-auth-language-switcher authLang ... />
@@ -20,7 +19,7 @@
 
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
-/** Logo of the left side (the big logo of the brand). */
+/** Picture of the left side (the name of the brand). */
 export const AUTH_SHELL_LOGO = 'assets/images/logos/logo_big.svg';
 
 @Component({
