@@ -23,7 +23,7 @@
 # -----------------------------------------------------------------------------
 # build: npm ci (cached layer) + ng build --configuration production.
 # -----------------------------------------------------------------------------
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS build
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build
 ENV NG_CLI_ANALYTICS=false \
     npm_config_update_notifier=false \
     npm_config_fund=false \
