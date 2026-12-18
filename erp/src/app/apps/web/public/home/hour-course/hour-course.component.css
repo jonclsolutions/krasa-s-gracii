@@ -1,0 +1,133 @@
+/*
+    @file: hour-course.component.css
+    @path: /src/app/apps/web/public/home/hour-course/hour-course.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the course of the free hour - the ribbon, the tiles with the drawings, the texts.
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (entrances)
+    @note: The places are in `cqi` (hundredths of the width of the card's content): 1cqi = 12 units of the
+        ribbon across, so the ribbon runs through the tiles at every width.
+*/
+
+:host { display: block; container-type: inline-size; }
+
+.course { position: relative; }
+
+/*
+    @module: Ribbon
+    @description: The ribbon of the contact section in small; it leaves the card on both sides (the card cuts
+        it off). Under 700 px of the content the other one leads down behind the tiles.
+    @usage: svg.ribbon.ribbon--across + svg.ribbon.ribbon--down
+*/
+.ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--rose) 38%, var(--surface-2));
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ribbon--across { width: 100%; stroke-width: 22; }
+.ribbon--across path { stroke-dasharray: 1 1.1; }
+.ribbon--down { display: none; width: 76px; height: 100%; stroke-width: 18px; }
+.ribbon--down path { vector-effect: non-scaling-stroke; }
+
+/*
+    @module: Points
+    @description: Four columns, every other one a little lower; the tiles are tilted like the ones of the
+        introduction.
+    @usage: ol.points > li.point > .point-tile > svg + .point-body > h4.point-title + p.point-text
+*/
+.points {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: 1.5cqi;
+  list-style: none;
+}
+
+.point {
+  --tilt: -5deg;
+  --shift: 0cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: var(--shift);
+  padding: 0 8px;
+  text-align: center;
+}
+
+.point:nth-child(2) { --tilt: 4deg; --shift: 3.5cqi; }
+.point:nth-child(3) { --tilt: -3deg; --shift: 0.5cqi; }
+.point:nth-child(4) { --tilt: 6deg; --shift: 3.5cqi; }
+
+.point-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 9.6cqi;
+  height: 9.6cqi;
+  border-radius: 28%;
+  background: var(--bg);
+  box-shadow: 0 14px 30px -14px rgba(59, 43, 39, 0.38), 0 0 0 1px var(--line);
+  rotate: var(--tilt);
+}
+
+.point-tile svg { display: block; width: 82%; height: 82%; }
+
+.point-title {
+  margin-top: 20px;
+  font-family: var(--ff);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.point-text { max-width: 18.5em; margin-top: 6px; font-size: 1.05rem; line-height: 1.5; color: var(--text-soft); text-wrap: balance; }
+
+.wine { fill: var(--accent); }
+.rose { fill: var(--rose); }
+.blush { fill: var(--surface-2); }
+.pale { fill: var(--bg); }
+.rim { stroke: var(--rose); stroke-width: 1.5; }
+.line { fill: none; stroke: var(--line); stroke-width: 2; }
+.handle { fill: none; stroke: var(--rose); stroke-width: 3.5; stroke-linecap: round; }
+
+@container (max-width: 700px) {
+  .ribbon--across { display: none; }
+  .ribbon--down { display: block; }
+  .points { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 0; }
+  .point:nth-child(n) { --shift: 0; flex-direction: row; align-items: center; gap: 18px; padding: 0; text-align: left; }
+  .point-tile { width: 76px; height: 76px; }
+  .point-title { margin-top: 0; }
+  .point-text { max-width: none; text-wrap: wrap; }
+}
+
+/*
+    @module: Entrance
+    @description: The ribbon runs through the card, each tile pops up when it gets there and its text follows.
+        A tile straightens under the pointer. Not with reduced motion.
+    @usage: .course.reveal(.is-visible), .point with --i
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .course.reveal:not(.zip):not(:has(> .word)) { opacity: 1; transform: none; transition: none; }
+
+  .ribbon--across path { transition: stroke-dashoffset 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.2s; }
+  .ribbon--down { clip-path: inset(0 -20px); transition: clip-path 1.8s cubic-bezier(0.5, 0, 0.3, 1) 0.2s; }
+  .point-tile { transition: scale 0.7s var(--ease-out), rotate 0.5s var(--ease-out); transition-delay: calc(0.45s + var(--i) * 0.36s), 0s; }
+  .point-body { transition: opacity 0.6s ease, translate 0.7s var(--ease-out); transition-delay: calc(0.6s + var(--i) * 0.36s); }
+
+  .course.reveal:not(.is-visible) .ribbon--across path { stroke-dashoffset: 1.05; }
+  .course.reveal:not(.is-visible) .ribbon--down { clip-path: inset(0 -20px 100%); }
+  .course.reveal:not(.is-visible) .point-tile { scale: 0; }
+  .course.reveal:not(.is-visible) .point-body { opacity: 0; translate: 0 16px; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .point:hover .point-tile { rotate: 0deg; }
+}

@@ -10,7 +10,7 @@
  *   'web' module, missing keys against the Czech reference, editing and saving, the
  *   'web-edit-website-update' permission, adding / deleting / toggling languages, JSON upload, the
  *   "Page titles" tab (PageTitlesEditorComponent of the web pages) and the FAQ tab
- *   (FaqEditorComponent - created on the first open, kept when hidden), the price list tab.
+ *   (FaqEditorComponent - created on the first open, kept when hidden), the price list and the references tab.
  * @dependencies
  * - src/testing/admin-test-helpers.ts (DataHandler spy, permission stub, alert spy, i18n stub),
  *   ResourceCacheService (real)
@@ -26,6 +26,8 @@ import { PageTitlesEditorComponent } from '../../../../admin/components/page-tit
 import { EditWebsiteComponent } from './edit-website.component';
 import { TranslationLanguagesComponent } from '../../../../admin/components/translation-editor/translation-languages/translation-languages.component';
 import { FaqEditorComponent } from './content-editors/faq-editor/faq-editor.component';
+import { GalleryEditorComponent } from './content-editors/gallery-editor/gallery-editor.component';
+import { ReferencesEditorComponent } from './content-editors/references-editor/references-editor.component';
 import { PriceListEditorComponent } from './content-editors/price-list-editor/price-list-editor.component';
 import { AdminTestContext, createAdminTestContext } from '../../../../../testing/admin-test-helpers';
 import { switchCorePage, useAllCorePages } from '../../../../../testing/core-pages';
@@ -769,7 +771,7 @@ describe('EditWebsiteComponent', () => {
     flush();
     const el: HTMLElement = fixture.nativeElement;
     const tabs = () => el.querySelectorAll('.ew-page-tabs .rbb-btn') as NodeListOf<HTMLButtonElement>;
-    expect(tabs().length).toBe(5);
+    expect(tabs().length).toBe(7);
     expect(el.querySelector('app-page-titles-editor')).toBeNull();
 
     tabs()[1].click();
@@ -794,22 +796,42 @@ describe('EditWebsiteComponent', () => {
   }));
 
   /**
-   * @description The price list has its own tab: `?tab=price_list` opens it (the visual editor leads there),
-   *   its unsaved changes are the ones of the tab.
-   * @input navigate to '/?tab=price_list', render; the editor reports unsaved changes; another tab.
+   * @description The price list and the references have their own tabs: `?tab=` opens them (the visual editor
+   *   leads there), their unsaved changes are the ones of the tab.
+   * @input navigate to '/?tab=price_list' ('/?tab=references'), render; the editor reports unsaved changes; another tab.
    * @output the editor created; the tab dirty; the editor kept and hidden.
    */
-  it('manages the price list in its tab', fakeAsync(() => {
-    answer({ 'web/price-list': of([]) });
-    TestBed.inject(Router).navigateByUrl('/?tab=price_list');
+  for (const [tab, endpoint, type] of [['price_list', 'web/price-list', PriceListEditorComponent], ['references', 'web/references', ReferencesEditorComponent]] as const) it(`manages the tab ${tab}`, fakeAsync(() => {
+    answer({ [endpoint]: of([]) });
+    TestBed.inject(Router).navigateByUrl(`/?tab=${tab}`);
     flush();
     fixture.detectChanges();
     flush();
     fixture.detectChanges();
-    const editor = () => fixture.debugElement.query(By.directive(PriceListEditorComponent));
-    expect(component.activeTab).toBe('price_list');
+    const editor = () => fixture.debugElement.query(By.directive(type));
+    expect(component.activeTab).toBe(tab);
     editor().componentInstance.dirtyChange.emit(true);
-    expect(component.isTabDirty('price_list')).toBeTrue();
+    expect(component.isTabDirty(tab)).toBeTrue();
+    component.switchTab('translations');
+    fixture.detectChanges();
+    expect((editor().nativeElement.parentElement as HTMLElement).style.display).toBe('none');
+    discardPeriodicTasks();
+  }));
+
+  /**
+   * @description The gallery has its own tab without an unsaved state (every change is saved at once).
+   * @input navigate to '/?tab=gallery', render; another tab.
+   * @output the editor created; kept and hidden.
+   */
+  it('manages the gallery in its tab', fakeAsync(() => {
+    answer({ 'web/gallery': of([]) });
+    TestBed.inject(Router).navigateByUrl('/?tab=gallery');
+    flush();
+    fixture.detectChanges();
+    flush();
+    fixture.detectChanges();
+    const editor = () => fixture.debugElement.query(By.directive(GalleryEditorComponent));
+    expect([component.activeTab, !!editor()]).toEqual(['gallery', true]);
     component.switchTab('translations');
     fixture.detectChanges();
     expect((editor().nativeElement.parentElement as HTMLElement).style.display).toBe('none');

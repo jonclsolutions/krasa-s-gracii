@@ -1,0 +1,59 @@
+<!--
+    @file: gallery-section.component.html
+    @path: /src/app/apps/web/public/home/gallery/gallery-section.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the gallery: heading, the collage of tiles, the window with the enlarged photo.
+    @dependencies: none
+-->
+<div class="section-inner">
+  <div class="gallery-head">
+    <h2 class="section-title" id="gallery-title" appReveal [appRevealWords]="t?.heading"></h2>
+    <p class="section-lead" appReveal>{{ t?.lead }}</p>
+  </div>
+
+  <ul class="collage" appZip>
+    @for (photo of tiles(); track photo.id) {
+      <li class="tile" [class]="'tile--' + photo.size" [class.tile--right]="photo.right" data-zip appReveal>
+        <button type="button" class="tile-button" [attr.aria-label]="t?.open + ' ' + ($index + 1) + (photo.caption ? ': ' + photo.caption : '')" (click)="open($index)">
+          <img class="tile-photo" [attr.srcset]="photo.srcset" [src]="photo.src" alt="" loading="lazy" decoding="async"
+               [attr.width]="photo.media.width" [attr.height]="photo.media.height"
+               [sizes]="photo.size === 'big' || photo.size === 'single' ? '(max-width: 720px) 100vw, 600px' : '(max-width: 720px) 50vw, 300px'">
+          @if (photo.caption) {
+            <span class="tile-caption">{{ photo.caption }}</span>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+</div>
+
+<dialog #dialog class="viewer" [attr.aria-label]="t?.heading" (close)="opened.set(null)" (wheel)="$event.preventDefault()"
+        (keydown.arrowright)="move(1)" (keydown.arrowleft)="move(-1)" (pointerdown)="touch($event)" (pointerup)="release($event)">
+  @if (enlarged(); as photo) {
+    <div class="viewer-stage" (click)="$event.target === $event.currentTarget && close()">
+      @for (shown of [photo]; track shown.id) {
+        <figure class="viewer-figure">
+          <img class="viewer-photo" [attr.srcset]="shown.srcset" [src]="shown.src" sizes="100vw" [alt]="shown.caption" draggable="false"
+               [attr.width]="shown.media.width" [attr.height]="shown.media.height">
+          @if (shown.caption) {
+            <figcaption class="viewer-caption">{{ shown.caption }}</figcaption>
+          }
+        </figure>
+      }
+    </div>
+    <p class="viewer-count" role="status">{{ opened()! + 1 }} / {{ photos().length }}</p>
+    @if (photos().length > 1) {
+      <button type="button" class="viewer-button viewer-button--previous" [attr.aria-label]="t?.previous" (click)="move(-1)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="viewer-button viewer-button--next" [attr.aria-label]="t?.next" (click)="move(1)">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    }
+    <button type="button" class="viewer-button viewer-button--close" [attr.aria-label]="t?.close" (click)="close()">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  }
+</dialog>

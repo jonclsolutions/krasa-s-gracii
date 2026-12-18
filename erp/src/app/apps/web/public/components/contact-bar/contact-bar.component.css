@@ -1,0 +1,45 @@
+/*
+    @file: contact-bar.component.css
+    @path: /src/app/apps/web/public/components/contact-bar/contact-bar.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Look of the bar with the contact at the bottom of a phone.
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (buttons)
+*/
+
+/*
+    @module: Contact bar
+    @description: Light bar over the bottom edge of the screen, above the gesture area of the phone; it
+        slides in and out. The opened menu and its dimmed page lie over it.
+    @usage: nav.bar(.bar--shown) > a.btn
+    @note: The hidden bar is `visibility: hidden` - no focus, no screen reader.
+*/
+.bar { display: none; }
+
+@media (max-width: 820px) {
+  .bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 90;
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    border-radius: 24px 24px 0 0;
+    background: var(--bg);
+    box-shadow: 0 -10px 26px -18px rgba(59, 43, 39, 0.5);
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+
+  .bar--shown { transform: none; visibility: visible; }
+  .btn { flex: 1; min-width: 0; padding: 10px 14px; text-align: center; }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .bar { transition: transform 0.3s ease-in, visibility 0s 0.3s; }
+  .bar--shown { transition: transform 0.45s var(--ease-out), visibility 0s; }
+}

@@ -4,7 +4,7 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Unit tests of WebLayoutComponent: the parts of the layout around the page, no cookie
+ * @description Unit tests of WebLayoutComponent: the parts of the layout around the page with the contact bar of a phone, no cookie
  *   bar and no measuring.
  * @dependencies
  * - createPublicPageContext; SeoService spy; header / footer rendered for real.
@@ -22,7 +22,7 @@ describe('WebLayoutComponent', () => {
    * @description The layout starts the data for search engines and renders the header and the footer
    *   around the page; the website asks for no consent and loads no Google script.
    * @input detectChanges(); destroy.
-   * @output SeoService.init once; header, main and footer; no cookie bar; nothing in the dataLayer; the
+   * @output SeoService.init once; header, main, footer and the contact bar; no cookie bar; nothing in the dataLayer; the
    *   class of the website on the root element only while it is shown.
    */
   it('renders the header and the footer without a cookie bar', () => {
@@ -35,7 +35,7 @@ describe('WebLayoutComponent', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
     expect(seo.init).toHaveBeenCalledTimes(1);
-    expect(Array.from(el.children).map(child => child.tagName)).toEqual(['APP-PUBLIC-HEADER', 'MAIN', 'APP-PUBLIC-FOOTER']);
+    expect(Array.from(el.children).map(child => child.tagName)).toEqual(['APP-PUBLIC-HEADER', 'MAIN', 'APP-PUBLIC-FOOTER', 'APP-CONTACT-BAR']);
     expect((window as any).dataLayer).toBeUndefined();
     const root = document.documentElement.classList;
     expect(root).toContain('public-web');

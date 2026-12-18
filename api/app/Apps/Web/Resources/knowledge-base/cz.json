@@ -20,7 +20,7 @@
               "cards": [
                 {
                   "title": "Texty webu",
-                  "text": "Úprava textů a obsahu veřejných stránek webu - texty, názvy stránek, FAQ, ceník a média."
+                  "text": "Úprava textů a obsahu veřejných stránek webu - texty, názvy stránek, FAQ, ceník, galerie, reference a média."
                 },
                 {
                   "title": "Logy webu",
@@ -185,7 +185,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Log webu je historie všech akcí v aplikaci Web: kdo měnil texty webu, FAQ, ceník a média, kdo co exportoval, kdy se web vypnul nebo zapnul a které chyby nastaly."
+              "content": "Log webu je historie všech akcí v aplikaci Web: kdo měnil texty webu, FAQ, ceník, galerii, reference a média, kdo co exportoval, kdy se web vypnul nebo zapnul a které chyby nastaly."
             },
             {
               "type": "alert",
@@ -206,7 +206,7 @@
                 },
                 {
                   "title": "Modul",
-                  "text": "Texty webu, Web (obecné - FAQ, ceník, nastavení webu) a další části aplikace."
+                  "text": "Texty webu, Web (obecné - FAQ, ceník, galerie, reference, nastavení webu) a další části aplikace."
                 },
                 {
                   "title": "Ostatní sloupce",
@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ), ceník a fotky. Web je jedna stránka se sekcemi Úvod, O značce, Služby, Ceník, O mně, Časté otázky a Kontakt. Každá část je samostatná záložka nahoře."
+              "content": "Stránka Texty webu spravuje veškerý obsah veřejného webu: texty všech stránek, názvy stránek v prohlížeči, časté dotazy (FAQ), ceník, galerii, reference a fotky. Web je jedna stránka se sekcemi Úvod, O značce, Služby, Ceník, O mně, Galerie, Reference, Časté otázky a Kontakt. Každá část je samostatná záložka nahoře."
             },
             {
               "type": "alert",
@@ -283,6 +283,14 @@
                 {
                   "title": "Ceník",
                   "text": "Skupiny služeb s cenami."
+                },
+                {
+                  "title": "Galerie",
+                  "text": "Fotky z práce, na webu jako koláž."
+                },
+                {
+                  "title": "Reference",
+                  "text": "Zkušenosti zákaznic, zveřejněné s jejich souhlasem."
                 },
                 {
                   "title": "Média",
@@ -372,7 +380,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Tlačítko Otevřít editor v hlavičce stránky otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ, ceník) modře. Seznam klíčů na záložce Texty zůstává - editor je druhá cesta ke stejným textům."
+              "content": "Tlačítko Otevřít editor v hlavičce stránky otevře skutečné stránky webu se všemi barvami a styly. Texty, které tady upravíte, jsou orámované červeně; obsah zadávaný v administraci (FAQ, ceník, galerie, reference) modře. Seznam klíčů na záložce Texty zůstává - editor je druhá cesta ke stejným textům."
             },
             {
               "type": "flow",
@@ -508,8 +516,61 @@
           ]
         },
         {
+          "key": "tab-gallery",
+          "heading": "07. Galerie",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Fotky se na webu zobrazí jako koláž v sekci Galerie za částí O mně. Velikost dlaždic určuje web podle pořadí: první fotka každé skupiny (nejvýš pěti fotek) je velká. Klepnutím se fotka otevře celá. Dokud tu žádná není, sekce na webu není. V menu má galerie s referencemi společnou položku Moje práce. Nadpis a úvod sekce změníte na záložce Texty (část Galerie)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Nejdřív zaškrtněte, že na fotkách nikdo není, nebo že všichni na nich se zveřejněním souhlasí. Potom klikněte na Přidat fotky - můžete vybrat víc fotek najednou. Při dalším přidávání se souhlas potvrzuje znovu.",
+                "Velké fotky se zmenší samy a údaje o místě pořízení se z nich odstraní. Nejvíc jde nahrát 60 fotek.",
+                "Popis je nepovinný. Ukáže se na dlaždici i pod zvětšenou fotkou a přečte ho čtečka nevidomým.",
+                "Šipkami Posunout dopředu / Posunout dozadu měníte pořadí, a tím i to, která fotka je velká.",
+                "Smazat fotku ji po potvrzení hned odstraní z webu i ze serveru.",
+                "Každá změna se uloží hned - tlačítko Uložit tu není."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Pět obrázků, se kterými galerie začíná, jsou jen ukázkové kresby - nahraďte je svými fotkami. Souhlas lidí na fotkách si vyžádejte nejlépe písemně (stačí zpráva). Když ho někdo odvolá, fotku bez odkladu smažte."
+            }
+          ]
+        },
+        {
+          "key": "tab-references",
+          "heading": "08. Reference",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "Reference se na webu zobrazí v sekci Reference před Častými otázkami, v pořadí, ve kterém jsou tady. Dokud žádná nemá souhlas zákaznice, sekce na webu není. V menu mají společnou položku s galerií (Moje práce), vlastní dostanou, jen když je galerie prázdná. Nadpis sekce, větu pod kartami a tlačítko změníte na záložce Texty (část Reference)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Přidat referenci vytvoří prázdnou referenci. Jméno a text jsou povinné, doplnění (například město nebo služba) ne.",
+                "Fotka je nepovinná - bez ní se ukáže kolečko se siluetou. Fotka se ořízne na střed a uloží se malá, bez údajů o místě pořízení.",
+                "Souhlas zaškrtněte, až když ho od zákaznice máte, nejlépe písemně (stačí zpráva). Bez něj se reference jen uloží a na webu není.",
+                "Když zákaznice souhlas odvolá, odeberte referenci i s fotkou a uložte. Z webu zmizí hned.",
+                "Vše uložíte najednou tlačítkem Uložit; Zahodit změny vrátí poslední uložený stav."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Zveřejňujte jen skutečné reference. Vymyšlené zákon zakazuje. Web musí také říct, jak je zajištěno, že reference pocházejí od skutečných zákaznic - to říká věta pod kartami, proto ji nemažte a ať odpovídá skutečnosti."
+            }
+          ]
+        },
+        {
           "key": "tab-media",
-          "heading": "07. Média (fotky webu)",
+          "heading": "09. Média (fotky webu)",
           "blocks": [
             {
               "type": "text",
@@ -547,7 +608,7 @@
           ]
         },
         {
-          "heading": "08. Kdo smí co",
+          "heading": "10. Kdo smí co",
           "blocks": [
             {
               "type": "grid",
@@ -558,7 +619,7 @@
                 },
                 {
                   "title": "Úpravy",
-                  "text": "web-edit-website-update - texty, názvy stránek, FAQ, ceník a fotky."
+                  "text": "web-edit-website-update - texty, názvy stránek, FAQ, ceník, galerie, reference a fotky."
                 }
               ]
             },

@@ -5,7 +5,7 @@
     @author: JS
     @created: 2025
     @description: Look of the public header: three light tabs hanging from the top edge of the screen,
-        smaller after the introduction; up to 1120 px the menu is a panel under the header.
+        smaller after the introduction; up to 1200 px the menu is a panel under the header.
     @dependencies: ../../shared-styles/theme.css (tokens)
 */
 
@@ -138,18 +138,24 @@
 
 .menu-button, .backdrop { display: none; }
 
-@media (max-width: 1240px) {
-  .phone { display: none; }
+@media (max-width: 1330px) {
   .menu-link { padding: 0 14px; }
 }
 
-@media (max-width: 1120px) {
-  .header { grid-template-columns: minmax(0, 1fr) auto; padding: 0 12px; }
+@media (max-width: 1260px) {
+  .menu-link { padding: 0 10px; }
+}
+
+@media (max-width: 1200px) {
+  .header { grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; padding: 0 12px; }
 
   .tab { min-height: 56px; }
   .brand { padding: 0 18px; }
 
+  .phone { grid-column: 2; grid-row: 1; }
+
   .menu-button {
+    grid-column: 3;
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -191,8 +197,13 @@
 
   .menu-list { flex-direction: column; }
   .menu-marker { display: none; }
-  .menu-link { min-height: 52px; font-size: 1.2rem; }
+  .menu-link { min-height: 52px; padding: 0 18px; font-size: 1.2rem; }
   .menu-link--active { background: var(--accent); }
+}
+
+/* The contact bar at the bottom of a phone has the call button (ContactBarComponent) */
+@media (max-width: 820px) {
+  .phone { display: none; }
 }
 
 @media (max-width: 480px) {
@@ -222,7 +233,7 @@
   .menu-icon path { transition: transform 0.4s var(--ease-out), opacity 0.2s ease; }
 }
 
-@media (max-width: 1120px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1200px) and (prefers-reduced-motion: no-preference) {
   .menu {
     clip-path: inset(0 0 100% 62% round 24px);
     transition: clip-path 0.28s ease-in, visibility 0s 0.28s;

@@ -6,7 +6,7 @@
  * @author JS
  * @created 2026
  * @description Saving of the content of the website kept as categories with their items (the FAQ, the
- *   price list): the admin sends the whole content at once, so the sent order wins, rows with an id
+ *   price list) or as a plain list (the references): the admin sends the whole content at once, so the sent order wins, rows with an id
  *   are updated, rows without one created and the ones that were not sent deleted. An item may move
  *   to another category.
  * @note Both models have `sort_order`, the item `category_id`; the controller validates the request
@@ -55,6 +55,31 @@ final class ContentTree
             }
             // Last: an item moved out of a deleted category is already in its new one.
             $categoryModel::whereNotIn('id', $kept)->delete();
+        });
+
+        return true;
+    }
+
+    /**
+     * @description Saves a list without categories the same way.
+     * @param class-string<Model> $model Model of a row (with `sort_order`).
+     * @param array<int, array> $rows Validated rows `{ id?, … }`.
+     * @param Closure(array): array<string, mixed> $columns Columns of a row.
+     * @return bool false = nothing saved (stale ids, as in save()).
+     */
+    public static function saveList(string $model, array $rows, Closure $columns): bool
+    {
+        $rows = array_values($rows);
+        $ids = self::ids($rows);
+        if (!self::exist($model, $ids)) {
+            return false;
+        }
+
+        DB::transaction(function () use ($model, $rows, $columns, $ids) {
+            $model::whereNotIn('id', $ids)->delete();
+            foreach ($rows as $position => $row) {
+                $model::findOrNew($row['id'] ?? null)->fill($columns($row) + ['sort_order' => $position])->save();
+            }
         });
 
         return true;

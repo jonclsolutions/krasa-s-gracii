@@ -4,7 +4,7 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Shared logic of the content editors of the public website (FAQ, price list): the
+ * @description Shared logic of the content editors of the public website (FAQ, price list, references): the
  *   languages of the web module, the whole content loaded and saved at once (GET / PUT of the
  *   endpoint), unsaved changes (dot on the tab, save / discard), reordering and removing list
  *   entries and the missing translations - counted per language (badge on the language tab) and
@@ -46,11 +46,11 @@ const FALLBACK_LANGUAGES: ContentLang[] = [{ code: 'cz', name: 'Čeština', acti
 /** @description Permission needed to save (without it the editor is read-only). */
 export const CONTENT_UPDATE_PERMISSION = 'web-edit-website-update';
 
-/** What every entry of an editor has: client-side key, expanded state and its own list. */
+/** What every entry of an editor has: client-side key, expanded state and possibly its own list. */
 export interface ContentEntry {
   key: number;
   open: boolean;
-  items: unknown[];
+  items?: unknown[];
 }
 
 @Directive()
@@ -125,7 +125,7 @@ export abstract class I18nContentEditorBase<T extends ContentEntry> implements O
   protected readonly dataHandler = inject(DataHandler);
   private readonly resourceCache = inject(ResourceCacheService);
   private readonly permissionService = inject(PermissionService);
-  private readonly alertDialog = inject(AlertDialogService);
+  protected readonly alertDialog = inject(AlertDialogService);
   /** Asked again after a save - the numbers of the tab and the dots of the menu follow at once. */
   private readonly notifications = inject(AdminNotificationsService);
   protected readonly cd = inject(ChangeDetectorRef);
@@ -389,7 +389,7 @@ export abstract class I18nContentEditorBase<T extends ContentEntry> implements O
   }
 
   /**
-   * @description Moves an item to another entry (at its end).
+   * @description Moves an item to another entry (at its end) - only in an editor whose entries have items.
    * @param from Current entry.
    * @param index Position of the item.
    * @param targetKey Key of the target entry.
@@ -397,7 +397,7 @@ export abstract class I18nContentEditorBase<T extends ContentEntry> implements O
   moveItemTo(from: T, index: number, targetKey: number | string): void {
     const target = this.entries.find(entry => entry.key === Number(targetKey));
     if (!target || target === from) return;
-    target.items.push(...from.items.splice(index, 1));
+    target.items!.push(...from.items!.splice(index, 1));
     target.open = true;
     this.changed();
   }

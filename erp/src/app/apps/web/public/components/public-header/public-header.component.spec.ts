@@ -65,16 +65,18 @@ describe('PublicHeaderComponent', () => {
 
   /**
    * @description The section being read is marked for the eye and for a screen reader.
-   * @input active = 'sluzby', then null.
-   * @output aria-current + the class on Services only; then on none.
+   * @input active = 'sluzby', its part 'jak-to-probiha', then null.
+   * @output aria-current + the class on Services only, twice; then on none.
    */
   it('marks the section being read', () => {
     create([]);
     const sections = TestBed.inject(HomeSectionsService);
     const current = () => links().filter(a => a.getAttribute('aria-current') === 'true' && a.classList.contains('menu-link--active')).map(a => a.textContent);
-    sections.active.set('sluzby');
-    fixture.detectChanges();
-    expect(current()).toEqual(['Services']);
+    for (const id of ['sluzby', 'jak-to-probiha']) {
+      sections.active.set(id);
+      fixture.detectChanges();
+      expect(current()).toEqual(['Services']);
+    }
 
     sections.active.set(null);
     fixture.detectChanges();
@@ -186,14 +188,22 @@ describe('PublicHeaderComponent', () => {
   });
 
   /**
-   * @description The phone of the company profile is a link to call; without it there is nothing.
-   * @input a profile with a phone; an empty profile.
-   * @output tel: link with the number; no link.
+   * @description The phone of the company profile is a link to call the whole number; a Czech one is written
+   *   without the code of the country. Without a phone there is nothing.
+   * @input Czech numbers written in three ways, a Slovak one, a number of another length; an empty profile.
+   * @output tel: link with the code; '600 111 222' three times, the others as they are; no link.
    */
   it('offers the phone of the company profile', () => {
-    create([], { contact_phone: '+420 111 222' });
-    const phone = el().querySelector<HTMLAnchorElement>('.phone')!;
-    expect([phone.getAttribute('href'), phone.textContent!.trim()]).toEqual(['tel:+420111222', '+420 111 222']);
+    const shown = ['+420 600 111 222', '+420600111222', '00420 600 111 222', '+421 900 111 222', '+420 111 222'].map(number => {
+      TestBed.resetTestingModule();
+      create([], { contact_phone: number });
+      const phone = el().querySelector<HTMLAnchorElement>('.phone')!;
+      return [phone.getAttribute('href'), phone.textContent!.trim()];
+    });
+    expect(shown).toEqual([
+      ['tel:+420600111222', '600 111 222'], ['tel:+420600111222', '600 111 222'], ['tel:00420600111222', '600 111 222'],
+      ['tel:+421900111222', '+421 900 111 222'], ['tel:+420111222', '+420 111 222'],
+    ]);
     TestBed.resetTestingModule();
     create([]);
     expect(el().querySelector('.phone')).toBeNull();

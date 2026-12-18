@@ -1,0 +1,19 @@
+<!--
+    @file: contact-bar.component.html
+    @path: /src/app/apps/web/public/components/contact-bar/contact-bar.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the bar of a phone: call, write.
+    @dependencies: none
+-->
+@if (t && (settings?.contact_phone || settings?.contact_email)) {
+  <nav class="bar" [class.bar--shown]="shown()" [attr.aria-label]="t.bar_label">
+    @if (settings.contact_phone) {
+      <a class="btn" [href]="phoneHref">{{ t.cta_call }}</a>
+    }
+    @if (settings.contact_email) {
+      <a class="btn btn--secondary" [href]="emailHref">{{ t.cta_write }}</a>
+    }
+  </nav>
+}

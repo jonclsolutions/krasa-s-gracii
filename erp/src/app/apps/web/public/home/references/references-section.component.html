@@ -1,0 +1,47 @@
+<!--
+    @file: references-section.component.html
+    @path: /src/app/apps/web/public/home/references/references-section.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the references: heading, a card per reference (text, photo or silhouette, name,
+      detail) and the note where they come from and the button to the contact.
+    @dependencies: none
+-->
+<div class="section-inner">
+  <h2 class="section-title references-title" id="references-title" appReveal [appRevealWords]="t?.heading"></h2>
+
+  <ul class="references" appZip>
+    @for (reference of references(); track reference.id) {
+      <li class="card reference" data-zip appReveal>
+        <figure class="reference-body">
+          <blockquote class="reference-text">{{ reference.text }}</blockquote>
+          <figcaption class="reference-author">
+            @if (reference.photo_url) {
+              <img class="reference-photo" [src]="reference.photo_url" alt="" width="256" height="256" loading="lazy" decoding="async">
+            } @else {
+              <svg class="reference-photo" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="25" r="11"/>
+                <path d="M10.5 64C10.5 48 20 41 32 41s21.5 7 21.5 23z"/>
+              </svg>
+            }
+            <span>
+              <span class="reference-name">{{ reference.name }}</span>
+              @if (reference.detail) {
+                <span class="reference-detail">{{ reference.detail }}</span>
+              }
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    }
+  </ul>
+
+  <p class="references-note" appReveal>{{ t?.note }}</p>
+
+  @if (t?.cta; as cta) {
+    <p class="references-action" appReveal>
+      <a class="btn" routerLink="/" fragment="kontakt">{{ cta }}</a>
+    </p>
+  }
+</div>

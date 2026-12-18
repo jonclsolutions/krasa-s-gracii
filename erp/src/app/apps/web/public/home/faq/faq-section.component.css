@@ -4,7 +4,8 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Look of the FAQ section - one reading column, every question on its own card.
+    @description: Look of the FAQ section - one reading column, every question on its own card, a shade
+        darker than the cream page under it.
     @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css
 */
 
@@ -34,7 +35,7 @@
 .faq-item {
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: var(--bg);
+  background: var(--surface);
 }
 
 .faq-item + .faq-item { margin-top: 12px; }

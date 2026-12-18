@@ -37,6 +37,8 @@ return [
             - Když napíšete nebo zavoláte: jméno, e-mail, telefon a to, co správci sdělíte. Účel: odpověď, domluva termínu a poskytnutí služby. Právní základ: jednání o smlouvě a její plnění (čl. 6 odst. 1 písm. b) GDPR), u obecných dotazů oprávněný zájem na jejich vyřízení (čl. 6 odst. 1 písm. f) GDPR).
             - Když si službu nebo zboží objednáte: údaje nutné pro doklad a jeho evidenci. Účel: účetní a daňové povinnosti. Právní základ: právní povinnost (čl. 6 odst. 1 písm. c) GDPR).
             - Když napíšete přes sociální síť: vaše zpráva a jméno profilu. Účel a právní základ jsou stejné jako u e-mailu. Provozovatel sociální sítě zpracovává údaje také sám, podle vlastních pravidel.
+            - Když souhlasíte se zveřejněním své reference: jméno, text a případně fotka. Účel: ukázat zkušenosti zákaznic na tomto webu. Právní základ: váš souhlas (čl. 6 odst. 1 písm. a) GDPR). Souhlas můžete kdykoli odvolat, reference se potom z webu smaže.
+            - Když souhlasíte se zveřejněním fotografie, na které jste: fotografie a případně její popis. Účel: ukázat práci správce na tomto webu. Právní základ: váš souhlas (čl. 6 odst. 1 písm. a) GDPR). Souhlas můžete kdykoli odvolat, fotografie se potom z webu smaže.
             - Při ochraně webu: IP adresa, čas, adresa stránky a typ prohlížeče, a to jen u podezřelých požadavků (například pokus o průnik). Účel: bezpečnost webu. Právní základ: oprávněný zájem na zabezpečení (čl. 6 odst. 1 písm. f) GDPR).
 
             Údaje sdělujete dobrovolně. Bez kontaktu na vás ale správce nemůže odpovědět ani domluvit službu. Neposílejte prosím údaje o svém zdraví, pokud nejsou pro domluvenou službu nutné.
@@ -49,6 +51,7 @@ return [
         ['Jak dlouho se údaje uchovávají', <<<'TXT'
             - Zprávy a hovory, ze kterých nevznikla spolupráce: nejdéle 1 rok od poslední zprávy.
             - Údaje o poskytnutých službách: po dobu spolupráce a 3 roky po jejím skončení (obecná promlčecí lhůta).
+            - Reference a fotografie na webu: do odvolání souhlasu, nebo než je správce odebere.
             - Účetní a daňové doklady: po dobu, kterou ukládá zákon (obvykle 5 až 10 let).
             - Bezpečnostní záznamy webu: 90 dní, záznam potvrzeného útoku do jeho uzavření a 90 dní poté.
             - Zálohy webu: nejdéle 30 dní, potom se přepíšou.
@@ -75,6 +78,7 @@ return [
             - na výmaz (čl. 17),
             - na omezení zpracování (čl. 18),
             - na přenositelnost údajů (čl. 20),
+            - kdykoli odvolat souhlas, který jste dali (čl. 7 odst. 3),
             - vznést námitku proti zpracování na základě oprávněného zájmu (čl. 21).
 
             Stačí napsat na [Contact e-mail]. Odpověď dostanete bez zbytečného odkladu, nejpozději do jednoho měsíce. K automatizovanému rozhodování ani profilování nedochází.

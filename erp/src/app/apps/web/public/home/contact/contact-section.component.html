@@ -4,13 +4,24 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Template of the contact section: a card with the invitation and a card for the phone,
-      the e-mail and the social networks of the company profile (no form).
+    @description: Template of the contact section: a card with the invitation and two buttons - call,
+      write - and a card for the phone, the e-mail and the social networks of the company profile and for the
+      place of the meeting (no form).
 -->
 <div class="section-inner contact-grid" appZip>
   <div class="card contact-invite" data-zip>
     <h2 class="card-title contact-title" id="contact-title">{{ t?.heading }}</h2>
     <p class="card-text">{{ t?.text }}</p>
+    @if (settings?.contact_phone || settings?.contact_email) {
+      <p class="contact-actions">
+        @if (settings.contact_phone) {
+          <a class="btn" [href]="phoneHref">{{ t?.cta_call }}</a>
+        }
+        @if (settings.contact_email) {
+          <a class="btn btn--secondary" [href]="emailHref">{{ t?.cta_write }}</a>
+        }
+      </p>
+    }
   </div>
 
   @if (settings) {
@@ -27,6 +38,10 @@
           <dd><a class="contact-link" [href]="emailHref">{{ settings.contact_email }}</a></dd>
         </div>
       }
+      <div class="card contact" data-zip>
+        <dt class="contact-label">{{ t?.place_label }}</dt>
+        <dd class="contact-place">{{ t?.place_text }}</dd>
+      </div>
       @if (socialLinks.length > 0) {
         <div class="card contact contact--social" data-zip>
           <dt class="contact-label">{{ t?.social_label }}</dt>

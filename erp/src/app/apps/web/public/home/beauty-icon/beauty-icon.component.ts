@@ -30,7 +30,7 @@ export type BeautyIconName = keyof typeof ICONS;
 
 /**
  * @description One line icon.
- * @usage Tiles of the introduction, values of the brand, contacts.
+ * @usage Tiles of the introduction, values of the brand, steps, contacts.
  * @note Drawn with `currentColor`, so the parent decides the colour.
  */
 @Component({

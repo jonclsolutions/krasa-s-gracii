@@ -99,6 +99,13 @@ html.public-web body {
         background: #611a29;
     }
 }
+/* A phone has the contact bar at the bottom (ContactBarComponent): a link reached by the keyboard never
+   ends up under it. */
+@media (max-width: 820px) {
+    html.public-web {
+        scroll-padding-bottom: 96px;
+    }
+}
 /* Browsers without the rules above (Firefox) know only the two colours. */
 @supports not selector(::-webkit-scrollbar) {
     html.public-web {

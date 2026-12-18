@@ -100,7 +100,8 @@ Web je v údržbě, stránky ukazuje editor (**Web → Texty webu → Otevřít 
 
 1. **Core → Firemní profil:** jméno, IČO, sídlo, telefon, e-mail, logo, sociální sítě. DIČ je vypnuté –
    zapni ho jen u plátce DPH.
-2. **Web → Texty webu:** texty, dvě fotky (na výšku 4 : 5, aspoň 1200 × 1500 px), časté otázky, ceník.
+2. **Web → Texty webu:** texty, dvě fotky (na výšku 4 : 5, aspoň 1200 × 1500 px), časté otázky, ceník,
+   fotky do galerie (jen se souhlasem lidí na nich), reference (jen se souhlasem zákaznice, ukázkové tam nejsou).
 3. **Core → Právní dokumenty:** v ochraně osobních údajů přepiš `[Commercial register entry]` (např.
    „zapsaná v živnostenském rejstříku“) a `[Hosting provider]` (provozovatel VPS podle faktury), nech
    text zkontrolovat a **vydej ho**. Bez vydání se stránka ochrany údajů návštěvníkům neukáže.
@@ -115,7 +116,15 @@ Web je v údržbě, stránky ukazuje editor (**Web → Texty webu → Otevřít 
 - [ ] dvě fotky, ke kterým má práva; kdo je na fotce, souhlasí
 - [ ] schválené texty, hlavně tři služby (péče o pleť, líčení, výběr kosmetiky)
 - [ ] **ceník: nahradit ukázkové služby a ceny skutečnými** (Texty webu → Ceník); ceny musí být konečné
-- [ ] časté otázky a odpovědi – web začíná s pěti návrhy, ať je projde a upraví
+- [ ] časté otázky a odpovědi – web začíná se šesti návrhy, ať je projde a upraví
+- [ ] **místo setkání**: web píše „v Praze, u mě v bytě“ a přesnou adresu pošle až po domluvě – potvrdit
+- [ ] **galerie: nahradit pět ukázkových kreseb fotkami z práce** (nebo je smazat, sekce pak
+      zmizí) a mít souhlas všech, kdo na nich jsou; potvrdit tři kroky „Jak to probíhá“
+- [ ] **Hodinka krásy a prodej na místě**: ověřit u ČOI nebo právníka, jestli se na ni vztahují pravidla pro
+      organizované akce (§ 20 až 20c zákona č. 634/1992 Sb. – oznámení předem, zákaz přijmout platbu na akci a 7 dnů
+      po smlouvě). Podle výsledku upravit bod „Koupíte, jen když chcete“
+- [ ] reference skutečných zákaznic a ke každé jejich souhlas (jméno, text, případně fotka), nejlépe písemně;
+      potvrdit větu pod referencemi, že pocházejí od žen, se kterými se osobně setkala
 - [ ] logo (PNG nebo SVG s průhledným pozadím)
 - [ ] ochrana údajů: jak dlouho uchovává zprávy a údaje zákaznic, komu je předává (účetní, objednávky)
       a zda si zapisuje zdravotní údaje (alergie) – ty potřebují výslovný souhlas

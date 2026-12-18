@@ -118,7 +118,7 @@ export const SAVED_NOTICE_MS = 3000;
 export const DRAFTS_DELAY_MS = 120;
 
 /** Sections of the content and the tab of the admin that edits them. */
-const CONTENT_SECTIONS: TextEditorContentSection[] = ['faq', 'price_list', 'jobs', 'references', 'knowledge_base'];
+const CONTENT_SECTIONS: TextEditorContentSection[] = ['faq', 'price_list', 'gallery', 'jobs', 'references', 'knowledge_base'];
 
 /**
  * @description Path of the own website that may be shown in the frame.

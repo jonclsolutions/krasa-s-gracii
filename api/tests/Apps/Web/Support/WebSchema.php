@@ -7,7 +7,7 @@
  * @author JS
  * @created 2026
  * @description Test tables of the web application (SQLite mirror of its migrations):
- *   the audit log, the site settings, the FAQ and the price list.
+ *   the audit log, the site settings, the FAQ, the price list, the references and the gallery.
  * @dependencies Tests\Support\TestSchema (audit log shape); run by TestSchema::create() while
  *   the application is in config/apps.php.
  */
@@ -65,6 +65,29 @@ final class WebSchema
             $t->foreignId('category_id')->constrained('web_price_categories')->cascadeOnDelete();
             $t->string('name', 200);
             $t->string('price', 60);
+            $t->unsignedInteger('sort_order')->default(0);
+            $t->timestamps();
+            \App\Support\Audit\Authorship::columns($t);
+        });
+
+        // References (migration 2026_12_17_000003_create_web_references).
+        Schema::create('web_references', function (Blueprint $t) {
+            $t->id();
+            $t->string('name', 80);
+            $t->string('detail', 120)->nullable();
+            $t->text('text');
+            $t->mediumText('photo')->nullable();
+            $t->boolean('consent')->default(false);
+            $t->unsignedInteger('sort_order')->default(0);
+            $t->timestamps();
+            \App\Support\Audit\Authorship::columns($t);
+        });
+
+        // Photo gallery (migration 2026_12_17_000004_create_web_gallery).
+        Schema::create('web_gallery_photos', function (Blueprint $t) {
+            $t->id();
+            $t->foreignId('media_id')->unique()->constrained('core_media')->cascadeOnDelete();
+            $t->string('caption', 150)->nullable();
             $t->unsignedInteger('sort_order')->default(0);
             $t->timestamps();
             \App\Support\Audit\Authorship::columns($t);

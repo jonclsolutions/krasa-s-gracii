@@ -9,6 +9,7 @@
  * @dependencies
  * - PublicHeaderComponent: Displays top-level navigation.
  * - PublicFooterComponent: Displays site-wide legal and contact information.
+ * - ContactBarComponent: Call / write at the bottom of a phone.
  * - SeoService: meta description, canonical, og:* and JSON-LD from the site settings.
  * @note No cookie bar and no measuring of the visits: the website sets no cookie that needs a
  *   consent (config/core_pages.php, switch `cookies`). Only in Czech - no offer of a language.
@@ -18,6 +19,7 @@ import { Component, DOCUMENT, OnDestroy, OnInit, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { PublicHeaderComponent } from '../components/public-header/public-header.component';
 import { PublicFooterComponent } from '../components/public-footer/public-footer.component';
+import { ContactBarComponent } from '../components/contact-bar/contact-bar.component';
 import { SeoService } from '../../../../shared/services/seo.service';
 
 /** On the root element while a page of the public website is shown (src/styles.css). */
@@ -35,6 +37,7 @@ const PUBLIC_WEB_CLASS = 'public-web';
     RouterOutlet,
     PublicHeaderComponent,
     PublicFooterComponent,
+    ContactBarComponent,
   ],
   templateUrl: './web-layout.component.html',
 })

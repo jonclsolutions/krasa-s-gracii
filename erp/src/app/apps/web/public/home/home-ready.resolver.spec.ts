@@ -26,7 +26,7 @@ describe('homeReadyResolver', () => {
 
   /** Runs the resolver with the given FAQ and price list. */
   function run(faq: Observable<unknown[]>, priceList: Observable<unknown[]> = of([])): void {
-    TestBed.configureTestingModule({ providers: [{ provide: WebContentService, useValue: { faq: () => faq, priceList: () => priceList } }] });
+    TestBed.configureTestingModule({ providers: [{ provide: WebContentService, useValue: { faq: () => faq, priceList: () => priceList, gallery: () => of([]), references: () => of([]) } }] });
     (TestBed.runInInjectionContext(() => homeReadyResolver({} as never, {} as never)) as Observable<boolean>).subscribe(value => results.push(value));
   }
 

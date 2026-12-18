@@ -77,7 +77,7 @@ class WebFaqTest extends TestCase
      * @description The first questions come only into a FAQ without a question, complete and in their
      *   order; an empty category does not stop them and stays.
      * @input up() with the FAQ of the test; with one empty category left; again; down().
-     * @output unchanged; a second category with 5 questions, every text filled, visible on the website; no
+     * @output unchanged; a second category with 6 questions, every text filled, visible on the website; no
      *   more; kept.
      */
     public function test_first_questions_of_a_new_installation(): void
@@ -92,11 +92,11 @@ class WebFaqTest extends TestCase
         $migration->up();
         $migration->down();
         $this->assertTrue(WebFaqCategory::whereKey($empty->id)->exists());
-        $this->assertSame([2, 5], [WebFaqCategory::count(), WebFaqItem::count()]);
+        $this->assertSame([2, 6], [WebFaqCategory::count(), WebFaqItem::count()]);
 
         $items = $this->getJson('/api/public/web/faq')->assertOk()->json('data.1.items');
         $this->assertSame('Pro koho je Krása s grácií?', $items[0]['question']['cz']);
-        $this->assertSame('Jak si domluvím termín?', $items[4]['question']['cz']);
+        $this->assertSame('Jak si domluvím termín?', $items[5]['question']['cz']);
         foreach ($items as $item) {
             $this->assertNotEmpty($item['answer']['cz']);
         }

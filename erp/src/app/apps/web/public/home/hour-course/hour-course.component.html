@@ -1,0 +1,71 @@
+<!--
+    @file: hour-course.component.html
+    @path: /src/app/apps/web/public/home/hour-course/hour-course.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Template of the course of the free hour: the ribbon (one across, one down for a narrow card)
+      and the points with their drawings.
+    @dependencies: none
+-->
+<div class="course" appReveal>
+  <svg class="ribbon ribbon--across" viewBox="0 0 1200 190" aria-hidden="true">
+    <path pathLength="1" d="M-70 150C-10 160 50 66 150 76 230 84 246 130 300 122S386 84 382 46 322 8 312 46 366 114 450 118 590 60 660 60 700 74 750 82C830 92 846 132 900 124S986 84 982 46 922 8 912 46 966 114 1050 118 1180 92 1280 30"/>
+  </svg>
+  <svg class="ribbon ribbon--down" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M50 45C50 80 92 78 88 100S50 125 50 150 8 180 12 202 50 225 50 250 92 280 88 302 50 325 50 350"/>
+  </svg>
+
+  <ol class="points">
+    @for (key of keys; track key) {
+      <li class="point" [style.--i]="$index">
+        <div class="point-tile" aria-hidden="true">
+          <svg viewBox="0 0 96 96">
+            @switch (key) {
+              @case ('place') {
+                <path class="wine" d="M64 18h9v18h-9z"/>
+                <path class="blush" d="M20 44 48 20l28 24v36a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/>
+                <path class="wine" d="M45.4 12.2a4 4 0 0 1 5.2 0l34.8 30a4 4 0 1 1-5.2 6L48 20.4 15.8 48.2a4 4 0 1 1-5.2-6z"/>
+                <path class="rose" d="M39 84V65a9 9 0 0 1 18 0v19z"/>
+                <path class="wine" d="M48 53s-9-5-9-10.8a5 5 0 0 1 9-2.6 5 5 0 0 1 9 2.6C57 48 48 53 48 53z"/>
+              }
+              @case ('demo') {
+                <path class="line" d="M10 82h76"/>
+                <path class="wine" d="M15 55h30v8H15z"/>
+                <path class="blush" d="M17 63h26v13a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6z"/>
+                <path class="rose" d="M50 45a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v37H50z"/>
+                <path class="wine" d="M55 30h10v10H55zM58 20h4v10h-4zM50 16h12v5H50z"/>
+                <path class="pale" d="M54 54h12v15H54z"/>
+                <path class="wine" d="M76 60V48l7-5v17z"/>
+                <path class="rose" d="M74 60h11v22H74z"/>
+              }
+              @case ('try') {
+                <path class="wine" d="M37 62h10v22a5 5 0 0 1-10 0z"/>
+                <circle class="wine" cx="42" cy="38" r="29"/>
+                <circle class="blush" cx="42" cy="38" r="23"/>
+                <path class="rose" d="M42 24a8.5 8.5 0 0 1 8.5 8.5c0 5-3.8 9.5-8.5 9.5s-8.5-4.5-8.5-9.5A8.5 8.5 0 0 1 42 24zM26.5 55C28 48 34 44.5 42 44.5S56 48 57.5 55a23 23 0 0 1-31 0z"/>
+                <g transform="rotate(32 72 54)">
+                  <path class="rose" d="M69 56h6l1.5 30a4.5 4.5 0 0 1-9 0z"/>
+                  <path class="pale rim" d="M67.5 47h9v10h-9z"/>
+                  <path class="wine" d="M67.5 47C60 37 63 27 72 22c9 5 12 15 4.5 25z"/>
+                </g>
+              }
+              @case ('purchase') {
+                <path class="rose" d="M34 40V24a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v16zM37 12h7v8h-7z"/>
+                <path class="rose" d="M52 40V27h12v13z"/>
+                <path class="wine" d="M54 27v-8l8-6v14z"/>
+                <path class="wine" d="M20 36h56l5 44a4 4 0 0 1-4 4.5H19a4 4 0 0 1-4-4.5z"/>
+                <path class="handle" d="M36 46v3a12 12 0 0 0 24 0v-3"/>
+                <path class="pale" d="M48 78s-10-5.5-10-12a5.5 5.5 0 0 1 10-2.8A5.5 5.5 0 0 1 58 66c0 6.5-10 12-10 12z"/>
+              }
+            }
+          </svg>
+        </div>
+        <div class="point-body">
+          <h4 class="point-title">{{ points()[key]?.title }}</h4>
+          <p class="point-text">{{ points()[key]?.text }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</div>

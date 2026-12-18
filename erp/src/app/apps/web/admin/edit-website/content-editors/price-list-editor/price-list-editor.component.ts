@@ -9,19 +9,15 @@
  *   reorder, move an item to another group, remove - saved at once.
  * @usage `<app-price-list-editor (dirtyChange)="setTabDirty('price_list', $event)"></app-price-list-editor>`
  * @dependencies
- * - I18nContentEditorBase (loading, save / discard, order of the entries). The texts are of one
- *   language, so its languages and missing translations are not used here.
+ * - RequiredTextsEditorBase (loading, save / discard, order of the entries, marks of the empty fields).
  * @note An item without a name or a price is never sent: Save marks the empty fields instead.
  */
 
-import { ChangeDetectionStrategy, Component, ElementRef, Injector, afterNextRender, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { StickyBarDirective } from '../../../../../../shared/directives/sticky-bar.directive';
-import { I18nContentEditorBase } from '../i18n-content-editor.base';
-import { I18nText, PriceCategoryDraft, PriceItemDraft } from '../content-editor.model';
-
-/** @returns The text of an API value ('' for anything else). */
-const textOf = (value: unknown): string => typeof value === 'string' ? value : '';
+import { RequiredTextsEditorBase, textOf } from '../required-texts-editor.base';
+import { PriceCategoryDraft, PriceItemDraft } from '../content-editor.model';
 
 /**
  * @description Price list tab of the texts page.
@@ -36,7 +32,7 @@ const textOf = (value: unknown): string => typeof value === 'string' ? value : '
   styleUrls: ['../content-editor.css', './price-list-editor.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PriceListEditorComponent extends I18nContentEditorBase<PriceCategoryDraft> {
+export class PriceListEditorComponent extends RequiredTextsEditorBase<PriceCategoryDraft> {
   protected readonly endpoint = 'web/price-list';
   protected readonly payloadKey = 'categories';
 
@@ -45,12 +41,6 @@ export class PriceListEditorComponent extends I18nContentEditorBase<PriceCategor
   readonly MAX_NOTE = 1000;
   readonly MAX_NAME = 200;
   readonly MAX_PRICE = 60;
-
-  /** Save was pressed with an empty name or price - the empty fields are marked. */
-  showBlank = false;
-
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly injector = inject(Injector);
 
   protected fromApi(rows: any[]): PriceCategoryDraft[] {
     return rows.map((row, index) => ({
@@ -67,39 +57,6 @@ export class PriceListEditorComponent extends I18nContentEditorBase<PriceCategor
     return entries.map(({ id, name, note, items }) => ({
       id, name, note, items: items.map(item => ({ id: item.id, name: item.name, price: item.price })),
     }));
-  }
-
-  /** @description Nothing is translated here. */
-  protected checkedTexts(): I18nText[] {
-    return [];
-  }
-
-  /**
-   * @description Saves the list, unless an item has no name or price: then the empty fields are marked,
-   *   their groups expanded and the first one gets the focus (it may be far from the button).
-   */
-  override save(): void {
-    this.showBlank = this.blankCount > 0;
-    if (!this.showBlank) {
-      super.save();
-      return;
-    }
-    this.entries.filter(category => this.blankIn(category)).forEach(category => (category.open = true));
-    this.cd.markForCheck();
-    afterNextRender({ read: () => this.element.querySelector<HTMLElement>('[aria-invalid="true"]')!.focus() }, { injector: this.injector });
-  }
-
-  /** @returns Number of the items without a name or a price. */
-  get blankCount(): number {
-    return this.entries.reduce((count, category) => count + this.blankIn(category), 0);
-  }
-
-  /**
-   * @param text Name or price.
-   * @returns Whether nothing is written in it.
-   */
-  isBlank(text: string): boolean {
-    return !text.trim();
   }
 
   /** @description Adds an empty group with one empty item at the end (expanded). */
@@ -134,7 +91,7 @@ export class PriceListEditorComponent extends I18nContentEditorBase<PriceCategor
   }
 
   /** @returns Number of the items of a group without a name or a price. */
-  private blankIn(category: PriceCategoryDraft): number {
+  protected blankIn(category: PriceCategoryDraft): number {
     return category.items.filter(item => this.isBlank(item.name) || this.isBlank(item.price)).length;
   }
 

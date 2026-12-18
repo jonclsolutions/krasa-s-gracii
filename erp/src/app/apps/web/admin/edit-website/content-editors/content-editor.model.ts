@@ -4,9 +4,9 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Types of the content editors of the public website (web/edit-website, tabs FAQ
- *   and Ceník; API web/faq, web/price-list). Texts of the FAQ are stored per language
- *   (`{ cz: '...', en: '...' }`), the price list has plain texts of one language.
+ * @description Types of the content editors of the public website (web/edit-website, tabs FAQ,
+ *   Ceník and Reference; API web/faq, web/price-list, web/references). Texts of the FAQ are stored per
+ *   language (`{ cz: '...', en: '...' }`), the price list and the references have plain texts of one language.
  * @dependencies none
  */
 
@@ -54,5 +54,20 @@ export interface PriceCategoryDraft {
   name: string;
   note: string;
   items: PriceItemDraft[];
+  open: boolean;
+}
+
+/** One reference of a customer; `open` = expanded (not sent). */
+export interface ReferenceDraft {
+  key: number;
+  id: number | null;
+  name: string;
+  detail: string;
+  text: string;
+  consent: boolean;
+  /** Photo to save: a data URL = a new one, null = none, undefined = unchanged. */
+  photo?: string | null;
+  /** Address of the shown photo (saved or just chosen), null = the silhouette. */
+  photoUrl: string | null;
   open: boolean;
 }

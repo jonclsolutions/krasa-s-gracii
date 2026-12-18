@@ -1,0 +1,62 @@
+/*
+    @file: references-editor.component.css
+    @path: /src/app/apps/web/admin/edit-website/content-editors/references-editor/references-editor.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Layout of a reference in the editor - the photo with its buttons, the name beside the
+        detail, the consent.
+    @dependencies: ../content-editor.css (ce-*)
+*/
+
+/*
+    @module: Photo
+    @description: Round preview (the silhouette without a photo), the buttons beside it.
+    @usage: .reference-photo > app-user-avatar + .reference-photo-controls
+*/
+.reference-photo { display: flex; align-items: center; gap: 16px; }
+.reference-photo app-user-avatar { flex-shrink: 0; }
+.reference-photo-controls { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.reference-photo-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.reference-photo-input { display: none; }
+
+/*
+    @module: Fields
+    @description: Name and detail side by side (one under the other up to 640 px), the consent as a
+        framed row with a check box.
+    @usage: .reference-row > .ce-field + .ce-field, label.reference-consent > input + span
+*/
+.reference-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reference-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 12px;
+  background: var(--color-zinc-50);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.reference-consent input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--color-zinc-900);
+}
+
+@media (max-width: 640px) {
+  .reference-row { grid-template-columns: minmax(0, 1fr); }
+  /* the badge under the name, so a long name stays readable */
+  .ce-entry-toggle { flex-wrap: wrap; }
+  .ce-entry-toggle .ce-entry-title { flex: 1; }
+  .ce-dirty-badge.reference-hidden { display: inline; margin-left: 58px; }
+}

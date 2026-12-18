@@ -5,7 +5,7 @@
  * @author JS
  * @created 2026
  * @description Unit tests of HomeComponent (the one page of the website), HomeSectionsService,
- *   PriceListSectionComponent, FaqSectionComponent and ContactSectionComponent: sections and anchors in the order of the menu,
+ *   StepsSectionComponent, PriceListSectionComponent, ReferencesSectionComponent, FaqSectionComponent and ContactSectionComponent: sections and anchors in the order of the menu,
  *   the FAQ only with a question and the price list only with an item, the section being read with its background, smooth scrolling after
  *   the first touch, texts with their lines, contacts of the company profile without a form.
  * @dependencies
@@ -28,14 +28,17 @@ describe('HomeComponent', () => {
   const item = (title: string) => ({ title, text: `${title} text` });
   const translations = {
     home: {
-      intro: { brand: 'Krása', heading: 'Slogan', lead: 'Lead', cta_contact: 'Write', cta_services: 'Offer', photo_alt: 'Portrait' },
+      intro: { heading: 'Slogan', lead: 'Lead', cta_contact: 'Write', cta_offer: 'Free hour', photo_alt: 'Portrait' },
       brand: { heading: 'Brand', text: 'About', values: { care: item('Care'), experience: item('Experience'), femininity: item('Femininity'), grace: item('Grace') } },
-      services: { heading: 'Services', lead: 'Lead', items: { beauty_hour: item('Free hour'), skin_care: item('Skin'), make_up: item('Make-up'), products: item('Products') } },
+      services: { heading: 'Services', lead: 'Lead', items: { beauty_hour: { ...item('Free hour'), cta: 'I want it', points: { place: item('Home'), demo: item('Demo'), try: item('Try'), purchase: item('Buy') } }, skin_care: item('Skin'), make_up: item('Make-up'), products: item('Products') } },
+      steps: { heading: 'How', lead: 'Easy', items: { contact: item('Call'), meeting: item('Meet'), choice: item('Choose') } },
       about_me: { heading: 'Me', text: 'First\n\n<b>Second</b>', photo_alt: 'Me' },
     },
     price_list: { heading: 'Prices', lead: 'Choose', cta: 'Book' },
+    gallery: { heading: 'Photos', lead: 'Work' },
+    references: { heading: 'References', note: 'With consent', cta: 'Meet me' },
     faq: { heading: 'FAQ' },
-    contact: { heading: 'Contact', text: 'Call', phone_label: 'Phone', email_label: 'E-mail', social_label: 'Social' },
+    contact: { heading: 'Contact', text: 'Call', phone_label: 'Phone', email_label: 'E-mail', social_label: 'Social', cta_call: 'Call me', cta_write: 'Write me', place_label: 'Where', place_text: 'Praha' },
   };
   const question = (id: number, q: string) => ({ id, question: { cz: q }, answer: { cz: `${q}\n<b>x</b>` } });
   const el = () => fixture.nativeElement as HTMLElement;
@@ -46,10 +49,18 @@ describe('HomeComponent', () => {
     { id: 4, name: '', note: null, items: [{ id: 5, name: 'Trial', price: '300' }] },
   ];
 
-  /** Creates the page with the given FAQ, answer of the site settings and price list. */
-  function create(faq: unknown[] = [], settings: object = { settings: {} }, prices: unknown[] = []): void {
-    ctx = createPublicPageContext({ translations, settings });
-    ctx.publicData.get.and.callFake((endpoint: string) => of(({ 'public/web/faq': faq, 'public/web/price-list': prices } as Record<string, unknown>)[endpoint] ?? {}));
+  const REFERENCES = [
+    { id: 7, name: 'Jana', detail: 'Praha', text: 'Great\n<b>yes</b>', photo_url: '/api/photo' },
+    { id: 8, name: 'Petra', detail: null, text: 'Thanks', photo_url: null },
+  ];
+
+  const GALLERY = [{ id: 9, caption: null, media: { type: 'image', path: 'a.webp', variants: [], poster_path: null, width: 8, height: 6 } }];
+
+  /** Creates the page with the given FAQ, answer of the site settings, price list, references, gallery and the texts
+   *  of the home page. */
+  function create(faq: unknown[] = [], settings: object = { settings: {} }, prices: unknown[] = [], references: unknown[] = [], gallery: unknown[] = [], home: object = translations.home): void {
+    ctx = createPublicPageContext({ translations: { ...translations, home }, settings });
+    ctx.publicData.get.and.callFake((endpoint: string) => of(({ 'public/web/faq': faq, 'public/web/price-list': prices, 'public/web/references': references, 'public/web/gallery': gallery } as Record<string, unknown>)[endpoint] ?? {}));
     TestBed.configureTestingModule({ imports: [HomeComponent], providers: ctx.providers });
     fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
@@ -58,15 +69,15 @@ describe('HomeComponent', () => {
   /**
    * @description Every section of the menu is on the page in the same order and is named by its heading;
    *   one h1.
-   * @input FAQ with a question, a price list.
+   * @input FAQ with a question, a price list, references, a photo.
    * @output ids = HOME_SECTIONS, the first one INTRO_SECTION; aria-labelledby leads to an existing heading.
    */
   it('has the sections of the menu in their order', () => {
-    create([{ id: 1, name: { cz: 'A' }, items: [question(2, 'Q?')] }], undefined, PRICES);
+    create([{ id: 1, name: { cz: 'A' }, items: [question(2, 'Q?')] }], undefined, PRICES, REFERENCES, GALLERY);
     const sections = Array.from(el().querySelectorAll('section'));
     expect(sections.map(s => s.id)).toEqual(HOME_SECTIONS.map(s => s.id));
     expect(sections[0].id).toBe(INTRO_SECTION);
-    expect(sections.map(s => el().querySelector(`#${s.getAttribute('aria-labelledby')}`)?.textContent)).toEqual(['Slogan', 'Brand', 'Services', 'Prices', 'Me', 'FAQ', 'Contact']);
+    expect(sections.map(s => el().querySelector(`#${s.getAttribute('aria-labelledby')}`)?.textContent)).toEqual(['Slogan', 'Brand', 'Services', 'How', 'Prices', 'Me', 'Photos', 'References', 'FAQ', 'Contact']);
     expect(el().querySelectorAll('h1').length).toBe(1);
   });
 
@@ -74,14 +85,21 @@ describe('HomeComponent', () => {
    * @description Introduction, values, services and about me from the translations; texts are plain
    *   text; both photos are media slots with a description.
    * @input default translations.
-   * @output two actions to #kontakt / #sluzby; 4 values, 4 services with their drawings; a tile for every
-   *   value and four more, hidden from screen readers; the HTML of a text shown as text.
+   * @output two actions - the offer to #sluzby, the contact to #kontakt; 4 values, 4 services with their
+   *   drawings, the free hour with its four points and a button
+   *   to the contact; a tile for every value and four more, hidden
+   *   from screen readers; the HTML of a text shown as text.
    */
   it('renders the texts and the two photos', () => {
     create();
-    expect(Array.from(el().querySelectorAll('.intro .btn')).map(a => [a.getAttribute('href'), a.textContent])).toEqual([['/#kontakt', 'Write'], ['/#sluzby', 'Offer']]);
+    expect(Array.from(el().querySelectorAll('.intro .btn')).map(a => [a.getAttribute('href'), a.textContent, a.classList.contains('btn--secondary')])).toEqual([
+      ['/#sluzby', 'Free hour', false], ['/#kontakt', 'Write', true],
+    ]);
+    expect(Array.from(el().querySelectorAll('.service-action')).map(a => [a.getAttribute('href'), a.textContent, a.closest('.service')!.classList.contains('service--beauty_hour')])).toEqual([['/#kontakt', 'I want it', true]]);
     expect(texts('.value dt')).toEqual(['Care', 'Experience', 'Femininity', 'Grace']);
     expect(texts('.service h3')).toEqual(['Free hour', 'Skin', 'Make-up', 'Products']);
+    expect(texts('.service--beauty_hour .point-title')).toEqual(['Home', 'Demo', 'Try', 'Buy']);
+    expect(texts('.point-text')).toEqual(['Home text', 'Demo text', 'Try text', 'Buy text']);
     expect(texts('.service p')[0]).toBe('Free hour text');
     expect(Array.from(el().querySelectorAll('.service-art')).map(art => art.querySelectorAll('.part').length)).toEqual([5, 4, 13, 8]);
     const landings = Array.from(el().querySelectorAll<HTMLElement>('[data-landing]')).map(icon => icon.dataset['landing']!);
@@ -127,6 +145,75 @@ describe('HomeComponent', () => {
   });
 
   /**
+   * @description Without the text of the offer the introduction has the contact only, as the main button.
+   * @input translations without `intro.cta_offer`.
+   * @output one action to #kontakt, not a secondary one.
+   */
+  it('keeps the contact in the introduction without an offer', () => {
+    create([], undefined, [], [], [], { ...translations.home, intro: { heading: 'Slogan', cta_contact: 'Write' } });
+    expect(Array.from(el().querySelectorAll('.intro .btn')).map(a => [a.getAttribute('href'), a.classList.contains('btn--secondary')])).toEqual([['/#kontakt', false]]);
+  });
+
+  /**
+   * @description The three steps in an ordered list: the texts in their order, two arrows with their tools; the
+   *   drawings are hidden from screen readers. The steps have no item of the menu - the services are marked.
+   * @input default translations; the steps being read.
+   * @output 3 titles and texts; 2 arrows; everything but the texts hidden; marked 'sluzby', not in the menu.
+   */
+  it('shows the three steps', () => {
+    create();
+    expect(texts('ol.steps .step-title')).toEqual(['Call', 'Meet', 'Choose']);
+    expect(texts('.step-text')).toEqual(['Call text', 'Meet text', 'Choose text']);
+    expect(Array.from(el().querySelectorAll('.arrow, .step-mirror')).map(node => [node.className, node.getAttribute('aria-hidden')])).toEqual([
+      ['step-mirror', 'true'], ['arrow', 'true'], ['step-mirror', 'true'], ['arrow', 'true'], ['step-mirror', 'true'],
+    ]);
+    const sections = TestBed.inject(HomeSectionsService);
+    sections.active.set('jak-to-probiha');
+    expect([sections.marked(), sections.tone()]).toEqual(['sluzby', 'cream']);
+    expect(sections.menu().map(section => section.id)).toEqual(['uvod', 'o-znacce', 'sluzby', 'o-mne', 'kontakt']);
+  });
+
+  /**
+   * @description The gallery and the references share one item of the menu; references without a gallery have
+   *   their own.
+   * @input references being read with a photo in the gallery; then without one.
+   * @output no item 'reference', 'galerie' marked; then the item 'reference' marked.
+   */
+  it('has one item of the menu for the gallery and the references', () => {
+    const menu = (gallery: unknown[]) => {
+      TestBed.resetTestingModule();
+      create([], undefined, [], REFERENCES, gallery);
+      const sections = TestBed.inject(HomeSectionsService);
+      sections.active.set('reference');
+      return [sections.menu().map(section => section.id).filter(id => ['galerie', 'reference'].includes(id)), sections.marked()];
+    };
+    expect(menu(GALLERY)).toEqual([['galerie'], 'galerie']);
+    expect(menu([])).toEqual([['reference'], 'reference']);
+  });
+
+  /**
+   * @description The references: the text as plain text, the photo or the silhouette, the name and the detail
+   *   only when written, the note where they come from. Without a reference there is no section, on the
+   *   page nor in the menu.
+   * @input two references, the second one without a detail and a photo; an empty list.
+   * @output texts, names, one detail; an image and a silhouette; the note; the button to #kontakt; then no #reference.
+   */
+  it('shows the references', () => {
+    create([], undefined, [], REFERENCES);
+    expect(texts('.reference-text')).toEqual(['Great\n<b>yes</b>', 'Thanks']);
+    expect([texts('.reference-name'), texts('.reference-detail')]).toEqual([['Jana', 'Petra'], ['Praha']]);
+    expect(Array.from(el().querySelectorAll('.reference-photo')).map(photo => [photo.tagName, photo.getAttribute('src')])).toEqual([['IMG', '/api/photo'], ['svg', null]]);
+    expect(texts('.references-note')).toEqual(['With consent']);
+    const action = el().querySelector('.references-action .btn')!;
+    expect([action.getAttribute('href'), action.textContent]).toEqual(['/#kontakt', 'Meet me']);
+
+    TestBed.resetTestingModule();
+    create();
+    expect(el().querySelector('#reference')).toBeNull();
+    expect(TestBed.inject(HomeSectionsService).visible().map(section => section.id)).not.toContain('reference');
+  });
+
+  /**
    * @description Questions by category in native disclosures (closed first); an answer is plain text;
    *   the names of the categories are shown only when there are more of them.
    * @input one category; two categories, one name missing in the language.
@@ -148,11 +235,14 @@ describe('HomeComponent', () => {
    * @description Contacts of the company profile: links to call, write and the social networks (in a
    *   new tab, without access to the page); no form.
    * @input phone, e-mail, two networks (one without an icon).
-   * @output tel:, mailto:, the networks; one icon; no form.
+   * @output tel:, mailto: - both also as buttons of the invitation; the place; the networks; one icon; no
+   *   form.
    */
   it('offers the contacts of the company profile', () => {
     create([], { settings: { contact_phone: '+420 111 222', contact_email: 'a@b.cz' }, social_links: [{ id: 1, name: 'Instagram', url: 'https://i.example', icon_path: 'i.svg' }, { id: 2, name: 'Facebook', url: 'https://f.example' }] });
-    expect(texts('.contact-label')).toEqual(['Phone', 'E-mail', 'Social']);
+    expect(texts('.contact-label')).toEqual(['Phone', 'E-mail', 'Where', 'Social']);
+    expect(texts('.contact-place')).toEqual(['Praha']);
+    expect(Array.from(el().querySelectorAll('.contact-actions .btn')).map(a => [a.getAttribute('href'), a.textContent])).toEqual([['tel:+420111222', 'Call me'], ['mailto:a@b.cz', 'Write me']]);
     expect(Array.from(el().querySelectorAll('.contact-link')).map(a => a.getAttribute('href'))).toEqual(['tel:+420111222', 'mailto:a@b.cz']);
     const social = Array.from(el().querySelectorAll<HTMLAnchorElement>('.contact-social'));
     expect(social.map(a => [a.getAttribute('href'), a.textContent!.trim(), a.target, a.rel, !!a.querySelector('img')])).toEqual([
@@ -164,11 +254,12 @@ describe('HomeComponent', () => {
   /**
    * @description A contact the profile does not have is left out with its label.
    * @input empty company profile.
-   * @output no label.
+   * @output only the place, no button.
    */
   it('leaves out the missing contacts', () => {
     create();
-    expect(texts('.contact-label')).toEqual([]);
+    expect(texts('.contact-label')).toEqual(['Where']);
+    expect(el().querySelector('.contact-actions')).toBeNull();
   });
 
   /**
@@ -214,7 +305,7 @@ describe('HomeComponent', () => {
    * @description Every rendered section is observed and the observer ends with the page.
    * @input IntersectionObserver spy (the one with the band in the middle of the screen - the entrances
    *   have their own); its callback with an entering section; destroy.
-   * @output 5 observed sections (no FAQ); active set; disconnect called.
+   * @output 6 observed sections (no FAQ); active set; disconnect called.
    */
   it('observes the sections while the page is shown', () => {
     const observe = jasmine.createSpy('observe');
@@ -226,7 +317,7 @@ describe('HomeComponent', () => {
       return { observe, disconnect };
     } as any);
     create();
-    expect(observe.calls.allArgs().map(([element]) => element.id)).toEqual(['uvod', 'o-znacce', 'sluzby', 'o-mne', 'kontakt']);
+    expect(observe.calls.allArgs().map(([element]) => element.id)).toEqual(['uvod', 'o-znacce', 'sluzby', 'jak-to-probiha', 'o-mne', 'kontakt']);
     report([{ isIntersecting: true, target: el().querySelector('#o-mne') }]);
     expect(TestBed.inject(HomeSectionsService).active()).toBe('o-mne');
     fixture.destroy();

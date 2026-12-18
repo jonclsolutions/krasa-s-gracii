@@ -1,0 +1,143 @@
+<!--
+    @file: references-editor.component.html
+    @path: /src/app/apps/web/admin/edit-website/content-editors/references-editor/references-editor.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: References editor: card header with save / discard, one card per reference with the photo,
+        the name, the detail, the text and the consent. Logic: references-editor.component.ts.
+-->
+<div class="ce-card">
+
+  <div class="ce-card-header" appStickyBar>
+    <span class="ce-card-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </span>
+    <span class="ce-card-title">{{ strings.reference_card_title }}</span>
+    @if (isDirty) {
+      <span class="ce-dirty-badge">{{ strings.unsaved_badge }}</span>
+    }
+    @if (!loading && !loadError && canUpdate) {
+      <div class="ce-header-actions">
+        @if (isDirty) {
+          <button type="button" class="ce-btn ce-btn-ghost" (click)="discard()" [disabled]="saving">{{ strings.discard_button }}</button>
+        }
+        <button type="button" class="ce-btn ce-btn-primary" (click)="save()" [disabled]="!isDirty || saving">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          {{ saving ? strings.saving_label : strings.save_button }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="ce-skeleton-body">
+      @for (i of [1,2,3,4]; track i) {
+        <div class="ce-skeleton-row"></div>
+      }
+    </div>
+  } @else if (loadError) {
+    <div class="ce-card-body">
+      <div class="ce-error">{{ strings.load_error }}</div>
+    </div>
+  } @else {
+    <div class="ce-card-body">
+      <p class="ce-intro">{{ strings.reference_intro }}</p>
+
+      @if (showBlank && blankCount) {
+        <div class="ce-warning" role="alert">{{ strings.reference_blank_warning }}</div>
+      }
+
+      @if (!entries.length) {
+        <p class="ce-empty">{{ strings.reference_empty }}</p>
+      }
+
+      @for (reference of entries; track reference.key; let i = $index) {
+        <section class="ce-entry">
+          <div class="ce-entry-header">
+            <button type="button" class="ce-entry-toggle" (click)="toggle(reference)" [attr.aria-expanded]="reference.open">
+              <svg class="ce-chevron" [class.ce-chevron--open]="reference.open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              <app-user-avatar [src]="reference.photoUrl" [size]="28"></app-user-avatar>
+              <span class="ce-entry-title">{{ nameOf(reference) }}</span>
+              @if (!reference.consent) {
+                <span class="ce-dirty-badge reference-hidden">{{ strings.reference_hidden }}</span>
+              }
+            </button>
+            @if (canUpdate) {
+              <div class="ce-entry-actions">
+                <button type="button" class="ce-icon-btn" (click)="move(entries, i, -1)" [disabled]="i === 0" [title]="strings.move_up" [attr.aria-label]="strings.move_up">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+                </button>
+                <button type="button" class="ce-icon-btn" (click)="move(entries, i, 1)" [disabled]="$last" [title]="strings.move_down" [attr.aria-label]="strings.move_down">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <button type="button" class="ce-icon-btn ce-icon-btn--danger" (click)="remove(entries, i)" [title]="strings.reference_remove" [attr.aria-label]="strings.reference_remove">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                </button>
+              </div>
+            }
+          </div>
+
+          @if (reference.open) {
+            <div class="ce-entry-body">
+              <div class="reference-photo">
+                <app-user-avatar [src]="reference.photoUrl" [size]="88"></app-user-avatar>
+                <div class="reference-photo-controls">
+                  <span class="ce-label">{{ strings.reference_photo }}</span>
+                  @if (canUpdate) {
+                    <input #photo type="file" class="reference-photo-input" [accept]="accept" tabindex="-1" aria-hidden="true" (change)="choosePhoto(reference, $event)">
+                    <div class="reference-photo-buttons">
+                      <button type="button" class="ce-add-btn ce-add-btn--small" (click)="photo.click()">
+                        {{ reference.photoUrl ? strings.reference_photo_change : strings.reference_photo_add }}
+                      </button>
+                      @if (reference.photoUrl) {
+                        <button type="button" class="ce-add-btn ce-add-btn--small" (click)="setPhoto(reference, null)">{{ strings.reference_photo_remove }}</button>
+                      }
+                    </div>
+                  }
+                  <p class="ce-hint">{{ strings.reference_photo_hint }}</p>
+                </div>
+              </div>
+
+              <div class="reference-row">
+                <label class="ce-field">
+                  <span class="ce-label">{{ strings.reference_name }}</span>
+                  <input class="ce-input" type="text" [class.ce-input--missing]="showBlank && isBlank(reference.name)"
+                         [attr.aria-invalid]="showBlank && isBlank(reference.name) ? 'true' : null"
+                         [(ngModel)]="reference.name" (ngModelChange)="changed()" [maxlength]="MAX_NAME"
+                         [placeholder]="strings.reference_name_placeholder" [readonly]="!canUpdate" [name]="'reference_name_' + reference.key">
+                </label>
+                <label class="ce-field">
+                  <span class="ce-label">{{ strings.reference_detail }}</span>
+                  <input class="ce-input" type="text" [(ngModel)]="reference.detail" (ngModelChange)="changed()" [maxlength]="MAX_DETAIL"
+                         [placeholder]="strings.reference_detail_placeholder" [readonly]="!canUpdate" [name]="'reference_detail_' + reference.key">
+                </label>
+              </div>
+              <label class="ce-field">
+                <span class="ce-label">{{ strings.reference_text }}</span>
+                <textarea class="ce-input ce-textarea" rows="4" [class.ce-input--missing]="showBlank && isBlank(reference.text)"
+                          [attr.aria-invalid]="showBlank && isBlank(reference.text) ? 'true' : null"
+                          [(ngModel)]="reference.text" (ngModelChange)="changed()" [maxlength]="MAX_TEXT"
+                          [readonly]="!canUpdate" [name]="'reference_text_' + reference.key"></textarea>
+              </label>
+              <label class="reference-consent">
+                <input type="checkbox" [(ngModel)]="reference.consent" (ngModelChange)="changed()" [disabled]="!canUpdate" [name]="'reference_consent_' + reference.key">
+                <span>{{ strings.reference_consent }}</span>
+              </label>
+            </div>
+          }
+        </section>
+      }
+
+      @if (canUpdate) {
+        <button type="button" class="ce-add-btn" (click)="addReference()">+ {{ strings.reference_add }}</button>
+      }
+
+      <p class="ce-hint">{{ strings.text_hint }}</p>
+    </div>
+  }
+</div>

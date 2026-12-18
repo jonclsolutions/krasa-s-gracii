@@ -130,4 +130,60 @@ describe('WebContentService', () => {
     }
     expect(list[0].note).toBe('');
   });
+
+  /**
+   * @description The gallery is requested once, a missing description is an empty text; in the visual editor
+   *   the descriptions are marked with their part of the admin, the files stay.
+   * @input GET public/web/gallery, twice; the same in the editor mode after a failed request.
+   * @output one request; the list; the mark of gallery, '' without a description, the same medium.
+   */
+  it('loads the gallery', () => {
+    const media = { type: 'image', path: 'media/web/a.webp', variants: [] };
+    get.and.returnValue(of([{ id: 1, caption: 'Líčení', media }, { id: 2, caption: null, media }]));
+    let list: any[] = [];
+    service.gallery().subscribe(r => (list = r));
+    service.gallery().subscribe();
+    expect(get.calls.allArgs()).toEqual([['public/web/gallery']]);
+    expect(list).toEqual([{ id: 1, caption: 'Líčení', media }, { id: 2, caption: '', media }]);
+
+    const editor = TestBed.inject(PublicTextEditorService);
+    Object.defineProperty(editor, 'active', { value: true });
+    get.and.returnValue(throwError(() => new Error('down')));
+    const marked = TestBed.runInInjectionContext(() => new WebContentService());
+    marked.gallery().subscribe(r => (list = r));
+    expect(list).toEqual([]);
+    get.and.returnValue(of([{ id: 1, caption: 'Líčení', media }, { id: 2, caption: null, media }]));
+    marked.gallery().subscribe(r => (list = r));
+    expect(editor.entry(scanMarks(list[0].caption)[0].index!)).toEqual({ kind: 'content', section: 'gallery' });
+    expect([list[1].caption, list[0].media]).toEqual(['', media]);
+  });
+
+  /**
+   * @description The references are requested once, a missing detail is an empty text; in the visual editor
+   *   their texts are marked with their part of the admin, the address of the photo stays.
+   * @input GET public/web/references, twice; the same in the editor mode.
+   * @output one request; the list; marks of references in the name and the text, the same address.
+   */
+  it('loads the references', () => {
+    const row = { id: 1, name: 'Jana', detail: null, text: 'Děkuji', photo_url: '/api/photo' };
+    get.and.returnValue(of([row]));
+    let list: any[] = [];
+    service.references().subscribe(r => (list = r));
+    service.references().subscribe();
+    expect(get.calls.allArgs()).toEqual([['public/web/references']]);
+    expect(list).toEqual([{ ...row, detail: '' }]);
+
+    const editor = TestBed.inject(PublicTextEditorService);
+    Object.defineProperty(editor, 'active', { value: true });
+    get.and.returnValue(throwError(() => new Error('down')));
+    const marked = TestBed.runInInjectionContext(() => new WebContentService());
+    marked.references().subscribe(r => (list = r));
+    expect(list).toEqual([]);
+    get.and.returnValue(of([row]));
+    marked.references().subscribe(r => (list = r));
+    for (const text of [list[0].name, list[0].text]) {
+      expect(editor.entry(scanMarks(text)[0].index!)).toEqual({ kind: 'content', section: 'references' });
+    }
+    expect([list[0].detail, list[0].photo_url]).toEqual(['', '/api/photo']);
+  });
 });

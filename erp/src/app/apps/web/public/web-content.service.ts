@@ -4,9 +4,9 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Content of the public website managed in the admin (web/edit-website, tabs FAQ and
- * Ceník): the FAQ (`public/web/faq`) and the price list (`public/web/price-list`, plain texts of one
- * language). A text of the FAQ comes in all languages (`{ cz: '...', en: '...' }`, a language without
+ * @description Content of the public website managed in the admin (web/edit-website, tabs FAQ,
+ * Ceník, Galerie and Reference): the FAQ (`public/web/faq`), the price list (`public/web/price-list`), the gallery
+ * (`public/web/gallery`) and the references (`public/web/references`) - all but the FAQ with plain texts of one language. A text of the FAQ comes in all languages (`{ cz: '...', en: '...' }`, a language without
  * text has no key); a component picks the current language with `localizedText()`. Each list is loaded
  * once per page load and shared by all components.
  * @note A text missing in the current language shows MISSING_TEXT ('Cannot load text', the same
@@ -23,6 +23,7 @@ import { Observable, of } from 'rxjs';
 import { catchError, map, shareReplay } from 'rxjs/operators';
 import { PublicDataService } from '../../../shared/services/public-data.service';
 import { PublicTextEditorService } from '../../../public/text-editor/public-text-editor.service';
+import { MediaPayload } from '../../../public/media/media.models';
 import { MISSING_TEXT } from '../../../shared/utils/missing-text';
 
 /** Text per language code. */
@@ -47,10 +48,32 @@ export interface PublicPriceCategory {
   items: { id: number; name: string; price: string }[];
 }
 
+/** One photo of the gallery; '' = no description. */
+export interface PublicGalleryPhoto {
+  id: number;
+  caption: string;
+  media: MediaPayload;
+}
+
+/** Photo as the API sends it. */
+type GalleryRow = Omit<PublicGalleryPhoto, 'caption'> & { caption: string | null };
+
+/** One published reference of a customer; '' = no detail, null = no photo. */
+export interface PublicReference {
+  id: number;
+  name: string;
+  detail: string;
+  text: string;
+  photo_url: string | null;
+}
+
+/** Reference as the API sends it. */
+type ReferenceRow = Omit<PublicReference, 'detail'> & { detail: string | null };
+
 /** Group of the price list as the API sends it. */
 type PriceCategoryRow = Omit<PublicPriceCategory, 'note'> & { note: string | null };
 
-/** Text of the price list in the shape the marks of the visual text editor know (per language). */
+/** Text of one language in the shape the marks of the visual text editor know (per language). */
 const asMarkable = (text: string | null): I18nText => ({ cz: text ?? '' });
 
 /**
@@ -85,6 +108,8 @@ export class WebContentService {
   /** Shared requests (one per page load; a failed one is tried again next time). */
   private faq$: Observable<PublicFaqCategory[]> | null = null;
   private priceList$: Observable<PublicPriceCategory[]> | null = null;
+  private gallery$: Observable<PublicGalleryPhoto[]> | null = null;
+  private references$: Observable<PublicReference[]> | null = null;
 
   /**
    * @description FAQ categories with their questions in the order of the website.
@@ -117,6 +142,35 @@ export class WebContentService {
       });
     }
     return this.priceList$;
+  }
+
+  /**
+   * @description Photos of the gallery in the order of the website.
+   * @returns {Observable<PublicGalleryPhoto[]>} [] when it cannot be loaded.
+   */
+  gallery(): Observable<PublicGalleryPhoto[]> {
+    if (!this.gallery$) {
+      this.gallery$ = this.load<GalleryRow[], PublicGalleryPhoto[]>('public/web/gallery', () => (this.gallery$ = null), rows => {
+        const captions = this.textEditor.markContent(rows.map(row => asMarkable(row.caption)), 'gallery');
+
+        return rows.map((row, index) => ({ ...row, caption: captions[index]['cz'] }));
+      });
+    }
+    return this.gallery$;
+  }
+
+  /**
+   * @description References published with the consent of the customer, in the order of the website.
+   * @returns {Observable<PublicReference[]>} [] when it cannot be loaded.
+   */
+  references(): Observable<PublicReference[]> {
+    if (!this.references$) {
+      this.references$ = this.load<ReferenceRow[], PublicReference[]>('public/web/references', () => (this.references$ = null), rows =>
+        this.textEditor.markContent(rows.map(row => ({
+          ...row, name: asMarkable(row.name), detail: asMarkable(row.detail), text: asMarkable(row.text),
+        })), 'references').map(row => ({ ...row, name: row.name['cz'], detail: row.detail['cz'], text: row.text['cz'] })));
+    }
+    return this.references$;
   }
 
   /**

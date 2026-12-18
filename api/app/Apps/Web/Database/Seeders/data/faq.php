@@ -20,7 +20,11 @@ return [
         ],
         [
             'question' => 'Jak probíhá první setkání?',
-            'answer' => 'Nejdřív si povíme, co potřebujete, co už používáte a kolik času chcete péči věnovat. Teprve potom vybíráme. Na nic se nemusíte připravovat.',
+            'answer' => 'První setkání je Hodinka krásy a je zdarma. Povíme si, co potřebujete a co už používáte, ukážu vám produkty a vyzkoušíte si, jak se používají. Na nic se nemusíte připravovat.',
+        ],
+        [
+            'question' => 'Kde se potkáme?',
+            'answer' => 'V Praze, u mě v bytě. Přesnou adresu vám pošlu, až se domluvíme na termínu.',
         ],
         [
             'question' => 'Musím vyměnit všechnu kosmetiku, kterou mám doma?',

@@ -14,17 +14,18 @@
         "brand": "O značce",
         "services": "Služby",
         "price_list": "Ceník",
+        "gallery": "Moje práce",
         "about_me": "O mně",
+        "references": "Reference",
         "faq": "Časté otázky",
         "contact": "Kontakt"
     },
     "home": {
         "intro": {
-            "brand": "Krása s grácií",
             "heading": "Krása nemá věk, má jen svůj příběh.",
-            "lead": "Pomáhám ženám pečovat o pleť a vzhled přirozeně. Tak, jak jim to sedí právě teď.",
+            "lead": "Pomáhám ženám v Praze pečovat o pleť a vzhled přirozeně. Tak, jak jim to sedí právě teď.",
             "cta_contact": "Ozvěte se mi",
-            "cta_services": "Co nabízím",
+            "cta_offer": "Hodinka krásy zdarma",
             "photo_alt": "Portrét kosmetické poradkyně"
         },
         "brand": {
@@ -55,7 +56,26 @@
             "items": {
                 "beauty_hour": {
                     "title": "Hodinka krásy zdarma",
-                    "text": "Úvodní setkání je zdarma. Ukážu vám produkty a rovnou si vyzkoušíte, jak se používají."
+                    "text": "Úvodní setkání, které vás nic nestojí a k ničemu nezavazuje. Takhle proběhne:",
+                    "points": {
+                        "place": {
+                            "title": "Přijdete ke mně domů",
+                            "text": "Potkáme se v Praze, v klidu a soukromí. Přesnou adresu vám pošlu."
+                        },
+                        "demo": {
+                            "title": "Ukážu vám produkty",
+                            "text": "Představím vám péči o pleť i líčení a poradím, co se k vám hodí."
+                        },
+                        "try": {
+                            "title": "Vyzkoušíte si je na sobě",
+                            "text": "Uvidíte, jak vám sedí, a naučím vás, jak se správně používají."
+                        },
+                        "purchase": {
+                            "title": "Koupíte, jen když chcete",
+                            "text": "Když se vám po hodince něco zalíbí, můžete si to koupit a hned odnést."
+                        }
+                    },
+                    "cta": "Chci hodinku zdarma"
                 },
                 "skin_care": {
                     "title": "Péče o pleť",
@@ -71,9 +91,27 @@
                 }
             }
         },
+        "steps": {
+            "heading": "Jak to probíhá",
+            "lead": "Od první zprávy k péči, která vám sedne.",
+            "items": {
+                "contact": {
+                    "title": "Ozvete se mi",
+                    "text": "Zavoláte nebo napíšete a domluvíme se na čase, který vám vyhovuje."
+                },
+                "meeting": {
+                    "title": "Potkáme se",
+                    "text": "Na Hodince krásy si popovídáme o vaší pleti a produkty si rovnou vyzkoušíte."
+                },
+                "choice": {
+                    "title": "Vyberete si",
+                    "text": "Poradím vám, co se k vám hodí. Rozhodnete se sama a v klidu."
+                }
+            }
+        },
         "about_me": {
-            "heading": "O mně",
-            "text": "Jsem kosmetická poradkyně a Krása s grácií je moje osobní značka. Věnuji se ženám, které chtějí o sebe pečovat a přitom zůstat samy sebou.\n\nNehledáme spolu návrat k mládí. Hledáme péči, ve které se budete cítit dobře dnes.",
+            "heading": "Jmenuji se Lucie Bučinová",
+            "text": "Jsem kosmetická poradkyně z Prahy a Krása s grácií je moje osobní značka. Věnuji se ženám, které chtějí o sebe pečovat a přitom zůstat samy sebou.\n\nNehledáme spolu návrat k mládí. Hledáme péči, ve které se budete cítit dobře dnes.",
             "photo_alt": "Kosmetická poradkyně při práci"
         }
     },
@@ -81,6 +119,19 @@
         "heading": "Ceník",
         "lead": "Vyberte si, co se vám hodí. Na termínu se pak domluvíme společně.",
         "cta": "Zarezervovat termín"
+    },
+    "gallery": {
+        "heading": "Z mé práce",
+        "lead": "Líčení, péče o pleť a chvíle, na které ráda vzpomínám.",
+        "open": "Zvětšit fotku",
+        "close": "Zavřít",
+        "previous": "Předchozí fotka",
+        "next": "Další fotka"
+    },
+    "references": {
+        "heading": "Co říkají ženy, které u mě byly",
+        "note": "Reference pocházejí od žen, se kterými jsem se osobně setkala. Zveřejňuji je s jejich souhlasem.",
+        "cta": "Domluvit si setkání"
     },
     "faq": {
         "heading": "Časté otázky"
@@ -90,7 +141,12 @@
         "text": "Zavolejte nebo napište. Domluvíme se na termínu, který vám bude vyhovovat.",
         "phone_label": "Telefon",
         "email_label": "E-mail",
-        "social_label": "Sociální sítě"
+        "social_label": "Sociální sítě",
+        "cta_call": "Zavolat",
+        "cta_write": "Napsat e-mail",
+        "bar_label": "Rychlý kontakt",
+        "place_label": "Kde se potkáme",
+        "place_text": "V Praze, u mě v bytě. Přesnou adresu vám pošlu, až se domluvíme na termínu."
     },
     "footer": {
         "brand_name": "Krása s grácií",

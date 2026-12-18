@@ -203,6 +203,13 @@ return [
         'categories.*.note' => 'Poznámka',
         'categories.*.items.*.name' => 'Název položky',
         'categories.*.items.*.price' => 'Cena',
+        'consent' => 'Souhlas',
+        'photos.*.caption' => 'Popis fotky',
+        'references.*.name' => 'Jméno',
+        'references.*.detail' => 'Doplnění',
+        'references.*.text' => 'Text reference',
+        'references.*.consent' => 'Souhlas',
+        'references.*.photo' => 'Fotka',
         // texts, documents and media
         'heading' => 'Nadpis',
         'content' => 'Text',

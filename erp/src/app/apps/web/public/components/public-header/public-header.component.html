@@ -7,7 +7,7 @@
     @description: Template of the public header, three tabs hanging from the top edge of the screen: the
       logo with the name of the brand, the menu of the sections (on a narrow screen a button with the
       name of the section being read; the opened menu unrolls from it over a dimmed page) and the
-      phone of the company profile. A section without a text has no item.
+      phone of the company profile (without +420). A section without a text has no item.
     @dependencies: none
 -->
 <header class="header" [class.header--compact]="sections.pastIntro()">
@@ -35,11 +35,11 @@
     <ul #menuList class="menu-list">
       <li class="menu-marker" aria-hidden="true" [class.menu-marker--shown]="marker()"
           [style.left.px]="marker()?.left" [style.width.px]="marker()?.width"></li>
-      @for (section of sections.visible(); track section.id) {
+      @for (section of sections.menu(); track section.id) {
         @if (t?.[section.labelKey]; as label) {
           <li class="menu-item" [style.--i]="$index">
-            <a class="menu-link" routerLink="/" [fragment]="section.id" [class.menu-link--active]="sections.active() === section.id"
-               [attr.aria-current]="sections.active() === section.id ? 'true' : null" (click)="closeMenu()">{{ label }}</a>
+            <a class="menu-link" routerLink="/" [fragment]="section.id" [class.menu-link--active]="sections.marked() === section.id"
+               [attr.aria-current]="sections.marked() === section.id ? 'true' : null" (click)="closeMenu()">{{ label }}</a>
           </li>
         }
       }
@@ -51,7 +51,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 16.5v3a1.8 1.8 0 0 1-2 1.8A17.5 17.5 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2h3a1.8 1.8 0 0 1 1.8 1.5l.6 2.8a1.8 1.8 0 0 1-.5 1.7L8 10.5a14 14 0 0 0 5.5 5.5l1.5-1.4a1.8 1.8 0 0 1 1.7-.5l2.8.6a1.8 1.8 0 0 1 1.5 1.8Z"/>
       </svg>
-      {{ settings.contact_phone }}
+      {{ phoneText }}
     </a>
   }
 </header>

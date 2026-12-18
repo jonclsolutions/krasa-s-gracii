@@ -1,0 +1,87 @@
+<!--
+    @file: gallery-editor.component.html
+    @path: /src/app/apps/web/admin/edit-website/content-editors/gallery-editor/gallery-editor.component.html
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Gallery editor: the confirmation of the consent with the button to add photos, a card per
+        photo with its description, order and deleting. Logic: gallery-editor.component.ts.
+-->
+<div class="ce-card">
+
+  <div class="ce-card-header gallery-header">
+    <span class="ce-card-icon" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="8" height="11" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="17" width="8" height="4" rx="1.5"/>
+      </svg>
+    </span>
+    <span class="ce-card-title">{{ strings.gallery_card_title }}</span>
+  </div>
+
+  @if (loading) {
+    <div class="ce-skeleton-body">
+      @for (i of [1,2,3]; track i) {
+        <div class="ce-skeleton-row"></div>
+      }
+    </div>
+  } @else if (loadError) {
+    <div class="ce-card-body">
+      <div class="ce-error">{{ strings.load_error }}</div>
+    </div>
+  } @else {
+    <div class="ce-card-body">
+      <p class="ce-intro">{{ strings.gallery_intro }}</p>
+
+      @if (canUpdate) {
+        @if (photos.length < MAX_PHOTOS || upload) {
+          <div class="gallery-add">
+            <label class="gallery-consent">
+              <input #agreed type="checkbox" [checked]="consent" (change)="consent = agreed.checked" [disabled]="!!upload">
+              <span>{{ strings.gallery_consent }}</span>
+            </label>
+            <input #files type="file" class="gallery-files" multiple [accept]="accept" tabindex="-1" aria-hidden="true" (change)="addPhotos($event)">
+            <button type="button" class="ce-btn ce-btn-primary" [disabled]="!consent || !!upload" (click)="files.click()">{{ strings.gallery_add }}</button>
+            <span class="ce-hint" role="status">{{ upload ? uploadText : strings.gallery_photo_hint }}</span>
+          </div>
+        } @else {
+          <p class="ce-hint">{{ strings.gallery_full }}</p>
+        }
+      }
+
+      @if (!photos.length) {
+        <p class="ce-empty">{{ strings.gallery_empty }}</p>
+      }
+
+      <ul class="gallery-list">
+        @for (photo of photos; track photo.id; let i = $index) {
+          <li class="ce-subentry gallery-photo">
+            <img class="gallery-preview" [src]="mediaUrl(photo.media.path)" [attr.srcset]="mediaSrcset(photo.media) || null" sizes="280px" [alt]="photo.caption" loading="lazy">
+            <label class="ce-field">
+              <span class="ce-label">{{ strings.gallery_caption }}</span>
+              <input class="ce-input" type="text" [(ngModel)]="photo.caption" (change)="save()" [maxlength]="MAX_CAPTION"
+                     [placeholder]="strings.gallery_caption_placeholder" [readonly]="!canUpdate" [name]="'gallery_caption_' + photo.id">
+            </label>
+            <div class="ce-subentry-header">
+              <span class="ce-subentry-num">{{ i + 1 }}</span>
+              @if (canUpdate) {
+                <div class="ce-entry-actions">
+                  <button type="button" class="ce-icon-btn" (click)="move(i, -1)" [disabled]="i === 0" [title]="strings.gallery_move_forward" [attr.aria-label]="strings.gallery_move_forward">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="ce-icon-btn" (click)="move(i, 1)" [disabled]="$last" [title]="strings.gallery_move_back" [attr.aria-label]="strings.gallery_move_back">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                  <button type="button" class="ce-icon-btn ce-icon-btn--danger" (click)="remove(photo)" [title]="strings.gallery_remove" [attr.aria-label]="strings.gallery_remove">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  </button>
+                </div>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+
+      <p class="ce-hint">{{ strings.gallery_saved_hint }}</p>
+    </div>
+  }
+</div>

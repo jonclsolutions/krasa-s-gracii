@@ -126,7 +126,7 @@ describe('WebTextEditorComponent', () => {
     const el = fixture.nativeElement as HTMLElement;
     fromPage({ type: 'ready' });
     expect(lastSent()).toEqual(jasmine.objectContaining({ type: 'init', lang: 'cz', drafts: {}, selected: null }));
-    expect(Object.keys(lastSent().contentLabels)).toEqual(['faq', 'price_list', 'jobs', 'references', 'knowledge_base']);
+    expect(Object.keys(lastSent().contentLabels)).toEqual(['faq', 'price_list', 'gallery', 'jobs', 'references', 'knowledge_base']);
 
     fromPage({ type: 'scan', path: '/faq', title: 'FAQ | Web', visible: ['faq.title'], hidden: [{ key: 'faq.sub', where: 'placeholder' }] });
     flush();

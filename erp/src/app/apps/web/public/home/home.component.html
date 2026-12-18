@@ -5,21 +5,22 @@
     @author: JS
     @created: 2026
     @description: Template of the one-page website: introduction and the brand with its values (one scroll
-      scene - opening/), services, price list (only with items), about me, FAQ (only with questions) and contact. The ids are the
+      scene - opening/), services, the three steps, price list (only with items), about me, gallery, references and FAQ (only with content) and contact. The ids are the
       anchors of the menu (home-sections.ts).
-    @dependencies: app-beauty-icon, app-service-art, app-price-list-section, app-faq-section, app-contact-section
+    @dependencies: app-beauty-icon, app-service-art, app-steps-section, app-gallery-section, app-price-list-section, app-references-section, app-faq-section, app-contact-section
 -->
 @if (t) {
   <div class="page" [attr.data-tone]="sections.tone()">
     <div class="opening" appOpeningScene>
       <section #section class="intro" [id]="introId" aria-labelledby="intro-title">
         <div class="section-inner intro-text">
-          <p class="intro-brand">{{ t.intro?.brand }}</p>
           <h1 class="intro-title" id="intro-title" appReveal [appRevealWords]="t.intro?.heading"></h1>
           <p class="section-lead intro-lead">{{ t.intro?.lead }}</p>
           <div class="intro-actions" data-above-mirror>
-            <a class="btn" routerLink="/" fragment="kontakt">{{ t.intro?.cta_contact }}</a>
-            <a class="btn btn--secondary" routerLink="/" fragment="sluzby">{{ t.intro?.cta_services }}</a>
+            @if (t.intro?.cta_offer; as offer) {
+              <a class="btn" routerLink="/" fragment="sluzby">{{ offer }}</a>
+            }
+            <a class="btn" [class.btn--secondary]="t.intro?.cta_offer" routerLink="/" fragment="kontakt">{{ t.intro?.cta_contact }}</a>
           </div>
         </div>
       </section>
@@ -70,10 +71,20 @@
                 <p class="card-text">{{ t.services?.items?.[key]?.text }}</p>
               </div>
               <app-service-art class="service-art" [kind]="key" />
+              @if (t.services?.items?.[key]?.points; as points) {
+                <app-hour-course class="service-course" [points]="points" />
+              }
+              @if (t.services?.items?.[key]?.cta; as cta) {
+                <a class="btn service-action" routerLink="/" fragment="kontakt">{{ cta }}</a>
+              }
             </li>
           }
         </ul>
       </div>
+    </section>
+
+    <section #section class="section" id="jak-to-probiha" aria-labelledby="steps-title">
+      <app-steps-section />
     </section>
 
     @if (sections.priceList().length > 0) {
@@ -94,6 +105,18 @@
         </div>
       </div>
     </section>
+
+    @if (sections.gallery().length > 0) {
+      <section #section class="section" id="galerie" aria-labelledby="gallery-title">
+        <app-gallery-section [photos]="sections.gallery()" />
+      </section>
+    }
+
+    @if (sections.references().length > 0) {
+      <section #section class="section" id="reference" aria-labelledby="references-title">
+        <app-references-section [references]="sections.references()" />
+      </section>
+    }
 
     @if (sections.faqCategories().length > 0) {
       <section #section class="section" id="faq" aria-labelledby="faq-title">

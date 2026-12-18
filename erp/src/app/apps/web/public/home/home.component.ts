@@ -4,17 +4,18 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description The one page of the website: introduction, the brand and its values, services, price
- *   list, about me, FAQ and contact. Every section has an anchor the menu leads to (home-sections.ts); the page tells
+ * @description The one page of the website: introduction, the brand and its values, services, the
+ *   three steps, price list, about me, gallery, references, FAQ and contact. Every section has an anchor the menu leads to (home-sections.ts); the page tells
  *   the menu which one is being read and takes the background of that section.
  * @dependencies
  * - BasePublicComponent (translations `home`), HomeSectionsService.
  * - MediaSlotDirective: the two photos changed in the admin (Texty webu → Média).
  * - OpeningSceneDirective (the scroll scene of the first two sections), RevealDirective,
  *   RevealWordsDirective, ZipDirective (entrances), BeautyIconComponent, ServiceArtComponent (drawings).
- * - PriceListSectionComponent, FaqSectionComponent, ContactSectionComponent.
- * @note All texts come from the translations (Texty webu); the questions and the prices from
- *   the database, the contact details from the company profile.
+ * - HourCourseComponent: course of the free hour on its card.
+ * - StepsSectionComponent, PriceListSectionComponent, GallerySectionComponent, ReferencesSectionComponent, FaqSectionComponent, ContactSectionComponent.
+ * @note All texts come from the translations (Texty webu); the questions, the prices, the photos and the references
+ *   from the database, the contact details from the company profile.
  */
 
 import { ChangeDetectionStrategy, Component, DOCUMENT, ElementRef, effect, inject, viewChildren } from '@angular/core';
@@ -26,6 +27,10 @@ import { INTRO_SECTION } from './home-sections';
 import { HomeSectionsService } from './home-sections.service';
 import { FaqSectionComponent } from './faq/faq-section.component';
 import { PriceListSectionComponent } from './price-list/price-list-section.component';
+import { HourCourseComponent } from './hour-course/hour-course.component';
+import { StepsSectionComponent } from './steps/steps-section.component';
+import { GallerySectionComponent } from './gallery/gallery-section.component';
+import { ReferencesSectionComponent } from './references/references-section.component';
 import { ContactSectionComponent } from './contact/contact-section.component';
 import { BeautyIconComponent, BeautyIconName } from './beauty-icon/beauty-icon.component';
 import { ServiceArtComponent, ServiceArtKind } from './service-art/service-art.component';
@@ -61,7 +66,8 @@ const READING_BAND = '-45% 0px -50% 0px';
   standalone: true,
   imports: [
     RouterLink, MediaSlotDirective, OpeningSceneDirective, RevealDirective, RevealWordsDirective, ZipDirective,
-    BeautyIconComponent, ServiceArtComponent, PriceListSectionComponent, FaqSectionComponent, ContactSectionComponent,
+    BeautyIconComponent, ServiceArtComponent, HourCourseComponent, StepsSectionComponent, PriceListSectionComponent, GallerySectionComponent,
+    ReferencesSectionComponent, FaqSectionComponent, ContactSectionComponent,
   ],
   templateUrl: './home.component.html',
   styleUrls: ['../shared-styles/theme.css', '../../../../shared/styles/base.css', '../shared-styles/section.css', './home.component.css'],
@@ -80,7 +86,7 @@ export class HomeComponent extends BasePublicComponent {
   protected readonly photoPlaceholder = 'assets/images/home/photo-placeholder.svg';
 
   private readonly document = inject(DOCUMENT);
-  /** Rendered sections (the price list and the FAQ appear with their data). */
+  /** Rendered sections (the price list, the gallery, the references and the FAQ appear with their data). */
   private readonly sectionElements = viewChildren<ElementRef<HTMLElement>>('section');
 
   constructor() {

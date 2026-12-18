@@ -6,13 +6,15 @@
  * @created 2026
  * @description Texts of the website: translations of the `web` module, the browser page titles
  *   of the website pages (API web/page-titles) and the content of the website stored in the
- *   database - the FAQ and the price list (extra tabs, API web/faq, web/price-list) - and the Media tab: images / videos of
+ *   database - the FAQ, the price list, the gallery and the references (extra tabs, API web/faq,
+ *   web/price-list, web/gallery, web/references) - and the Media tab: images / videos of
  *   the public pages (API media/web, MediaSlotsEditorComponent; saved at once).
  *
  * @dependencies
  * - BaseTranslationEditorComponent: language / translation editor logic and tabs.
  * - TranslationEditorViewComponent: the page; the panels of the extra tabs are its content.
- * - FaqEditorComponent, PriceListEditorComponent, MediaSlotsEditorComponent: the extra tabs.
+ * - FaqEditorComponent, PriceListEditorComponent, GalleryEditorComponent, ReferencesEditorComponent,
+ *   MediaSlotsEditorComponent: the extra tabs.
  * - FooterCopyrightOptionComponent: the copyright line of the website footer shown / hidden
  *   (web/settings/footer) above the texts.
  * @note Unsaved edits of any tab: leaving the page asks first (unsavedTextsGuard).
@@ -29,6 +31,8 @@ import { FooterCopyrightOptionComponent } from '../../../../admin/components/foo
 import { LeaveConfirmable } from '../../../../admin/components/translation-editor/unsaved-texts.guard';
 import { FaqEditorComponent } from './content-editors/faq-editor/faq-editor.component';
 import { PriceListEditorComponent } from './content-editors/price-list-editor/price-list-editor.component';
+import { GalleryEditorComponent } from './content-editors/gallery-editor/gallery-editor.component';
+import { ReferencesEditorComponent } from './content-editors/references-editor/references-editor.component';
 import { MediaSlotsEditorComponent } from '../../../../admin/components/media-slots/media-slots-editor.component';
 
 /**
@@ -38,7 +42,7 @@ import { MediaSlotsEditorComponent } from '../../../../admin/components/media-sl
 @Component({
   selector: 'app-edit-website',
   standalone: true,
-  imports: [TranslationEditorViewComponent, FaqEditorComponent, PriceListEditorComponent, MediaSlotsEditorComponent, FooterCopyrightOptionComponent],
+  imports: [TranslationEditorViewComponent, FaqEditorComponent, PriceListEditorComponent, GalleryEditorComponent, ReferencesEditorComponent, MediaSlotsEditorComponent, FooterCopyrightOptionComponent],
   templateUrl: './edit-website.component.html',
   styleUrls: ['../../../../admin/shared-styles/settings-page.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,10 +56,12 @@ export class EditWebsiteComponent extends BaseTranslationEditorComponent impleme
   protected override readonly UPDATE_PERMISSION = 'web-edit-website-update';
 
   /** FAQ of the website (orange number = records missing a text in an active language,
-   *  WebNotificationSource), the price list and the media. */
+   *  WebNotificationSource), the price list, the gallery, the references and the media. */
   override readonly extraTabs: TranslationEditorTab[] = [
     { key: 'faq', labelKey: 'tab_faq', icon: 'help-circle', attentionKind: 'web_faq_missing' },
     { key: 'price_list', labelKey: 'tab_price_list', icon: 'tag' },
+    { key: 'gallery', labelKey: 'tab_gallery', icon: 'layout' },
+    { key: 'references', labelKey: 'tab_references', icon: 'message' },
     // images / videos of the public pages (AppManifest::mediaSlots() of the web) - saved at once
     { key: 'media', labelKey: 'tab_media', icon: 'image' },
   ];

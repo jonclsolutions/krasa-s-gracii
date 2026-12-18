@@ -20,7 +20,7 @@
               "cards": [
                 {
                   "title": "Website texts",
-                  "text": "Editing the texts and content of the public pages of the website - translations, page titles, FAQ, price list and media."
+                  "text": "Editing the texts and content of the public pages of the website - translations, page titles, FAQ, price list, gallery, references and media."
                 },
                 {
                   "title": "Web logs",
@@ -185,7 +185,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The web log is the history of all actions in the Web application: who changed the website texts, the FAQ, the price list and the media, who exported what, when the website was switched off or on and which errors occurred."
+              "content": "The web log is the history of all actions in the Web application: who changed the website texts, the FAQ, the price list, the gallery, the references and the media, who exported what, when the website was switched off or on and which errors occurred."
             },
             {
               "type": "alert",
@@ -253,7 +253,7 @@
           "blocks": [
             {
               "type": "lead",
-              "content": "The page Website texts manages all the content of the public website: the texts of the pages, the page titles in the browser, the frequently asked questions (FAQ), the price list and the photos. The website is one page with the sections Introduction, The brand, Services, Price list, About me, FAQ and Contact. Every part is a tab of its own at the top."
+              "content": "The page Website texts manages all the content of the public website: the texts of the pages, the page titles in the browser, the frequently asked questions (FAQ), the price list, the gallery, the references and the photos. The website is one page with the sections Introduction, The brand, Services, Price list, About me, Gallery, References, FAQ and Contact. Every part is a tab of its own at the top."
             },
             {
               "type": "alert",
@@ -283,6 +283,14 @@
                 {
                   "title": "Price list",
                   "text": "Groups of services with their prices."
+                },
+                {
+                  "title": "Gallery",
+                  "text": "Photos of the work, a collage on the website."
+                },
+                {
+                  "title": "References",
+                  "text": "Experience of the customers, published with their consent."
                 },
                 {
                   "title": "Media",
@@ -367,7 +375,7 @@
           "blocks": [
             {
               "type": "text",
-              "content": "The Open editor button in the page header (next to Languages) opens the real pages of the website with all their colours and styles. Texts edited here are outlined in red; content entered in the admin (FAQ, price list) in blue. The list of keys on the Translations tab stays - the editor is a second way to the same texts."
+              "content": "The Open editor button in the page header (next to Languages) opens the real pages of the website with all their colours and styles. Texts edited here are outlined in red; content entered in the admin (FAQ, price list, gallery, references) in blue. The list of keys on the Translations tab stays - the editor is a second way to the same texts."
             },
             {
               "type": "flow",
@@ -499,8 +507,61 @@
           ]
         },
         {
+          "key": "tab-gallery",
+          "heading": "07. Gallery",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The photos are shown on the website as a collage in the section Galerie after the part About me. The website gives the tiles their sizes by the order: the first photo of every group (of at most five) is big. A click opens the whole photo. Until there is one, the section is not on the website. In the menu the gallery and the references share the item Moje práce. The heading and the lead of the section are on the tab Texts (part Gallery)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "First tick that nobody is in the photos or that everybody in them agrees with the publication. Then click Add photos - you can choose more at once. The consent is confirmed again for every further choice.",
+                "Large photos are scaled down automatically and the data about the place where they were taken are removed. The gallery takes at most 60 photos.",
+                "The description is optional. It is shown on the tile and under the enlarged photo and a screen reader reads it.",
+                "Move forward / Move back change the order, and with it which photo is big.",
+                "Delete photo removes it after a confirmation from the website and the server at once.",
+                "Every change is saved at once - there is no Save button."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "The five pictures the gallery starts with are only sample drawings - replace them with your photos. Ask the people in the photos for their consent, best in writing (a message is enough). When somebody withdraws it, delete the photo without delay."
+            }
+          ]
+        },
+        {
+          "key": "tab-references",
+          "heading": "08. References",
+          "blocks": [
+            {
+              "type": "text",
+              "content": "The references are shown in the section Reference before the FAQ, in the order they have here. Until one has the consent of the customer, the section is not on the website. In the menu they share the item of the gallery (Moje práce) and have their own only when the gallery is empty. The heading of the section, the sentence under the cards and the button are on the tab Texts (part References)."
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "Add reference creates an empty one. The name and the text are required, the detail (for example a city or a service) is not.",
+                "The photo is optional - without it a circle with a silhouette is shown. The photo is cropped to its centre and stored small, without the data about the place where it was taken.",
+                "Tick the consent only once you have it from the customer, best in writing (a message is enough). Without it the reference is only saved, not published.",
+                "When the customer withdraws the consent, remove the reference with its photo and save. It disappears from the website at once.",
+                "Save stores everything at once; Discard changes returns the last saved state."
+              ]
+            },
+            {
+              "type": "alert",
+              "variant": "info",
+              "content": "Publish only real references. Made-up ones are forbidden by law. The website also has to say how it makes sure that the references come from real customers - the sentence under the cards does, so do not delete it and keep it true."
+            }
+          ]
+        },
+        {
           "key": "tab-media",
-          "heading": "07. Media (photos of the website)",
+          "heading": "09. Media (photos of the website)",
           "blocks": [
             {
               "type": "text",
@@ -538,7 +599,7 @@
           ]
         },
         {
-          "heading": "08. Who may do what",
+          "heading": "10. Who may do what",
           "blocks": [
             {
               "type": "grid",
@@ -549,7 +610,7 @@
                 },
                 {
                   "title": "Editing",
-                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ, the price list and the photos."
+                  "text": "web-edit-website-update - texts, languages, JSON, page titles, FAQ, the price list, the gallery, the references and the photos."
                 }
               ]
             },

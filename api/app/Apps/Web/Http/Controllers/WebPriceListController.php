@@ -9,7 +9,7 @@
  *   (web/edit-website, tab Ceník) reads and saves the whole list at once, the website reads it
  *   publicly.
  * @note Texts are plain texts of one language - tags are removed, the note keeps its line breaks.
- * @dependencies WebPriceCategory, WebPriceItem, ContentTree (saving), I18nText (cleaning), LogsActivity.
+ * @dependencies WebPriceCategory, WebPriceItem, ContentTree (saving), PlainText (cleaning), LogsActivity.
  */
 
 namespace App\Apps\Web\Http\Controllers;
@@ -18,10 +18,9 @@ use App\Apps\Web\Models\WebLog;
 use App\Apps\Web\Models\WebPriceCategory;
 use App\Apps\Web\Models\WebPriceItem;
 use App\Apps\Web\Support\ContentTree;
+use App\Apps\Web\Support\PlainText;
 use App\Http\Controllers\Controller;
-use App\Support\I18n\I18nText;
 use App\Traits\LogsActivity;
-use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -68,8 +67,8 @@ class WebPriceListController extends Controller
             'categories.*.note'          => ['nullable', 'string', 'max:' . self::MAX_NOTE],
             'categories.*.items'         => ['present', 'array', 'max:' . self::MAX_ITEMS_PER_CATEGORY],
             'categories.*.items.*.id'    => ['nullable', 'integer'],
-            'categories.*.items.*.name'  => ['required', 'string', 'max:' . self::MAX_NAME, self::written()],
-            'categories.*.items.*.price' => ['required', 'string', 'max:' . self::MAX_PRICE, self::written()],
+            'categories.*.items.*.name'  => ['required', 'string', 'max:' . self::MAX_NAME, PlainText::written()],
+            'categories.*.items.*.price' => ['required', 'string', 'max:' . self::MAX_PRICE, PlainText::written()],
         ]);
 
         $categories = $request->input('categories');
@@ -78,12 +77,12 @@ class WebPriceListController extends Controller
             WebPriceItem::class,
             $categories,
             fn (array $row) => [
-                'name' => self::clean($row['name'] ?? null, self::MAX_CATEGORY_NAME),
-                'note' => self::clean($row['note'] ?? null, self::MAX_NOTE, true) ?: null,
+                'name' => PlainText::clean($row['name'] ?? null, self::MAX_CATEGORY_NAME),
+                'note' => PlainText::clean($row['note'] ?? null, self::MAX_NOTE, true) ?: null,
             ],
             fn (array $row) => [
-                'name'  => self::clean($row['name'], self::MAX_NAME),
-                'price' => self::clean($row['price'], self::MAX_PRICE),
+                'name'  => PlainText::clean($row['name'], self::MAX_NAME),
+                'price' => PlainText::clean($row['price'], self::MAX_PRICE),
             ],
         );
         if (!$saved) {
@@ -118,30 +117,5 @@ class WebPriceListController extends Controller
                 'note'  => $category->note,
                 'items' => $category->items->map(fn (WebPriceItem $item) => $item->only(['id', 'name', 'price']))->all(),
             ])->all();
-    }
-
-    /**
-     * @description Rule: something is left of the text after the cleaning (a tag alone is no text).
-     * @return Closure
-     */
-    private static function written(): Closure
-    {
-        return function (string $attribute, mixed $value, Closure $fail) {
-            if (self::clean($value, PHP_INT_MAX) === '') {
-                $fail('validation.required')->translate();
-            }
-        };
-    }
-
-    /**
-     * @description Plain text of one language: no tags, spaces collapsed.
-     * @param mixed $value Text of the request.
-     * @param int $max Maximum characters.
-     * @param bool $multiline Keep the line breaks.
-     * @return string '' for nothing.
-     */
-    private static function clean(mixed $value, int $max, bool $multiline = false): string
-    {
-        return I18nText::clean(['cz' => $value], $max, $multiline)['cz'] ?? '';
     }
 }

@@ -4,7 +4,8 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Shared styles of the content editors of the public website (FAQ, price list; ce-*):
+    @description: Shared styles of the content editors of the public website (FAQ, price list, references;
+      ce-*):
       card, header with save / discard, language bar with the missing translations, collapsible
       entry cards with sub-entries and the form fields.
     @dependencies: shared/styles/tokens.css (--color-*)

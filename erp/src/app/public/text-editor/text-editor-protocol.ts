@@ -48,7 +48,7 @@ export function isBannersQuery(search: string): boolean {
 }
 
 /** Sections of the content of the website managed in the admin (blue outlines). */
-export type TextEditorContentSection = 'faq' | 'price_list' | 'jobs' | 'references' | 'knowledge_base';
+export type TextEditorContentSection = 'faq' | 'price_list' | 'gallery' | 'jobs' | 'references' | 'knowledge_base';
 
 /**
  * A medium of the page the admin may change (`web:home.hero` - application and slot, the

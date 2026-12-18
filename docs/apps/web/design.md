@@ -24,10 +24,13 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 [ hlavička – tři záložky u horního okraje: značka | menu sekcí | telefon ]
 [ úvod – slogan uprostřed, dlaždice kolem, zespodu zrcadlo s fotkou ]   #uvod       krémová
 [ o značce – zrcadlo uprostřed, text a čtyři hodnoty po stranách ]      #o-znacce   růžová
-[ služby – nízká karta Hodinka krásy zdarma, pod ní mozaika tří karet ] #sluzby     hnědá
+[ služby – široká karta Hodinka krásy zdarma, pod ní mozaika tří karet ] #sluzby     hnědá
+[ jak to probíhá – tři kulatá zrcadla, mezi nimi malované šipky ]       #jak-to-probiha  krémová
 [ ceník – široké karty pod sebou, jen když něco obsahuje ]              #cenik      růžová
 [ o mně – text a velká fotka ]                                          #o-mne      krémová
-[ časté otázky – karty, jen když nějaké jsou ]                          #faq        růžová
+[ galerie – koláž dlaždic, jen když má fotku ]                          #galerie    hnědá
+[ reference – karty s fotkou nebo siluetou, jen když nějaké jsou ]      #reference  růžová
+[ časté otázky – karty, jen když nějaké jsou ]                          #faq        krémová
 [ kontakt – karty nad stuhou, která se sama nakreslí ]                  #kontakt    hnědá
 [ patička – značka, provozovatel | copyright, ochrana údajů, přihlášení | autor webu ]
 ```
@@ -35,9 +38,28 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 - **Pozadí má stránka jedno** a plynule se mění podle čtené sekce (`tone` v `home-sections.ts`, atribut
   `data-tone`). Texty ležící přímo na stránce se přebarví s ním (`--tone-text`, `--tone-soft`), takže jsou
   čitelné v každém okamžiku. Karty (`.card`) mají vlastní světlé pozadí.
+- Sousední sekce mají různé pozadí, i když chybí galerie nebo reference (stejné mají O mně a FAQ, jen když chybí
+  obojí). Při změně pořadí to ověř.
 - Nová sekce = řádek v `HOME_SECTIONS` (kotva, popisek, pozadí) a `<section #section>` v šabloně.
 - **Ceník** (`price-list/`): skupina = karta, nadpis s poznámkou vlevo, položky vpravo, tečky k ceně. Skupina bez
   nadpisu i poznámky má položky přes celou šířku. Tlačítko pod ním vede na kontakt.
+- **Jak to probíhá** (`steps/`) v menu vlastní položku nemá, při čtení je označená sekce Služby (`partOf`
+  v `home-sections.ts`). Texty jsou `home.steps.*`, počet kroků a kresby jsou v kódu.
+- **Galerie** (`gallery/`): velikosti dlaždic počítá `collage.ts` – skupiny po dvou až pěti fotkách vyplní vždy celé
+  bloky mřížky, takže koláž nemá díru. Klepnutí otevře fotku v okně `<dialog>` (šipky, tah prstem, Esc).
+- **Reference** (`references/`): nejvýš tři karty vedle sebe, jedna nebo dvě stojí uprostřed. Pod nimi je povinná věta
+  o ověření a tlačítko do kontaktu.
+- **Menu je kratší než stránka:** sekce s `partOf` patří k položce jiné sekce (kroky ke Službám, reference ke galerii –
+  společná položka „Moje práce“). Když ta druhá na stránce není, dostane vlastní položku.
+- **Úvod má jen slogan, jednu větu a nejvýš dvě tlačítka** – nic dalšího do něj nepřidávej. Hlavní je Hodinka krásy
+  zdarma (`home.intro.cta_offer`) a vede na svou kartu ve Službách, druhé vede na kontakt. Bez textu nabídky zůstane
+  jen kontakt jako hlavní tlačítko.
+- **Dolní lišta** na telefonu (`components/contact-bar/`, do 820 px): Zavolat a Napsat. Přijede po opuštění úvodu a
+  v kontaktu zmizí; otevřené menu leží nad ní.
+- Karta služby dostane tlačítko do kontaktu, když má text `cta` (teď jen Hodinka krásy zdarma).
+  Ta má i průběh ve čtyřech bodech (`points`, `hour-course/`; kresby na nakloněných
+  dlaždicích, za nimi stuha, která se nakreslí) – vede na ni hlavní tlačítko
+  úvodu.
 - Ikony (`beauty-icon/`) a kresby služeb (`service-art/`) jsou vlastní a mají jen barvy značky.
 
 ## 2. Tokeny (`shared-styles/theme.css`)
@@ -45,7 +67,7 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 | Token | Hodnota | Použití |
 |---|---|---|
 | `--bg` | `#fffdfa` | krémové pozadí stránky, karty a hlavička |
-| `--surface` | `#f7f1e7` | dlaždice, dráha posuvníku |
+| `--surface` | `#f7f1e7` | dlaždice, karty častých otázek, dráha posuvníku |
 | `--surface-2` | `#f1e5e4` | růžové pozadí stránky |
 | `--rose` | vínová smíchaná s růžovou | stuha, kresby – jen dekorace, ne text |
 | `--text` / `--text-soft` | `#3b2b27` / `#5f4c46` | nadpisy / odstavce |
@@ -66,9 +88,10 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 ## 3. Chování
 
 - **Hlavička** je pořád u horního okraje. Pod čtenou sekcí klouže vínové označení (`aria-current`). Po
-  opuštění úvodu se zmenší na 86 % (`transform`, takže se obsah pod ní neposune). Telefon se ukáže od
-  1240 px, když je ve firemních údajích.
-- Do 1120 px je menu za tlačítkem, které ukazuje název čtené sekce. Zavře ho výběr odkazu i klávesa Esc
+  opuštění úvodu se zmenší na 86 % (`transform`, takže se obsah pod ní neposune). Telefon je v ní od
+  820 px, když je ve firemních údajích – bez předvolby +420, aby se vešel vedle menu; odkaz i sekce Kontakt mají
+  celé číslo. Níž ho nahrazuje dolní lišta.
+- Do 1200 px je menu za tlačítkem, které ukazuje název čtené sekce. Zavře ho výběr odkazu i klávesa Esc
   (fokus se vrátí na tlačítko) nebo dotyk vedle menu. Panel se z tlačítka rozbalí, položky přijdou po
   sobě, čárky se otočí v křížek a stránka za menu ztmavne.
 - Sekce, pro kterou web ještě nemá text, v menu není (nikdy prázdné políčko). Nový text z patche přidá
@@ -84,9 +107,11 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 | Co | Kde |
 |---|---|
 | Zrcadlo vyjede z úvodu doprostřed sekce O značce, dlaždice doletí k hodnotám nebo zmizí za ním | `home/opening/` (`appOpeningScene`) |
-| **Zip:** bloky služeb, ceníku, O mně, FAQ a kontaktu se při scrollování zasouvají ze stran, při scrollování nahoru se zase rozjedou | `reveal/zip.directive.ts` (`appZip` na rodiči, `data-zip` na bloku) |
+| **Zip:** bloky služeb, ceníku, O mně, galerie, referencí, FAQ a kontaktu se při scrollování zasouvají ze stran, při scrollování nahoru se zase rozjedou | `reveal/zip.directive.ts` (`appZip` na rodiči, `data-zip` na bloku) |
 | Blok se vynoří, když je vidět; pořadí ve skupině určuje `--i` | `reveal/reveal.directive.ts` (`appReveal`) |
 | Nadpis přichází po slovech | `reveal/reveal-words.directive.ts` (`[appRevealWords]`) |
+| Kroky přijdou po sobě: prstenec zrcadla se uzavře, kresba se vynoří a rtěnka (štětec) namaluje šipku k dalšímu | `home/steps/steps-section.component.css` |
+| Fotka v dlaždici se usadí z přiblížení | `home/gallery/gallery-section.component.css` |
 | Odpověď FAQ se rozbalí a sbalí, i když na ni návštěvnice klepne znovu uprostřed pohybu | `home/faq/smooth-details.directive.ts` (`appSmoothDetails`) |
 
 - Blok zipu přijíždí ze strany, na které leží; bloky přes celou šířku se střídají. Na místě je, jakmile je ve spodní
@@ -95,6 +120,8 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 - Mění se jen `transform`, `opacity` a `clip-path`, u slov nadpisu krátce `filter`, u odpovědi FAQ výška. Stránka se nikde
   nepřipíná a kolečko myši se nepřebírá. Nic se nehýbe samo déle než pár vteřin.
 - **Omezený pohyb** v systému: vše stojí na svém místě, dlaždice v úvodu nejsou a hodnoty mají vlastní ikony.
+- `animation` s vlastními `@keyframes` piš mimo `@media` – uvnitř jim Angular nedá jméno komponenty a nespustí se. Omezený
+  pohyb ji potom vypne (`animation: none`).
 - Nadpis s `[appRevealWords]` nesmí mít v šabloně jiný obsah. Vizuální editor s ním funguje.
 
 ## 4. Přístupnost a právo
@@ -123,5 +150,6 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 - [ ] Označení v menu sedí při scrollování i po kliknutí; po úvodu se hlavička zmenší.
 - [ ] S omezeným pohybem (DevTools → Rendering) je celý obsah vidět a nic se nehýbe.
 - [ ] Menu, FAQ a odkazy jdou ovládat z klávesnice.
-- [ ] FAQ bez otázek: sekce ani odkaz v menu nejsou.
+- [ ] FAQ bez otázek, prázdná galerie a reference bez souhlasu: sekce ani jejich odkaz v menu nejsou; reference bez galerie mají
+      vlastní položku.
 - [ ] Web neuloží žádné cookies a nevolá cizí servery.

@@ -22,6 +22,7 @@
 namespace App\Support\Images;
 
 use App\Models\User;
+use GdImage;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
@@ -116,6 +117,17 @@ class UserAvatar
             throw new RuntimeException('The file is not a readable image.');
         }
 
+        return self::square($source);
+    }
+
+    /**
+     * @description Centred square crop of a decoded image, SIZE×SIZE, WebP (also the photos of the
+     *   references of the website).
+     * @param GdImage $source Decoded image (freed here).
+     * @return string WebP image.
+     */
+    public static function square(GdImage $source): string
+    {
         $width = imagesx($source);
         $height = imagesy($source);
         $edge = min($width, $height);

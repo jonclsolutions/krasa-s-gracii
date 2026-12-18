@@ -51,7 +51,7 @@ export class PublicHeaderComponent extends BasePublicComponent {
   /** The menu of a narrow screen is open. */
   protected readonly menuOpen = signal(false);
   /** The section being read (undefined outside the home page). */
-  protected readonly current = computed(() => this.sections.visible().find(section => section.id === this.sections.active()));
+  protected readonly current = computed(() => this.sections.menu().find(section => section.id === this.sections.marked()));
   /** Place of the marker under the marked link; null = nothing is marked. */
   protected readonly marker = signal<Marker | null>(null);
 
@@ -89,6 +89,18 @@ export class PublicHeaderComponent extends BasePublicComponent {
     const action = this.menuOpen() ? this.t?.menu_close : this.t?.menu_open;
 
     return this.currentLabel ? `${this.currentLabel} – ${action}` : action;
+  }
+
+  /**
+   * @description Phone as written in the header: a Czech number without the code of the country, so it fits
+   *   beside the menu on a smaller screen too. The link and the contact section keep the whole number.
+   * @returns '600 000 000' for '+420600000000'; a number of another shape as it is in the company profile.
+   */
+  protected get phoneText(): string {
+    const phone: string = this.settings.contact_phone;
+    const parts = /^(?:\+|00)420(\d{3})(\d{3})(\d{3})$/.exec(phone.replace(/\s/g, ''));
+
+    return parts ? parts.slice(1).join(' ') : phone;
   }
 
   /** @description Opens / closes the menu of a narrow screen. */
