@@ -5,10 +5,11 @@
  * @author JS
  * @created 2026
  * @description Editor of the price list of the public website (web/edit-website, tab Ceník; API
- *   web/price-list): groups with an optional heading and note and their items - a name and a price; add,
+ *   web/price-list): groups with an optional heading, drawing and note and their items - a name and a price; add,
  *   reorder, move an item to another group, remove - saved at once.
  * @usage `<app-price-list-editor (dirtyChange)="setTabDirty('price_list', $event)"></app-price-list-editor>`
  * @dependencies
+ * - PriceArtComponent, PRICE_ARTS (the drawings as the website shows them).
  * - RequiredTextsEditorBase (loading, save / discard, order of the entries, marks of the empty fields).
  * @note An item without a name or a price is never sent: Save marks the empty fields instead.
  */
@@ -18,6 +19,7 @@ import { FormsModule } from '@angular/forms';
 import { StickyBarDirective } from '../../../../../../shared/directives/sticky-bar.directive';
 import { RequiredTextsEditorBase, textOf } from '../required-texts-editor.base';
 import { PriceCategoryDraft, PriceItemDraft } from '../content-editor.model';
+import { PRICE_ARTS, PriceArtComponent, PriceArtKind } from '../../../../public/home/price-list/price-art/price-art.component';
 
 /**
  * @description Price list tab of the texts page.
@@ -27,7 +29,7 @@ import { PriceCategoryDraft, PriceItemDraft } from '../content-editor.model';
 @Component({
   selector: 'app-price-list-editor',
   standalone: true,
-  imports: [FormsModule, StickyBarDirective],
+  imports: [FormsModule, StickyBarDirective, PriceArtComponent],
   templateUrl: './price-list-editor.component.html',
   styleUrls: ['../content-editor.css', './price-list-editor.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,26 +44,30 @@ export class PriceListEditorComponent extends RequiredTextsEditorBase<PriceCateg
   readonly MAX_NAME = 200;
   readonly MAX_PRICE = 60;
 
+  /** Choice of the drawing, null = none. */
+  readonly arts: readonly (PriceArtKind | null)[] = [null, ...PRICE_ARTS];
+
   protected fromApi(rows: any[]): PriceCategoryDraft[] {
     return rows.map((row, index) => ({
       key: this.newKey(),
       id: row.id,
       name: textOf(row.name),
       note: textOf(row.note),
+      art: row.art ?? null,
       items: row.items.map((item: any) => this.itemOf(item)),
       open: index === 0,
     }));
   }
 
   protected toPayload(entries: PriceCategoryDraft[]): unknown[] {
-    return entries.map(({ id, name, note, items }) => ({
-      id, name, note, items: items.map(item => ({ id: item.id, name: item.name, price: item.price })),
+    return entries.map(({ id, name, note, art, items }) => ({
+      id, name, note, art, items: items.map(item => ({ id: item.id, name: item.name, price: item.price })),
     }));
   }
 
   /** @description Adds an empty group with one empty item at the end (expanded). */
   addCategory(): void {
-    this.entries.push({ key: this.newKey(), id: null, name: '', note: '', items: [this.itemOf({})], open: true });
+    this.entries.push({ key: this.newKey(), id: null, name: '', note: '', art: null, items: [this.itemOf({})], open: true });
     this.changed();
   }
 
@@ -88,6 +94,14 @@ export class PriceListEditorComponent extends RequiredTextsEditorBase<PriceCateg
    */
   nameOf(category: PriceCategoryDraft): string {
     return category.name.trim() || this.strings.price_unnamed_category;
+  }
+
+  /**
+   * @param art Drawing, null = none.
+   * @returns Its name (also for screen readers - the drawing itself is a decoration).
+   */
+  artName(art: PriceArtKind | null): string {
+    return this.strings[`price_art_${art ?? 'none'}`];
   }
 
   /** @returns Number of the items of a group without a name or a price. */

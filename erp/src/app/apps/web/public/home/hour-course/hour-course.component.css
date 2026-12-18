@@ -5,7 +5,8 @@
     @author: JS
     @created: 2026
     @description: Look of the course of the free hour - the ribbon, the tiles with the drawings, the texts.
-    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (entrances)
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (entrances),
+        ../../shared-styles/drawing.css (colours of the drawings)
     @note: The places are in `cqi` (hundredths of the width of the card's content): 1cqi = 12 units of the
         ribbon across, so the ribbon runs through the tiles at every width.
 */
@@ -90,12 +91,6 @@
 
 .point-text { max-width: 18.5em; margin-top: 6px; font-size: 1.05rem; line-height: 1.5; color: var(--text-soft); text-wrap: balance; }
 
-.wine { fill: var(--accent); }
-.rose { fill: var(--rose); }
-.blush { fill: var(--surface-2); }
-.pale { fill: var(--bg); }
-.rim { stroke: var(--rose); stroke-width: 1.5; }
-.line { fill: none; stroke: var(--line); stroke-width: 2; }
 .handle { fill: none; stroke: var(--rose); stroke-width: 3.5; stroke-linecap: round; }
 
 @container (max-width: 700px) {

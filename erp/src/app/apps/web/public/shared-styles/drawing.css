@@ -1,0 +1,23 @@
+/*
+    @file: drawing.css
+    @path: /src/app/apps/web/public/shared-styles/drawing.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Colours of the flat drawings of the website - only the ones of the brand.
+    @dependencies: theme.css (tokens, inherited also from a parent component)
+*/
+
+/*
+    @module: Fills and lines
+    @description: Wine for the main shapes, rose and blush for the others, pale for labels and lights; the
+        line is the board the things stand on.
+    @usage: svg > .wine | .berry | .rose | .blush | .pale(.rim) | .line
+*/
+.wine { fill: var(--accent); }
+.berry { fill: color-mix(in srgb, var(--accent) 78%, var(--surface-2)); }
+.rose { fill: var(--rose); }
+.blush { fill: var(--surface-2); }
+.pale { fill: var(--bg); }
+.rim { stroke: var(--rose); stroke-width: 1.5; }
+.line { fill: none; stroke: var(--line); stroke-width: 2; }

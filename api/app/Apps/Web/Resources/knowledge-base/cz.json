@@ -495,13 +495,14 @@
           "blocks": [
             {
               "type": "text",
-              "content": "Položky se na webu zobrazí v sekci Ceník mezi Službami a částí O mně, skupiny pod sebou v daném pořadí. Dokud žádnou položku nepřidáte, sekce ani odkaz v menu na webu nejsou. Pod ceníkem je tlačítko, které vede na kontakt; jeho text, nadpis a úvod sekce změníte na záložce Texty (část Ceník)."
+              "content": "Položky se na webu zobrazí v sekci Ceník mezi částmi Jak to probíhá a O mně na jednom lístku. Skupiny jdou v daném pořadí, na širší obrazovce ve dvou sloupcích a na telefonu pod sebou. Dokud žádnou položku nepřidáte, sekce ani odkaz v menu na webu nejsou. Pod skupinami je rada s odkazem na Hodinku krásy a tlačítko, které vede na kontakt. Všechny tyto texty, nadpis a úvod sekce změníte na záložce Texty (část Ceník). Když text rady nebo jejího odkazu smažete, rada na webu nebude."
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
                 "Přidat skupinu vytvoří skupinu položek. Nadpis (například Líčení) i poznámka pod ním jsou nepovinné; poznámka zachová řádky, hodí se třeba na výčet, co je v ceně.",
+                "Kresba vedle nadpisu je nepovinná. Klepněte na tu, která ke skupině sedí, nebo vyberte Bez kresby.",
                 "Přidat položku přidá službu s cenou. Obojí je povinné - bez nich ceník nejde uložit.",
                 "Do ceny můžete psát číslo i text: z čísla 10000 udělá web „10 000 Kč“, text jako „od 500 Kč“ ukáže tak, jak je.",
                 "Šipkami Posunout výš / Posunout níž měníte pořadí skupin i položek; nabídkou Přesunout do… přesunete položku do jiné skupiny.",

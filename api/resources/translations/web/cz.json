@@ -118,6 +118,8 @@
     "price_list": {
         "heading": "Ceník",
         "lead": "Vyberte si, co se vám hodí. Na termínu se pak domluvíme společně.",
+        "tip": "Nevíte, co si vybrat?",
+        "tip_link": "Přijďte nejdřív na Hodinku krásy zdarma",
         "cta": "Zarezervovat termín"
     },
     "gallery": {

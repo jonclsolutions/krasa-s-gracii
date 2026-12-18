@@ -4,9 +4,38 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Layout of an item of the price list - the name and its price side by side.
+    @description: Choice of the drawing of a group and the layout of an item - the name and its price side
+        by side.
     @dependencies: ../content-editor.css (ce-*)
 */
+
+/*
+    @module: Drawing of a group
+    @description: Radio buttons shown as the tiles of the website; the chosen one is framed.
+    @usage: fieldset.price-arts > legend + label.price-art* > input[type=radio] + app-price-art | .price-art-none
+*/
+.price-arts { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; border: 0; }
+.price-arts legend { margin-bottom: 6px; padding: 0; }
+
+.price-art { position: relative; border-radius: 18px; font-size: 60px; cursor: pointer; }
+.price-arts:disabled .price-art { cursor: default; }
+.price-art input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+.price-art-none {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px dashed var(--color-zinc-300);
+  border-radius: 17px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-zinc-600);
+}
+
+.price-art:has(:checked) { box-shadow: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-zinc-900); }
+.price-art:has(:focus-visible) { outline: 2px solid var(--color-zinc-900); outline-offset: 6px; }
 
 /*
     @module: Item row

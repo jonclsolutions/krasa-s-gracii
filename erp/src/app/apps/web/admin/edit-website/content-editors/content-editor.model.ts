@@ -7,8 +7,10 @@
  * @description Types of the content editors of the public website (web/edit-website, tabs FAQ,
  *   Ceník and Reference; API web/faq, web/price-list, web/references). Texts of the FAQ are stored per
  *   language (`{ cz: '...', en: '...' }`), the price list and the references have plain texts of one language.
- * @dependencies none
+ * @dependencies PriceArtKind (drawings of the website)
  */
+
+import type { PriceArtKind } from '../../../public/home/price-list/price-art/price-art.component';
 
 /** Text per language code; the editor keeps '' for every language of the module. */
 export type I18nText = Record<string, string>;
@@ -47,12 +49,13 @@ export interface PriceItemDraft {
   price: string;
 }
 
-/** One group of the price list: optional heading and note, its items; `open` = expanded (not sent). */
+/** One group of the price list: optional heading, note and drawing (null = none), its items; `open` = expanded (not sent). */
 export interface PriceCategoryDraft {
   key: number;
   id: number | null;
   name: string;
   note: string;
+  art: PriceArtKind | null;
   items: PriceItemDraft[];
   open: boolean;
 }

@@ -1,0 +1,27 @@
+/*
+    @file: price-art.component.css
+    @path: /src/app/apps/web/public/home/price-list/price-art/price-art.component.css
+    @project: JS web-platform
+    @author: JS
+    @created: 2026
+    @description: Tile of a drawing of the price list.
+    @dependencies: ../../../shared-styles/theme.css (tokens)
+*/
+
+/*
+    @module: Tile
+    @description: Rounded square one em wide, tilted as the parent says (`--tilt`).
+    @usage: app-price-art > svg
+*/
+:host {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  border-radius: 28%;
+  background: var(--surface);
+  rotate: var(--tilt, 0deg);
+}
+
+svg { display: block; width: 80%; height: 80%; }

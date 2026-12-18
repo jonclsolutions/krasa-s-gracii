@@ -32,7 +32,7 @@ const STEPS: readonly { key: 'contact' | 'meeting' | 'choice'; tool?: BeautyIcon
   standalone: true,
   imports: [RevealDirective, RevealWordsDirective, BeautyIconComponent],
   templateUrl: './steps-section.component.html',
-  styleUrls: ['../../shared-styles/theme.css', '../../../../../shared/styles/base.css', '../../shared-styles/section.css', './steps-section.component.css'],
+  styleUrls: ['../../shared-styles/theme.css', '../../../../../shared/styles/base.css', '../../shared-styles/section.css', '../../shared-styles/drawing.css', './steps-section.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepsSectionComponent extends BasePublicComponent {

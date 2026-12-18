@@ -34,7 +34,7 @@ describe('HomeComponent', () => {
       steps: { heading: 'How', lead: 'Easy', items: { contact: item('Call'), meeting: item('Meet'), choice: item('Choose') } },
       about_me: { heading: 'Me', text: 'First\n\n<b>Second</b>', photo_alt: 'Me' },
     },
-    price_list: { heading: 'Prices', lead: 'Choose', cta: 'Book' },
+    price_list: { heading: 'Prices', lead: 'Choose', tip: 'Not sure?', tip_link: 'Come first', cta: 'Book' },
     gallery: { heading: 'Photos', lead: 'Work' },
     references: { heading: 'References', note: 'With consent', cta: 'Meet me' },
     faq: { heading: 'FAQ' },
@@ -45,8 +45,8 @@ describe('HomeComponent', () => {
   const texts = (selector: string) => Array.from(el().querySelectorAll(selector)).map(node => node.textContent!.trim());
 
   const PRICES = [
-    { id: 1, name: 'Make-up', note: 'First\n<b>second</b>', items: [{ id: 2, name: 'Day', price: '1000' }, { id: 3, name: 'Evening', price: 'from 500' }] },
-    { id: 4, name: '', note: null, items: [{ id: 5, name: 'Trial', price: '300' }] },
+    { id: 1, name: 'Make-up', art: 'make_up', note: 'First\n<b>second</b>', items: [{ id: 2, name: 'Day', price: '1000' }, { id: 3, name: 'Evening', price: 'from 500' }] },
+    { id: 4, name: '', art: null, note: null, items: [{ id: 5, name: 'Trial', price: '300' }] },
   ];
 
   const REFERENCES = [
@@ -56,10 +56,10 @@ describe('HomeComponent', () => {
 
   const GALLERY = [{ id: 9, caption: null, media: { type: 'image', path: 'a.webp', variants: [], poster_path: null, width: 8, height: 6 } }];
 
-  /** Creates the page with the given FAQ, answer of the site settings, price list, references, gallery and the texts
-   *  of the home page. */
-  function create(faq: unknown[] = [], settings: object = { settings: {} }, prices: unknown[] = [], references: unknown[] = [], gallery: unknown[] = [], home: object = translations.home): void {
-    ctx = createPublicPageContext({ translations: { ...translations, home }, settings });
+  /** Creates the page with the given FAQ, answer of the site settings, price list, references, gallery and its own
+   *  texts of some sections. */
+  function create(faq: unknown[] = [], settings: object = { settings: {} }, prices: unknown[] = [], references: unknown[] = [], gallery: unknown[] = [], own: object = {}): void {
+    ctx = createPublicPageContext({ translations: { ...translations, ...own }, settings });
     ctx.publicData.get.and.callFake((endpoint: string) => of(({ 'public/web/faq': faq, 'public/web/price-list': prices, 'public/web/references': references, 'public/web/gallery': gallery } as Record<string, unknown>)[endpoint] ?? {}));
     TestBed.configureTestingModule({ imports: [HomeComponent], providers: ctx.providers });
     fixture = TestBed.createComponent(HomeComponent);
@@ -123,18 +123,23 @@ describe('HomeComponent', () => {
   });
 
   /**
-   * @description The price list: every service with its price in its group, the heading and the note only
-   *   when written (as plain text), the button to the contact. Without an item there is no section, on
+   * @description The price list: every service with its price in its group, the heading, the drawing and
+   *   the note only when chosen or written (as plain text), a column for each of the two groups, the advice
+   *   with a link to the free hour, the button to the contact. Without an item there is no section, on
    *   the page nor in the menu.
-   * @input two groups, the second one without a heading and a note; an empty list.
-   * @output names + prices; one heading and one note; the link #kontakt; then no #cenik.
+   * @input two groups, the second one without a heading, a drawing and a note; an empty list.
+   * @output names + prices; one heading with its drawing and one note; 2 columns; the links #sluzby
+   *   and #kontakt; then no #cenik.
    */
   it('shows the price list', () => {
     create([], undefined, PRICES);
     expect(texts('.price-name')).toEqual(['Day', 'Evening', 'Trial']);
     expect(texts('.price-value')).toEqual(['1\u00a0000\u00a0Kč', 'from 500', '300\u00a0Kč']);
     expect([texts('.price-group h3'), texts('.price-note')]).toEqual([['Make-up'], ['First\n<b>second</b>']]);
-    expect(el().querySelectorAll('.price-group--plain').length).toBe(1);
+    expect(Array.from(el().querySelectorAll('.price-group')).map(group => [group.querySelectorAll('.price-head').length, group.querySelectorAll('app-price-art').length])).toEqual([[1, 1], [0, 0]]);
+    expect([el().querySelectorAll('.price-column').length, el().querySelector('.prices--single')]).toEqual([2, null]);
+    expect([texts('.price-tip'), el().querySelector('.price-tip a')!.getAttribute('href')]).toEqual([['Not sure? Come first'], '/#sluzby']);
+    expect(Array.from(el().querySelectorAll('#cenik svg:not(app-price-art svg)')).every(svg => svg.getAttribute('aria-hidden') === 'true')).toBeTrue();
     const action = el().querySelector('.prices-action .btn')!;
     expect([action.getAttribute('href'), action.textContent]).toEqual(['/#kontakt', 'Book']);
 
@@ -145,12 +150,24 @@ describe('HomeComponent', () => {
   });
 
   /**
+   * @description A single group of the price list has a narrower sheet with one column; without one of its
+   *   texts there is no advice.
+   * @input one group with a drawing and no heading; the advice without its link.
+   * @output the class of the single group, one column; the drawing without a heading; no advice.
+   */
+  it('shows a single group without the advice', () => {
+    create([], undefined, [{ ...PRICES[1], art: 'perfume' }], [], [], { price_list: { heading: 'Prices', tip: 'Not sure?', tip_link: '' } });
+    expect([el().querySelectorAll('.prices--single .price-column').length, el().querySelectorAll('.price-head').length]).toEqual([1, 1]);
+    expect(el().querySelector('.price-head h3, .price-tip')).toBeNull();
+  });
+
+  /**
    * @description Without the text of the offer the introduction has the contact only, as the main button.
    * @input translations without `intro.cta_offer`.
    * @output one action to #kontakt, not a secondary one.
    */
   it('keeps the contact in the introduction without an offer', () => {
-    create([], undefined, [], [], [], { ...translations.home, intro: { heading: 'Slogan', cta_contact: 'Write' } });
+    create([], undefined, [], [], [], { home: { ...translations.home, intro: { heading: 'Slogan', cta_contact: 'Write' } } });
     expect(Array.from(el().querySelectorAll('.intro .btn')).map(a => [a.getAttribute('href'), a.classList.contains('btn--secondary')])).toEqual([['/#kontakt', false]]);
   });
 

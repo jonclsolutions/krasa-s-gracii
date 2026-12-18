@@ -5,24 +5,20 @@
     @author: JS
     @created: 2026
     @description: Colours and entrance of the drawings of the services.
-    @dependencies: ../../shared-styles/theme.css (tokens of the parent component)
+    @dependencies: ../../shared-styles/theme.css (tokens of the parent component),
+        ../../shared-styles/drawing.css (colours of the parts)
 */
 
 /*
     @module: Drawing
-    @description: Fills of the parts in the colours of the brand.
-    @usage: svg > .wine | .rose | .blush | .pale | .outline | .hands | .shelf
+    @description: Lines of the outlined products and of the hands of the clock.
+    @usage: svg > .outline | .hands
 */
 :host { display: block; }
 svg { display: block; width: 100%; height: 100%; }
 
-.wine { fill: var(--accent); }
-.rose { fill: var(--rose); }
-.blush { fill: var(--surface-2); }
-.pale { fill: var(--bg); }
 .outline { fill: none; stroke: var(--rose); stroke-width: 1.5; }
 .hands { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.shelf { fill: none; stroke: var(--line); stroke-width: 2; }
 
 /*
     @module: Entrance

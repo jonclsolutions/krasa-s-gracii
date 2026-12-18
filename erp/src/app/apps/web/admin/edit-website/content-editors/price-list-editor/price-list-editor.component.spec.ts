@@ -4,8 +4,8 @@
  * @project JS web-platform
  * @author JS
  * @created 2026
- * @description Unit tests of PriceListEditorComponent: loading, adding groups and items, moving, saving the
- *   whole list, empty names and prices marked instead of sent, read-only mode. The shared logic
+ * @description Unit tests of PriceListEditorComponent: loading, adding groups and items, moving, the choice
+ *   of the drawing, saving the whole list, empty names and prices marked instead of sent, read-only mode. The shared logic
  *   (discard, errors, ends of the lists) is tested with the FAQ editor.
  * @dependencies
  * - src/testing/admin-test-helpers.ts (DataHandler / permission / i18n / alert stubs).
@@ -15,6 +15,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
 import { PriceListEditorComponent } from './price-list-editor.component';
+import { PRICE_ARTS } from '../../../../public/home/price-list/price-art/price-art.component';
 import { AdminTestContext, createAdminTestContext } from '../../../../../../../testing/admin-test-helpers';
 
 describe('PriceListEditorComponent', () => {
@@ -24,7 +25,7 @@ describe('PriceListEditorComponent', () => {
   const el = () => fixture.nativeElement as HTMLElement;
   const put = () => (ctx.dataHandler as any).put as jasmine.Spy;
   const rows = () => [
-    { id: 1, name: 'Líčení', note: null, items: [{ id: 10, name: 'Denní', price: '1000' }, { id: 11, name: 'Večerní', price: '1590' }] },
+    { id: 1, name: 'Líčení', note: null, art: 'make_up', items: [{ id: 10, name: 'Denní', price: '1000' }, { id: 11, name: 'Večerní', price: '1590' }] },
     { id: 2, name: '', note: 'Poznámka', items: [{ id: 20, name: 'Kurz', price: 'od 500 Kč' }] },
   ];
 
@@ -79,11 +80,33 @@ describe('PriceListEditorComponent', () => {
     put().and.returnValue(of(rows()));
     component.save();
     expect(put().calls.mostRecent().args).toEqual(['web/price-list', { categories: [
-      { id: 1, name: 'Líčení', note: '', items: [{ id: 10, name: 'Denní', price: '1000' }] },
-      { id: 2, name: '', note: 'Poznámka', items: [{ id: 20, name: 'Kurz', price: 'od 500 Kč' }, { id: 11, name: 'Večerní', price: '1590' }] },
-      { id: null, name: 'Svatba', note: '', items: [{ id: null, name: 'Nevěsta', price: '3000' }] },
+      { id: 1, name: 'Líčení', note: '', art: 'make_up', items: [{ id: 10, name: 'Denní', price: '1000' }] },
+      { id: 2, name: '', note: 'Poznámka', art: null, items: [{ id: 20, name: 'Kurz', price: 'od 500 Kč' }, { id: 11, name: 'Večerní', price: '1590' }] },
+      { id: null, name: 'Svatba', note: '', art: null, items: [{ id: null, name: 'Nevěsta', price: '3000' }] },
     ] }]);
     expect(component.isDirty).toBeFalse();
+  });
+
+  /**
+   * @description The drawing of a group: a radio button for none and for every drawing of the website, each
+   *   with its name; the chosen one is sent.
+   * @input the expanded group with make_up; another drawing, then none chosen; save.
+   * @output 9 named radio buttons, the saved one checked, 8 tiles; PUT with `art` null.
+   */
+  it('chooses the drawing of a group', async () => {
+    create();
+    await fixture.whenStable();
+    const radios = () => Array.from(el().querySelectorAll<HTMLInputElement>('.price-art input'));
+    expect(radios().map(radio => radio.getAttribute('aria-label'))).toEqual(['none', ...PRICE_ARTS].map(key => `web-content-editor.price_art_${key}`));
+    expect(radios().findIndex(radio => radio.checked)).toBe(1 + PRICE_ARTS.indexOf('make_up'));
+    expect(el().querySelectorAll('.price-art app-price-art').length).toBe(PRICE_ARTS.length);
+
+    radios()[4].click();
+    expect([component.entries[0].art, component.isDirty]).toEqual(['wedding', true]);
+    radios()[0].click();
+    put().and.returnValue(of(rows()));
+    component.save();
+    expect(put().calls.mostRecent().args[1].categories[0].art).toBeNull();
   });
 
   /**
@@ -124,6 +147,7 @@ describe('PriceListEditorComponent', () => {
     ctx.permissions.granted = new Set(['web-edit-website-view']);
     create();
     expect(Array.from(el().querySelectorAll<HTMLInputElement>('.ce-input')).every(input => input.readOnly)).toBeTrue();
+    expect(el().querySelector<HTMLFieldSetElement>('.price-arts')!.disabled).toBeTrue();
     expect(el().querySelector('.ce-add-btn, .ce-icon-btn, .ce-btn')).toBeNull();
 
     create([]);

@@ -46,7 +46,7 @@ const PRODUCTS = [
   selector: 'app-service-art',
   standalone: true,
   templateUrl: './service-art.component.html',
-  styleUrls: ['./service-art.component.css'],
+  styleUrls: ['../../shared-styles/drawing.css', './service-art.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ServiceArtComponent {

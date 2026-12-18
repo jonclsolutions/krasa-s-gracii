@@ -7,7 +7,7 @@
   @description Content of the public website (in Czech): the FAQ, the price list, the gallery and the references edited in the admin.
   @dependencies WebFaqCategory, WebFaqItem, WebFaqController, migrations 2026_11_11_000000_create_web_faq,
     2026_12_17_000000_web_default_faq; WebPriceCategory, WebPriceItem, WebPriceListController, migration
-    2026_12_17_000001_create_web_price_list, 2026_12_17_000002_web_default_price_list; WebReference, WebReferenceController, migration
+    2026_12_17_000001_create_web_price_list, 2026_12_17_000002_web_default_price_list, 2026_12_18_000000_web_price_category_art; WebReference, WebReferenceController, migration
     2026_12_17_000003_create_web_references, 2026_12_17_000006_web_sample_references; WebGalleryPhoto, WebGalleryController, migration
     2026_12_17_000004_create_web_gallery, 2026_12_17_000005_web_default_gallery; GalleryStore; ContentTree
 -->
@@ -28,14 +28,16 @@
   - Vše v záložce se ukládá najednou; vynechané položky se smažou.
 - **Ceník** je na stejném místě v záložce **Ceník** (stejná oprávnění; API `web/price-list`, veřejně
   `public/web/price-list`).
-  - Skupiny (nadpis a poznámka jsou nepovinné) s položkami (název a cena jsou povinné).
+  - Skupiny (nadpis, kresba a poznámka jsou nepovinné) s položkami (název a cena jsou povinné).
+  - Kresba je klíč z pevného seznamu (`web_price_categories.art`, `WebPriceCategory::ARTS`), ne nahraný obrázek. Skupiny
+    ukázkového obsahu ji dostanou migrací `2026_12_18_000000_web_price_category_art` podle nadpisu.
   - Texty jsou jednojazyčné sloupce – web je jen česky (rozhodnutí vlastníka 17. 12. 2026).
   - Cena je text, nic se s ní nepočítá. Samotné číslo web doplní: `10000` → `10 000 Kč` (`priceText()`).
   - **Ceník bez položek dostane jednou ukázkový obsah** (`Database/Seeders/data/price_list.php`, migrace
     `2026_12_17_000002_web_default_price_list`). Smazaný se nevrátí a vlastní položky se nepřepíšou.
     **Ceny jsou jen ukázkové** – před spuštěním je klientka nahradí skutečnými.
   - Bez položek není ceník na webu ani v menu.
-  - Nadpis sekce, úvod a tlačítko jsou texty webu `price_list.*`.
+  - Nadpis sekce, úvod, rada pod ceníkem a tlačítko jsou texty webu `price_list.*`.
 - **Galerie** je v záložce **Galerie** (stejná oprávnění; API `web/gallery`, veřejně `public/web/gallery`).
   - Ukládá se každá změna zvlášť a hned (na rozdíl od ostatních záložek): přidání, smazání, pořadí, popis.
   - Fotku jde přidat jen s potvrzením, že na ní nikdo není, nebo že všichni souhlasí; potvrzení je v logu. Odvolaný

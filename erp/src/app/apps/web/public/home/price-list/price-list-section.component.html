@@ -4,42 +4,90 @@
     @project: JS web-platform
     @author: JS
     @created: 2026
-    @description: Template of the price list: heading, a card per group (its heading and note only when
-      written) with the services and their prices, the button to the contact.
-    @dependencies: none
+    @description: Template of the price list: heading beside the cosmetics standing on the sheet, the sheet with
+      the groups (heading, drawing and note only when chosen or written) in two columns over the ribbon, the
+      advice for the ones who do not know (only with both its texts), the button to the contact.
+    @dependencies: app-price-art
 -->
-<div class="section-inner">
-  <div class="prices-head">
-    <h2 class="section-title" id="price-list-title" appReveal [appRevealWords]="t?.heading"></h2>
-    <p class="section-lead" appReveal>{{ t?.lead }}</p>
+<div class="section-inner" [class.prices--single]="layout().columns.length === 1">
+  <div class="prices-top">
+    <div class="prices-head">
+      <h2 class="section-title" id="price-list-title" appReveal [appRevealWords]="t?.heading"></h2>
+      <p class="section-lead" appReveal>{{ t?.lead }}</p>
+    </div>
+    <!-- Cosmetics on the upper edge of the sheet (decoration) -->
+    <svg class="cosmetics" viewBox="0 0 520 170" aria-hidden="true" appReveal>
+      <g class="product" style="--i: 0">
+        <path class="rose" d="M18 62a12 12 0 0 1 12-12h40a12 12 0 0 1 12 12v108H18z"/>
+        <path class="wine" d="M36 32h28v18H36zM46 12h8v20h-8zM22 6h32v10H22z"/>
+        <path class="pale" d="M28 86h44v44H28z"/>
+      </g>
+      <g class="product" style="--i: 1">
+        <path class="blush" d="M112 126h96v28a16 16 0 0 1-16 16h-64a16 16 0 0 1-16-16z"/>
+        <path class="wine" d="M104 98h112v28H104z"/>
+      </g>
+      <g class="product" style="--i: 2">
+        <path class="berry" d="M252 90V44l30-20v66z"/>
+        <path class="blush" d="M246 90h42v28h-42z"/>
+        <path class="rose" d="M240 118h54v52h-54z"/>
+      </g>
+      <g class="product" style="--i: 3">
+        <path class="rose" d="M350 100 340 28h10l14 72zM384 100l10-64h10l-8 64z"/>
+        <path class="berry" d="M338 30c-10-10-8-24 4-30 13 5 16 18 10 30zM392 38c-8-10-4-24 8-28 12 6 13 20 5 29z"/>
+        <path class="blush" d="M326 100h96l-9 62a10 10 0 0 1-10 8h-58a10 10 0 0 1-10-8z"/>
+      </g>
+      <g class="product" style="--i: 4">
+        <path class="rose" d="M456 142h40v28h-40z"/>
+        <path class="wine" d="M452 130h48v12h-48z"/>
+      </g>
+    </svg>
   </div>
 
-  <div appZip>
-    @for (category of categories(); track category.id) {
-      <div class="card price-group" [class.price-group--plain]="!category.name && !category.note" data-zip appReveal>
-        @if (category.name || category.note) {
-          <div>
-            @if (category.name) {
-              <h3 class="card-title">{{ category.name }}</h3>
-            }
-            @if (category.note) {
-              <p class="card-text price-note">{{ category.note }}</p>
+  <div class="prices-stage">
+    <!-- Ribbon that draws itself behind the sheet (decoration) -->
+    <svg class="ribbon" viewBox="0 0 1440 390" aria-hidden="true" appReveal>
+      <path pathLength="1" d="M-700 380C-500 420-130 315-40 330 50 345 138 300 136 222 134 150 44 146 42 222 40 320 200 320 360 290 600 245 860 300 1060 280 1240 262 1404 100 1400 206 1396 278 1306 270 1310 196 1314 110 1400 70 1480 60 1560 50 1800 130 2140 40"/>
+    </svg>
+
+    <div class="sheet">
+      <div class="sheet-groups" [class.sheet-groups--tip-right]="layout().shorter === 'right'" appZip>
+        @for (column of layout().columns; track $index) {
+          <div class="price-column" data-zip>
+            @for (category of column; track category.id) {
+              <div class="price-group" appReveal>
+                @if (category.name || category.art) {
+                  <div class="price-head">
+                    @if (category.art; as art) {
+                      <app-price-art class="price-art" [kind]="art" />
+                    }
+                    @if (category.name) {
+                      <h3 class="card-title">{{ category.name }}</h3>
+                    }
+                  </div>
+                }
+                @if (category.note) {
+                  <p class="card-text price-note">{{ category.note }}</p>
+                }
+                <dl class="price-items">
+                  @for (item of category.items; track item.id) {
+                    <div class="price-item" [style.--i]="$index">
+                      <dt class="price-name">{{ item.name }}</dt>
+                      <dd class="price-value">{{ item.price }}</dd>
+                    </div>
+                  }
+                </dl>
+              </div>
             }
           </div>
         }
-        <dl class="price-items">
-          @for (item of category.items; track item.id) {
-            <div class="price-item" [style.--i]="$index">
-              <dt class="price-name">{{ item.name }}</dt>
-              <dd class="price-value">{{ item.price }}</dd>
-            </div>
-          }
-        </dl>
+        @if (t?.tip && t?.tip_link) {
+          <p class="price-tip" data-zip>{{ t.tip }} <a routerLink="/" fragment="sluzby">{{ t.tip_link }}</a></p>
+        }
       </div>
-    }
-  </div>
+    </div>
 
-  <p class="prices-action" appReveal>
-    <a class="btn" routerLink="/" fragment="kontakt">{{ t?.cta }}</a>
-  </p>
+    <p class="prices-action" appReveal>
+      <a class="btn" routerLink="/" fragment="kontakt">{{ t?.cta }}</a>
+    </p>
+  </div>
 </div>

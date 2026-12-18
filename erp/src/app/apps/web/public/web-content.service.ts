@@ -25,6 +25,7 @@ import { PublicDataService } from '../../../shared/services/public-data.service'
 import { PublicTextEditorService } from '../../../public/text-editor/public-text-editor.service';
 import { MediaPayload } from '../../../public/media/media.models';
 import { MISSING_TEXT } from '../../../shared/utils/missing-text';
+import type { PriceArtKind } from './home/price-list/price-art/price-art.component';
 
 /** Text per language code. */
 export type I18nText = Record<string, string>;
@@ -40,11 +41,12 @@ export interface PublicFaqCategory {
   items: { id: number; question: I18nText; answer: I18nText }[];
 }
 
-/** One group of the price list; a group without a heading has the name ''. */
+/** One group of the price list; a group without a heading has the name '', one without a drawing null. */
 export interface PublicPriceCategory {
   id: number;
   name: string;
   note: string;
+  art: PriceArtKind | null;
   items: { id: number; name: string; price: string }[];
 }
 
@@ -131,12 +133,12 @@ export class WebContentService {
     if (!this.priceList$) {
       this.priceList$ = this.load<PriceCategoryRow[], PublicPriceCategory[]>('public/web/price-list', () => (this.priceList$ = null), rows => {
         const marked = this.textEditor.markContent(rows.map(row => ({
-          id: row.id, name: asMarkable(row.name), note: asMarkable(row.note),
+          id: row.id, name: asMarkable(row.name), note: asMarkable(row.note), art: row.art,
           items: row.items.map(item => ({ id: item.id, name: asMarkable(item.name), price: asMarkable(priceText(item.price)) })),
         })), 'price_list');
 
         return marked.map(row => ({
-          id: row.id, name: row.name['cz'], note: row.note['cz'],
+          id: row.id, name: row.name['cz'], note: row.note['cz'], art: row.art,
           items: row.items.map(item => ({ id: item.id, name: item.name['cz'], price: item.price['cz'] })),
         }));
       });

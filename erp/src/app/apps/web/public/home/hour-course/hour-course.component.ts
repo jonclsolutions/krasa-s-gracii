@@ -28,7 +28,7 @@ export type HourCourseTexts = Partial<Record<typeof POINTS[number], { title: str
   standalone: true,
   imports: [RevealDirective],
   templateUrl: './hour-course.component.html',
-  styleUrls: ['../../shared-styles/theme.css', '../../../../../shared/styles/base.css', '../../shared-styles/section.css', './hour-course.component.css'],
+  styleUrls: ['../../shared-styles/theme.css', '../../../../../shared/styles/base.css', '../../shared-styles/section.css', '../../shared-styles/drawing.css', './hour-course.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HourCourseComponent {

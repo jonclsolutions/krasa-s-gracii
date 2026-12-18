@@ -41,7 +41,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   { id: 'o-znacce', labelKey: 'brand', tone: 'rose' },
   { id: 'sluzby', labelKey: 'services', tone: 'dark' },
   { id: 'jak-to-probiha', labelKey: 'services', tone: 'cream', partOf: 'sluzby' },
-  { id: 'cenik', labelKey: 'price_list', tone: 'rose' },
+  { id: 'cenik', labelKey: 'price_list', tone: 'dark' },
   { id: 'o-mne', labelKey: 'about_me', tone: 'cream' },
   { id: 'galerie', labelKey: 'gallery', tone: 'dark' },
   { id: 'reference', labelKey: 'references', tone: 'rose', partOf: 'galerie' },

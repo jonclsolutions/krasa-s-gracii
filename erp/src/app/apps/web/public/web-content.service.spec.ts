@@ -107,15 +107,16 @@ describe('WebContentService', () => {
    * @description The price list is requested once, its prices are written; in the visual editor its texts
    *   are marked with their part of the admin, a missing note stays empty.
    * @input GET public/web/price-list, twice; the same in the editor mode.
-   * @output one request; the list; marks of price_list in the name and the price, note ''.
+   * @output one request; the list; marks of price_list in the name and the price, the key of the drawing
+   *   without one, note ''.
    */
   it('loads the price list', () => {
-    get.and.returnValue(of([{ id: 1, name: 'Líčení', note: null, items: [{ id: 2, name: 'Denní', price: '1000' }] }]));
+    get.and.returnValue(of([{ id: 1, name: 'Líčení', note: null, art: 'make_up', items: [{ id: 2, name: 'Denní', price: '1000' }] }]));
     let list: any[] = [];
     service.priceList().subscribe(r => (list = r));
     service.priceList().subscribe();
     expect(get.calls.allArgs()).toEqual([['public/web/price-list']]);
-    expect(list).toEqual([{ id: 1, name: 'Líčení', note: '', items: [{ id: 2, name: 'Denní', price: '1\u00a0000\u00a0Kč' }] }]);
+    expect(list).toEqual([{ id: 1, name: 'Líčení', note: '', art: 'make_up', items: [{ id: 2, name: 'Denní', price: '1\u00a0000\u00a0Kč' }] }]);
 
     const editor = TestBed.inject(PublicTextEditorService);
     Object.defineProperty(editor, 'active', { value: true });
@@ -123,8 +124,9 @@ describe('WebContentService', () => {
     const marked = TestBed.runInInjectionContext(() => new WebContentService());
     marked.priceList().subscribe(r => (list = r));
     expect(list).toEqual([]);
-    get.and.returnValue(of([{ id: 1, name: 'Líčení', note: null, items: [{ id: 2, name: 'Denní', price: '1000' }] }]));
+    get.and.returnValue(of([{ id: 1, name: 'Líčení', note: null, art: 'make_up', items: [{ id: 2, name: 'Denní', price: '1000' }] }]));
     marked.priceList().subscribe(r => (list = r));
+    expect(list[0].art).toBe('make_up');
     for (const text of [list[0].name, list[0].items[0].name, list[0].items[0].price]) {
       expect(editor.entry(scanMarks(text)[0].index!)).toEqual({ kind: 'content', section: 'price_list' });
     }

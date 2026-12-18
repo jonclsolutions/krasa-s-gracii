@@ -33,7 +33,7 @@ class WebPriceListTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $makeUp = WebPriceCategory::create(['name' => 'Líčení', 'sort_order' => 0]);
+        $makeUp = WebPriceCategory::create(['name' => 'Líčení', 'art' => 'lashes', 'sort_order' => 0]);
         WebPriceItem::create(['category_id' => $makeUp->id, 'name' => 'Večerní', 'price' => '1 590 Kč', 'sort_order' => 1]);
         WebPriceItem::create(['category_id' => $makeUp->id, 'name' => 'Denní', 'price' => '1 000 Kč', 'sort_order' => 0]);
         WebPriceCategory::create(['name' => 'Kurz', 'note' => 'Připravujeme', 'sort_order' => 1]);
@@ -82,17 +82,35 @@ class WebPriceListTest extends TestCase
     }
 
     /**
+     * @description The migration of the drawings: the groups of the first content get theirs, another group
+     *   none; the author of the last change stays.
+     * @input down(); up() with the groups Líčení (a name of the first content) and Kurz (not one).
+     * @output no column; make_up and null; updated_at as before.
+     */
+    public function test_migration_adds_the_drawings(): void
+    {
+        $changed = WebPriceCategory::pluck('updated_at', 'name')->all();
+        $migration = require app_path('Apps/Web/Database/Migrations/2026_12_18_000000_web_price_category_art.php');
+        $migration->down();
+        $this->assertFalse(Schema::hasColumn('web_price_categories', 'art'));
+
+        $migration->up();
+        $this->assertSame(['Kurz' => null, 'Líčení' => 'make_up'], WebPriceCategory::orderBy('name')->pluck('art', 'name')->all());
+        $this->assertEquals($changed, WebPriceCategory::pluck('updated_at', 'name')->all());
+    }
+
+    /**
      * @description The public API: the headings with their items in the order of the admin; a heading
      *   without an item is left out.
      * @input GET public/web/price-list.
-     * @output Líčení with Denní, Večerní; no Kurz.
+     * @output Líčení with its drawing, Denní, Večerní; no Kurz.
      */
     public function test_public_price_list(): void
     {
         $list = $this->getJson('/api/public/web/price-list')->assertOk()->json('data');
 
         $this->assertSame(['Líčení'], array_column($list, 'name'));
-        $this->assertNull($list[0]['note']);
+        $this->assertSame([null, 'lashes'], [$list[0]['note'], $list[0]['art']]);
         $this->assertSame([['Denní', '1 000 Kč'], ['Večerní', '1 590 Kč']], array_map(fn ($item) => [$item['name'], $item['price']], $list[0]['items']));
     }
 
@@ -125,7 +143,7 @@ class WebPriceListTest extends TestCase
         $moved = WebPriceItem::where('name', 'Denní')->first();
 
         $data = $this->putJson('/api/web/price-list', ['categories' => [
-            ['id' => $course->id, 'name' => ' Kurz  <b>líčení</b> ', 'note' => "Co vás čeká:\r\n- ukázka", 'items' => [
+            ['id' => $course->id, 'name' => ' Kurz  <b>líčení</b> ', 'note' => "Co vás čeká:\r\n- ukázka", 'art' => 'course', 'items' => [
                 ['id' => $moved->id, 'name' => 'Denní', 'price' => '1000'],
                 ['name' => '2 osoby', 'price' => ' 1 780  Kč'],
             ]],
@@ -134,6 +152,7 @@ class WebPriceListTest extends TestCase
 
         $this->assertSame([[$course->id, 'Kurz líčení', "Co vás čeká:\n- ukázka"], ['', null]], [[$data[0]['id'], $data[0]['name'], $data[0]['note']], [$data[1]['name'], $data[1]['note']]]);
         $this->assertSame([$moved->id, 'Denní', '1000'], array_values($data[0]['items'][0]));
+        $this->assertSame(['course', null], array_column($data, 'art'));
         $this->assertSame('1 780 Kč', $data[0]['items'][1]['price']);
         $this->assertSame([2, 3], [WebPriceCategory::count(), WebPriceItem::count()]);
         $this->assertTrue(WebLog::where('description', 'Updated the price list: 2 categories, 3 items')->exists());
@@ -145,8 +164,9 @@ class WebPriceListTest extends TestCase
 
     /**
      * @description An item without a name or a price (also only a tag) is refused with the Czech name of
-     *   the field; ids that do not exist or come twice mean stale data. Nothing changes.
-     * @input empty price; name '<b></b>'; unknown heading; the same item twice.
+     *   the field, so is a drawing the website does not have; ids that do not exist or come twice mean
+     *   stale data. Nothing changes.
+     * @input empty price; name '<b></b>'; drawing 'cat'; unknown heading; the same item twice.
      * @output 422 each; the list as before.
      */
     public function test_refuses_empty_items_and_stale_ids(): void
@@ -159,6 +179,7 @@ class WebPriceListTest extends TestCase
 
         $this->assertStringContainsString('Cena', $save([['name' => 'A', 'price' => '']])->json('errors')['categories.0.items.0.price'][0]);
         $this->assertStringContainsString('Název položky', $save([['name' => '<b></b>', 'price' => '1']])->json('errors')['categories.0.items.0.name'][0]);
+        $this->putJson('/api/web/price-list', ['categories' => [['art' => 'cat', 'items' => []]]])->assertStatus(422)->assertJsonValidationErrors(['categories.0.art' => 'Kresba']);
         $this->assertSame('Ceník mezitím změnil někdo jiný. Načtěte stránku znovu.', $save([], 99999)->json('message'));
         $save([$row, $row]);
         $this->assertSame([2, 2], [WebPriceCategory::count(), WebPriceItem::count()]);

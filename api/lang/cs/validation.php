@@ -201,6 +201,7 @@ return [
         'position' => 'Pořadí',
         'categories.*.name' => 'Nadpis',
         'categories.*.note' => 'Poznámka',
+        'categories.*.art' => 'Kresba',
         'categories.*.items.*.name' => 'Název položky',
         'categories.*.items.*.price' => 'Cena',
         'consent' => 'Souhlas',

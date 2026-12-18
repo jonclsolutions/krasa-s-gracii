@@ -486,13 +486,14 @@
           "blocks": [
             {
               "type": "text",
-              "content": "The items are shown in the section Ceník between the services and the part About me, the groups one under another in their order. Until you add an item, neither the section nor its link in the menu is on the website. A button under the list leads to the contact; its text, the heading and the lead of the section are on the tab Texts (part Price list)."
+              "content": "The items are shown in the section Ceník between the parts How it works and About me on one sheet. The groups keep their order, in two columns on a wider screen and one under another on a phone. Until you add an item, neither the section nor its link in the menu is on the website. Under the groups there is an advice with a link to the free hour and a button to the contact. All these texts, the heading and the lead of the section are on the tab Texts (part Price list). Without the text of the advice or of its link the advice is not shown."
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
                 "Add group creates a group of items. Its heading and the note under it are optional; the note keeps its line breaks.",
+                "The drawing beside the heading is optional. Click the one that fits the group, or choose No drawing.",
                 "Add item adds a service with its price. Both are required - the list cannot be saved without them.",
                 "A price may be a number or a text: the website shows 10000 as \"10 000 Kč\", a text like \"od 500 Kč\" as it is.",
                 "Move up / Move down change the order of groups and items; Move to… moves an item to another group.",

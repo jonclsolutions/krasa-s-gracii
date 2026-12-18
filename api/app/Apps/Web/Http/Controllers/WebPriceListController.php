@@ -23,6 +23,7 @@ use App\Http\Controllers\Controller;
 use App\Traits\LogsActivity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /**
  * @description GET / PUT web/price-list (admin), GET public/web/price-list.
@@ -43,7 +44,7 @@ class WebPriceListController extends Controller
 
     /**
      * @description The whole price list for the admin.
-     * @return JsonResponse { data: [{ id, name, note, items: [{ id, name, price }] }] }
+     * @return JsonResponse { data: [{ id, name, note, art, items: [{ id, name, price }] }] }
      */
     public function index(): JsonResponse
     {
@@ -52,9 +53,10 @@ class WebPriceListController extends Controller
 
     /**
      * @description Saves the whole price list: the sent order wins, the rows that were not sent are
-     *   deleted (ContentTree). Every item needs a name and a price; a heading may be empty.
-     * @param Request $request { categories: [{ id?, name?, note?, items: [{ id?, name, price }] }] }
-     * @return JsonResponse The fresh list (as index()); 422 for an empty name / price or when an id does
+     *   deleted (ContentTree). Every item needs a name and a price; a heading may be empty and have no
+     *   drawing.
+     * @param Request $request { categories: [{ id?, name?, note?, art?, items: [{ id?, name, price }] }] }
+     * @return JsonResponse The fresh list (as index()); 422 for an empty name / price, an unknown drawing or when an id does
      *   not exist any more.
      */
     public function update(Request $request): JsonResponse
@@ -65,6 +67,7 @@ class WebPriceListController extends Controller
             'categories.*.id'            => ['nullable', 'integer'],
             'categories.*.name'          => ['nullable', 'string', 'max:' . self::MAX_CATEGORY_NAME],
             'categories.*.note'          => ['nullable', 'string', 'max:' . self::MAX_NOTE],
+            'categories.*.art'           => ['nullable', Rule::in(WebPriceCategory::ARTS)],
             'categories.*.items'         => ['present', 'array', 'max:' . self::MAX_ITEMS_PER_CATEGORY],
             'categories.*.items.*.id'    => ['nullable', 'integer'],
             'categories.*.items.*.name'  => ['required', 'string', 'max:' . self::MAX_NAME, PlainText::written()],
@@ -79,6 +82,7 @@ class WebPriceListController extends Controller
             fn (array $row) => [
                 'name' => PlainText::clean($row['name'] ?? null, self::MAX_CATEGORY_NAME),
                 'note' => PlainText::clean($row['note'] ?? null, self::MAX_NOTE, true) ?: null,
+                'art'  => $row['art'] ?? null,
             ],
             fn (array $row) => [
                 'name'  => PlainText::clean($row['name'], self::MAX_NAME),
@@ -97,7 +101,7 @@ class WebPriceListController extends Controller
 
     /**
      * @description The price list for the public website: only the categories with an item.
-     * @return JsonResponse { data: [{ id, name, note, items: [{ id, name, price }] }] }
+     * @return JsonResponse { data: [{ id, name, note, art, items: [{ id, name, price }] }] }
      */
     public function publicIndex(): JsonResponse
     {
@@ -115,6 +119,7 @@ class WebPriceListController extends Controller
                 'id'    => $category->id,
                 'name'  => $category->name,
                 'note'  => $category->note,
+                'art'   => $category->art,
                 'items' => $category->items->map(fn (WebPriceItem $item) => $item->only(['id', 'name', 'price']))->all(),
             ])->all();
     }

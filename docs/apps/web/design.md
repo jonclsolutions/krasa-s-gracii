@@ -26,7 +26,7 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 [ o značce – zrcadlo uprostřed, text a čtyři hodnoty po stranách ]      #o-znacce   růžová
 [ služby – široká karta Hodinka krásy zdarma, pod ní mozaika tří karet ] #sluzby     hnědá
 [ jak to probíhá – tři kulatá zrcadla, mezi nimi malované šipky ]       #jak-to-probiha  krémová
-[ ceník – široké karty pod sebou, jen když něco obsahuje ]              #cenik      růžová
+[ ceník – světlý lístek nad stuhou, na něm kosmetika, jen když něco má ] #cenik      hnědá
 [ o mně – text a velká fotka ]                                          #o-mne      krémová
 [ galerie – koláž dlaždic, jen když má fotku ]                          #galerie    hnědá
 [ reference – karty s fotkou nebo siluetou, jen když nějaké jsou ]      #reference  růžová
@@ -41,8 +41,13 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 - Sousední sekce mají různé pozadí, i když chybí galerie nebo reference (stejné mají O mně a FAQ, jen když chybí
   obojí). Při změně pořadí to ověř.
 - Nová sekce = řádek v `HOME_SECTIONS` (kotva, popisek, pozadí) a `<section #section>` v šabloně.
-- **Ceník** (`price-list/`): skupina = karta, nadpis s poznámkou vlevo, položky vpravo, tečky k ceně. Skupina bez
-  nadpisu i poznámky má položky přes celou šířku. Tlačítko pod ním vede na kontakt.
+- **Ceník** (`price-list/`): jeden světlý lístek, na jeho horní hraně stojí kosmetika a za ním vede stuha. Skupiny jsou
+  ve dvou sloupcích v pořadí z administrace; rozdělí je `price-columns.ts` tak, aby byly co nejvíc stejně vysoké.
+  Jediná skupina má užší lístek, do 820 px je vše pod sebou a pod 1240 px stuha není (vedle lístku na ni není místo).
+  - Kresbu ke skupině vybírá klientka v administraci (`price-art/`). Nová kresba = klíč v `PRICE_ARTS` a ve
+    `WebPriceCategory::ARTS`, `@case` v šabloně a popisek `price_art_*` v překladech administrace.
+  - Na konci kratšího sloupce je rada s odkazem na Hodinku krásy (`price_list.tip`, `tip_link`). Když je jeden z textů
+    prázdný, rada na webu není. Tlačítko na spodní hraně lístku vede na kontakt.
 - **Jak to probíhá** (`steps/`) v menu vlastní položku nemá, při čtení je označená sekce Služby (`partOf`
   v `home-sections.ts`). Texty jsou `home.steps.*`, počet kroků a kresby jsou v kódu.
 - **Galerie** (`gallery/`): velikosti dlaždic počítá `collage.ts` – skupiny po dvou až pěti fotkách vyplní vždy celé
@@ -60,7 +65,8 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
   Ta má i průběh ve čtyřech bodech (`points`, `hour-course/`; kresby na nakloněných
   dlaždicích, za nimi stuha, která se nakreslí) – vede na ni hlavní tlačítko
   úvodu.
-- Ikony (`beauty-icon/`) a kresby služeb (`service-art/`) jsou vlastní a mají jen barvy značky.
+- Ikony (`beauty-icon/`) a kresby (služby, kroky, Hodinka krásy, ceník) jsou vlastní a mají jen barvy značky –
+  společné třídy jsou v `shared-styles/drawing.css`.
 
 ## 2. Tokeny (`shared-styles/theme.css`)
 
@@ -111,6 +117,7 @@ napodobenina luxusu. Texty nikdy nestraší a nezahanbují.
 | Blok se vynoří, když je vidět; pořadí ve skupině určuje `--i` | `reveal/reveal.directive.ts` (`appReveal`) |
 | Nadpis přichází po slovech | `reveal/reveal-words.directive.ts` (`[appRevealWords]`) |
 | Kroky přijdou po sobě: prstenec zrcadla se uzavře, kresba se vynoří a rtěnka (štětec) namaluje šipku k dalšímu | `home/steps/steps-section.component.css` |
+| Ceník: za lístkem se protáhne stuha, kosmetika vyskočí na jeho hranu a tečky se dokreslí k cenám; sloupce se zasouvají uvnitř lístku | `home/price-list/price-list-section.component.css` |
 | Fotka v dlaždici se usadí z přiblížení | `home/gallery/gallery-section.component.css` |
 | Odpověď FAQ se rozbalí a sbalí, i když na ni návštěvnice klepne znovu uprostřed pohybu | `home/faq/smooth-details.directive.ts` (`appSmoothDetails`) |
 

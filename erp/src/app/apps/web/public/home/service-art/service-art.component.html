@@ -10,7 +10,7 @@
 @switch (kind()) {
   @case ('beauty_hour') {
     <svg viewBox="0 0 440 124" aria-hidden="true">
-      <path class="shelf" d="M14 113h412"/>
+      <path class="line" d="M14 113h412"/>
       <!-- alarm clock -->
       <g class="part" style="--i: 0">
         <path class="rose" d="M44 25a15 15 0 0 1 25-13L48 33a15 15 0 0 1-4-8zM124 25a15 15 0 0 0-25-13l21 21a15 15 0 0 0 4-8z"/>
@@ -45,7 +45,7 @@
   }
   @case ('skin_care') {
     <svg viewBox="0 0 440 260" aria-hidden="true">
-      <path class="shelf" d="M20 222h400"/>
+      <path class="line" d="M20 222h400"/>
       <!-- bottle with a pump -->
       <g class="part" style="--i: 0">
         <path class="rose" d="M52 112c0-10 7-16 16-16h36c9 0 16 6 16 16v110H52z"/>
@@ -86,7 +86,7 @@
   }
   @case ('products') {
     <svg viewBox="0 0 440 180" aria-hidden="true">
-      <path class="shelf" d="M4 151h432"/>
+      <path class="line" d="M4 151h432"/>
       @for (product of products; track $index) {
         <g [attr.transform]="'translate(' + product.x + ' 0)'">
           <path class="part" [class.wine]="product.chosen" [class.outline]="!product.chosen" [style.--i]="$index" [attr.d]="product.path"/>

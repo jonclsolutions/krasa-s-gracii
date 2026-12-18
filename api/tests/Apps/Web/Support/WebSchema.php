@@ -50,11 +50,12 @@ final class WebSchema
             $t->timestamps();
         });
 
-        // Price list (migration 2026_12_17_000001_create_web_price_list).
+        // Price list (migrations 2026_12_17_000001_create_web_price_list, 2026_12_18_000000_web_price_category_art).
         Schema::create('web_price_categories', function (Blueprint $t) {
             $t->id();
             $t->string('name', 120)->default('');
             $t->text('note')->nullable();
+            $t->string('art', 20)->nullable();
             $t->unsignedInteger('sort_order')->default(0);
             $t->timestamps();
             \App\Support\Audit\Authorship::columns($t);

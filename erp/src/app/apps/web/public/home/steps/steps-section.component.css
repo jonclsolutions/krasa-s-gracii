@@ -6,7 +6,8 @@
     @created: 2026
     @description: Look of the three steps - round mirrors in the frame of the big mirror of the page, joined by
         painted arrows.
-    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (headings, entrances)
+    @dependencies: ../../shared-styles/theme.css (tokens), ../../shared-styles/section.css (headings, entrances),
+        ../../shared-styles/drawing.css (colours of the drawings)
 */
 
 :host { display: block; }
@@ -101,10 +102,6 @@
   font-weight: 600;
 }
 
-.wine { fill: var(--accent); }
-.rose { fill: var(--rose); }
-.pale { fill: var(--bg); }
-.shelf { fill: none; stroke: var(--line); stroke-width: 2; }
 .handle { fill: none; stroke: var(--accent); stroke-width: 6; }
 
 /*
